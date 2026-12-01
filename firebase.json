@@ -11,12 +11,12 @@
             },
             {
                 "source": "/sponsoring",
-                "destination": "https://docs.google.com/presentation/d/1jsxls3OaH1bfKDQp9KZSsGyMEhLgG_kWkrIB0Sw2byA/preview",
+                "destination": "https://sunny-tech.io/sponsors-new",
                 "type": 302
             },
             {
                 "source": "/sponsoring-en",
-                "destination": "https://docs.google.com/presentation/d/1qA2EeIbIZFqxEI7aNfIR_dy3QyRy7ISC5S0mRpMtQA4/preview",
+                "destination": "https://sunny-tech.io/sponsors-new",
                 "type": 302
             },
             {
@@ -27,11 +27,6 @@
             {
                 "source": "/sponsoring-form",
                 "destination": "https://sunnytech.fillout.com/sponsors-2027",
-                "type": 302
-            },
-            {
-                "source": "/sponsoring-old/en",
-                "destination": "https://docs.google.com/presentation/d/1CkW-yAcO7HZc-HbwUCtezigkIEVmM55XiGlHso_7IQA/preview",
                 "type": 302
             },
             {
