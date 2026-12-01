@@ -1,0 +1,62 @@
+---
+import { EVENT } from '../../og/event'
+import ButtonLink from '../ui-elements/ButtonLink.astro'
+import Cluster from '../ui-elements/Cluster.astro'
+import ContentContainer from '../ui-elements/ContentContainer.astro'
+---
+
+<ContentContainer spaceBlock="4rem">
+    <section class="cfp" aria-labelledby="cfp-title">
+        <p class="eyebrow">Appel à orateurs</p>
+        <h2 id="cfp-title">Le CFP {EVENT.year} est ouvert&nbsp;!</h2>
+        <p>
+            Vous avez une expérience, un retour terrain ou une techno à partager&nbsp;? Proposez votre conférence,
+            quicky ou atelier pour Sunny Tech {EVENT.year}. Premier talk ou habitué·e des scènes, toutes les
+            propositions sont les bienvenues.
+        </p>
+        <Cluster align="center">
+            <ButtonLink href={EVENT.cfpUrl} target="_blank" variant="transparent" external>
+                Proposer un talk
+            </ButtonLink>
+            <a class="secondary" href="/blog/2026-cfp">Comment les talks sont choisis</a>
+        </Cluster>
+    </section>
+</ContentContainer>
+
+<style>
+    .cfp {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 2rem 1.5rem;
+        border-radius: 0.5rem;
+        background-color: var(--brand-solid);
+        color: var(--brand-contrast);
+
+        @media (min-width: 640px) {
+            padding: 3rem;
+        }
+
+        p:not(.eyebrow) {
+            max-width: 60ch;
+        }
+    }
+
+    .eyebrow {
+        font-size: var(--fs-1);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        opacity: 0.85;
+    }
+
+    .secondary {
+        color: inherit;
+        font-weight: 600;
+        text-underline-offset: 0.2em;
+
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+</style>

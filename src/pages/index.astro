@@ -4,6 +4,7 @@ import type { OpenPlannerType } from '../type'
 import Layout from '../layouts/Layout.astro'
 import SponsorsBlock from '../components/home/SponsorsBlock.astro'
 import Hero from '../components/home/Hero.astro'
+import HomeCfpBlock from '../components/home/HomeCfpBlock.astro'
 import HomeContentBlock from '../components/home/HomeContentBlock.astro'
 import HomeAboutBlock from '../components/home/HomeAboutBlock.astro'
 import HomeGalleryBlock from '../components/home/HomeGalleryBlock.astro'
@@ -17,6 +18,8 @@ const galleryImages = openPlannerData.blocks?.home?.gallery?.['gallery-images'] 
 
 <Layout>
     <Hero />
+
+    <HomeCfpBlock />
 
     <HomeContentBlock />
     <!-- <HomeTicketsBlock tickets={tickets} /> -->
