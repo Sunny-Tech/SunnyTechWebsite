@@ -45,7 +45,37 @@ const siteUrl = import.meta.env.DEV ? Astro.url.origin : (Astro.site?.toString()
 </LayoutWithTitle>
 
 <script>
-    import { signatureHtml, signatureText, type SignatureInput } from '../components/signature/signatureHtml'
+    import {
+        SIGNATURE_IMAGES,
+        imageUrlsOn,
+        signatureHtml,
+        signatureText,
+        type ImageSrc,
+        type SignatureInput,
+    } from '../components/signature/signatureHtml'
+
+    const toDataUri = (blob: Blob): Promise<string> =>
+        new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(reader.result as string)
+            reader.onerror = () => reject(reader.error)
+            reader.readAsDataURL(blob)
+        })
+
+    // The HTML code carries its images as data URIs, so it renders without
+    // loading anything from the site (clients that block remote images).
+    const inlineImages = async (siteUrl: string): Promise<ImageSrc> => {
+        const toUrl = imageUrlsOn(siteUrl)
+        const entries = await Promise.all(
+            SIGNATURE_IMAGES.map(async (path) => {
+                const response = await fetch(toUrl(path))
+                if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`)
+                return [path, await toDataUri(await response.blob())] as const
+            })
+        )
+        const dataUris = new Map(entries)
+        return (path) => dataUris.get(path) ?? toUrl(path)
+    }
 
     // The async Clipboard API can be denied (permissions, embedded browsers), so
     // fall back to copying a DOM selection with execCommand.
@@ -102,6 +132,16 @@ const siteUrl = import.meta.env.DEV ? Astro.url.origin : (Astro.site?.toString()
             if (!form || !preview || !status) return
 
             const siteUrl = this.dataset.siteUrl ?? 'https://sunny-tech.io'
+            const imageUrls = imageUrlsOn(siteUrl)
+            // Download the images up front: a clipboard write must follow the
+            // click closely, and Safari drops it after a slow await.
+            let inlined: Promise<ImageSrc> | undefined
+            const loadInlined = () =>
+                (inlined ??= inlineImages(siteUrl).catch((error) => {
+                    inlined = undefined
+                    throw error
+                }))
+            loadInlined().catch((error) => console.warn('Signature images not inlined yet', error))
             const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement
 
             const read = (): SignatureInput => ({
@@ -112,7 +152,7 @@ const siteUrl = import.meta.env.DEV ? Astro.url.origin : (Astro.site?.toString()
 
             const render = () => {
                 const input = read()
-                preview.innerHTML = input.firstName || input.lastName ? signatureHtml(input, siteUrl) : ''
+                preview.innerHTML = input.firstName || input.lastName ? signatureHtml(input, imageUrls) : ''
                 status.textContent = ''
             }
 
@@ -126,9 +166,19 @@ const siteUrl = import.meta.env.DEV ? Astro.url.origin : (Astro.site?.toString()
                         status.textContent = 'Renseigne ton prénom et ton nom.'
                         return
                     }
-                    const html = signatureHtml(input, siteUrl)
                     const asHtml = button.dataset.copy === 'html'
-                    const copied = asHtml ? await copyText(html) : await copyRich(html, signatureText(input), preview)
+                    let copied: boolean
+                    if (asHtml) {
+                        try {
+                            copied = await copyText(signatureHtml(input, await loadInlined()))
+                        } catch (error) {
+                            console.error('Could not inline the signature images', error)
+                            status.textContent = 'Images indisponibles, réessaie dans un instant.'
+                            return
+                        }
+                    } else {
+                        copied = await copyRich(signatureHtml(input, imageUrls), signatureText(input), preview)
+                    }
                     status.textContent = copied
                         ? 'Copié !'
                         : 'Copie impossible, sélectionne l’aperçu et copie-le à la main.'
