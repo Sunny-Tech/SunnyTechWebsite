@@ -22,6 +22,8 @@ export const EVENT = {
     /** Pre-formatted FR display string for the footer & hero copy. */
     displayDates: '1er & 2 juillet 2027',
     tagline: 'La conférence Tech de Montpellier',
+    /** Conference Hall page where speakers submit talks (also behind /cfp). */
+    cfpUrl: 'https://conference-hall.io/sunny-tech-2027',
     description:
         'Une conférence annuelle des technologies du numérique, créée par des passionnés, pour des passionnés.',
 } as const
