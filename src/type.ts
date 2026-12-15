@@ -5,7 +5,7 @@ export type OpenPlannerType = {
     }
     sponsors: {
         name: string
-        order: number
+        order?: number
         sponsors: Sponsor[]
     }[]
     sessions: Session[]
