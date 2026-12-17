@@ -51,6 +51,7 @@ export interface Member {
     name: string
     photoUrl: string
     order: number
+    teamOrder?: number
     socials: {
         name: string
         icon: string

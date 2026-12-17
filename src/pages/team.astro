@@ -9,6 +9,12 @@ import Stack from '../components/ui-elements/Stack.astro'
 
 const response = await fetch(OPENPLANNER_URL)
 const openPlannerData: OpenPlannerType = await response.json()
+
+// OpenPlanner keeps a team's rank on each of its members (`teamOrder`), and the
+// export's `teams[].order` can disagree with it: rank each team by its lowest one.
+const teamRank = (team: OpenPlannerType['teams'][number]) =>
+    Math.min(...team.members.map((member) => member.teamOrder ?? team.order))
+const teams = openPlannerData.teams.toSorted((a, b) => teamRank(a) - teamRank(b))
 ---
 
 <LayoutWithTitle
@@ -17,7 +23,7 @@ const openPlannerData: OpenPlannerType = await response.json()
     subDescription="Sunny Tech est une assocation bénévole à but non lucratif (loi 1901) créée par des membres actifs de la communauté tech de Montpellier, tous et toutes bénévoles.">
     <Stack space="3rem">
         {
-            openPlannerData.teams.map((team) => (
+            teams.map((team) => (
                 <div>
                     <h2 class="team-category">{team.id}</h2>
                     <Grid space="2rem" min="20rem">
