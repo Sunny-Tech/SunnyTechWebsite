@@ -1,0 +1,634 @@
+[
+ [
+  15,
+  "Tout le monde m'entend, c'est bon. Bonjour à tous. Vous avez chaud ? Vous avez entendu parler du réchauffement climatique ? Vous avez entendu parler de hier ? On va parler un petit peu de ça."
+ ],
+ [
+  30,
+  "Donc, je m'appelle Olivier Bieler. Je suis un software ingénieur, un petit peu comme tout le monde ici. Je travaille actuellement sur plusieurs projets qui ont tous un peu un lien avec ce qu'on est en train de. Ah, il y a pas de retour écran."
+ ],
+ [
+  48,
+  "On est bon, je dois le faire. Je travaille sur plusieurs petits projets qui ont un peu, qui sont un petit peu autour de ce dont on va parler à l'heure actuelle, notamment comment utiliser l'IA pour optimiser le software et faire en sorte que ce soit moins, enfin plus économe en termes d'énergie, donc c'est Ribeas GreenOps."
+ ],
+ [
+  68,
+  "Et le petit dernier, c'est le routeur point IA. C'est l'idée, c'est d'avoir un routeur qui permette d'aller plus vers des IA qui ne sont pas forcément moins chères, mais qui sont plus souveraines, locales, écolo, GreenOps, tout ça, tout ça."
+ ],
+ [
+  83,
+  "Donc, ça n'existe pas encore, mais ça va bientôt sortir. Il y a une waitlist, si vous voulez. Enfin voilà. Alors, avant d'aller directement sur les impacts de l'IA, on va s'arrêter un petit peu sur l'impact de l'ITI. Je ne sais pas si vous avez entendu parler de ça, mais l'ITI On considère que ça émet plus de CO2 que l'aviation civile."
+ ],
+ [
+  106,
+  "Donc on est tous en train de faire attention à pas trop prendre l'avion. Ici les gens, il y a même des gens qui ont, qui ont, je sais plus c'est quoi le terme en norvégien, en suédois, de la honte de prendre l'avion qu'ils ont inventé. Mais finalement, l'ITI, on est en train de passer devant."
+ ],
+ [
+  121,
+  "Un autre truc qui est assez incroyable, c'est que d'ici 2030, donc demain, 20% de l'électricité du monde sera consommée par l'ITI. Et ça, ça date de de 2018 cette projection et alors pourquoi aussi tard c'est parce que c'est très très long de faire des vrais papiers scientifiques qui soient revus qui soient à peu près à peu près ok et c'était avant bien sûr l'émergence le boom de l'IA qu'on a qu'on a connu récemment quoi et bien sûr le problème c'est qu'on n'est pas sur les projections de du GIEC qui sont ici on n'est pas sur la bonne courbe ça ça serait la courbe sur laquelle il faudrait être et là on est plutôt sur cette courbe là voire voire même voire même au-dessus avec toutes les bêtises"
+ ],
+ [
+  162,
+  "qu'on est en train de faire et surtout de ce qui se passe de l'autre côté de l'Atlantique au niveau de la Maison Blanche l'ITC c'est pas forcément du CO2 on entend parler souvent du CO2 parce qu'en fait on va rapporter tous les autres gaz à effet de serre en unité de CO2 en équivalent CO2 donc à chaque fois sur les slides vous allez voir parler de grammes de CO2 de kilos de CO2 de tonnes de CO2 souvent il y a un petit e à côté ça veut dire équivalent et donc du coup par exemple le méthane c'est je sais plus exactement les chiffres mais c'est Une centaine de fois plus émis, enfin c'est un effet de gaz à effet de serre cent fois plus important que le CO2."
+ ],
+ [
+  196,
+  "Donc c'est pour ça qu'on rapporte tout en équivalence CO2. Mais c'est pas que du CO2, c'est juste pour voilà par habitude de langage. C'est pas que du CO2, il y a un gros impact sur l'eau. Les data centers se utilisent énormément d'eau. La fabrication de processeurs se utilise énormément d'eau."
+ ],
+ [
+  211,
+  "La récupération de terres rares, ça utilise énormément d'eau. J'utilise, je vais utiliser aussi énormément d'eau parce qu'il fait chaud. C'est aussi un effet de bord, parce que sinon on ne parlerait pas de ça. Les mines, il y a un problème aussi au niveau de la biodiversité. Les mines, la récupération de terres rares, tout ça c'est une horreur."
+ ],
+ [
+  228,
+  "D'un autre côté, le recyclage aussi, c'est c'est assez une horreur, parce que finalement tout ce qui est recyclage, bon, on l'envoie dans des pays qui sont un peu moins regardants sur les normes. Comme ça, nous, on recycle bien. Il y a un problème de bruit aussi. Les gens qui vivent près des data centers, apparemment, c'est un buzz permanent, un petit hum permanent, et c'est c'est assez désagréable."
+ ],
+ [
+  246,
+  "Et puis, contrairement à ce qu'on croit, même dans des pays comme la France, où on s'est nucléarisé, il y a encore du CO2 qui est émis pour produire de l'électricité. J'habite à côté de Nantes, et ça, c'est la centrale de Cornouailles qu'on voit au milieu, qui est encore au charbon, à l'heure actuelle. Ils n'ont pas encore fini de la convertir à quelque chose de. . ."
+ ],
+ [
+  263,
+  "Alors, je crois qu'ils voulaient brûler des déchets à un moment donné, mais bon, ça change tout le temps pour l'instant. Et donc, maintenant, on va parler de les impacts, précisément sur l'IA. c'est un peu la figure de l'elephant in the room en anglais qui est la figure que j'ai prise alors je vais faire un petit sondage vite fait qui ici utilise l'ia pour travailler C'est une question rhétorique."
+ ],
+ [
+  288,
+  "Qui, par contre, opère des IA, c'est-à-dire qui va les mettre en, qui va mettre des services IA en production, faire un petit peu d'infra autour de ça, entraîner des IA, créer tout ça. Ça commence déjà à diminuer. C'est bien, ça permet d'adapter le sujet."
+ ],
+ [
+  305,
+  "Alors, comme dit Trump, billions and billions. Effectivement, on parle de milliards et de milliards de paramètres, et on voit sur ces courbes-là que c'est en progression. Alors, ça parait un peu linéaire, mais non. C'est une échelle logarithmique, donc c'est vraiment en explosion. Le terme explosive growth, c'est exactement ça."
+ ],
+ [
+  325,
+  "Et c'est pas prêt de s'arrêter parce que sur les graphiques qu'on voit, le celui à gauche, le plus le plus récent, c'est GPT-3.5, celui qui est en haut. Donc effectivement, ça a tendance quand même à grossir, même si c'est plus totalement vrai parce que maintenant on n'a pas que des modèles denses, mais bon, voilà, on parle de plus de plus en plus de milliards de paramètres."
+ ],
+ [
+  343,
+  "Et du coup, tout ça, ça utilise beaucoup d'énergie. Et comme l'énergie, on en a pas assez, notamment aux États-Unis. Qu'est-ce qu'ils font ? Ils réinvestissent dans le nucléaire, carrément. Alors quand on y réinvestit dans le nucléaire, c'est-à-dire, ils construisent des data centers, comme on voit dans l'image en bas, mais vraiment à côté."
+ ],
+ [
+  360,
+  "C'est la boucle locale, c'est de la consommation locale, c'est ça qui est bien. Et du coup, il y a tous les investissements comme ça. Et maintenant, on va encore plus loin, parce que allons dans l'espace directement. Donc on envoie des data centers. Quand ils disent data centers, c'est surtout du GPU pour faire de l'IA dans l'espace."
+ ],
+ [
+  378,
+  "Il y a plein de petits projets. Donc j'ai mis en avant un projet européen souverain, tout ça, histoire de. Mais grosso modo, c'est Elon Musk et tout ce genre de délire qui veulent envoyer ça dans l'espace. Moi, quand on me dit une IA dans l'espace, je pense plutôt à ce qui est en bas. Oui, Alien."
+ ],
+ [
+  394,
+  "Prometteuse Moser, si vous avez la ref. L'électricité utilisée par l'IA, bon effectivement, c'est en constante progression. Là, c'est Shift Project qui nous a mis cette jolie étude qui date de l'année dernière."
+ ],
+ [
+  410,
+  "Alors, j'ai essayé de mettre à l'échelle à peu près la consommation d'électricité de la France avec la petite France ici. Donc, et l'IA, c'est serait à peu près ce qui est en bleu clair au milieu. Donc, on voit que d'ici 2028, 30, 29, donc demain."
+ ],
+ [
+  427,
+  "L'IA représentera l'énergie, l'électricité consommée totalement par la France. Et bien sûr, 2035 qui est après-demain, c'est deux fois plus. Et encore une fois, ils sont pas encore sûrs des scénarios. Il y a la crypto qui est ici aussi un peu pour référence, mais ils sont encore un petit peu moins sûrs parce qu'il y a beaucoup de choses qui sont faites, qui sont pas traquées."
+ ],
+ [
+  447,
+  "Alors comment on peut essayer d'avoir des projections sur la consommation énergétique de l'IA ? Malheureusement, il y a aucune boîte qui va mettre à disposition en disant, ben voilà, on a consommé tant d'électricité pour faire tourner nos data centers, l'IA, demander à Anthropic, OpenAI, non."
+ ],
+ [
+  463,
+  "En plus, ils sont pas encore encore cotés en bourse, donc encore moins. Mais du coup, il y a des chercheurs, j'ai mis le lien ici si ça vous intéresse, qui ont essayé de regarder un petit peu combien de puces ils vendent, les Nvidia, etc. Parce qu'Nvidia est déjà en bourse. Donc du coup, on regarde un peu combien de puces ils vendent, et en fonction du nombre de puces qu'ils vendent, on se dit, ben ces puces, ils vont pas rester dans les cartons, ils vont être mis en Il va être mis en production et donc du coup, avec des petits calculs et des règles de trois, on arrive à ce chiffre qui est de 85 à 134 térawattheures par an quand toutes ces puces qui sont vendues d'ici 2027 seront en production."
+ ],
+ [
+  497,
+  "Alors la marge est grande, on n'est absolument pas sûr des chiffres évidemment, mais ça donne quand même un ordre d'idée. Ça correspond entre huit et seize centrales nucléaires. Et ça correspond à la consommation d'électricité de la Belgique ou des Pays-Bas juste pour Nvidia, juste pour les puces GPU et Nvidia."
+ ],
+ [
+  515,
+  "Il y a d'autres choses autour. Est-ce que vous avez entendu parler de ça ? Token maxing, c'est un terme qui, le maxing, on l'emploie un petit peu à toutes les sauces."
+ ],
+ [
+  531,
+  "L'idée, c'est un peu que dans certaines boîtes, pour pouvoir évaluer la productivité des gens. Alors avant, on regardait le nombre de commits, le nombre de lignes de code que les gens faisaient. Maintenant, on va regarder le nombre de tokens que les gens utilisent pour développer. Et on va bien sûr faire des petits réwards quand ces gens vont utiliser beaucoup de tokens."
+ ],
+ [
+  549,
+  "Alors qu'il y a le CEO de Nvidia qui a sorti une dinguerie en disant que si il paye un ingénieur 500 000 dollars, c'est pas moi en tout cas. Il s'attend à ce qu'il utilise au moins 250 000 dollars de tokens par an, du coup, et pas juste 5 000, parce que pour lui, du coup, plus quelqu'un doit être efficace, plus il doit utiliser des tokens."
+ ],
+ [
+  572,
+  "Voilà. Bon, après, ils vont son business. OpenAI, du coup, ce qu'ils ont fait, alors si ça vous intéresse, le programme est là, j'ai mis le lien, on ne sait jamais. Si on dépasse un certain nombre de millions de tokens utilisés, ils vont nous envoyer un petit peu comme les cadres Google, YouTube pour les YouTubers."
+ ],
+ [
+  589,
+  "ils vous renvoyaient un petit un petit token pour nous dire ben voilà bien félicitations là ici vous avez vous êtes honoré pour avoir passé un milliard de tokens donc on a le la bleue alors il y a il y a plus grand que la bleue Voilà."
+ ],
+ [
+  606,
+  "Alors, comment on arrive à passer de l'énergie ? Alors, je vais parler tout à l'heure comment on arrive à passer du token utilisé pour l'énergie. Mais avant ça, j'aimerais faire un focus sur comment on passe de l'énergie au CO2. Alors, il y a une formule que j'ai pas imprimée, que j'ai pas écrite ici parce que finalement, elle est bien documentée."
+ ],
+ [
+  624,
+  "Ça s'appelle le SCI, si ça intéresse. SCI, qui a été fait par la GreenOps Software Foundation. Et qui, au final, est quand même assez simple, c'est que pour calculer l'énergie émise par de l'électricité, il faut regarder le nombre d'électricité utilisée en kilowattheure et multiplier par ce qu'on appelle l'intensité énergétique et rajouter deux trois autres trucs."
+ ],
+ [
+  644,
+  "Bon, je vous passe les détails, c'est pas le but de ce tauli ici de parler de ça. Mais il y a un site qui existe qui est plutôt cool. On va aller le voir direct en live, à la limite, c'est plus rigolo. Qui s'appelle Electricity Maps et en fait dessus on voit la production d'électricité en temps réel et surtout l'intensité énergétique de tous les pays."
+ ],
+ [
+  663,
+  "Alors j'ai mis sur la France là à l'heure actuelle. Bon, il y a les panneaux solaires doivent fonctionner bien. On est à 19 grammes de CO2 par kilowattheure. Alors ça dit à peu près pas grand-chose, mais si on va de l'autre côté de l'Atlantique, on s'aperçoit que bon, voilà, en Virginie à peu près là où il y a un peu la moitié des tas de cent tours du monde qui sont, on est sur du 500 grammes de CO2 par kilowattheure."
+ ],
+ [
+  684,
+  "19 500. Voilà. Donc Tout ça pour dire qu'un petit indice, c'est là où on utilise, où enfin les IA qui sont basées, ou en tout cas nos datacenters ou nos services qu'on va déployer, le lieu est ultra important pour les émissions de CO2."
+ ],
+ [
+  701,
+  "Et en Europe, on voit bien que, alors ici, ça se voit pas trop parce qu'effectivement il y a des bons datacenters, il y a des bons panneaux solaires en Allemagne ou en Irlande, mais typiquement l'Irlande, c'est pas ouf. Il y a encore beaucoup de de gaz, voilà, on le voit bien ici."
+ ],
+ [
+  718,
+  "Je crois qu'en Allemagne il y a encore un peu de charbon. Bon là, ça va pas trop se voir parce que il y a quand même beaucoup de vents et beaucoup de solaire en ce moment en Allemagne, mais voilà, en hiver l'image est pas très jolie pour l'Allemagne quoi."
+ ],
+ [
+  734,
+  "Alors, histoire d'avoir une petite représentation, qu'est-ce qu'une tonne de CO2 ? Bah littéralement c'est ça. Ça, ça représente une tonne de CO2. Et on pense que, enfin, les estimations disent que les États-Unis, un habitant des États-Unis, il va consommer tout ça en termes de CO2."
+ ],
+ [
+  751,
+  "J'ai mis des petites planètes parce que ça correspond à peu près à une planète utilisée par par personne. Enfin, l'équivalent si tout le monde consomme, etc., etc. En Europe, on émet à peu près deux fois moins. En France, on est à peu près bon élève. Et une tonne de CO2, c'est aussi un vol transatlantique."
+ ],
+ [
+  768,
+  "Donc, si vous prenez l'avion pour aller à New York, vous allez consommer à peu près une tonne de CO2, un peu moins, un peu plus, ça dépend de l'avion, ça dépend de la capacité. Vous imaginez bien. L'objectif de l'ONU, c'est que chaque personne, on vise deux tonnes de CO2 par personne. Alors évidemment, on n'y est loin, mais c'est quelque chose qui serait assez gérable si on fait extrêmement attention."
+ ],
+ [
+  791,
+  "Par an, Si on regarde le cas d'un des rares cas qui a été un peu documenté, comme je disais, alors avec des gros proxies en regardant le nombre de puce qui a été achetée, etc., etc., parce que personne ne donne de chiffres, sur le cas de GPT-3.5, on pense que la version 3, 3.5 pour être précis, l'aurait émis pour être entraînée 500 tonnes de CO2."
+ ],
+ [
+  812,
+  "Donc ça feufferait 500 voyageurs qui vont aux États-Unis. C'est beaucoup, c'est pas beaucoup, ça vous jugez. On pense que quatre, on est plutôt là, 20 000 tonnes de CO2. Donc là on commence à s'amuser. Le 5, bon ben voilà, on sait encore moins."
+ ],
+ [
+  828,
+  "Et ça, ça représenterait à peu près la consommation d'OpenAI pour GPT-3.5 par an. Encore une fois, c'est des grosses approximations, c'est un petit peu compliqué. Il y a des sources, c'est des sources assez sérieuses, mais effectivement, on serait sur du."
+ ],
+ [
+  845,
+  "Si on considère qu'il y a à peu près un milliard, donc ça c'est des chiffres qui avait été communiqués par par OpenAI à un moment, un milliard de messages qui a été envoyé par jour. Donc du coup, on essaie d'avoir des coûts moyens par message et on arrive à ça. Il y en a qui font l'inverse, qui calcule le nombre de GPU qui sont en train de tourner chez chez OpenAI."
+ ],
+ [
+  861,
+  "Mais voilà, c'est à peu près. J'aime bien ici de parler souvent d'ordre de grandeur parce qu'on a on n'a pas forcément des chiffres qui sont précis. Mais si je vous dis que c'est autant qu'un vol Transatlantique, on arrive à peu près à avoir. Si finalement c'est un peu plus, un peu moins, on ne fournit pas on n'est pas à la virgule près quoi dans ces cas-là quoi."
+ ],
+ [
+  878,
+  "Donc, selon les dernières estimations, on pense en 2025 que l'IA émettrait entre 32 et 80 millions de tonnes de CO2 et utiliserait 312 entre 312 et 764 milliards de litres d'eau pour refroidir tout ça."
+ ],
+ [
+  897,
+  "C'est bien sûr un petit peu abstrait, et dans cette présentation, je vais me focaliser principalement sur le CO2. On va dire qu'on peut aussi utiliser le CO2 comme un peu proxy sur tous les autres impacts, parce qu'en général, plus il y a d'émissions de CO2, plus il y a d'utilisation d'eau, plus il y a d'utilisation de terres rares pour fabriquer tout ça."
+ ],
+ [
+  913,
+  "Enfin, tout ça, ça va souvent, souvent ensemble. Mais malheureusement, la littérature fait que il y a beaucoup plus de choses qui parlent d'émissions de CO2. Un petit après, il y a l'eau, après il y a les ressources en terres rares et après tout le reste, on va dire quoi."
+ ],
+ [
+  929,
+  "Et ici, c'est un peu les dernières estimations en 2025 sur comment on est en termes d'ITI. Par rapport à l'aviation civile et par rapport à l'IA qui serait ici, donc il pense que l'IA, on est à peu près sur ce nombre d'émissions de CO2 par rapport à l'IT et par rapport à l'aviation civile."
+ ],
+ [
+  945,
+  "Mais encore une fois, vu que ça explose et vu qu'il y a des gens qui forcent le token maxing, on peut s'attendre à pire. Donc voilà, je pense qu'on peut dire qu'il faut arrêter d'utiliser de l'IA. Merci d'être venu. Bon, soyons plus réalistes."
+ ],
+ [
+  962,
+  "Un truc qui serait intéressant pour moi de savoir, et je pense que pour pas mal de gens on est ici, ça serait d'essayer d'avoir quelle est l'énergie utilisée par token. Parce qu'on parle souvent de token. Token, c'est un peu l'unité de comptage qui nous est facturée quand on envoie des requêtes à Claude ou à GPT-3.5 et qui va nous facturer aussi à la réponse et aussi au cash."
+ ],
+ [
+  981,
+  "Donc si on arrive à calquer un prix par token, est-ce qu'on peut essayer d'avoir l'énergie par token ? Est-ce qu'on peut avoir le CO2 par token ? Comme comme on a vu tout à l'heure, ça dépend énormément de la localisation et de la météo. Donc du coup, c'est un calcul légèrement différent. On parle beaucoup, beaucoup, beaucoup des coûts d'entraînement, mais on parle moins de coûts d'inference."
+ ],
+ [
+  1000,
+  "Donc on va regarder un petit peu ça. Et est-ce qu'il y a moyen d'avoir un bénéfice risque, on va dire, pour prendre un terme un peu médical, un peu plus équilibré. Alors je parlais tout à l'heure de différence entre Training et inference. Ça c'est quelque chose qui est qui est super important."
+ ],
+ [
+  1015,
+  "Le Training, ça serait un petit peu comme Admettons la communauté achète un bus, voilà. Ça achète un bus, ça coûte un million d'euros un bus, donc une idée. Et que vous, par contre, si vous utilisez le bus, vous allez payer une partie de l'amortissement de ce bus."
+ ],
+ [
+  1035,
+  "Et encore, c'est assez compliqué à voir parce qu'il y a plein de gens qui vont prendre ce bus et qu'au final, ça va être assez compliqué à avoir la part qui nous revient en tant qu'utilisateur de bus sur le coût d'achat du bus. Voilà."
+ ],
+ [
+  1050,
+  "Donc, en gros, souvent, on a un peu cette différence entre les émissions dues à la fabrication, à l'achat d'un service informatique ou d'un matériel informatique, et les émissions qui sont dues à son usage, plus les émissions qui sont dues à une partie de l'amortissement de ce coût au niveau de l'achat."
+ ],
+ [
+  1068,
+  "Pour les IA, c'est encore pire, c'est parce que finalement, c'est du code. Pour le copier-coller, c'est facile, on fait copier-coller, on transfère des données. Et finalement, il y a beaucoup de modèles qui sont entraînés pour rien. Il y a des modèles qui sont entraînés fine-tunés, etc., etc. Et souvent, un modèle, il est utilisé par plein de gens et on ne sait pas qui va l'utiliser."
+ ],
+ [
+  1084,
+  "Si on prend un parallèle avec l'open source, prenez, je ne sais pas, WordPress ou d'autres frameworks qui sont utilisés. Je ne voulais pas dire c'est impossible, mais c'est difficile de savoir quel est son coût de fabrication en termes de CO2 et quel est son coût d'usage avec les nombres de personnes qui le répliquent."
+ ],
+ [
+  1103,
+  "Donc, on est sur deux deux façons de voir un peu différentes. Sur l'entraînement, alors il y a des gens qui ont fait, notamment Sacha Lucchioni, qui travaillait chez Google, qui a pas mal porté ce genre de sujet."
+ ],
+ [
+  1119,
+  "Du coup, ce qu'ils ont regardé, c'est un peu essayer de regarder plusieurs modèles, leur nombre de paramètres, essayer de voir un petit peu si plus il y a de paramètres, plus ça Consomme d'électricité et puis évidemment ça émet de CO2 et la réponse est oui."
+ ],
+ [
+  1135,
+  "Et du coup j'ai mis tout ça un petit peu dans un truc incroyable qui s'appelle un tableur Excel ou Google Spreadsheet je crois, bon peu importe. Et du coup je suis arrivé à peu près à une moyenne de 2 à 8 mégawattheures par million milliards de tokens par milliard de paramètres."
+ ],
+ [
+  1151,
+  "Pardon. Donc quand on dit que je sais pas Gemma 4 qui fait 4 milliards de paramètres, bah du coup ça veut dire que pour son entraînement il y a eu à peu près entre 2 et 8 milli Mégawattheures qui ont été utilisés en termes d'électricité pour l'entraîner. Évidemment, encore une fois, on n'en sait rien, mais c'est histoire d'avoir un ordre de grandeur."
+ ],
+ [
+  1169,
+  "Et encore une fois, un ordre de grandeur en prenant, du coup, vous ne comprenez pas où ça a été entraîné les émissions mondiales moyennes. Ça serait à peu près à une tonne point deux, donc on va dire une tonne de CO2 par milliard de paramètres. Donc, c'est assez intéressant à avoir ça en tête, parce que finalement, les chiffres sont assez ronds. C'est que si vous voyez encore une fois Gemma quatre, qui est quatre milliards de paramètres, ça veut dire que ça a émis quatre tonnes de CO2 pour être entraîné dans un ordre de grandeur."
+ ],
+ [
+  1194,
+  "Pour les LLM qui intéressent beaucoup de gens ici, à savoir les LLM qu'on va utiliser pour Conne. Alors c'est un exemple de Fine-tuning. Finalement, les LLM qu'on va utiliser pour Conne. Du coup, il y a le coût d'entraînement du modèle de base. On va prendre Codlama qui avait été entraîné sur cette capture-là, sur Lama 2."
+ ],
+ [
+  1213,
+  "Et derrière, du coup, le coût du Fine-tuning. Il y a des gens qui ont fait des études et qui ont estimé que le coût du Fine-tuning, il n'est pas négligeable par rapport au coût d'entraînement. Alors évidemment, ça dépend sur qu'on fait une tune, ça dépend de plein plein de trucs, mais voilà, il y a deux trois exemples qui qui qui sont ici."
+ ],
+ [
+  1230,
+  "Alors est-ce que ça veut dire qu'il faut utiliser un modèle qui a été entraîné en utilisant le moins possible d'électricité ? Pas forcément, parce que parfois ces modèles-là, ils vont être ils vont être plus coûteux à la fabrication, mais plus économe à l'usage. Donc c'est un peu pour ça que j'ai pas trop à peser sur l'entraînement, parce que finalement beaucoup de gens se focalisent dessus."
+ ],
+ [
+  1250,
+  "Et au final, c'est en tant qu'utilisateur, c'est assez compliqué de prendre ça en compte. Mais une chose est sûre, c'est que ça manque de transparence. Donc, c'est pas mal si les gens, ils arriveraient à publier et à montrer et à comptabiliser pour eux l'entraînement des modèles qu'ils ont fait."
+ ],
+ [
+  1269,
+  "Donc, comme j'ai dit, moi, sur lequel je aime bien me focaliser, c'est plutôt sur l'inférence. Et il y a un peu deux visions sur mode inférence, donc mode d'utilisation de l'IA. Il y a une vision qui va être plus Hosting, qui va plus être on met un LLM à tourner sur un serveur, on monte un agent dessus, etc., etc."
+ ],
+ [
+  1286,
+  "Combien ça utilise d'électricité et de CO2 ? Et une vision qui va être plus utilisateur, à savoir si on fait des requêtes à un service IA, combien on va émettre de CO2 par nombre de requêtes, nombre de tokens ou par taille de modèle, etc., etc."
+ ],
+ [
+  1303,
+  "Donc on va regarder un petit peu ça. Encore une fois, chez Hosting Face, dans l'équipe de chasse à l'utopie, ils ont utilisé un modèle A.E. qui s'appelle Bloom, et sur ce modèle, qui fait 176 milliards de paramètres, donc du coup 176 tonnes de CO2 peut-être pour être entraîné."
+ ],
+ [
+  1319,
+  "C'est un modèle qui est principalement utilisé pour coder, je crois, avec 59 langages. C'est un modèle open source, open weight. Et voilà, du coup, on va regarder un petit peu en estimation combien il faudrait. d'électricité pour faire tourner ce modèle."
+ ],
+ [
+  1335,
+  "Alors il y a cette formule qui existe, qui est un petit peu barbare, mais finalement qui est assez simple, où le P c'est le nombre de milliards de paramètres, et si on applique et le Q c'est la précision. Donc si on utilise cette formule, finalement c'est assez simple parce qu'on se rend compte que 176 fois 4 divisé par finalement 4 fois 1,2, on arrive à 422 Giga de RAM, CPU, GPU pour faire tourner ce modèle."
+ ],
+ [
+  1367,
+  "Vu que un Nvidia a 100 80 Giga, ça prend 80 Giga, bah du coup on estime qu'il en fondrait 6. Et du coup, vu qu'on on sait que un GPU ça fait à peu près 300 watts pour le faire tourner, bah du coup sur une année on serait sur 15 000 kilowattheures pour faire tourner ce petit modèle."
+ ],
+ [
+  1388,
+  "Et donc du coup on serait sur la consommation d'à peu près trois foyers. Parce que c'est beaucoup, c'est pas beaucoup, mais en tout cas, l'idée c'est que, en théorie, pour faire tourner au minimum ce modèle, il faudrait la consommation de trois de trois foyers."
+ ],
+ [
+  1403,
+  "Si vous faites tourner ce modèle-là pour faire passer une requête tous les trente-deux du mois, on se rend bien compte que c'est un peu, voilà, la marche minimum pour faire tourner un modèle, elle est quand même assez haute en termes en termes énergétiques. Et je ne parle pas des coûts évidemment de de la infrastructure."
+ ],
+ [
+  1419,
+  "Si on essaie d'appliquer ce raisonnement par requête, c'est là où en fait on va arriver sur des estimations qui sont qui dépendent de plein de choses. Moi, je suis parti d'un prérequis qui serait qu'on essaie de faire trois requêtes par seconde."
+ ],
+ [
+  1435,
+  "Est-ce que c'est beaucoup ? Est-ce que c'est pas beaucoup ? Moi, j'estime que si on fait tourner six serveurs, trois requêtes par seconde, quoi, on devrait quand même le faire. Si on fait ces petits calculs du coup, rapporter la consommation d'électricité de tout ce serveur. Pendant une heure et pour y faire passer trois requêtes par seconde, on serait à peu près sur du 0,16 Wh par requête."
+ ],
+ [
+  1457,
+  "Donc, ça veut dire que 100 requêtes, c'est le chargement d'un téléphone, d'un smartphone récent. Alors, du côté de Bloom Gengface, ils ont sorti un papier où ils ont fait exactement le même calcul, mais en mesurant pour de vrai. Eux, ils ont fait passer des requêtes sur le serveur et ils ont fait passer à une fréquence de 558 requêtes par heure."
+ ],
+ [
+  1478,
+  "Donc, du coup, si vous calculez bien, j'aurais dû faire le parallèle avec les mêmes mesures, c'est beaucoup beaucoup plus lent que mon hypothèse. Et du coup, ils arrivent à un calcul de quatre watt-heures par requête. Forcément, si on fait passer moins de requêtes sur un serveur qui consomme autant, forcément chaque requête, elle va avoir beaucoup plus de de part de responsabilité, on va dire ça comme ça."
+ ],
+ [
+  1500,
+  "Donc du coup, 100 requêtes, ça correspond à tout ça, je ne vais pas compter, de charges de téléphone. Moralité de l'histoire : si vous faites tourner le moindre LLM chez vous, utilisez-le à fond. Enfin, c'est voilà pour tout ce qui est en informatique de toute façon."
+ ],
+ [
+  1515,
+  "Si vous utilisez un téléphone une fois par mois pour prendre des photos, c'est dommage quoi. Voilà, ça revient au tout le monde même. Donc du coup, on voit que il y a quelque chose qui est aussi intéressant, c'est que l'énergie par token et par nombre de paramètres du modèle est à peu près linéaire."
+ ],
+ [
+  1535,
+  "C'est-à-dire que, enfin, linéaire sur, aussi linéaire. Donc ça veut dire que si vous faites tourner un gros modèle, chaque token, chaque requête va prendre beaucoup plus d'électricité en fonction du nombre de paramètres de ce modèle."
+ ],
+ [
+  1551,
+  "Bon ben il y a une super très simple formule qui permet de calculer ça. J'ai mis là pour référence. Prenez des photos si ça vous intéresse. Mais voilà, ce qu'il faut retenir, c'est que évidemment produire un token sur un petit modèle, ça prend moins d'électricité et moins de CO2 que sur un gros modèle, et c'est à peu près linéaire."
+ ],
+ [
+  1571,
+  "Si on reprend l'exemple de Bloom de tout à l'heure qui était de 15 000 kilowattheures pour faire tourner ce modèle pendant un an. On va faire des petits calculs de CO2, comme je disais tout à l'heure, on va prendre Electricité Mape, et puis on va regarder. Alors j'ai pris les valeurs annuelles. Si on le fait tourner en France, on est sur à peu près une demi-tonne de CO2."
+ ],
+ [
+  1588,
+  "Donc, on traverse la moitié de l'Atlantique en avion. Si on est en Allemagne, on serait à peu près sur cinq tonnes de CO2, et si on fait tourner en Belgique, on serait dans un petit équivalent de deux et demi. Donc encore une fois, c'est des chiffres qui sont comme significatifs et qu'il faut prendre en compte quand on fait tourner quelque chose."
+ ],
+ [
+  1605,
+  "Et évidemment, le lieu où ça fait tourner, où on fait tourner ça, c'est super important. Alors, pour les personnes qui ici dans la salle ont levé la main quand ils s'occupent de faire tourner des IA, vous voulez faire tourner où ? France, c'est bien, c'est bien."
+ ],
+ [
+  1620,
+  "Et pour les utilisateurs qui utilisent Claude Code ou Codex ou Cursor, vous adressez vos requêtes dans quel pays ? Ben, vous savez pas, moi non plus. Parce que personne ne le dit. Alors, on entend des trucs dans les médias. Si on demande à nos IA d'un peu faire des recherches pour nous, c'est des réponses qui sont assez floues."
+ ],
+ [
+  1640,
+  "On sait que, par exemple, Anthropic a investi dans des data centers en Europe, mais est-ce que notre requête elle y va ? Non. Alors, il y a certains qui ont des modes enterprise. Je crois que Mistral fait ça où ils disent, ben voilà, on a l'assurance de vous mettre les requêtes pour des raisons souveraineté dans un pays, mais souvent on n'a pas on n'a pas accès à cette information."
+ ],
+ [
+  1659,
+  "Alors, changement de sujet. Il y a un chercheur en management qui s'appelle Peter Drucker, qui a dit quelque chose qui est qui est pas con finalement. Si on peut pas mesurer, on peut pas améliorer. C'est vrai que c'est un peu si on essaie d'utiliser moins d'essence pour sa voiture, si on n'a pas de compteur d'essence, ça va être compliqué d'essayer ou de compteur de vitesse, de compte tours, ça va être un petit peu difficile de pouvoir améliorer sa conduite."
+ ],
+ [
+  1687,
+  "Du coup, j'ai fait comme comme GPT-3.5 une certaine époque. Quand il trouve pas quelque chose, bah il va donner une approximation. Donc je vais pas trouver de photo de Peter Drucker. Voilà. Donc heureusement pour mesurer, il y a des outils qui nous permettent de faire ces petits calculs plutôt que de voir toutes les formules que je vous ai montrées juste avant."
+ ],
+ [
+  1707,
+  "Il y en a qui est assez sympa qui s'appelle MLCO2 Impact. Alors c'est pas de l'observabilité, c'est plus des calculs qu'on va faire un petit sur un coin de table. MLCO2 Impact, on lui on lui dit le type de hardware. Le nombre d'heures qu'on l'utilise, chez quel Claude Proville nous le met, quelle région, et puis il va nous dire, ça va émettre tant, ça va utiliser tant d'énergie, ça va émettre tant de CO2."
+ ],
+ [
+  1728,
+  "Si on veut instrumenter son code avec ça, il y a deux outils comme Code Carbon ou Carbon Tracker qui permettent de faire ça. L'idée, c'est que ça va démarrer un compteur, vous faites tourner votre IA ou ce que vous voulez, et derrière, à la fin du compteur, il va vous dire que ça a utilisé tant d'énergie."
+ ],
+ [
+  1744,
+  "Et du coup, il va aller regarder où ça tourne, etc., etc. Donc, ça c'est bien foutu. Bien sûr, si vous le faites tourner en local, Sur une machine auquel il n'a pas accès à savoir comment le CPU, ça va être des estimations très grosses mailles. Si vous le faites tourner dans un cas un peu plus idyllique, vous avez des estimations qui sont un peu plus intéressantes."
+ ],
+ [
+  1762,
+  "Et si vous faites tourner en local ou si vous faites tourner bien sûr sur sur des serveurs à distance, les résultats peuvent être plus ou moins précis. Mais c'est super intéressant là-dessus. Si vous faites tourner en local, il va regarder le GPU. Et si vous êtes sur Intel, il va utiliser la sonde Apple pour voir la consommation directe du GPU."
+ ],
+ [
+  1779,
+  "Ouais, du GPU. Donc c'est super intéressant. Si vous voulez faire une estimation du coup plutôt par requête, et là pas par hébergement, mais plus par requête, on va changer un peu le point de vue. Il y a un outil qui s'appelle Ecologit qui qui est super cool, qui est hébergé dans dans Dashboard qui est sur GengFace, mais qui est pas porté par GengFace."
+ ],
+ [
+  1804,
+  "En fait, ils ont essayé un petit peu de prendre l'état de l'art de la recherche et des estimations, mettre ça dans un petit, dans un petit, un petit outil, et on peut sélectionner. Bon, on peut le faire en regardant en live, ça ne pas coûter plus cher. Techniquement, si, mais bon. Du coup, ils ont fait."
+ ],
+ [
+  1819,
+  "Alors, il y a deux modes. Il y a un mode, ils appellent ça Company, où en fait, où vous dites la tâche. Bon, c'est un mode, on va dire un peu plus décideur entre guillemets. Et vous avez un mode qui va être plus expert. C'est plus ce qui m'intéresse. Alors expert, c'est vite dit. Vous allez voir, c'est pas de si compliqué que ça. Vous choisissez votre provider."
+ ],
+ [
+  1835,
+  "Allez, prenons Google. Modèle. Hop. On va scroller. Un gros modèle récent. Gemini Pro. Hop. Donc on voit qu'il y a 400 milliards de paramètres actifs sur 2 000 milliards de paramètres totaux."
+ ],
+ [
+  1853,
+  "Et vous mettez, ben voilà, vous faites Vous va y coder 100 100 000 tokens d'output et du coup il va vous dire que eh ben ça marche pas pour celui-là on va prendre un autre allez bon vieux entropique celui que j'ai testé pour la démo comme ça on est réglé le dernier opus et on va être sur du pour cette 100 000 output token on va être sur du 491 un demi kilowattheure voilà et on est sur 234 grammes de CO2 voilà et on est sur Il nous calcule même le nombre de litres d'eau, le nombre de minéraux qui a été utilisé, le nombre d'énergies fossiles,"
+ ],
+ [
+  1893,
+  "et je crois que il fait des petites comparaisons, voilà. Et vous pouvez regarder si raffiner votre votre impact en fonction du pays supposé sur lequel vous faites tourner ça, quoi. Donc voilà, super intéressant ça."
+ ],
+ [
+  1909,
+  "Alors j'ai extrait un petit peu des données de cet outil-là pour pour pour voir ce que ça donne pour les Pour les modèles qu'on utilise pour coder, j'ai pris deux trois trucs un peu populaires. Alors sachant que ce que j'ai mis des petites étoiles, ils communiquent sur rien, donc c'est des estimations par analogie."
+ ],
+ [
+  1927,
+  "C'est-à-dire en gros que si pour estimer l'énergie et le CO2 consommés par Claude Opuus 4.8, ce qu'ils font, c'est qu'ils vont aller regarder un modèle qui pense être similaire, le faire tourner et voir ce que ça donne."
+ ],
+ [
+  1942,
+  "Donc c'est un peu comme ça qu'ils ont fait. Alors bien sûr, on voit C'est assez facile à voir là-dessus que plus le modèle il est gros, plus il consomme de CO2. Logique. Une façon de faire qui est malheureusement encore un peu trop bricolage pour l'instant pour essayer de voir sa consommation."
+ ],
+ [
+  1964,
+  "Alors, soit vous allez voir votre facture sur Cloud et puis à la fin du mois vous faites votre petite calcul en termes de CO2. Ça peut être assez fastidieux, mais finalement c'est juste une multiplication à faire. Si vous utilisez des outils de code en local, ça vous a un petit peu plus de latitude parce que vous pouvez instrumenter un petit peu tout ce que vous voulez."
+ ],
+ [
+  1982,
+  "J'ai pris Goose, alors il y en a d'autres, Claude Code, Open Code, ce que vous voulez. Sur Goose, il y a un truc qui est assez sympa, c'est que, alors j'ai fait tournoi local dans ce dans ce truc là, je l'ai là après si j'ai le temps de faire la démo en live tout à l'heure, c'est que je lui fais deux trois, voilà, une petite session."
+ ],
+ [
+  1999,
+  "Et puis à la fin, en début de session et même à la fin en fait, il va donner le numéro de session, l'ID de session, et on peut lui demander d'exporter des data, des métadatas surtout sur cette session. Et parmi les data qui sont exportées, il y a le nombre de tokens."
+ ],
+ [
+  2017,
+  "Alors, il y a dix mille façons de faire sur Claude, il y a dix mille façons de le faire aussi. Ce que j'ai bien aimé sur Gooce, c'est qu'il va mettre le nombre de tokens accumulés pour la session, ce qui est plutôt sympa parce que ça évite de faire, comme pour Claude, Claude il va faire par interaction. Donc, si vous lancez une session de vibe coding sur Claude et que lui il va faire plein de trucs dans son coin, au final, c'est derrière ça va être plusieurs allers-retours où il va faire une requête au modèle, il va récupérer la réponse, il va l'analyser, refaire une requête, utiliser plusieurs modèles, et il y a rien qui est Concaténé à la fin, on va vous dire que vous avez utilisé tant de tokens pour tel modèle."
+ ],
+ [
+  2051,
+  "L'avantage de Goose, c'est qu'il vous fait dans son export, il vous fait, il vous fait ce petit calcul comme ça. Mais par contre, voilà, je l'ai fait aussi en vapequant du coup un petit vapeur autour de Claude qui permet de faire ça. C'est pas compliqué à faire, mais bon, pour l'instant, c'est ça demande un petit peu, un petit peu de travail. Donc dans cet exemple-là, c'est un exemple ridiculement petit évidemment."
+ ],
+ [
+  2069,
+  "J'ai fait 17 tokens d'output et en faisant les petits calculs, bon, on n'est pas là pour faire des calculs, il fait chaud, voilà. On arrive très facilement à faire ce genre de petit calcul. J'ai considéré que j'étais en France quand j'ai fait ça, logique. Donc du coup, j'ai pris l'intensité énergétique, l'intensité carbone de la France à ce moment-là, et je suis arrivé à ce résultat-là, sachant qu'au final, j'ai fait dans un endroit qui était dont l'électricité venait de panneaux solaires."
+ ],
+ [
+  2097,
+  "Donc techniquement, je suis quasiment à zéro finalement pour ça. Mais voilà. C'est à vous de faire vos petits calculs si vous êtes sur il y a beaucoup d'entreprises qui maintenant des panneaux solaires des batteries des choses comme ça donc si vous êtes dans des environnements un peu différents et que vous prenez pas l'électricité directement du réseau ODF vous pouvez bien sûr ajuster ces petits calculs si on est chez les gros data centers les AWS, Cloud, Google, Azure ils ont souvent des des sustainability calculators qui vous permettent de voir sur tous vos services ça va être les machines EC2 les compute tout ça et non liés maintenant de nous permettre d'avoir un petit peu des rapports par jour, par semaine, par mois."
+ ],
+ [
+  2135,
+  "Bon, moi, je les crois pas trop, parce que souvent, on est souvent à zéro. Et pourquoi on est à zéro ? Parce qu'ils considèrent, par exemple, que en France, l'électricité, elle est quasiment neutre en CO2 et qu'en plus, pour le résiduel, ils ont, ils utilisent, ils compostent énormément."
+ ],
+ [
+  2150,
+  "Donc, s'ils ont planté des arbres ou s'ils ont investi dans une dans une centrale solaire en Espagne, ils vont considérer que l'électricité produite Enfin, utilisée par leurs datacenters, elle est neutre en CO2, voire même négative en CO2. Voilà."
+ ],
+ [
+  2165,
+  "Donc ils vous le disent. Maintenant, vous les croyez, vous les croyez pas. Ça, c'est différent. Le seul truc que je sais, c'est qu'effectivement, si le datacenter il tourne en France, il est relié à EDF, donc forcément l'électricité est produite localement et que l'électron, il est probable qu'il vienne de la centrale, qui soit sur sur le réseau français."
+ ],
+ [
+  2181,
+  "Donc du coup, compenser ça par des arbres plantés à l'autre bout de la planète, voilà. C'est bien qu'ils le fassent, mais voilà. C'est Ça se discute. Il y a d'autres outils, dont mon futur outil que je vais montrer sur le slide tout à l'heure, mais qui est pas encore prêt."
+ ],
+ [
+  2197,
+  "Un outil qui est prêt, qui s'appelle Cloud Carbon Footprint. Alors c'est malheureux parce qu'ils ont un peu, il y a plus trop de développement actif dessus, mais c'était une super bonne idée. L'idée, c'est qu'il va regarder la facture AWS, GCP, Azure, ce que vous voulez, Alibaba aussi, et il va, il va essayer d'inférer les émissions de CO2."
+ ],
+ [
+  2216,
+  "Par rapport à l'usage de à ce qui a été facturé. Donc, si sur votre facture WS est facturé tandeur de tel type de machine, il va regarder avec du CPU à 50%. Enfin, on peut régler ça. On peut régler justement l'usage du CPU moyen. Il va essayer d'à peu près estimer."
+ ],
+ [
+  2232,
+  "Ça vaut ce que ça vaut, mais en tout cas, cet avantage, c'est que on peut agréger des données qui viennent de plusieurs clouds aussi, quoi. Alors maintenant, comment on peut réduire ce qu'on a vu tout à l'heure ? On mesure. Une fois qu'on a mesuré, il faut s'améliorer. Donc on va essayer de réduire."
+ ],
+ [
+  2247,
+  "Super film, je vous invite à voir. D'ailleurs, on est en plein dans le sujet. Donc, un premier truc à garder en tête, c'est que moins vous cons- moins vous vous dépensez, moins vous émettez de CO2. En règle générale. Donc, si vous arrivez à faire baisser votre facture, c'est comme vous contrôlez votre consommation de gaz de gasoil par rapport à ce que vous payez chez Total."
+ ],
+ [
+  2268,
+  "Bon, on est à peu près dans le même ordre de grandeur. Même parfois, le prix fluctue. Il y a des choses comme ça. Mais bon, au moins, on est on est On va en général dans la bonne direction. Il faut quand même faire attention. Par exemple, si vous transférez votre infrastructure de Paris à Dublin, histoire de gratter 10% sur la facture chez AWS, j'ai plus trop les chiffres en tête, mais c'est de sorte de grandeur."
+ ],
+ [
+  2289,
+  "Vous faites x5 en termes de, en termes de émissions de CO2. Donc parfois, faire baisser le prix, c'est pas forcément la bonne idée. Ou si vous avez des des coupons de réduction, évidemment. Donc il y a plusieurs décisions à prendre. Donc on va les faire un petit peu dans l'ordre du cycle de vie, on va dire."
+ ],
+ [
+  2305,
+  "Au niveau du Training, il y a quelques décisions à prendre. Évidemment, des bonnes pratiques, c'est d'utiliser des petites tailles, des petits datasets, faire des techniques, par exemple qui s'appelle transfer learning, d'utiliser du hardware qui est approprié à ce que vous faites."
+ ],
+ [
+  2321,
+  "Je vais y revenir. Faites gaffe à la grid. Si vous faites entraîner, en théorie, l'entraînement c'est pas une tâche synchrone. Donc normalement, vous pouvez en théorie entraîner ça, pas forcément dans le pays sur lequel vous allez le faire tourner. Donc si vous devez le faire tourner, je ne sais pas en Allemagne ou en Irlande pour des raisons opérationnelles, vous n'êtes pas obligé de l'entraîner là-bas."
+ ],
+ [
+  2342,
+  "Il faut quand même garder ça en tête et choisir le pays où ça va. L'électricité est un peu plus décarbonée. Il y a des choses qui sont coûteuses, mais par contre qui plus tard ça va nous le rendre bien. Par exemple, tout ce qui est distillation, Training, passer sur une mixture affe expert."
+ ],
+ [
+  2359,
+  "Par rapport à des modèles qui sont denses, c'est un peu plus coûteux pour la fabrication, on va dire, mais par contre derrière ça va être moins coûteux au niveau de l'inférence. Alors évidemment, il faut choisir son type de modèle. Ici, j'ai mis un graphique qui montre que les classificateurs de texte c'est ce qui émet le moins, c'est ce qu'utilise le moins d'énergie, et à la fin la génération d'images et puis la vidéo c'est encore pire, c'est ce qui émet le plus."
+ ],
+ [
+  2388,
+  "L'échelle est logarithmique, encore une fois. Donc voilà. Si vous avez besoin de générer quelque chose, par exemple une image, un slide, le mieux peut-être, c'est de générer le texte et le coller dans votre, je sais pas, PowerPoint, plutôt que de générer une slide sur sur Claude ou je sais pas Camille Journée, ce que vous utilisez pour générer des images."
+ ],
+ [
+  2410,
+  "Ça paraît idiot, mais beaucoup de gens font l'exact inverse. Je vais faire une slide, je vais aller sur un truc qui va générer des images. Voilà. Le mixture of experts, c'est quelque chose qui est assez intéressant. C'est que plutôt que d'avoir, alors je simplifie énormément parce que je n'ai pas passé trois heures sur ce truc-là, c'est plutôt que d'avoir un gros modèle dense."
+ ],
+ [
+  2427,
+  "Ce qu'on va faire, c'est qu'on va avoir des petits modèles qui vont être experts. Donc ça veut dire qu'ils vont plutôt reconnaître et savoir travailler sur quel type de token, qui vont pas forcément être tous activés en même temps. Donc en gros, il y a en input, on va avoir le token qui va arriver. Il va être routé, faire différents experts pour avoir jusque jusqu'à l'autre put."
+ ],
+ [
+  2444,
+  "L'avantage de ça, c'est que ça va pas activer Tous les milliards de paramètres. Quand on dit qu'un modèle il fait mille milliards de paramètres, en théorie, quand on lui passe un token, il va activer les mille milliards de paramètres. Quand on fait du mixeur off-Expert, ça va activer que un sous-modèle qui va traiter ça et qui a beaucoup moins de paramètres."
+ ],
+ [
+  2461,
+  "Donc du coup, on gagne énormément en termes d'électricité. Encore une fois, très simplifié. Il y a un Energy Score sur Hosting Face que je vous invite à aller voir si ça vous intéresse, sur lequel ils vont regarder un petit peu différents modèles. Il y a vraiment pas tout, mais bon."
+ ],
+ [
+  2476,
+  "C'est quand même intéressant. Au niveau du prompt, alors si vous faites, je sais pas, un chatbot ou un agent, vous devez régler le max token qui est en output, etc., etc. Évidemment, plus c'est petit, moins ça consomme."
+ ],
+ [
+  2491,
+  "Il y a deux trois décisions architecturales que vous prenez prendre en compte, d'avoir des choses en local, d'avoir des choses sur le cloud, d'avoir des choses sur le edge. C'est des choses qui sont qui sont quand même super intéressantes. Plutôt que d'utiliser des gros modèles qui sont aux États-Unis sur Neddata Center aux États-Unis, de faire un truc un peu mixte en ayant certaines décisions par exemple du code review avec des gros modèles et puis du recodage ponctuel avec des petits modèles, bon c'est des choses qui peuvent se voir."
+ ],
+ [
+  2523,
+  "Utiliser du MCP, faire du rag, c'est des choses qui peuvent moins solliciter les IA. En tant qu'utilisateur de chat, il y a un truc qui est super intéressant qu'on peut faire maintenant, c'est soit laisser la décision à votre outil de prendre le meilleur modèle, soit par contre prendre le modèle qui correspond à ce que vous cherchez à savoir."
+ ],
+ [
+  2543,
+  "Faire tourner Fable pour savoir quel est l'avant-dernier premier ministre d'un pays. C'est peut-être pas ce qu'il faut faire. Pareil, l'effort maintenant sur la plupart des services, on peut régler l'effort. Voilà, mettre un effort max pour Savoir en quelle année est mort Victor Hugo, c'est quand même un petit peu dommage."
+ ],
+ [
+  2563,
+  "Demander à son agent d'être concis aussi, ça, ça aide énormément, parce que souvent, quand on va demander la date de naissance de Victor Hugo, il va nous faire un pavé de trois pages, alors que nous, on veut la date, voilà. En tant que, si vous utilisez des agents de code, il y a un peu exactement tout ce que je viens de dire, si ce n'est que souvent, par défaut, le réglage recommandé, ça marche à peu près bien."
+ ],
+ [
+  2584,
+  "J'ai fait un essai là. Du coup, ce qui s'est passé, c'est qu'il a fait à peu près l'analyse et l'interprétation de ce que je veux faire avec Opus, et derrière, le code, il a été rendu par Sonet. C'est quand même plutôt cool de faire ça. Par contre, faut faire très attention, c'est que ce routage-là, il n'est pas fait pour économiser du CO2."
+ ],
+ [
+  2599,
+  "Il est fait pour satisfaire votre demande, ce qui n'est pas exactement ce que vous voulez. Bien sûr, éviter d'utiliser Mythos, Fab, ce genre de truc pour pour trois fois rien. Et bien sûr, avoir gardé le contexte le plus minimal. Avoir aussi un fichier d'instructions."
+ ],
+ [
+  2614,
+  "Claude.MD ou Agent.MD, dans lequel on lui dit d'être concis. On revient toujours au même truc et d'utiliser des LLM locaux si c'est possible si vous pouvez alors il y a la conf il y a eu deux trois confs hier là-dessus qui ont été fib cherrier qui avait fait une conf super intéressante hier là-dessus je vous invite à aller voir bien sûr pour valider c'est pas ouf mais pour plein d'autres tâches c'est peut être intéressant et aussi des tâches qui peut des des des modèles qui peut être un peu hybride on va utiliser des gros modèles en ligne pour faire des trucs complexes et derrière déléguer des tâches sur des petits modèles en locaux quoi aussi Questionner votre usage de l'IA."
+ ],
+ [
+  2650,
+  "Voilà, ça c'est les choses qui existent. Il y a des gens qui vont appeler OpenAI pour faire une addition. Je l'ai essayé, bien sûr. Alors sur quelque chose d'un peu plus, parce que si on demande une addition, souvent il s'en sort. Mais sur des choses un peu plus complexes, ce qu'il va faire en fait, c'est qu'il va aller coder un petit bout de code en Python et l'exécuter derrière."
+ ],
+ [
+  2669,
+  "Alors vous pouvez cliquer pour voir un peu comment ça fonctionne. Mais finalement, du coup, il est quand même. Voilà. Il fait comme des choses intelligemment, mais pas tous les services le font, quoi. Donc voilà, moins de tokens, c'est aussi moins d'argent, moins de CO2. Donc voilà, en général, on s'y retrouve, quoi."
+ ],
+ [
+  2685,
+  "Décision hardware, il n'y a pas que les grosses puces Nvidia. J'essaie d'accélérer un petit peu. Il y a des puces Grok avec un chez Grok, il y a des LPU avec un Q, pas avec un Q, c'est pas le même, qui sont qui sont assez efficaces en termes énergétiques, mais qui sont adaptées que pour la génération de texte."
+ ],
+ [
+  2702,
+  "Donc sous le fait de la génération de texte, les gros GPU généralistes, c'est peut-être pas forcément la meilleure solution. Décision hop, comme je disais tout à l'heure, changer de pays, ça peut être intéressant. Auto scale, ça peut être aussi intéressant. Si vous n'avez pas d'utilisateurs, on réduit tout ça."
+ ],
+ [
+  2718,
+  "Et enfin, petit bug de tout à l'heure. Un truc aussi qu'il faut voir, c'est que l'IA. On a parlé tout à l'heure de la GreenOps AI, grosso modo. Mais est-ce qu'on peut pas utiliser aussi l'IA ? Pour faire un peu l'inverse, donc j'ai mis l'image de Godzilla parce que Godzilla, en fonction des films, il est bon ou méchant ou les deux en fonction de la moitié du film."
+ ],
+ [
+  2736,
+  "C'est un peu, c'est un peu ça aussi. Donc le mauvais Godzilla, c'est l'IA qui va vous permettre de vendre sans télé supplémentaire et mettre beaucoup plus de CO2. C'est l'IA qui a permis de pouvoir découvrir, d'aider à découvrir beaucoup de pétrole au Texas qui va permettre d'émettre 40 milliards de tonnes de CO2 d'ici 2050."
+ ],
+ [
+  2754,
+  "Merci. Sinon, il y a les bonnes IA. Les IA qui permettent d'améliorer le changement climatique. Il y a toute une liste ici. J'ai mis deux trois projets ici qui sont super intéressants. Il y a des projets qui vont utiliser plus la GAN, donc il y en a un qui va permettre de pouvoir générer des nouveaux matériaux."
+ ],
+ [
+  2775,
+  "C'est un projet qui est super intéressant là-dessus qui utilise la GAN. Donc en gros, c'est comme les diffusions pour générer des images, sauf que ça va générer des molécules. Voilà, et qui va générer la molécule dont on a besoin. Un autre projet dont je, qui était associé au projet que j'avais auparavant, qui s'appelle GreenOps Code, qui va essayer de voir si on peut pas justement essayer d'utiliser les IA pour améliorer notre code et les rendre moins énergivores."
+ ],
+ [
+  2799,
+  "Ça je vais passer. Hop, voilà. Donc en conclusion, comment revenir là ? En conclusion, finalement de l'IA, ça reste des choses qui tournent sur l'infrastructure. Donc finalement tout ce qu'on connaît sur infrastructure, qu'il faut faire attention, on peut les appliquer à l'IA. Smaller is greener, plus c'est petit, plus c'est vert en général."
+ ],
+ [
+  2816,
+  "Réutiliser, faites pas de re-entraînement sur des, enfin tous les modèles du monde existent. Fine-tuné, c'est déjà un petit peu mieux. Demander, exiger la transparence chez tous les acteurs qui sont là-dessus, ça peut au final changer pas mal de choses un jour."
+ ],
+ [
+  2831,
+  "Essayez de calculer votre carbone ROI. En gros, tout ce que vous investissez en IA pour pour éventuellement économiser du CO2, si vous le faites, regardez si c'est pas pire que la que la solution. Et questionnez l'IA en tant que solution. Voilà. Vous avez des questions ?"
+ ],
+ [
+  2854,
+  "Et laisser un petit feedback, ça fait toujours plaisir. Ouais."
+ ],
+ [
+  2874,
+  "Ouais. Alors cette taille-là que j'ai pas mis, c'est Pas exactement ça. Donc la question c'était de savoir si on a des études sur les gains de productivité avec l'IA et que prenons l'exemple que si on utilise un écran et donc plus de machines pendant plus de longtemps, ça va aussi utiliser beaucoup d'énergie."
+ ],
+ [
+  2892,
+  "Mais il y a des gens qui ont fait des études qui est très questionnable si on lit l'étude pour plein de raisons que je reviendrai plus, que je reviendrai pas forcément ici. Mais en gros ce qu'il faut retenir c'est que l'utilisation d'un humain sur son laptop pour écrire du texte ou un humain qui va écrire du texte à la main, finalement ça va utiliser beaucoup plus d'énergie que même taille de texte générée par une IA."
+ ],
+ [
+  2912,
+  "C'est une échelle logarithmique, ça. Donc du coup, on est, on est sur du beaucoup, beaucoup plus. Le seul truc qu'il faut voir, c'est que si toi sur ton ordi, tu vas utiliser une IA pour générer le texte, en général, tu vas pas juste aller prendre un café à côté, qui émet du CO2 aussi d'ailleurs."
+ ],
+ [
+  2927,
+  "Tu vas forcément faire autre chose sur ta machine. Donc forcément, il y a deux, trois biais comme ça qui sont. Mais en gros, sur en théorie, et si on essaie de regarder à tâche égale, un humain sur son ordi consomme énormément plus d'énergie. Pour pondre la même ligne de code que Codex va faire, quoi."
+ ],
+ [
+  2942,
+  "Voilà. D'autres questions ? Ouais."
+ ],
+ [
+  2968,
+  "Alors la question c'est sur le ratio entre le coût d'inférence et le coût de Training. Malheureusement, il y a ni étude et je ne vois pas comment ils pourraient le faire parce que c'est tellement il y a une telle production. En fait, il faudrait presque quasiment agréger tous les tous les modèles qui ont été entraînés dans le monde et répartir par tous les utilisateurs, toutes les inférences qui sont faites dans le monde pour essayer d'avoir une moyenne, parce que malheureusement, il y a des modèles qui sont entraînés pour rien."
+ ],
+ [
+  2993,
+  "Il y a plus d'un million de modèles sur GinkFace et ce qui sont tous utilisés intensivement. Je ne sais pas. Et à des modèles qui sont nouveaux, qui rendent obsolète un modèle juste après. Donc effectivement, c'est un peu. C'est pas comme si on construit une machine, une voiture et qu'on va l'utiliser et qu'on va la jeter."
+ ],
+ [
+  3010,
+  "Là, c'est un peu. On a une voiture qui est un peu virtuelle, qui a coûté beaucoup, mais derrière, on peut l'en utiliser des millions de fois, les replicas des millions de fois dans le monde, ou l'utiliser que zéro fois par zéro utilisateur. Voilà. On fait signe que c'est terminé, mais je reste là dans le coin."
+ ],
+ [
+  3026,
+  "Merci beaucoup."
+ ]
+]

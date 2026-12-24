@@ -1,0 +1,1118 @@
+{
+ "4kMwfR25gPg4Y90MnQaO": [
+  {
+   "id": "cmkmr80ry00cw01s4fgut0bbi",
+   "reason": "Prolonge la critique de l’AGI en examinant les impacts environnementaux réels de l’IA."
+  },
+  {
+   "id": "cmlsazazi00se01phcbulpvro",
+   "reason": "Compare humains et IA sur la conception logicielle, pour montrer où l’expertise humaine reste décisive."
+  },
+  {
+   "id": "cmm51jkj200bj01nsu79xylr5",
+   "reason": "Reprend la crainte de remplacement par l’IA en interrogeant l’autonomie cognitive et la préservation des compétences."
+  },
+  {
+   "id": "cmlxvh00v007v01ql4munz1zd",
+   "reason": "Propose une réponse concrète à la dépendance aux IA cloud : petits modèles locaux et autonomie."
+  }
+ ],
+ "cmimz7cx8003901mkd0x90om9": [
+  {
+   "id": "cmin5ajej005j01mk7p0badxf",
+   "reason": "Prolonge l’architecture hexagonale en modélisant le métier avec les types Rust, les erreurs et les tests."
+  },
+  {
+   "id": "cmlsazazi00se01phcbulpvro",
+   "reason": "Approfondit la conception logicielle par le découplage et l’inversion des dépendances, au service de la valeur métier."
+  },
+  {
+   "id": "cmlxt0vcc007001qlkkhehb6u",
+   "reason": "Complète l’architecture front par la validation runtime des formulaires, API et paramètres, avec inférence TypeScript."
+  },
+  {
+   "id": "cmlgj2kfq01ib01k2019lf1r2",
+   "reason": "Propose une autre architecture client, locale et synchronisée, pour traiter latence, réseau et conflits."
+  }
+ ],
+ "cmin4rs57004k01mka6nd81od": [
+  {
+   "id": "cmls99djr00ro01phktfk1h5v",
+   "reason": "Il prolonge le bien-être dans la tech par le corps : posture, respiration et stress, avec une pratique régulière."
+  },
+  {
+   "id": "cmlqcyygt00db01phe2n43mjk",
+   "reason": "Il partage le même enjeu de pression au travail, mais examine charge cognitive, interruptions et concentration des équipes."
+  },
+  {
+   "id": "cmm4pkmk4006k01nsnwb3n0qw",
+   "reason": "Il traite aussi la charge cognitive, en réduisant les petites frictions du travail numérique pour alléger la mémoire."
+  },
+  {
+   "id": "cmm51jkj200bj01nsu79xylr5",
+   "reason": "Il approche la pression mentale par la métacognition et l’illusion de maîtrise face au code généré par IA."
+  }
+ ],
+ "cmin5ajej005j01mk7p0badxf": [
+  {
+   "id": "cmk197erm004801p2lwjv4ewi",
+   "reason": "Zig aborde aussi les types, optionnels et erreurs, avec une gestion mémoire explicite et une interopérabilité C."
+  },
+  {
+   "id": "cmlxt0vcc007001qlkkhehb6u",
+   "reason": "Zod complète les types à la compilation par une validation et une transformation des données externes."
+  },
+  {
+   "id": "cmimz7cx8003901mkd0x90om9",
+   "reason": "L’architecture hexagonale y est appliquée au front-end, prolongeant le même découplage que pour les applications métier."
+  },
+  {
+   "id": "cmixntmut003w01phuwja26p6",
+   "reason": "Ratatui reste dans l’écosystème Rust et montre la construction d’une application reliée à une API."
+  }
+ ],
+ "cmin5bcu5005n01mkl9wr9kfy": [
+  {
+   "id": "cmioc3hlw002m01nvamgtjgfg",
+   "reason": "Il prolonge le mentorat et la transmission par le pair programming, tout en abordant l’adoption progressive et la collaboration avec l’IA."
+  },
+  {
+   "id": "cmlp8zp5b009t01phq0lcw309",
+   "reason": "Il montre comment l’IA amplifie l’expertise et les pratiques d’ingénierie, sans remplacer l’humain dans une migration structurée."
+  },
+  {
+   "id": "cmm51jkj200bj01nsu79xylr5",
+   "reason": "Il rejoint la responsabilité humaine face aux LLM en alertant sur la délégation et en privilégiant un apprentissage actif."
+  },
+  {
+   "id": "cmlsazazi00se01phcbulpvro",
+   "reason": "Il prolonge la pratique humaine face aux LLM en comparant leurs capacités de conception à celles des développeurs."
+  }
+ ],
+ "cmin74jkf007501mk9x9w2uso": [
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "Il prolonge la chaîne de confiance des images : SBOM, scans, signature, provenance et contrôle par politiques d’admission."
+  },
+  {
+   "id": "cmlus50p7013501phtwd9kc1t",
+   "reason": "Il partage la même chaîne d’approvisionnement logicielle, avec les SBOM, leur provenance et le durcissement des images."
+  },
+  {
+   "id": "cmixbuy8b003401phuwsp3hs8",
+   "reason": "Il complète le contrôle en admission par l’isolation et la sécurité des workloads via le choix du runtime."
+  },
+  {
+   "id": "cmjh5fojk000l01pjcgcw2bie",
+   "reason": "Il transpose la même logique de conformité et de golden paths, avec analyse des risques et collaboration entre équipes."
+  }
+ ],
+ "cminbmru5009901mke67omrrd": [
+  {
+   "id": "cmjyku9is001x01mpol10q4m3",
+   "reason": "Même fil graphique : rendu, performance et portage entre navigateur et environnements hors navigateur."
+  },
+  {
+   "id": "cmk197erm004801p2lwjv4ewi",
+   "reason": "Même approche bas niveau : mémoire explicite, pointeurs et contrôle fin des ressources."
+  },
+  {
+   "id": "cmjyn5ez5002001mpcfpdzs7b",
+   "reason": "Les palettes et le rendu sont prolongés par la science des couleurs et les espaces colorimétriques."
+  },
+  {
+   "id": "cmk46lhnr000101rsrgt3nr7n",
+   "reason": "Même univers du jeu et du 3D, avec des algorithmes de génération et de rendu."
+  }
+ ],
+ "cmincdr5j009g01mkfmqglm9k": [
+  {
+   "id": "cmk2cg9eq008001p22q8ida53",
+   "reason": "Il partage l’exigence d’accessibilité réelle, avec des tests clavier, zoom et lecteurs d’écran."
+  },
+  {
+   "id": "cmjyku9is001x01mpol10q4m3",
+   "reason": "Il prolonge la question des performances de rendu, des limites de WebGL aux capacités de WebGPU."
+  },
+  {
+   "id": "cmk2qe92t00az01p2zp75uq0t",
+   "reason": "Il rapproche les micro-interactions de la personnalité produit et de la première impression ressentie."
+  },
+  {
+   "id": "cmjyn5ez5002001mpcfpdzs7b",
+   "reason": "Il complète l’expérience visuelle par la perception des couleurs et leurs usages concrets en CSS."
+  }
+ ],
+ "cmioc3hlw002m01nvamgtjgfg": [
+  {
+   "id": "cmm8cd9pb00s501ns7qrz1wo7",
+   "reason": "Il confronte pratiques de test et agents IA, avec un focus sur la qualité des tests et du code."
+  },
+  {
+   "id": "cmin5bcu5005n01mkl9wr9kfy",
+   "reason": "Il prolonge le partage de connaissances par le mentorat, la transmission et une culture sans ego."
+  },
+  {
+   "id": "cmm51jkj200bj01nsu79xylr5",
+   "reason": "Il examine comment l’IA peut préserver l’apprentissage et les compétences, au-delà de la production de code."
+  },
+  {
+   "id": "cmlsazazi00se01phcbulpvro",
+   "reason": "Il compare humains et IA sur la conception logicielle, en valorisant le découplage et l’expertise humaine."
+  }
+ ],
+ "cmiotkyo4008801nv38wtmm3l": [
+  {
+   "id": "cmjhm04pt000101s24al5scsx",
+   "reason": "Même démarche de diagnostic méthodique pour comprendre un incident et restaurer un service."
+  },
+  {
+   "id": "cmll5c4r302ld01k2rxpk6wm7",
+   "reason": "Prolonge le diagnostic d’incidents avec des agents IA, tout en encadrant leurs accès et leurs erreurs."
+  },
+  {
+   "id": "cmm0sh8ai00cd01qlh1qk75pv",
+   "reason": "Applique une démarche expérimentale au diagnostic : provoquer des défaillances contrôlées pour observer, comprendre et corriger."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "Partage l’idée de tester des défaillances de façon reproductible, y compris pour valider du code généré par LLM."
+  }
+ ],
+ "cmiovsu5h009w01nv45gsliza": [
+  {
+   "id": "cmlxvh00v007v01ql4munz1zd",
+   "reason": "Même crainte de la dépendance aux IA cloud, avec des modèles locaux et des agents pour préserver l’autonomie."
+  },
+  {
+   "id": "cmll5c4r302ld01k2rxpk6wm7",
+   "reason": "Modèles open-weight hébergés en interne et agents spécialisés, avec des commandes MCP prévalidées pour encadrer l’autonomie."
+  },
+  {
+   "id": "cml6rxqnp01w001k20692odic",
+   "reason": "Même approche par agents IA orchestrés, avec tools, MCP et RAG, mais appliquée à un jeu de rôle."
+  },
+  {
+   "id": "4kMwfR25gPg4Y90MnQaO",
+   "reason": "Même esprit critique face à l’emballement IA, en rappelant les limites techniques et en recentrant sur la résolution de problèmes."
+  }
+ ],
+ "cmip4uc5n00d701nvwwscnpcj": [
+  {
+   "id": "cmin74jkf007501mk9x9w2uso",
+   "reason": "Deux points de contrôle Kubernetes : l’admission des ressources et le routage entrant, avec des migrations progressives."
+  },
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "La sécurité des images rejoint les politiques d’admission Kubernetes, un autre maillon de la protection des clusters."
+  },
+  {
+   "id": "cmixbwn66003701phpqr4ryv2",
+   "reason": "Même niveau d’infrastructure : administrer des clusters Kubernetes à grande échelle, avec des outils open source et sans Terraform."
+  },
+  {
+   "id": "cmixbuy8b003401phuwsp3hs8",
+   "reason": "Les runtimes et le scheduling complètent la vision Kubernetes, en choisissant comment les workloads s’exécutent et s’isole nt."
+  }
+ ],
+ "cmipsbgoj00ew01nv7nul4jd5": [
+  {
+   "id": "cmm8cd9pb00s501ns7qrz1wo7",
+   "reason": "Il confronte les agents IA au TDD pour vérifier si la qualité des tests et du code reste maîtrisée."
+  },
+  {
+   "id": "cmm51jkj200bj01nsu79xylr5",
+   "reason": "Il prolonge la relecture assistée par l’IA en visant une compréhension active du code plutôt qu’une délégation passive."
+  },
+  {
+   "id": "cmlp8zp5b009t01phq0lcw309",
+   "reason": "Il applique des agents IA à la reprise d’un legacy, avec une démarche structurée qui amplifie l’expertise humaine."
+  },
+  {
+   "id": "cmlsazazi00se01phcbulpvro",
+   "reason": "Il oppose la conception logicielle humaine aux LLM, en soulignant le découplage et la responsabilité qui restent essentiels."
+  }
+ ],
+ "cmir8plbi00x701nvg9k33gpy": [
+  {
+   "id": "cmlp8zp5b009t01phq0lcw309",
+   "reason": "La cartographie fonctionnelle et la co-construction d’une roadmap prolongent la modélisation collective d’un processus métier."
+  },
+  {
+   "id": "cmin5ajej005j01mk7p0badxf",
+   "reason": "La modélisation métier y passe par les types Rust, une approche plus formelle que l’atelier coopératif."
+  },
+  {
+   "id": "cmlsazazi00se01phcbulpvro",
+   "reason": "Le jeu de conception logicielle prolonge l’atelier collectif en faisant voter le public sur des choix de code."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "La simulation de scénarios aléatoires rejoint la modélisation de processus complexes, avec des cas rejouables et des pannes injectées."
+  }
+ ],
+ "cmit33u8u005y01o0517cdazm": [
+  {
+   "id": "cmk46lhnr000101rsrgt3nr7n",
+   "reason": "Prolonge la création par le code : algorithmes visuels, graines reproductibles et rendu 3D."
+  },
+  {
+   "id": "cmjyku9is001x01mpol10q4m3",
+   "reason": "Partage le code créatif GPU : shaders, rendu et performances, avec WebGPU comme suite de WebGL."
+  },
+  {
+   "id": "cmjyn5ez5002001mpcfpdzs7b",
+   "reason": "Fait dialoguer création visuelle et science de la couleur : perception, espaces colorimétriques, palettes et gradients."
+  },
+  {
+   "id": "cmincdr5j009g01mkfmqglm9k",
+   "reason": "Reprend le mouvement et le code web, mais privilégie performance, accessibilité et sobriété plutôt que l’expression artistique."
+  }
+ ],
+ "cmixbuy8b003401phuwsp3hs8": [
+  {
+   "id": "cmin74jkf007501mk9x9w2uso",
+   "reason": "Prolonge le contrôle des workloads Kubernetes en validant et transformant les pods avant leur exécution."
+  },
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "Couvre la chaîne des images conteneurs, de leur scan et signature jusqu’aux politiques d’admission Kubernetes."
+  },
+  {
+   "id": "cmm7mohrq00kn01nst3spll52",
+   "reason": "Applique une logique déclarative aux conteneurs, mais via systemd sur une machine, sans orchestration Kubernetes."
+  },
+  {
+   "id": "cmixbwn66003701phpqr4ryv2",
+   "reason": "Reste dans Kubernetes en abordant l’exploitation de parcs de clusters, au-delà du runtime d’un workload."
+  }
+ ],
+ "cmixbwn66003701phpqr4ryv2": [
+  {
+   "id": "cmj2xm7f3009z01ph0yzzfvkf",
+   "reason": "Même enjeu d’orchestration à grande échelle, avec une approche Terraform opposée au Kubernetes pur."
+  },
+  {
+   "id": "cmlusbmxi013e01phhk51nhtx",
+   "reason": "Même objectif de plateforme reproductible, avec standardisation des environnements et automatisation des déploiements."
+  },
+  {
+   "id": "cmlj9ghac021a01k2qrndvv1d",
+   "reason": "Prolonge la plateforme interne avec provisionnement, pipelines et portail pour faciliter l’accueil des développeurs."
+  },
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "Prolonge l’industrialisation des déploiements avec scans, signatures et politiques Kubernetes."
+  }
+ ],
+ "cmixntmut003w01phuwja26p6": [
+  {
+   "id": "cmin5ajej005j01mk7p0badxf",
+   "reason": "Même langage Rust, avec une approche par les types et l’architecture hexagonale pour structurer l’application."
+  },
+  {
+   "id": "cmk197erm004801p2lwjv4ewi",
+   "reason": "Autre langage système bas niveau, avec des types explicites, la gestion manuelle de la mémoire et l’interopérabilité C."
+  },
+  {
+   "id": "cmjyku9is001x01mpol10q4m3",
+   "reason": "Le rendu et la performance relient les deux sujets, avec WGPU et l’usage de WebGPU hors navigateur."
+  },
+  {
+   "id": "cminbmru5009901mke67omrrd",
+   "reason": "Une architecture qui abstrait le matériel, puis un portage vers Linux et WebAssembly, comme autre terrain d’implémentation."
+  }
+ ],
+ "cmj2xm7f3009z01ph0yzzfvkf": [
+  {
+   "id": "cmixbwn66003701phpqr4ryv2",
+   "reason": "Même problème de gestion à grande échelle, avec des solutions open source et des alternatives explicites à Terraform."
+  },
+  {
+   "id": "cmlusbmxi013e01phhk51nhtx",
+   "reason": "Prolonge l’automatisation des infrastructures et la reproductibilité des environnements, en intégrant supervision et sécurité."
+  },
+  {
+   "id": "cmlj9ghac021a01k2qrndvv1d",
+   "reason": "Industrialise le provisionnement et les pipelines, avec des templates et une configuration versionnée dans Git."
+  },
+  {
+   "id": "cmlus50p7013501phtwd9kc1t",
+   "reason": "Reprend l’orchestration par graphe de dépendances, mais appliquée aux builds Docker et à leurs caches."
+  }
+ ],
+ "cmj5px50c001p01plhkg761sy": [
+  {
+   "id": "cmjd2irox00b701oako9p7ya8",
+   "reason": "L’outil naît aussi d’un besoin concret observé sur le terrain, avec des tests d’usage et un impact à mesurer."
+  },
+  {
+   "id": "cmit33u8u005y01o0517cdazm",
+   "reason": "Le projet personnel devient public par des collaborations et une reconnaissance, comme le side project et sa campagne."
+  },
+  {
+   "id": "cmlvfjhjp01bn01ph4vr04mjr",
+   "reason": "Un projet personnel répond à un problème concret avec un dispositif et une application, puis évolue selon ses limites."
+  },
+  {
+   "id": "cmk2qe92t00az01p2zp75uq0t",
+   "reason": "La promotion d’un projet personnel rejoint ici la construction d’un produit attachant dès la première impression."
+  }
+ ],
+ "cmjd2irox00b701oako9p7ya8": [
+  {
+   "id": "cmk2cg9eq008001p22q8ida53",
+   "reason": "Elle partage l’exigence d’inclusion et de tests avec de vrais utilisateurs, au-delà des cases à cocher."
+  },
+  {
+   "id": "cmin4rs57004k01mka6nd81od",
+   "reason": "Elle prolonge la protection des personnes dans le numérique, par les habitudes, l’environnement et l’entraide."
+  },
+  {
+   "id": "cmk2qe92t00az01p2zp75uq0t",
+   "reason": "Elle rejoint la conception produit centrée sur les besoins, la cohérence et la mesure d’impact."
+  },
+  {
+   "id": "cmm4pkmk4006k01nsnwb3n0qw",
+   "reason": "Elle rejoint la réduction des frictions numériques et de la charge cognitive pour un usage plus serein."
+  }
+ ],
+ "cmjh0mtt4000801pjlerhqeox": [
+  {
+   "id": "cmlj9ghac021a01k2qrndvv1d",
+   "reason": "Même enjeu d’onboarding des développeurs, avec templates, provisionnement et environnements de développement mutualisés."
+  },
+  {
+   "id": "cmlusbmxi013e01phhk51nhtx",
+   "reason": "Même objectif de standardisation et de reproductibilité des environnements, avec automatisation de l’infrastructure et des déploiements."
+  },
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "Suite logique après la création d’images Docker : registres, Kubernetes, SBOM, scan, signature et CI/CD."
+  },
+  {
+   "id": "cmm7mohrq00kn01nst3spll52",
+   "reason": "Transpose la configuration déclarative des conteneurs vers Podman et systemd, avec services, logs et dépendances."
+  }
+ ],
+ "cmjh5fojk000l01pjcgcw2bie": [
+  {
+   "id": "cmlusbmxi013e01phhk51nhtx",
+   "reason": "Il décline concrètement la plateforme standardisée et sécurisée, avec supervision et sécurité intégrées dès la conception."
+  },
+  {
+   "id": "cmlj9ghac021a01k2qrndvv1d",
+   "reason": "Il prolonge la même démarche par l’onboarding, les portails internes et les pipelines, avec la sécurité incluse."
+  },
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "Il fournit des contrôles concrets de supply chain et d’admission Kubernetes que la plateforme peut standardiser."
+  },
+  {
+   "id": "cmm0f43w6010f01ql7fzyfeyf",
+   "reason": "Il ajoute le cadre réglementaire européen de cybersécurité, avec SBOM, vulnérabilités et notification des incidents."
+  }
+ ],
+ "cmjhm04pt000101s24al5scsx": [
+  {
+   "id": "cmll5c4r302ld01k2rxpk6wm7",
+   "reason": "Même problème d’incidents de production, avec une automatisation des diagnostics encadrée par des agents et des commandes prévalidées."
+  },
+  {
+   "id": "cmm0sh8ai00cd01qlh1qk75pv",
+   "reason": "Même observabilité et même préparation aux incidents, mais par des tests de charge et des exercices de chaos en amont."
+  },
+  {
+   "id": "cmiotkyo4008801nv38wtmm3l",
+   "reason": "Même démarche de diagnostic et de correction d’un bug, avec une investigation systématique et l’aide d’assistants IA."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "Même objectif de fiabiliser les systèmes, en injectant des pannes et en rejouant des scénarios de manière déterministe."
+  }
+ ],
+ "cmjhm33jx000701s2tejw5oj6": [
+  {
+   "id": "cmm53jvdy00de01nsd11lqmpe",
+   "reason": "Prolonge l’authentification vers le sans-mot-de-passe, avec WebAuthn, cryptographie asymétrique et résistance au phishing."
+  },
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "Comme la confiance SAML repose sur certificats, la supply chain utilise signatures et attestations de provenance."
+  },
+  {
+   "id": "cmjh5fojk000l01pjcgcw2bie",
+   "reason": "Reprend la centralisation, mais pour standardiser la sécurité et offrir des golden paths aux développeurs."
+  },
+  {
+   "id": "cmm0f43w6010f01ql7fzyfeyf",
+   "reason": "Prolonge la sécurité par la gestion des risques, les vulnérabilités et la notification des incidents."
+  }
+ ],
+ "cmjyku9is001x01mpol10q4m3": [
+  {
+   "id": "cmjyn5ez5002001mpcfpdzs7b",
+   "reason": "Même conférencier, même univers du rendu : les pixels sont prolongés par la lumière, la perception et les espaces de couleur."
+  },
+  {
+   "id": "cmit33u8u005y01o0517cdazm",
+   "reason": "GLSL et three.js prolongent directement les shaders et le rendu 3D, dans une démarche de code créatif."
+  },
+  {
+   "id": "cminbmru5009901mke67omrrd",
+   "reason": "Les sous-systèmes vidéo et le portage vers WebAssembly rejoignent le rendu logiciel et son utilisation hors navigateur."
+  },
+  {
+   "id": "cmincdr5j009g01mkfmqglm9k",
+   "reason": "La performance CPU/GPU et le choix entre CSS et JavaScript prolongent la question des limites de WebGL."
+  }
+ ],
+ "cmjyn5ez5002001mpcfpdzs7b": [
+  {
+   "id": "cmjyku9is001x01mpol10q4m3",
+   "reason": "Même conférencier et même univers graphique : shaders, coloration des pixels et limites de WebGL mènent naturellement à WebGPU."
+  },
+  {
+   "id": "cminbmru5009901mke67omrrd",
+   "reason": "Le jeu de 1991 partage le sujet du rendu : polygones, palettes et abstraction du matériel dans une architecture logicielle."
+  },
+  {
+   "id": "cmit33u8u005y01o0517cdazm",
+   "reason": "Le code créatif prolonge cette exploration visuelle avec p5.js, GLSL et three.js, du dessin algorithmique aux projets publiés."
+  },
+  {
+   "id": "cmk46lhnr000101rsrgt3nr7n",
+   "reason": "La génération procédurale et BabylonJS prolongent l’exploration graphique avec des terrains, donjons et labyrinthes générés en 3D."
+  }
+ ],
+ "cmk197erm004801p2lwjv4ewi": [
+  {
+   "id": "cmin5ajej005j01mk7p0badxf",
+   "reason": "Les deux langages mettent en avant des types expressifs, des optionnels et une gestion structurée des erreurs."
+  },
+  {
+   "id": "cminbmru5009901mke67omrrd",
+   "reason": "Les deux talks explorent la mémoire, les abstractions bas niveau et le contrôle du matériel ou de la VM."
+  },
+  {
+   "id": "cmixntmut003w01phuwja26p6",
+   "reason": "Rust fait le lien par la programmation système, avec ici des widgets, des layouts contraints et du live coding."
+  },
+  {
+   "id": "cmjyku9is001x01mpol10q4m3",
+   "reason": "Le rendu GPU et WGPU descendent aussi près du matériel, avec shaders et calcul parallèle."
+  }
+ ],
+ "cmk2cg9eq008001p22q8ida53": [
+  {
+   "id": "cmincdr5j009g01mkfmqglm9k",
+   "reason": "Le respect de prefers-reduced-motion et l’accessibilité relient directement ces deux démarches d’expérience web responsable."
+  },
+  {
+   "id": "cmjd2irox00b701oako9p7ya8",
+   "reason": "Les tests en conditions réelles et la mesure de l’impact prolongent la critique des simples scores de conformité."
+  },
+  {
+   "id": "cmk2qe92t00az01p2zp75uq0t",
+   "reason": "L’attention aux besoins, aux micro-interactions et à l’expérience réelle prolonge une conception centrée sur l’usage."
+  },
+  {
+   "id": "cmm4pkmk4006k01nsnwb3n0qw",
+   "reason": "Réduire les frictions d’usage rejoint l’accessibilité : rendre l’interaction plus facile et moins coûteuse."
+  }
+ ],
+ "cmk2qe92t00az01p2zp75uq0t": [
+  {
+   "id": "cmincdr5j009g01mkfmqglm9k",
+   "reason": "Le mouvement sert le guidage et le feedback, prolongeant les micro-interactions qui donnent du caractère à une interface."
+  },
+  {
+   "id": "cmjd2irox00b701oako9p7ya8",
+   "reason": "Tests terrain et mesure d’impact prolongent la conception d’un produit attachant, au-delà de sa seule personnalité."
+  },
+  {
+   "id": "cmm4pkmk4006k01nsnwb3n0qw",
+   "reason": "Réduire frictions et charge cognitive sert la fluidité de l’expérience, comme la cohérence recherchée pour un produit."
+  },
+  {
+   "id": "cmlqcyygt00db01phe2n43mjk",
+   "reason": "Charge cognitive et interruptions éclairent les frictions qui dégradent la concentration, un enjeu proche de la fluidité UX."
+  }
+ ],
+ "cmk46lhnr000101rsrgt3nr7n": [
+  {
+   "id": "cml6rxqnp01w001k20692odic",
+   "reason": "Les deux talks automatisent la création de contenus de jeu, avec des algorithmes ou des agents IA."
+  },
+  {
+   "id": "cmit33u8u005y01o0517cdazm",
+   "reason": "L’art génératif prolonge la création algorithmique de contenus visuels avec des bibliothèques de code créatif."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "Les graines aléatoires et la reproductibilité relient la génération procédurale aux simulations déterministes."
+  },
+  {
+   "id": "cmjyku9is001x01mpol10q4m3",
+   "reason": "Les shaders et le calcul GPU approfondissent le rendu 3D amorcé par la démonstration de jeu."
+  }
+ ],
+ "cmk5o9vr6000b01lst5gmgarq": [
+  {
+   "id": "cmll5c4r302ld01k2rxpk6wm7",
+   "reason": "Agents IA, serveur MCP et commandes prévalidées : même exigence de limiter les actions et sécuriser l’autonomie."
+  },
+  {
+   "id": "cmm6v8ge600jv01nslizx2fl8",
+   "reason": "Des outils exposés aux agents, avec des démos d’appel et des risques de sécurité explicites."
+  },
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "La supply chain, évoquée pour les LLM, devient ici inventaire, scan, signature et provenance des images."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "La simulation déterministe et les fakes offrent un moyen de valider du code généré par LLM."
+  }
+ ],
+ "cmk76gfbt000l01qq6o85qb9v": [
+  {
+   "id": "cmm8cd9pb00s501ns7qrz1wo7",
+   "reason": "Prolonge la qualité du code et des tests, en confrontant TDD et génération assistée par IA."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "Partage l’exigence de tests fiables, en élargissant la couverture au-delà des cas déjà imaginés."
+  },
+  {
+   "id": "cmlsazazi00se01phcbulpvro",
+   "reason": "Relie la qualité du code à la conception, au découplage et à la valeur métier dans le temps."
+  },
+  {
+   "id": "cmlqcyygt00db01phe2n43mjk",
+   "reason": "Fait écho à la dette technique et à la qualité du code, mais sous l’angle de l’équipe."
+  }
+ ],
+ "cmkl8du86006601s4jdje86gm": [
+  {
+   "id": "cmlxt0vcc007001qlkkhehb6u",
+   "reason": "Prolonge la frontière entre build et runtime, en validant les données que les types TypeScript ne garantissent plus après transpilation."
+  },
+  {
+   "id": "cmlp8zp5b009t01phq0lcw309",
+   "reason": "Reste dans l’écosystème JavaScript/TypeScript pour reprendre un legacy sans documentation ni typage, avec une stratégie de migration."
+  },
+  {
+   "id": "cmlgj2kfq01ib01k2019lf1r2",
+   "reason": "Prolonge la coexistence client-serveur avec un état local, des workers et une synchronisation CRDT."
+  },
+  {
+   "id": "cmimz7cx8003901mkd0x90om9",
+   "reason": "Applique à un front-end des principes d’architecture et de tests, en questionnant l’usage systématique de Redux."
+  }
+ ],
+ "cmkmr80ry00cw01s4fgut0bbi": [
+  {
+   "id": "4kMwfR25gPg4Y90MnQaO",
+   "reason": "Les deux talks questionnent les promesses de l’IA et rappellent ses limites écologiques, techniques et financières."
+  },
+  {
+   "id": "cmlxvh00v007v01ql4munz1zd",
+   "reason": "Les petits modèles locaux prolongent le levier des modèles plus petits, tout en visant l’autonomie plutôt que la sobriété."
+  },
+  {
+   "id": "cmipsbgoj00ew01nv7nul4jd5",
+   "reason": "Le choix du modèle et le coût des tokens rejoignent les leviers de sobriété, dans un contexte de relecture de code."
+  },
+  {
+   "id": "cmiovsu5h009w01nv45gsliza",
+   "reason": "L’auto-hébergement prolonge la réflexion sur le lieu d’exécution, mais répond à la dépendance commerciale plutôt qu’à l’empreinte."
+  }
+ ],
+ "cml6rxqnp01w001k20692odic": [
+  {
+   "id": "cmll5c4r302ld01k2rxpk6wm7",
+   "reason": "Les deux orchestrent des agents spécialisés avec MCP et des outils ou commandes encadrés."
+  },
+  {
+   "id": "cmlxvh00v007v01ql4munz1zd",
+   "reason": "Le fil commun est la construction d’agents avec RAG, déclinée ici avec de petits modèles locaux."
+  },
+  {
+   "id": "cmk5o9vr6000b01lst5gmgarq",
+   "reason": "C’est l’approche défensive : protéger les outils, le RAG et les sorties des applications LLM."
+  },
+  {
+   "id": "cmm6v8ge600jv01nslizx2fl8",
+   "reason": "Il transpose aux applications web la déclaration d’outils pour agents, avec des risques de sécurité."
+  }
+ ],
+ "cmlgj2kfq01ib01k2019lf1r2": [
+  {
+   "id": "cmm66htjr00ge01ns6ypdxyiu",
+   "reason": "Même problème de latence et de connectivité intermittente, avec stockage puis transfert ultérieur des données."
+  },
+  {
+   "id": "cmlxvh00v007v01ql4munz1zd",
+   "reason": "Même principe d’autonomie locale face à la dépendance cloud, appliqué aux modèles et agents d’IA."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "Suite logique pour les systèmes distribués : scénarios déterministes, fakes et injection de pannes."
+  },
+  {
+   "id": "cmimz7cx8003901mkd0x90om9",
+   "reason": "Même terrain front-end : architecture et gestion de l’état, sans stores systématiques."
+  }
+ ],
+ "cmlj9ghac021a01k2qrndvv1d": [
+  {
+   "id": "cmlusbmxi013e01phhk51nhtx",
+   "reason": "Même démarche de plateforme interne : environnements standardisés, livraison reproductible et automatisation des déploiements."
+  },
+  {
+   "id": "cmjh5fojk000l01pjcgcw2bie",
+   "reason": "Même socle de standardisation et d’expérience développeur, avec un angle sécurité, risques et golden paths."
+  },
+  {
+   "id": "cmjh0mtt4000801pjlerhqeox",
+   "reason": "Prolonge la productivité par des environnements reproductibles, des templates et un onboarding simplifié."
+  },
+  {
+   "id": "cmj2xm7f3009z01ph0yzzfvkf",
+   "reason": "Automatise l’infrastructure et les environnements via des dépendances explicites, en lien avec les pipelines et l’adoption par les équipes."
+  }
+ ],
+ "cmll529nb02ks01k23dulonos": [
+  {
+   "id": "cmin74jkf007501mk9x9w2uso",
+   "reason": "Prolonge directement le contrôle des images Kubernetes avec Kyverno, Cosign et CycloneDX."
+  },
+  {
+   "id": "cmlus50p7013501phtwd9kc1t",
+   "reason": "Approfondit la construction d’images Docker, leurs caches et la génération de SBOM et de provenance."
+  },
+  {
+   "id": "cmm0f43w6010f01ql7fzyfeyf",
+   "reason": "Étend la gestion des SBOM et vulnérabilités aux obligations réglementaires européennes des produits numériques."
+  },
+  {
+   "id": "cmixbuy8b003401phuwsp3hs8",
+   "reason": "Complète la sécurisation des conteneurs sous Kubernetes par l’isolation des workloads et le choix des runtimes."
+  }
+ ],
+ "cmll5c4r302ld01k2rxpk6wm7": [
+  {
+   "id": "cmjhm04pt000101s24al5scsx",
+   "reason": "Même terrain des incidents de production, avec restauration du service, logs structurés et observabilité."
+  },
+  {
+   "id": "cmk5o9vr6000b01lst5gmgarq",
+   "reason": "Même exigence de sécurité pour les applications LLM : limiter les actions et valider les sorties."
+  },
+  {
+   "id": "cml6rxqnp01w001k20692odic",
+   "reason": "Même architecture d’agents spécialisés orchestrés avec des outils et le protocole MCP."
+  },
+  {
+   "id": "cmlxvh00v007v01ql4munz1zd",
+   "reason": "Même approche de modèles open-weight ou locaux, avec des agents et une maîtrise de l’hébergement."
+  }
+ ],
+ "cmlny3nfu004201phavbdpf6p": [
+  {
+   "id": "cmm5dlpm400f601nsu23fjay9",
+   "reason": "Même enjeu de scalabilité et de performance, mais côté stockage, index et partitionnement PostgreSQL."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "Partage le terrain des bases distribuées, en abordant leurs pannes et leur validation par simulation plutôt que leurs requêtes."
+  },
+  {
+   "id": "cmm0sh8ai00cd01qlh1qk75pv",
+   "reason": "Même concern pour la capacité et les goulots d’étranglement d’une infrastructure distribuée, avec mesures et diagnostic opérationnel."
+  },
+  {
+   "id": "cmm66htjr00ge01ns6ypdxyiu",
+   "reason": "Élargit le fil des systèmes distribués : fiabilité et propagation des données quand les nœuds ou les réseaux sont indisponibles."
+  }
+ ],
+ "cmlp8zp5b009t01phq0lcw309": [
+  {
+   "id": "cmlsazazi00se01phcbulpvro",
+   "reason": "Il compare aussi humains et IA sur la conception, en rappelant que générer du code ne remplace pas l’expertise logicielle."
+  },
+  {
+   "id": "cmm8cd9pb00s501ns7qrz1wo7",
+   "reason": "Il confronte TDD et agents IA, en montrant que la qualité des tests et du code doit guider leur usage."
+  },
+  {
+   "id": "cmm51jkj200bj01nsu79xylr5",
+   "reason": "Il partage la même vigilance : faire travailler activement le développeur pour préserver sa compréhension et ses compétences."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "Ses simulations rejouables et l’injection de fautes offrent une suite logique pour tester et valider du code généré par IA."
+  }
+ ],
+ "cmlqcyygt00db01phe2n43mjk": [
+  {
+   "id": "cmm4pkmk4006k01nsnwb3n0qw",
+   "reason": "Il prolonge directement l’idée de frictions et de charge cognitive par des gestes quotidiens qui libèrent du temps de concentration."
+  },
+  {
+   "id": "cmm51jkj200bj01nsu79xylr5",
+   "reason": "Il rejoint la charge cognitive en examinant comment la délégation du code peut masquer une perte de compétences."
+  },
+  {
+   "id": "cmin4rs57004k01mka6nd81od",
+   "reason": "Il élargit le sujet à la fatigue et au burnout liés aux longues journées, en complément des ralentisseurs d’équipe."
+  },
+  {
+   "id": "cmls99djr00ro01phktfk1h5v",
+   "reason": "Il transpose la réflexion sur le stress au corps, avec une observabilité corporelle et des pratiques régulières de détente."
+  }
+ ],
+ "cmls99djr00ro01phktfk1h5v": [
+  {
+   "id": "cmin4rs57004k01mka6nd81od",
+   "reason": "Prolonge la prise en soin du corps et du stress par les habitudes, la fatigue et la demande d’aide."
+  },
+  {
+   "id": "cmlqcyygt00db01phe2n43mjk",
+   "reason": "Reprend la charge cognitive, les interruptions et la concentration, en les reliant au travail des développeurs."
+  },
+  {
+   "id": "cmm4pkmk4006k01nsnwb3n0qw",
+   "reason": "Partage l’idée que réduire les frictions allège la charge cognitive et transforme les actions en réflexes."
+  },
+  {
+   "id": "cmm51jkj200bj01nsu79xylr5",
+   "reason": "Éclaire la métacognition et l’illusion de maîtrise, prolongements de l’observabilité et du stress."
+  }
+ ],
+ "cmlsazazi00se01phcbulpvro": [
+  {
+   "id": "cmlp8zp5b009t01phq0lcw309",
+   "reason": "Prolonge la comparaison humains-IA par une reprise de legacy où l’IA amplifie l’expertise et les pratiques d’ingénierie."
+  },
+  {
+   "id": "cmm51jkj200bj01nsu79xylr5",
+   "reason": "Aborder le même enjeu sous l’angle métacognitif : déléguer le code peut masquer une illusion de maîtrise et freiner le développement des compétences."
+  },
+  {
+   "id": "cmm8cd9pb00s501ns7qrz1wo7",
+   "reason": "Prolonge la question de la qualité avec des agents IA, en comparant TDD et génération de tests sur un même kata."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "Apporte une suite logique : simuler et injecter des pannes pour valider du code généré par LLM, au-delà des tests classiques."
+  }
+ ],
+ "cmlus50p7013501phtwd9kc1t": [
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "Prolonge la chaîne d’image Docker avec SBOM, signature, provenance et politiques Kubernetes."
+  },
+  {
+   "id": "cmin74jkf007501mk9x9w2uso",
+   "reason": "Applique les politiques d’admission Kubernetes à la vérification et à la supply chain des images."
+  },
+  {
+   "id": "cmm0f43w6010f01ql7fzyfeyf",
+   "reason": "Prolonge le SBOM et la gestion des vulnérabilités vers les obligations réglementaires européennes."
+  },
+  {
+   "id": "cmjh0mtt4000801pjlerhqeox",
+   "reason": "Utilise Docker et les images pour rendre les environnements de développement reproductibles."
+  }
+ ],
+ "cmlusbmxi013e01phhk51nhtx": [
+  {
+   "id": "cmlj9ghac021a01k2qrndvv1d",
+   "reason": "Même mutualisation des outils et pratiques pour simplifier l’accueil des développeurs et automatiser leur provisionnement."
+  },
+  {
+   "id": "cmjh5fojk000l01pjcgcw2bie",
+   "reason": "Même recherche d’un cadre standardisé et sécurisé, avec des golden paths conciliant autonomie et conformité."
+  },
+  {
+   "id": "cmjh0mtt4000801pjlerhqeox",
+   "reason": "Même objectif d’environnements reproductibles et d’onboarding simplifié, via des configurations et images partagées."
+  },
+  {
+   "id": "cmixbwn66003701phpqr4ryv2",
+   "reason": "Même automatisation de l’infrastructure et des déploiements, avec une approche open source sans outillage imposé."
+  }
+ ],
+ "cmlvfjhjp01bn01ph4vr04mjr": [
+  {
+   "id": "cmm66htjr00ge01ns6ypdxyiu",
+   "reason": "Les deux traitent de communication dans des conditions contraignantes et des limites réseau à anticiper."
+  },
+  {
+   "id": "cmm53jvdy00de01nsd11lqmpe",
+   "reason": "Les deux présentent un dispositif de sécurité concret, sa mise en œuvre et les moyens de renforcer la protection."
+  },
+  {
+   "id": "cmjhm04pt000101s24al5scsx",
+   "reason": "Les deux partent d’incidents pour comprendre, réagir puis améliorer durablement la protection ou la fiabilité."
+  },
+  {
+   "id": "cmj5px50c001p01plhkg761sy",
+   "reason": "Les deux partent d’une expérience personnelle pour créer un outil concret accompagné d’une application."
+  }
+ ],
+ "cmlxt0vcc007001qlkkhehb6u": [
+  {
+   "id": "cmin5ajej005j01mk7p0badxf",
+   "reason": "Les types y servent aussi à valider des valeurs et à rendre les erreurs explicites, avec une approche compilée."
+  },
+  {
+   "id": "cmk197erm004801p2lwjv4ewi",
+   "reason": "Zig pousse cette logique de types explicites, d’optionnels et d’erreurs vers du code système bas niveau."
+  },
+  {
+   "id": "cmk5o9vr6000b01lst5gmgarq",
+   "reason": "La validation runtime rejoint ici les contrôles des entrées et sorties pour fiabiliser et sécuriser l’application."
+  },
+  {
+   "id": "cmkl8du86006601s4jdje86gm",
+   "reason": "Même écosystème JavaScript/TypeScript, avec des enjeux de build, de transpilation et de formats d’exécution."
+  }
+ ],
+ "cmlxvh00v007v01ql4munz1zd": [
+  {
+   "id": "cmiovsu5h009w01nv45gsliza",
+   "reason": "Même fil : réduire la dépendance aux services cloud en auto-hébergeant des modèles et en construisant des agents open source."
+  },
+  {
+   "id": "cmll5c4r302ld01k2rxpk6wm7",
+   "reason": "Même approche locale et agentique : modèles open-weight internes, agents spécialisés et MCP pour limiter les commandes avant d’élargir l’autonomie."
+  },
+  {
+   "id": "cmm51jkj200bj01nsu79xylr5",
+   "reason": "Reprend l’autonomie cognitive et les compétences des développeurs, en proposant des interactions plus actives avec l’IA avant et après le code."
+  },
+  {
+   "id": "cmm8cd9pb00s501ns7qrz1wo7",
+   "reason": "Prolonge le travail avec les agents de code par le TDD, l’isolation du contexte, les skills et la qualité des tests."
+  }
+ ],
+ "cmlz7d4l800l201qlp8o6je3o": [
+  {
+   "id": "cmm0sh8ai00cd01qlh1qk75pv",
+   "reason": "Les deux talks testent des systèmes en conditions contrôlées pour révéler les défaillances, puis exploitent logs, métriques et traces."
+  },
+  {
+   "id": "cmm8cd9pb00s501ns7qrz1wo7",
+   "reason": "Le lien avec la validation du code généré par IA : comparer les approches de tests et leur qualité."
+  },
+  {
+   "id": "cmjhm04pt000101s24al5scsx",
+   "reason": "Même objectif de fiabilité : comprendre les incidents en production grâce à l’observabilité et préparer le run dès le développement."
+  },
+  {
+   "id": "cmll5c4r302ld01k2rxpk6wm7",
+   "reason": "Fiabilité et observabilité : après simuler les pannes, analyser les incidents à partir de métriques et logs avec l’IA."
+  }
+ ],
+ "cmm0f43w6010f01ql7fzyfeyf": [
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "Partage avec le CRA l’inventaire des composants via SBOM et la gestion des vulnérabilités, jusqu’aux attestations de provenance."
+  },
+  {
+   "id": "cmin74jkf007501mk9x9w2uso",
+   "reason": "Prolonge cette chaîne de confiance avec CycloneDX, Cosign et des politiques d’admission pour les images Kubernetes."
+  },
+  {
+   "id": "cmlus50p7013501phtwd9kc1t",
+   "reason": "Reprend les SBOM et leur provenance, en les produisant pendant le build Docker avec BuildKit."
+  },
+  {
+   "id": "cmjh5fojk000l01pjcgcw2bie",
+   "reason": "Élargit la conformité à l’analyse des risques et à l’intégration de la sécurité dans les plateformes."
+  }
+ ],
+ "cmm0sh8ai00cd01qlh1qk75pv": [
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "Comme les exercices de stress-test, elle injecte volontairement des pannes pour révéler les défaillances avant la production."
+  },
+  {
+   "id": "cmjhm04pt000101s24al5scsx",
+   "reason": "Elle prolonge la démarche par le diagnostic d’incidents réels, avec logs structurés, monitoring et alertes."
+  },
+  {
+   "id": "cmll5c4r302ld01k2rxpk6wm7",
+   "reason": "Elle automatise l’analyse des métriques et logs d’incidents, avec des garde-fous avant toute action autonome."
+  },
+  {
+   "id": "cmm5dlpm400f601nsu23fjay9",
+   "reason": "Elle répond au même enjeu de capacité en partitionnant PostgreSQL pour éviter une panne sous forte charge."
+  }
+ ],
+ "cmm4pkmk4006k01nsnwb3n0qw": [
+  {
+   "id": "cmlqcyygt00db01phe2n43mjk",
+   "reason": "Même enjeu : réduire la charge cognitive et les interruptions pour retrouver concentration et fluidité dans le travail quotidien."
+  },
+  {
+   "id": "cmjh0mtt4000801pjlerhqeox",
+   "reason": "Il attaque les irritations récurrentes d’installation et d’onboarding avec des environnements reproductibles et des configurations partagées."
+  },
+  {
+   "id": "cmlj9ghac021a01k2qrndvv1d",
+   "reason": "Il mutualise outils et templates pour réduire les frictions d’accueil et automatiser les tâches répétitives des développeurs."
+  },
+  {
+   "id": "cmlusbmxi013e01phhk51nhtx",
+   "reason": "Il prolonge cette logique par des environnements standardisés et une chaîne de livraison reproductible, avec sécurité intégrée."
+  }
+ ],
+ "cmm51jkj200bj01nsu79xylr5": [
+  {
+   "id": "cmm8cd9pb00s501ns7qrz1wo7",
+   "reason": "Il confronte directement le vibe coding au TDD pour examiner qualité du code, tests, temps et consommation de tokens."
+  },
+  {
+   "id": "cmlxvh00v007v01ql4munz1zd",
+   "reason": "Il partage la crainte de la dépendance au cloud et de la perte d’autonomie, avec des agents locaux et une gestion du contexte."
+  },
+  {
+   "id": "cmlsazazi00se01phcbulpvro",
+   "reason": "Il prolonge la réflexion sur la maîtrise humaine : les LLM génèrent du code, mais la conception logicielle reste humaine."
+  },
+  {
+   "id": "cmlp8zp5b009t01phq0lcw309",
+   "reason": "Il montre comment l’IA amplifie l’expertise et les pratiques d’ingénierie, sans les remplacer, lors de la reprise d’un legacy."
+  }
+ ],
+ "cmm53jvdy00de01nsd11lqmpe": [
+  {
+   "id": "cmjhm33jx000701s2tejw5oj6",
+   "reason": "Même domaine de l’identité : fédération, SSO et MFA prolongent directement la réflexion sur l’authentification."
+  },
+  {
+   "id": "cmjd2irox00b701oako9p7ya8",
+   "reason": "L’authentification simplifiée y est adaptée aux enfants, avec des contraintes d’usage et de protection différentes."
+  },
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "Les signatures et attestations prolongent l’authentification : établir cryptographiquement la confiance, mais pour des images."
+  },
+  {
+   "id": "cmin74jkf007501mk9x9w2uso",
+   "reason": "La vérification d’images avec Cosign et les politiques d’admission automatisent ce contrôle de confiance dans Kubernetes."
+  }
+ ],
+ "cmm5dlpm400f601nsu23fjay9": [
+  {
+   "id": "cmlny3nfu004201phavbdpf6p",
+   "reason": "Mêmes enjeux de performance et d’exécution distribuée, mais pour l’analyse de données dans Elasticsearch."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "Suite logique pour fiabiliser une base distribuée : simulations déterministes, injection de pannes et tests en CI."
+  },
+  {
+   "id": "cmm0sh8ai00cd01qlh1qk75pv",
+   "reason": "Même problème de saturation et de capacité, abordé par stress-tests et capacity planning."
+  },
+  {
+   "id": "cmlgj2kfq01ib01k2019lf1r2",
+   "reason": "Approche opposée pour la latence et la cohérence : bases locales et synchronisation plutôt que partitionnement relationnel."
+  }
+ ],
+ "cmm66htjr00ge01ns6ypdxyiu": [
+  {
+   "id": "cmm6pd5bz00im01nsh5aql1er",
+   "reason": "Les deux talks explorent des architectures réseau alternatives à TCP/IP, avec des enjeux de routage, de fiabilité et de sécurité."
+  },
+  {
+   "id": "cmiotkyo4008801nv38wtmm3l",
+   "reason": "Tous deux descendent vers les couches basses du réseau pour comprendre un dysfonctionnement et construire une communication fiable."
+  },
+  {
+   "id": "cmm0sh8ai00cd01qlh1qk75pv",
+   "reason": "Le prolongement logique est la validation de la résilience : charge progressive, diagnostic et correctifs pour gagner en confiance."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "La simulation et l’injection de fautes prolongent la recherche de fiabilité, avec des scénarios distribués déterministes et rejouables."
+  }
+ ],
+ "cmm6pd5bz00im01nsh5aql1er": [
+  {
+   "id": "cmm66htjr00ge01ns6ypdxyiu",
+   "reason": "Elle propose aussi une architecture réseau alternative face aux limites de TCP, avec store-and-forward et couches de convergence."
+  },
+  {
+   "id": "cmlgj2kfq01ib01k2019lf1r2",
+   "reason": "Elle répond aux latences et erreurs réseau en déplaçant l’état côté client, puis en synchronisant les données ensuite."
+  },
+  {
+   "id": "cmip4uc5n00d701nvwwscnpcj",
+   "reason": "Le routage et la répartition des responsabilités relient ces approches, mais l’une vise Internet, l’autre les clusters Kubernetes."
+  },
+  {
+   "id": "cmiotkyo4008801nv38wtmm3l",
+   "reason": "Il traite la couche réseau Linux de façon concrète, en isolant une régression du kernel plutôt qu’en repensant l’architecture."
+  }
+ ],
+ "cmm6v8ge600jv01nslizx2fl8": [
+  {
+   "id": "cmll5c4r302ld01k2rxpk6wm7",
+   "reason": "Les agents y accèdent à des commandes via MCP, avec permissions prévalidées et sécurité avant autonomie."
+  },
+  {
+   "id": "cml6rxqnp01w001k20692odic",
+   "reason": "Les agents y combinent outils, MCP et orchestration, prolongeant l’idée d’actions exposées aux modèles."
+  },
+  {
+   "id": "cmk5o9vr6000b01lst5gmgarq",
+   "reason": "Les failles y concernent aussi les outils LLM : permissions excessives, injections et validation des entrées et sorties."
+  },
+  {
+   "id": "cmlxvh00v007v01ql4munz1zd",
+   "reason": "Les agents y appellent fonctions et skills avec des modèles locaux, pour limiter la dépendance au cloud."
+  }
+ ],
+ "cmm7mohrq00kn01nst3spll52": [
+  {
+   "id": "cmlus50p7013501phtwd9kc1t",
+   "reason": "Prolonge la construction d’images conteneurs et leur exécution, avec des builds distants dans Kubernetes."
+  },
+  {
+   "id": "cmll529nb02ks01k23dulonos",
+   "reason": "Prolonge le cycle de vie d’une image conteneur, de sa construction à son déploiement et à ses contrôles."
+  },
+  {
+   "id": "cmixbuy8b003401phuwsp3hs8",
+   "reason": "Compare les runtimes qui exécutent et isolent les conteneurs, y compris sur des clusters Kubernetes."
+  },
+  {
+   "id": "cmjh0mtt4000801pjlerhqeox",
+   "reason": "Applique Docker et Compose à des environnements de développement reproductibles, plutôt qu’à des services locaux."
+  }
+ ],
+ "cmm8cd9pb00s501ns7qrz1wo7": [
+  {
+   "id": "cmm51jkj200bj01nsu79xylr5",
+   "reason": "Prolonge la réflexion sur le code généré par IA en insistant sur la compréhension, les compétences et la relecture."
+  },
+  {
+   "id": "cmlxvh00v007v01ql4munz1zd",
+   "reason": "Présente des agents de code locaux en adaptant contexte, instructions et workflow pour des tâches ciblées."
+  },
+  {
+   "id": "cmlz7d4l800l201qlp8o6je3o",
+   "reason": "Élargit la qualité des tests avec des scénarios aléatoires, des pannes injectées et une validation du code généré par LLM."
+  },
+  {
+   "id": "cmlsazazi00se01phcbulpvro",
+   "reason": "Compare humains et IA sur la conception logicielle, en montrant que générer du code ne garantit pas un bon découplage."
+  }
+ ]
+}

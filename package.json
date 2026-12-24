@@ -8,6 +8,12 @@
         "build": "astro check && astro build",
         "preview": "astro preview",
         "astro": "astro",
+        "test": "node --test 'tests/**/*.test.ts'",
+        "explorer:transcripts": "node --env-file=.env scripts/explorer/transcripts.ts",
+        "explorer:analyze": "node --env-file=.env scripts/explorer/analyze.ts",
+        "explorer:factcheck": "node --env-file=.env scripts/explorer/factcheck.ts",
+        "explorer:themes": "node --env-file=.env scripts/explorer/themes.ts",
+        "explorer:links": "node --env-file=.env scripts/explorer/links.ts",
         "prepare": "husky"
     },
     "dependencies": {

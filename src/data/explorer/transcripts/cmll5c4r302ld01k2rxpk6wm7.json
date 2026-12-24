@@ -1,0 +1,594 @@
+[
+ [
+  11,
+  "Bonjour, bonjour à tous. Je ne sais pas si ce que vous m'entendez bien. Merci d'être là ce matin pour cette présentation. J'espère que vous avez pris un bon café, de bonne viennoiserie et passé une bonne journée hier déjà d'attaque."
+ ],
+ [
+  30,
+  "Ce matin, on va parler comment on a aidé nos équipes d'Astrinte avec l'IA pour la résolution d'un incident de production. Donc oui, on va parler incident."
+ ],
+ [
+  47,
+  "Ça ne marche pas. Parlons incident. Qui parmi vous est SRE ou sysadmin, des développeurs, pas mal de dev, ok, des gens qui font du produit ou tout ce qui touche autour de la tech, non ?"
+ ],
+ [
+  69,
+  "Étudiants ? Si. Des étudiants, des choses. Ok. Voilà. Donc, quand on parle d'incidents en production IT, dans la plupart des gens, on va parler perte de data center ou perte du DC, c'est on va dire assez exceptionnel, ça peut arriver, mais c'est assez exceptionnel, ou coupure fibre ou électrique par engins de chantier, parce que bon, des travaux, il y en a partout, dans toutes les grandes villes, il y a toujours des travaux."
+ ],
+ [
+  101,
+  "Les datacenters sont pas exempts de travaux, avec notamment des pelles mécaniques qui viennent faire des trous. Et ici, c'était un incident en région parisienne où la pelle, elle a tranché la fibre et l'élec."
+ ],
+ [
+  117,
+  "Bon, le monsieur de la machine l'a senti passer, il est blessé mais pas gravement, heureusement. N'empêche que celui-là, il nous a impactés parce qu'il touchait un de nos décès. Ce que vous voyez, donc, les legs tout pété, et là, c'est les fourreaux de fibre où il y en a 900 par fourreau."
+ ],
+ [
+  137,
+  "Vous avez quand même du monde qui est impacté, mais heureusement, par design, on n'a pas eu une seule perturbation parce que nos datacenters ont double arrivée électrique et on a plusieurs fournisseurs de transiteurs internet qui font que, si on a une coupure, on gère."
+ ],
+ [
+  155,
+  "Et ces gros incidents ont Hontes sont en général pris en compte par les design d'entreprise lorsque vous faites une infrastructure. La première question que les gens vont vous poser quand vous déployez une infra, c'est où sont, où c'est qu'elle est hébergée, quels sont les arrivées électriques, est-ce que c'est redondé, plusieurs data centers, etc."
+ ],
+ [
+  178,
+  "Ceux qui étaient concernés par l'incident OVH à Strasbourg, s'ils n'avaient pas de backup dans d'autres data centers, effectivement, ils ont perdu des données. C'est des problèmes qui se résolvent en design. C'est une analyse de risque souvent demandée par les assurances. C'est traité par des documents administratifs ISO 27001, PRA, PCA."
+ ],
+ [
+  195,
+  "Enfin, pour ceux qui ont mis les mains dedans, c'est du lourd administratif, mais n'empêche, c'est de la tranquillité derrière. Non, aujourd'hui, on va parler d'incidents qui pourrissent la vie des équipes tous les jours ou toutes les nuits. Vous savez, le disque qui se remplit, le fameux."
+ ],
+ [
+  212,
+  "On a mal dimensionné ou une application, un fichier de Logs qui fourrit les disques ou en fait on s'est trompé, on a mal configuré la partition de data et en fait les Logs ils vont dans le slash où il y a l'OS, enfin le classique. Le CPU load qui est chargé, bah ouais l'application elle part en sucette, c'est les soldes, on a mal dimensionné le système ou bah le flap réseau."
+ ],
+ [
+  233,
+  "Bon bah la machine elle bagote, elle a accès, elle a pas accès au net, on sait pas, on la voit, on la voit pas. Ça, ces incidents ils surviennent tout le temps, de jour. Comme de nuit, soir et week-end. Peut-être que d'ailleurs parmi vous, vous avez été concernés. Qui a déjà eu ce genre d'incident à gérer au quotidien ou en tout cas fait des astreintes ?"
+ ],
+ [
+  252,
+  "Ouais, voilà, vous voyez de quoi je parle. Non, en fait, voilà, pour vous donner un peu de contexte, ce qu'on fait chez iguan. Donc moi, je travaille pour iguan solutions. Je suis VP product chez iguan. Chez iguan, nous on fait de ce qu'on appelle de l'hébergement et de l'infogérance."
+ ],
+ [
+  267,
+  "En gros, on fait le cloud et le DevOps pour le compte d'entreprise. Mais ils hébergent leurs SI chez nous, donc dans nos data centers, au lieu d'aller chez des hyperscaleurs américains ou des cloud providers français, ils nous font confiance pour gérer leur infrastructure."
+ ],
+ [
+  282,
+  "Qui dit gestion d'infrastructure pour diverses entreprises dit, ça marche pas très bien, infrastructure hétérogène. Donc hétérogène, parce qu'on a plein de clients pour dans plein de domaines métiers."
+ ],
+ [
+  297,
+  "Qui ont pas forcément toujours la même durée de vie, les mêmes systèmes installés. Des OS de versions différentes, etc. Et ces clients servent eux-mêmes leurs clients finaux. Donc avec une grosse responsabilité parce que nos clients adressent du streaming audio comme Deezer ou de la banque comme Easy Bourse où en fait on va faire du trading et tout."
+ ],
+ [
+  320,
+  "Et donc là, on a quand même une pression. Si la plateforme n'est pas disponible ou si le service n'est pas rendu, c'est que ça va concerner des milliers voire des millions de personnes derrière. Et donc ça sous-entend SLA, service de disponibilité, pénalités en cas d'indisponibilité trop longue, etc."
+ ],
+ [
+  338,
+  "Et donc, un incident, aussi minime que soit un disque qui se remplit, peut avoir un impact sur votre production. Si on prend le cycle de vie d'un incident simple qui survient à peu près de jour ou de nuit, déjà, il faut le détecter."
+ ],
+ [
+  355,
+  "Ça va prendre quelques minutes selon le réglage de vos sondes. Ensuite, il faut le prendre en compte. Et la nuit, le temps que l'ingénieur d'Astrinte se réveille ou le week-end se réveille, se connecte, prennent en considération la demande. Il va se passer plusieurs minutes."
+ ],
+ [
+  370,
+  "Ensuite, il faut diagnostiquer, investiguer, comprendre, analyser, puis résoudre. Tout ça, déjà, il s'est passé facilement environ 30 minutes entre le moment où l'incident survient et on a compris le problème, on peut résoudre."
+ ],
+ [
+  387,
+  "30 minutes où il se passe rien sur la production. Donc en fait, le vrai problème, c'est pas un incident parce qu'il y en aura toujours. Enfin, on peut essayer de les diminuer, mais dans tous les cas, il va survenir. Non, le problème, ça va être le temps perdu entre le moment où il survient et le moment où on comprend son problème pour pousser à la résolution de l'incident."
+ ],
+ [
+  404,
+  "Il y a une étude qui a été faite. Est-ce que vous savez à peu près ce que représente une minute de downtime dans le monde sur quelles tous les types d'infrastructures ? S'il y a une minute de perte de fonctionnement pour une entreprise, Il y a une étude qui a été faite en 2014 qui avait été estimée à 5 600 dollars la minute de downtime business pour les entreprises."
+ ],
+ [
+  427,
+  "Et je parle de 2014. Aujourd'hui, en 2026, avec l'inflation, on serait encore beaucoup plus haut. Bien sûr, ce chiffre est à adapter à votre à votre situation, mais en fait, l'exercice il est intéressant dans le sens où une minute de downtime, ça a un impact."
+ ],
+ [
+  443,
+  "Ça a un impact pour nous, ça a un impact pour nos clients. Imaginez en plein solde, le client il peut pas mettre son article dans le panier, il peut pas faire sa transaction. Donc l'entreprise elle perd le client sur le moment, mais elle perd potentiellement le client dans le futur parce qu'il aura pas confiance dans la qualité du site."
+ ],
+ [
+  460,
+  "Et nous, on va perdre la confiance de notre client parce qu'on a eu une prod qui est tombée. Après la responsabilité, on pourra toujours aller la chercher. En attendant, il y a eu un incident, il y a eu une perte de business. Donc en fait. Ce qu'on a voulu faire, c'était voir comment l'IA, et ça c'était même déjà, on y réfléchissait avant les arrivées des IA génératives, c'était voir comment l'IA peut réduire ce délai entre l'incident et sa compréhension du problème."
+ ],
+ [
+  490,
+  "Ça ne va vraiment pas marcher. Donc de là est né le projet Night Watch. Ce projet Night Watch avait deux objectifs : forcément réduire le délai par l'IA dans le traitement des incidents. Et surtout voir comment l'IA pouvait régler de manière autonome certains incidents simples."
+ ],
+ [
+  509,
+  "On n'est pas encore au niveau autonomie, on s'est déjà attaqué au premier objectif. Non, qui dit IA dit utiliser une IA générative. Laquelle ? Aujourd'hui, il y a un marché pléthorique d'IA, et notamment, on va dire qu'il y a dans le monde de l'IA générative, notamment appliquée au debugging et au code applicatif, tout le monde a entendu parler de Claude."
+ ],
+ [
+  533,
+  "Le meilleur il y a pour faire du code, même si GPT 5.5 est pas mal aussi. Et après il y a bien sûr tous les modèles, alors français avec Mistral et ou les modèles chinois OpenWeight avec Kimi, Qwen, GLM aujourd'hui, qui sont exactement très bons."
+ ],
+ [
+  552,
+  "Le problème de tous ces modèles, à part Mistral qui est français, c'est que ce sont des modèles extra européens. Nous, si nos clients, ils ont fait le choix de venir chez chez iguan, c'est justement parce qu'ils voulaient nous confier leur système d'information."
+ ],
+ [
+  568,
+  "Ils avaient confiance dans la relation avec iguan. C'était un fournisseur, on est un fournisseur français, hébergé en France, géré par des équipes françaises. Enfin, on a la maîtrise totale et surtout, on a une transparence totale avec les infrastructures de nos clients. Donc, en fait, on avait un respect déjà une contrainte contractuelle, respecter les engagements contractuels qu'on a avec nos clients, parce qu'on ne va pas leur dire héberge tes données chez nous."
+ ],
+ [
+  588,
+  "Mais pour l'IA, on va utiliser un truc américain ou chinois. On avait tout l'hébergement des data clients et bien sûr une contrainte de propriété intellectuelle à la fois la propriété intellectuelle du client puisqu'on héberge ses softs, ses applicatifs, son savoir-faire et aussi notre savoir-faire dans la gestion des infrastructures du client."
+ ],
+ [
+  613,
+  "Et enfin le coût parce qu'en fait utiliser l'IA pendant pas mal de temps c'était pas très cher avec Un système de subventionnement des comptes utilisateurs avec les modèles IA. Aujourd'hui, quand vous utilisez de manière intensive, même en tant que développeur, quand vous regardez la facture de Claude ou de GPT à la fin du mois, vous êtes quand même un chiffre qui, si vous avez une utilisation très intensive, de plusieurs centaines voire plusieurs milliers d'euros par développeur."
+ ],
+ [
+  641,
+  "À la fin du mois, ça fait beaucoup quand on gère des incidents par centaine à la fin du mois. Donc en fait, pour toutes ces raisons, on a fait notre propre stack IA. Donc en fait, on a, on héberge des modèles OpenWeight."
+ ],
+ [
+  658,
+  "Donc en fait, on a fait notre stack IA souverain. On s'est appuyé pour ça sur des modèles OpenWeight. Donc très rapidement, un modèle Open, souvent on entend parler de modèles open source. Des modèles open source, dans la réalité, il y en a très très peu. Un modèle open source, ça voudrait dire qu'on est capable de bout en bout de refaire le modèle dans tout son processus, de son de son de son point de départ jusqu'à l'utilisation du modèle avec Quelles sont les données qui ont été entraînées, tout l'ensemble du processus d'entraînement, etc."
+ ],
+ [
+  685,
+  "En réalité, ce que vous pouvez faire aujourd'hui avec la plupart des modèles, c'est simplement prendre un modèle qui a déjà été entraîné et vous avez le droit de l'utiliser et de pouvoir le fine-tuner au niveau de ses poids, c'est-à-dire de pouvoir ajuster un petit peu son fonctionnement pour qu'il soit meilleur dans votre domaine métier."
+ ],
+ [
+  701,
+  "Mais vous n'avez pas tout le processus complet de l'entraînement. Vous prenez un modèle tel qu'il existe déjà. C'est pour ça qu'on parle de modèles à poids ouverts. On a commencé nos expérimentations avec des modèles De taille moyenne, un Queen 80b, un Queen 30b pour du code, ce sont des modèles chinois, mais que nous hébergeons sur nos propres GPU et ils n'ont pas accès à la Chine, ils n'ont pas accès au net, ils se réentraînent pas, c'est vraiment de l'inference."
+ ],
+ [
+  726,
+  "Le souci qu'on a rencontré avec ces modèles de taille moyenne, c'est qu'ils étaient limités sur des gros contextes. Leur capacité de raisonnement quand le contexte est très important fait qu'ils hallucinent. En fait, ils sont très très bons pour de l'individuel quand vous avez un contexte petit."
+ ],
+ [
+  744,
+  "En plus, ces modèles, on peut les faire tourner sur des GPU grand public, et donc c'est excellent pour ça. Par contre, quand on envoie un contexte très important avec un incident avec beaucoup de données, là, le modèle se perd. Et au final, on avait des performances pas pas top."
+ ],
+ [
+  761,
+  "Donc, on est passé sur des modèles frontières, les fameux super gros modèles. Et aujourd'hui, dans les modèles frontières OpenWeight, alors j'ai pas cité celui qui est sorti en juin, mais il y a Quan trois virgule cinq trois cent quatre-vingt-dix-sept b, Kimi K deux six qui fait lui un virgule six trillion de paramètres, donc mille six cent milliards de paramètres, il est bien plus gros."
+ ],
+ [
+  787,
+  "C'est celui qu'on utilise aujourd'hui. Il y a GLM cinq deux qui est sorti il y a quelques jours, qui est très intéressant et auquel on réfléchit fortement à installer aussi. Sauf que ces gros modèles, pour fonctionner sur une infra dédiée, il faut une grosse infra."
+ ],
+ [
+  802,
+  "En gros, il faut huit H200, donc une machine avec huit GPU H200. Ces machines, déjà, il faut avoir la possibilité d'en acheter, c'est-à-dire avoir le droit d'y avoir accès, et en plus, quand on a la fenêtre d'accès, c'est des machines qui coûtent extrêmement chères à l'achat et qui coûtent extrêmement chères à héberger."
+ ],
+ [
+  823,
+  "On parle d'une machine de Près d'un million d'euros en prix public. Avec derrière pour nous, pour quand on la met en data center, il nous faut trois B pour l'alimenter en élec. Donc en gros, vous avez la machine dans une B."
+ ],
+ [
+  839,
+  "Elle fait quatre U la machine. Je ne sais pas si vous vous rendez compte, c'est pas très très haut. Les B font quarante deux U. La machine a fait quatre U. Elle est au milieu de la B. Et il y a deux B vides à côté parce qu'elles servent pour alimenter l'électricité. Elle est bien, elle est bien aérée la machine. Il n'y a pas de problème de refroidissement. Pas besoin de water cooling, ça marche bien."
+ ],
+ [
+  856,
+  "C'est un investissement, et en fait, cet investissement n'est pas rentable si on fait que de la gestion d'incidents avec. C'est pourquoi nous, en fait, on a fait un système où on propose de l'IA à the service, de l'inference à the service sur des modèles open-weight, typiquement Kimi, par APII à tout le monde, et on est nous-mêmes consommateurs de cette propre IA pour tous nos outils internes."
+ ],
+ [
+  883,
+  "Nightwatch est un client, parmi d'autres, de Donc, quelle est l'approche que nous avons eue avec Nightwatch ? On a été très naïf. En gros, on a fait un super agent qui va."
+ ],
+ [
+  899,
+  "Alors, je ne sais pas si le schéma, ouais, il passe pas trop mal ici. Qui va prendre un Ticket qui a été ouvert pour un incident. D'abord, on a voulu tester, expérimenter. Donc, en gros, on a simulé un incident. Ça ouvre un Ticket dans Jira. Ce Ticket va déclencher le workflow Ticket de Nightwatch."
+ ],
+ [
+  918,
+  "Et Nightwatch se déclenche, va chercher les Logs et les Metrics du serveur en défaut. Va les analyser par l'IA, éventuellement se connecter au serveur à distance en MCP et faire son analyse, puis envoyer son rapport à l'agent."
+ ],
+ [
+  934,
+  "À l'agent humain. Le souci qu'on a eu avec cette première approche, c'est que faire un méta-agent avec un méga système prompt fait que il y a beaucoup d'instructions dans un seul prompt. Et je ne sais pas si vous en êtes rendu compte quand vous avez expérimenté l'IA, si vous avez expérimenté l'IA et notamment l'IA Ticket."
+ ],
+ [
+  952,
+  "Si vous faites un système prompt qui est très conséquent Potentiellement, l'IA va respecter une ou deux instructions, mais pas l'entièreté des instructions que vous lui donnez, et infinie, va pas faire ce que vous lui avez dit, et donc avoir des résultats qui sont qui fait que l'IA est confuse et des hallucinations, et à la fin, si elle hallucine et qu'elle vous propose soit des choses complètement fausses, limite en ayant inventé des données tirées du contexte, ou bien fait un mauvais diagnostic et là le SRE au final s'il a un mauvais diagnostic c'est pire que tout puisque en gros il va potentiellement créer un nouvel incident sur la production"
+ ],
+ [
+  993,
+  "bref c'était pas c'était une première approche un peu naïve mais qui nous a permis de comprendre vraiment les limites des modèles des agents etc pour pouvoir aborder une deuxième approche où là on a pris le parti de faire bah comme quand on travaille en fait on va découper on découpe on spécialise une tâche Pour faciliter le travail et avoir des agents beaucoup plus spécialisés, des systèmes sont plus concis."
+ ],
+ [
+  1021,
+  "Certes, plus de colle à l'IA, mais avec un contexte plus simple. Donc, un besoin égal un agent. En gros, on a créé trois agents, trois gros agents. Un agent de Metrics, d'analyse de Metrics."
+ ],
+ [
+  1038,
+  "Un agent pour analyser les Logs et l'agent qu'on appelle le juge. L'agent de Metrics y va se connecter au système de métrologie de supervision que nous on a développé en interne à base de Grafana, Prometheus, Grafana, Victoria Metrics."
+ ],
+ [
+  1057,
+  "Il récupère la dernière heure de Metrics précédant l'incident sur la machine concernée, fait son analyse avec l'IA et produit un rapport qu'il va envoyer au juge. L'agent de Logs va faire la même chose avec les Logs. Nous on centralise les Logs."
+ ],
+ [
+  1072,
+  "Toujours pareil avec un peu l'instac un peu similaire du Fluent du Loki du Grafana parce que ça nous permet d'avoir dans Grafana à la fois les Metrics et les Logs sur un même machine c'est plutôt pratique lui il récupère la dernière heure de Logs ça peut être assez velu comme fichier il les envoie à l'IA pour une analyse et produit son rapport le juge quant à lui il va consolider ces deux rapports des Metrics et des Logs faire son analyse Un diagnostic et éventuellement se connecter au serveur à distance à MCP, exécuter des commandes sur le serveur, soit pour faire"
+ ],
+ [
+  1112,
+  "son diagnostic plus finement en parcourant en ligne de commande le système et produire un rapport d'incident qui va permettre aux SRE d'avoir le rapport complet quand ils se connectent. De OK, il y a eu un souci."
+ ],
+ [
+  1127,
+  "Voici le rapport de l'IA. Maintenant, si Sylia n'a pas pu résoudre le problème, voici comment je vais pouvoir le résoudre moi. Prenons un cas concret. Là, moi, j'ai fait une simulation avec un incident sur un serveur PHP qui part en sucette."
+ ],
+ [
+  1142,
+  "En gros, il était flouté, flouté de requête. Donc, ça trigger tout notre système d'alerting Prometheus, ça ouvre un incident Pager, qui a déclenché un Ticket sur Jira. Là, la charge CPU load est très importante sur le serveur. Ok, il se passe, il y a un problème sur la machine."
+ ],
+ [
+  1157,
+  "Donc, l'agent, ça le déclenche. Les systèmes de Logs et de Metrics vont récupérer les Logs et les Metrics du serveur en question pour ensuite récupérer le contexte. Donc là, j'ai fait une simulation avec du Log rotate, du LangChain Studio, pour pouvoir rendre quelque chose de visuel à l'écran."
+ ],
+ [
+  1179,
+  "Donc là, on voit bien le workflow qui se lance, les Logs et les Metrics, analyse, pour ensuite corrélation par le juge. Qui lui va faire son vrai diagnostic également avec l'IA. Donc le tout fait plusieurs calls à notre IA souveraine."
+ ],
+ [
+  1195,
+  "Il fait sa synthèse, il génère ses suspicions, et une fois qu'il a ses suspicions, il se connecte en MCP sur le serveur à distance pour exécuter des commandes au travers du serveur MCP qui est déployé sur chacune des machines. Je vais revenir juste après sur le serveur MCP et pourquoi on a fait cette architecture là, ce qui permet de poser en fait un cadre sécurisé avec des commandes que nous on a prévalidées."
+ ],
+ [
+  1218,
+  "Une fois qu'il a exécuté ses commandes, il récupère les résultats de l'ensemble de ses commandes et va générer donc son rapport. pour le mettre dans le Ticket Jira, éventuellement sur Slack, pour ensuite déclencher le processus éventuellement d'escalade à l'humain pour résoudre l'incident de manière définitive."
+ ],
+ [
+  1236,
+  "Donc voilà la vue globale de notre système aujourd'hui, c'est ça : déclenchement d'un incident, les trois agents, le workflow, connexion MCP et résultat. Donc oui, l'IA, elle a accès aux serveurs en production, mais On garde le contrôle de ce qu'elle peut faire sur le serveur, grâce au cadre sécurisé qu'on a mis en place au travers du serveur MCP."
+ ],
+ [
+  1265,
+  "En fait, l'IA ne se connecte pas à SSH. Elle pourrait se connecter à SSH et exécuter des commandes SSH, mais on a surtout pas voulu ça parce que permettre l'accès SSH à une IA, ça veut dire qu'elle pourrait accéder à SSH à n'importe quelle machine et faire n'importe quoi dessus. Donc, pour éviter ça, on a développé un serveur MCP."
+ ],
+ [
+  1281,
+  "Le serveur MCP, c'est un protocole. Spécialement créé par, enfin qui a été créé par Anthropic pour pouvoir brancher Claude à des systèmes externes au travers d'un protocole compréhensible de IA. C'est une sorte de API spéciale pour les IA."
+ ],
+ [
+  1299,
+  "Certains parlent d'un standard type USB pour pour les IA. En fait, ça permet de présenter à des LLM des fonctions qu'il est capable d'utiliser en tant qu'outil pour faire des actions. Donc nous, on a développé un serveur MCP qu'on déploie sur chacun des systèmes en production, qui présente des fonctions MCP."
+ ],
+ [
+  1321,
+  "Ces fonctions MCP map des commandes Unix sur les serveurs, ce qui fait que l'IA ne peut exécuter que des commandes Unix auxquelles on lui a octroyé le droit d'exécution. Pas de commandes SSH, pas de remote shell. Et aujourd'hui, en fait, notre serveur MCP, en gros, il fait que des commandes get."
+ ],
+ [
+  1338,
+  "La seule commande post qui va pouvoir faire donc en gros l'action qui va pouvoir résoudre sur un serveur c'est le Restart d'un service pour l'instant on ne lui a pas donné grand chose comme droit d'action on avait testé un Logs Log rotate aussi qui était pas mal mais pour l'instant on l'a pas réactivé on n'a pas eu de problème de fichiers de Logs qui étaient malencontreusement effacés mais pour l'instant les serveurs étaient pas encore à l'aise trop à l'idée de ça donc pour l'instant on a fait que des commandes en lecture donc ça c'est tout un ensemble de commandes sur le serveur MCP Et là, l'IA ne peut exécuter que ça sur le serveur."
+ ],
+ [
+  1374,
+  "Maintenant, quelques datas. Le workflow que je vous ai simulé sur le problème PHP de l'ode PHP, il a consommé 200 000 tokens en entrée et généré 10 000 tokens en sortie."
+ ],
+ [
+  1389,
+  "Encore, on a un bon ratio. Ça fait quand même pas mal de tokens à traiter Infinite dans le dans le workflow, juste pour un incident. Relativement simple. Et ça, c'est des mesures qu'on a fait sur le modèle 35 de Quan en 397b."
+ ],
+ [
+  1405,
+  "Sachant que chaque modèle est différent, il y a des modèles qui sont assez verbeux, comme Claude. Claude, c'est le champion pour cramer du token. En plus, il coûte cher, mais en plus, il en bouffe beaucoup. On a branché Claude Code à notre IA souveraine parce qu'on peut brancher Claude à notre API."
+ ],
+ [
+  1424,
+  "Un simple Hello pour Claude. Qui fait du coup cinq lettres, ça doit être quelques deux tokens, je pense, sur quoi, n'importe quel IA. Lui, c'était 23 000 tokens qui consommaient rien que pour le Hello, parce qu'en fait, il y a toute une machinerie derrière que Claude code rajoute à votre message pour rajouter du contexte, etc."
+ ],
+ [
+  1443,
+  "Mais en fait, Claude, il y a énormément de tokens et d'autres IA fonctionnent sur le même principe parce que c'est aussi ça qui fait que c'est magique l'utilisation de Claude. Et en plus, on ne maîtrise pas comment il calcule des tokens et ni pourquoi il rajoute plein de tokens. Donc L'avantage d'utiliser notre propre modèle d'IA, c'est que les tokens, ils sont exécutés sur notre GPU."
+ ],
+ [
+  1461,
+  "On n'a pas de problématique de, on a cramé beaucoup de tokens pour qui coûte cher. Le problème de 200 000 tokens en entrée, c'est qu'en fait, ça fait beaucoup de données et pas forcément la meilleure décision pour l'IA. Bah ouais, en fait, c'est toujours pareil."
+ ],
+ [
+  1477,
+  "Je sais pas si vous avez entendu parler, mais si vous envoyez des données erronées ou pas bonnes à l'IA, ce que vous allez avoir en sortie, ça sera toujours pas bon, voire pas bon joli peut-être, mais pas bon quand même. Donc l'IA se noie, l'agent se noie, les recommandations sont peu fiables."
+ ],
+ [
+  1495,
+  "Et potentiellement recommandations pas fiables, perte de temps du SRE, sur-incidents, etc. C'était un peu comme la première approche un peu naïve qu'on avait. Pour y remédier, on réfléchit. C'est pas encore en place."
+ ],
+ [
+  1510,
+  "On veut sauver l'IA. Et donc pour sauver notre IA, on veut mettre en place tout un système pour préfiltrer les Logs. Parce qu'en fait, les Logs d'un système en production, si on envoie tous les Logs du système de la dernière heure, il y a encore plein de bruit. Va y avoir des services qui peuvent être très verbeux, qui ont rien à voir avec l'incident, mais qui vont être très présents dans le fichier de Logs."
+ ],
+ [
+  1531,
+  "Ce qui fait que l'IA, elle va considérer que ce service, il est peut-être très important et que c'est lui qui pose problème, alors qu'en réalité, le service qui a un problème, il a jamais fait de Logs jusqu'au moment où il avait un vrai problème. Donc l'idée, c'est de préfiltrer les Logs. Préfiltrer les Logs, ça veut dire aussi, du coup, avoir moins de tokens en entrée et on préfère avoir moins de tokens précis."
+ ],
+ [
+  1554,
+  "que beaucoup de tokens bruts. En fait, notre approche de tout envoyer, c'était de se dire, bah, l'IA va peut-être arriver à décerner le vrai du faux, à choisir les bons, les bons Logs, etc. Les modèles qu'on utilisait à ce moment-là n'étaient pas suffisamment bons pour déterminer ce qui était le bon du mauvais."
+ ],
+ [
+  1571,
+  "Donc, les résultats en termes de chiffres sur des données réelles mesurées sur un incident. Si je reprends la timeline de traitement d'un incident, Vous souvenez, c'était vaguement 45 minutes, une heure de résolution d'un incident, avec la grosse demi-heure perdue au départ."
+ ],
+ [
+  1592,
+  "Et un rapport peut être écrit le lendemain, si on est chanceux. Grâce à l'assistance de l'IA, on réduit déjà drastiquement toute la phase d'investigation et de prise en compte de l'incident."
+ ],
+ [
+  1607,
+  "Bien sûr, la phase de résolution par l'humain reste la même. La réponse En fait, je l'ai même pas réduit, mais vu qu'il y avait déjà une première réponse par l'IA, c'est le temps est réduit. Et surtout, on a un rapport systématique, ce qui veut dire que déjà, en termes de qualité perçue par nos équipes et par le client, le client se retrouve avec un rapport d'incidents systématique."
+ ],
+ [
+  1629,
+  "Alors, comment il l'avait quasiment jamais, sauf incident critique et qui a monopolisé les personnes pendant deux jours pour rédiger le rapport. Quand on fait une résolution automatique de l'incident, Dans le cas d'un Restart de service, pour l'instant, comme vous l'avez vu, parce que les commandes sont limitées, en fait, on réduit encore plus le temps de traitement d'un incident."
+ ],
+ [
+  1649,
+  "Le seul truc qui va être long dans l'incident, c'est la détection, parce que les systèmes de sonde font que l'incident le détecte pas immédiatement. Et donc, dans le worst case scénario, on met jusqu'à cinq minutes pour le détecter. Si on fait la synthèse, donc on a un ratio de deux, voire de six."
+ ],
+ [
+  1668,
+  "bon on va prendre le ratio de deux parce qu'en moyenne c'est plutôt ce ratio là aujourd'hui qu'on a mesuré nous on a 700 incidents par mois qui nécessitent enfin 700 incidents qui sont du bruit pour les humains mais qui ont nécessité quand même une intervention humaine bien sûr on a plus d'incidents que ça dans le mois et on a des incidents qui nécessitent une vraie intervention humaine des incidents beaucoup plus complexes qui prennent du temps à résoudre avec plusieurs experts et plusieurs mais sur 700 incidents qui ont que nous on considère comme du bruit par mois environ si on divise par deux le temps de traitement humain de de cela, on gagne 350 heures et 350 heures par mois, c'est beaucoup, c'est beaucoup et surtout ces 350 heures qu'on peut"
+ ],
+ [
+  1711,
+  "octroyer pour faire autre chose au niveau des équipes. En fait, nos équipes, elles font à la fois les astreintes de nuit et elles gèrent le support le jour. Donc, quelqu'un qui a fait des interventions la nuit, ben le lendemain, il démarre sa journée plus tard, il est fatigué."
+ ],
+ [
+  1726,
+  "Potentiellement ronchon parce qu'il s'est fait réveiller la nuit pour des conneries. Et le week-end, n'en parlons pas. S'il a travaillé le week-end, le lundi on le voit pas au bureau et donc il peut pas aussi également pendant qu'il est en train de faire un incident, il peut pas s'occuper de production de clients."
+ ],
+ [
+  1743,
+  "Donc en fait, le but c'est de pouvoir mieux gérer les prod, potentiellement assainir les systèmes en production pour éviter tous ces systèmes de bruit, accompagner le client dans ses mises à jour. Etcetera, etcetera. Donc, gagner en robustesse."
+ ],
+ [
+  1758,
+  "Donc, en fait, l'IA ne remplace pas, ne remplace pas les agents. Au contraire, elle les aide et elle les soulage dans les tâches qui sont les plus les plus pénibles et qui sont celles qui nous prouvent sa vie. Pour gagner en efficacité et en qualité."
+ ],
+ [
+  1775,
+  "Donc, les prochaines étapes. Comme dit déjà, améliorer cette histoire de préfiltrage des Logs. Et en fait, au-delà du fait qu'on améliore la pertinence de l'analyse en filtrant les Logs et en en retirant le bruit, si on a moins de Données à traiter et donc moins de tokens à traiter en entrée, on y gagne sur beaucoup sur plus de tableaux."
+ ],
+ [
+  1802,
+  "Déjà, on va y gagner parce que on va réduire la pression mémoire pendant le processus d'inference. Les tokens, quand ils rentrent dans un dans un serveur d'inference dans un modèle pour être en inference, ils sont traités dans ce qu'on appelle le KV cache qui est mis dans la RAM du GPU."
+ ],
+ [
+  1821,
+  "Plus vous avez de tokens, plus vous utilisez du KV cache. Sauf que que ce cache, comme il est de taille limitée par la VRAM du GPU, si vous utilisez une grosse partie du cache pour votre requête, ça embloque les autres requêtes en parallèle."
+ ],
+ [
+  1836,
+  "Donc si vous réduisez cette ce cache, vous pouvez utiliser le GPU pour faire plus de requêtes en parallèle. Donc vous allez pouvoir traiter plus de choses en même temps. Moins de tokens, c'est aussi plus rapide, forcément, parce que le GPU il va traiter que quelques centaines ou milliers de tokens par seconde maximum."
+ ],
+ [
+  1853,
+  "Donc, si vous en enlevez beaucoup, vous allez avoir un résultat beaucoup plus rapide dans le traitement de votre requête. Et bien sûr, moins de consommation d'énergie sur la requête en question. Le GPU, bien sûr, étant toujours allumé, quoi qu'il arrive, va consommer pareil. Mais ce qui veut dire que vous allez pouvoir faire passer plus de requêtes, servir plus de monde avec la même consommation d'énergie."
+ ],
+ [
+  1874,
+  "Ensuite, ce qui nous reste à faire, c'est de fiabiliser et d'industrialiser ce système. Parce que pour l'instant, c'est une expérimentation satisfaite. que qu'on va devoir déployer à l'échelle sur nos infra et sur les infra de nos clients. Donc pour cela, on doit le packager et l'instrumentaliser avec tout ce qui est supervision, Metrics, KPI, objectifs, dans le but de vraiment pouvoir le déployer facilement dès qu'on a un nouveau client."
+ ],
+ [
+  1898,
+  "Ok, il arrive, bam, on le déploie, ça s'intègre automatiquement et les astreins sont soulagés. Point important : capturer le feedback. En gros, comme je vous l'ai dit, l'IA va faire un rapport. Ce qui va être intéressant, c'est savoir si le rapport qu'elle a généré, il est pertinent."
+ ],
+ [
+  1915,
+  "Est-ce qu'elle a fait des bonnes recommandations ? Et si ce n'est pas le cas, le SRE doit dire : OK, en fait, là, tu t'es planté. L'action qui a permis de résoudre l'incident, c'était ça, pour améliorer l'IA et ainsi pouvoir augmenter le score de confiance de l'IA pour que ses futurs rapports soient plus pertinents."
+ ],
+ [
+  1935,
+  "Donner plus d'autonomie à l'IA en gagnant confiance avec elle et en ayant confiance dans le système qu'on a mis en place. Donc, rajouter des commandes MCP et surtout sécuriser, sécuriser encore plus le déploiement avec du sandboxing, la mise en place d'un hardening sur l'OS pour s'assurer qu'elle est vraiment cloisonnée."
+ ],
+ [
+  1956,
+  "Après, là, c'est encore très expérimental, mais il y a des mécanismes qui permettent de faire en sorte que l'IA puisse auto-apprendre. Pas forcément avec un réentraînement, mais lui donner des nouvelles compétences pour qu'elle puisse résoudre plus d'incidents."
+ ],
+ [
+  1973,
+  "Et pour cela, on envisage de lui mettre carrément un système de playground. En gros, lui dire : bah voici une plateforme, tu fais joujou avec. C'est pas une prod, c'est une simili prod. Elle est complètement isolée, il n'y a pas de prod client dessus. Tu peux tout casser et tout réparer toute seule."
+ ],
+ [
+  1991,
+  "Dans le but de s'auto écrire des compétences pour ensuite Potentiellement traiter des bugs qui ne sont jamais apparus mais qui pourraient apparaître plus tard et le jour où ils apparaissent, elle est déjà capable de les résoudre. Et enfin, en faire un produit. En faire un produit, ça veut dire pouvoir permettre d'avoir une interface de contrôle que, quand on le déploie chez les clients, le client puisse configurer les règles d'autonomie de l'IA, ces critères d'acceptabilité en termes de réponses, le score de confiance, à quel moment elle va vouloir Il va vouloir qu'elle agisse à quel moment elle voudra pas qu'elle agisse et également développer ses compétences sur des domaines métiers qu'on n'a jamais eu à traiter"
+ ],
+ [
+  2031,
+  "jusqu'à présent. On va diversifier la chose. Ce qu'on a appris avec ce système et ce qu'on a et donc ce qu'il faut retenir aujourd'hui grosso modo d'un système argentique à grande échelle pour traiter des incidents."
+ ],
+ [
+  2053,
+  "C'est que déjà le temps d'un agissement a un coût. C'est très important que trop de contexte, ça dégrade la qualité. Et oui, comme vous l'avez vu, quand on a un gros contexte, soit des instructions Ticket de système prompts qui sont trop importantes, qui font que l'IA se noie, ou bien des fichiers de Logs, enfin des fichiers de mauvaise qualité avec du bruit, qui va perturber le traitement de l'IA."
+ ],
+ [
+  2083,
+  "Bien sûr, la qualité générée sera moins bonne. Point très important, qui était la condition cité qu'ononne de l'utilisation de notre de notre système, c'était de sécuriser le cadre de l'IA et donc de s'assurer qu'elle évolue dans un cadre où on est à l'aise à l'idée de lui donner le contrôle."
+ ],
+ [
+  2102,
+  "Donc ça, ça s'est fait au travers du serveur MCP qui a posé le cadre de fonctionnement pour éviter que justement l'IA agisse en manière autonome. Et bien sûr, autre point important, la spécialisation, de découper."
+ ],
+ [
+  2118,
+  "Quand on fait un workflow tout donner à un seul méga agent, ça marche pas, trop d'instructions. Donc découper, vraiment spécialiser. Si vous avez fait des workflows Ticket, vous l'avez vu, vous faites des petits bouts par petits bouts pour réduire les hallucinations. Et bien sûr, à partir du moment où vous avez réussi à analyser le bon problème, vous avez trouvé la source du problème."
+ ],
+ [
+  2137,
+  "Vous avez votre résultat. Donc ça, c'est vraiment très important. Et ce sont des choses de bonnes pratiques qui semblent être du bon sens, mais à mettre en œuvre, c'est pas toujours facile, notamment la sécurisation du cadre de l'IA, etc. Donc ce que l'IA ne fait pas, donc je le rappelle, pas de remote SSH."
+ ],
+ [
+  2158,
+  "Elle n'a pas le contrôle sur les serveurs et elle ne le prendra pas. Encore moins d'exécution de shell. Elle ne peut pas évoluer en dehors du périmètre dans lequel on l'a cadré. Et bien sûr, comme vous l'avez vu, en fait, le système, elle n'est pas entièrement autonome."
+ ],
+ [
+  2174,
+  "En fait, elle est autonome à partir du moment où il y a eu un incident qui a déclenché son fonctionnement. Et en fait, c'est ça, c'est qu'elle ne va pas prendre la liberté de se dire, ah, je suis là, cool. Tiens, si j'allais voir tel serveur en MCP pour me connecter dessus, non, non. Ce qui va déclencher le système, c'est il y a un incident sur tel serveur."
+ ],
+ [
+  2191,
+  "C'est maintenant que tu te connectes au serveur. Donc, on n'a pas supprimé les incidents. En fait, on n'a pas à supprimer les incidents, comme j'ai dit, et on ne les supprimera pas."
+ ],
+ [
+  2207,
+  "On va réduire, on va améliorer le système en plus en permettant un OSE de gagner du temps dans le traitement des incidents. Ils vont avoir plus de temps pour gérer les prod, les fiabiliser, etc. On a surtout supprimé les 20 à 30 minutes de signal, et donc 20 à 30 minutes sans action sur le système."
+ ],
+ [
+  2227,
+  "Déjà, le client il est rassuré parce qu'il voit qu'il se passe quelque chose sur son serveur, il est et c'est pas j'ai un incident et en fait on met une demi-heure à répondre parce que parce que en fait le temps qu'on le traite et qu'on se connecte au service, si c'est passé 30 minutes et il y a même pas une réponse sur le Ticket."
+ ],
+ [
+  2243,
+  "Alors si il y a juste ok, on a pris en compte ton truc, mais après il se passe rien. Et pour le client, il y a rien de plus horrible de voir sa prod qui est down et rien se passer. Là, avec l'IA, eh bien, il a un rafraîch régulier, des pinpoint, une analyse. Ah ok, il se passe quelque chose. Quelqu'un s'est connecté, même si c'est l'IA, il voit qu'il se passe quelque chose."
+ ],
+ [
+  2262,
+  "Il y a un feedback utilisateur, un feedback client qui montre qu'il y a des actions. Et donc ça, déjà, ça rassure. Ça ne résout pas le problème. Mais au moins, ça rassure, ça donne une image de quelque chose qui se passe, et donc ça évite qu'ils s'énervent au téléphone et qu'ils appellent la terre entière pour dire mon truc qui marche pas, faites quelque chose."
+ ],
+ [
+  2280,
+  "Et des fois, ça peut être de son côté. Voilà, je vous remercie, et parce que vous êtes super sympa et que c'est Sony Tech, si vous scannez ce QR code et que vous glissez un petit mot concernant la conférence avec notamment Sony Tech dedans."
+ ],
+ [
+  2298,
+  "Je me ferai un plaisir de vous envoyer des clés API pour brancher vos use cases IA à Kimi ou à Coen ou générer des images sympas avec des modèles OpenWeight, parce que en gros, ça vous donne accès à notre IA publique hébergée chez nous pendant quinze jours avec un petit crédit de 100 dollars équivalent."
+ ],
+ [
+  2320,
+  "Voilà, donc ça, ça vous permettra de tester. Et si après ça vous plaît, etc., on a La possibilité de vous permettre d'avoir un abonnement. Nos tarifs sont relativement compétitifs parce qu'en gros, Kimi, en output token, on est à cinq euros du milieu de token versus quinze pour du GPT ou du Claude pour des modèles équivalents."
+ ],
+ [
+  2345,
+  "Donc, ça reste intéressant financièrement parlant. Et surtout, ils sont moins verbes que ces modèles-là, donc ils grattent moins de token. Et c'est bon, c'est bon pour tout le monde. Et bien sûr, je suis preneur de vos feedbacks concernant la conférence."
+ ],
+ [
+  2360,
+  "J'espère que ça vous a plu, que vous avez appris des choses sur notre expérimentation d'utiliser de l'IA on-prem chez nous. Ah oui, j'ai oublié de préciser. Si vous voulez savoir comment marche notre stack IA que j'ai vite fait présenter sur 8 tages 200, etc., j'ai donné l'année dernière ici même une conférence qui explique comment on a fait une stack IA souveraine open source."
+ ],
+ [
+  2385,
+  "Donc, vous cherchez sur YouTube et vous trouverez le replay de cette conférence. C'était pas le but de vous présenter à nouveau cette stack aujourd'hui, c'était de vous montrer comment on a utilisé cette stack pour faire un super produit autour de la gestion des incidents. Voilà, je vous remercie."
+ ],
+ [
+  2400,
+  "On a quelques, on a pas mal de temps pour des questions, donc faites-vous plaisir. Allons-y. Commençons par là."
+ ],
+ [
+  2431,
+  "Ok, donc je répète la question pour l'enregistrement et pour les camarades qui sont en workflow. Donc en fait, la question porte sur : on a fait trois agents, Metrics, Logs, juge. Est-ce qu'il y a un quatrième agent pour orchestrer le tout ? Non, en fait, ce qui se passe, c'est que le comme le déclencheur, c'est l'ouverture d'un Ticket."
+ ],
+ [
+  2451,
+  "On a juste un système, un hook, webserver, un webhook qui capture l'ouverture de ce Ticket et qui va déclencher le workflow Ticket. Donc tout simplement. En tout cas, pour l'instant, c'est ça. Peut-être que plus tard, on aura un super méga agent qui fera un super tri et une spécialisation."
+ ],
+ [
+  2469,
+  "Une question là-haut."
+ ],
+ [
+  2500,
+  "Donc la question porte sur est-ce que est-ce qu'il y a une analyse post-mortem des la masse d'incidents qu'on a traité et est-ce que cette analyse sert à soit éventuellement classifier et donc traiter ces incidents par catégorie par du code ou des mesures mises en œuvre ou bien est-ce qu'en fait on s'en fiche et on le laisse rétraiter tout le temps quoi qu'il arrive par l'IA ?"
+ ],
+ [
+  2525,
+  "En fait, non, on fait déjà cette analyse. Parce que là, je vous ai parlé de 700 incidents par mois. En réalité, hier encore, j'ai vu le graphe. On a diminué drastiquement la chose. Mais en début d'année, on était à environ 3 000 et quelques incidents ouverts par mois."
+ ],
+ [
+  2542,
+  "On est à 2 000 aujourd'hui. Mais en fait, qu'il y a beaucoup d'incidents, c'est du bruit. Les fameux flaps réseau, ça va déclencher un incident sur pager qui va s'autorésolve dans quelques minutes. Et on en a beaucoup comme ça. Les disques pleins, on en a quelques uns. Et en fait, nous, on avait déjà identifié des incidents bateaux récurrents, mais on n'a pas toujours la main, parce que l'incident du disque qui se remplit, des fois, il est légitime."
+ ],
+ [
+  2567,
+  "Et quand on alerte le client dix fois par mois pour lui dire, bah attendez, ce qu'il est plein, mais la seule solution, c'est en gros de l'étendre, mais le client il répond pas, bah on n'a pas grand chose à faire. Et en fait, des fois, il répond pas, et puis plus tard, il va nous répondre et nous dire, mais non, je m'en fous, ce serveur, je l'utilise plus."
+ ],
+ [
+  2582,
+  "Bah dis-le nous. Voilà. Et donc en fait, on a quand on gère plusieurs milliers de machines, qu'elles soient physiques ou virtuelles. Donc forcément, sur plusieurs milliers de machines avec des OS qui ont des fois très longtemps, parce qu'on n'a pas pu les mettre à jour parce que le client, ça marche."
+ ],
+ [
+  2597,
+  "Du coup, je touche pas. Ou ça marche. Le développeur qui l'a fait il y a dix ans, il est plus là. Donc de toute façon, je ne sais pas comment faire sinon. Bah en fait, ça, ça nous fait des incidents qu'on dépriorise. Donc en fait, sur ces incidents-là, on travaille à effectivement à l'améliorer."
+ ],
+ [
+  2612,
+  "Et donc en fait, on compte pas forcément que sur l'IA parce que pour l'instant, de toute façon, comme on a quand même une sollicitation humaine, ça va le réveiller. Donc, on va surtout travailler à fiabiliser et à améliorer les systèmes, mais ça va pas nous prémunir de d'autres bêtises plus tard, de toute façon."
+ ],
+ [
+  2628,
+  "Donc la réponse c'est, on va fiabiliser tout ce qu'on peut sur la masse d'incidents récurrents. Par contre, l'apprentissage, il va servir surtout à, ok, en fait, l'incident, t'as considéré que c'était celui-ci, alors qu'en fait, bah, il était poils plus tricky, etc."
+ ],
+ [
+  2643,
+  "La vraie résolution, elle a consisté à faire ces commandes-là. Ça, oui, ce feedback-là, on va vouloir le capturer pour donner de meilleures compétences à nos agents. En fait, ce que j'ai pas trop évoqué, c'est qu'on va essayer de faire une sorte de, un peu, si vous avez utilisé Claude avec la notion de skills et d'agents, mais en fait, l'idée, ça va être de faire ces types de skills par typologie d'incident ou avec un agent qui va être capable de sélectionner la bonne compétence par rapport à l'agent."
+ ],
+ [
+  2668,
+  "Voilà, on va essayer de Mais ça, c'est des améliorations futures, mais c'est le but. C'est sur cette mécanique-là qu'on va construire quelque chose. Allez là-haut."
+ ],
+ [
+  2701,
+  "Ok, donc la question porte sur les investissements et le ROI du projet Nightwatch. En fait, quand on a investi sur des machines, nous ça fait trois ans, plus de trois ans maintenant qu'on propose cette stack souveraine au service des entreprises."
+ ],
+ [
+  2716,
+  "C'est-à-dire que à la base, on était surtout parti pour faire notre propre stack pour développer nos services. Et quand on a, comme on a des clients qui veulent, enfin qui sont, qui nous font confiance pour héberger leur infra, Quand on leur a dit ce qu'on faisait avec l'IA, ils nous ont dit : \"Ben moi aussi, je veux mon IA pour mon entreprise parce que je ne veux pas ou je ne peux pas utiliser les IA en public.\" Et donc nous, on a pris le parti de prendre des serveurs GPU, de les virtualiser pour pouvoir découper vraiment et de pouvoir déployer des stacks sans forcément les obliger à prendre huit GPU d'un coup."
+ ],
+ [
+  2743,
+  "Parce que en fait, si nous on a acheté huit H20, c'est parce qu'en fait on ne pouvait pas en acheter une, deux ou trois. C'est qu'on était obligé d'acheter une machine avec huit dessus. Le problème, c'est que huit, une machine qui coûte du coup extrêmement cher. Les clients, ils sont pas prêts à mettre quarante mille euros par mois pour louer la machine, parce que ça serait ça le prix de la location avec le service, etc."
+ ],
+ [
+  2762,
+  "Donc on leur a dit, ok, en fait, tu veux déployer un ou deux modèles LLM, ok, je vais te octroyer un ou deux GPU. Donc en fait, nous on a pris le parti de savoir déjà découper ces machines-là pour servir des clients dédiés. Sauf que il n'y a pas encore beaucoup d'entreprises qui sont prêtes à investir quand même plusieurs milliers d'euros par mois pour avoir une IA managée justement parce qu'elles n'ont pas le ROI derrière."
+ ],
+ [
+  2782,
+  "Donc en fait, on s'est retrouvé avec quelques GPU de libre, et on s'est dit, c'est là qu'on va déployer notre stack et la fournir par API, et on va utiliser cette stack pour nos propres besoins, plutôt que de déployer une stack qu'on va utiliser que pour nous, mais qui infinie va être sous-utilisée."
+ ],
+ [
+  2797,
+  "Autant en faire bénéficier tout le monde. Donc en fait, l'investissement en matériel, il était prévu pour faire des stacks dédiés. C'est toujours le cas. Si on a des clients qui nous disent, moi je mets un stack dédié, etc., on le fait, et on peut même le faire chez le client s'il a ses propres serveurs GPU. Et à côté, on va déployer tous nos besoins."
+ ],
+ [
+  2813,
+  "Donc déjà le ROI, on va l'améliorer grâce à l'utilisation du partage de ressources. Après sur le projet, non, c'est l'affaire de trois développeurs pendant quelques mois, quoi. Et sachant que c'est des personnes qui font aussi d'autres dev en interne."
+ ],
+ [
+  2829,
+  "Avec l'IA, bien coder des bons modèles d'IA, bien utiliser pour faire de l'assistance de code. Avec une bonne architecture humaine, le design avec les agents, etc. C'est pas l'IA qui nous l'a pondu, c'est nous qui avons imaginé ce design, le serveur MCP, etc. Par contre, on s'est appuyé sur l'IA pour l'implémentation dans des fonctions de code, etc."
+ ],
+ [
+  2848,
+  "Mais c'est toujours architecturé par l'humain. C'est vraiment de l'assistance. Allez, madame."
+ ],
+ [
+  2863,
+  "Donc la question porte sur rajouter de l'autonomie à l'IA au travers du serveur MCP en ajoutant des fonctions. Tout simplement, ça va être au bon jugement des SRE des équipes, de nos équipes. En gros, leur dire est-ce que ok maintenant on a beaucoup d'incidents ou on a eu quelques incidents où la résolution consistait à faire telle action sur le serveur, donc soit un Logs Log rotate, soit coder un petit truc, etc."
+ ],
+ [
+  2889,
+  "Dans ce cas-là, on fait le serveur MCP, on l'expérimente. et on le valide et si c'est ok on le déploie donc en fait c'est vraiment du retour d'expérience et un peu de classification et d'analyse et de se dire ok là on est à l'aise sur cette commande là on va la rajouter voilà"
+ ],
+ [
+  2942,
+  "Donc la question va porter sur comment on fiabilise le système et on s'assure de non régression en fonction des typologies d'incidents. Effectivement, c'est un projet, enfin c'est les phases les plus complexes. C'est nous parle souvent des fameux 80-20 et là on va toucher les fameux 20 qui font que les optimisations sont un peu plus compliquées."
+ ],
+ [
+  2963,
+  "En fait, ça fait effectivement partie de tout ce processus d'auto-apprentissage qu'on a imaginé pour le futur. Avec un système de playground où en gros l'IA va pouvoir faire ce qu'elle veut dessus. En fait, on imagine un quatrième agent qu'on appelle le chaos agent. En gros, c'est l'agent qui fout le Bronx."
+ ],
+ [
+  2980,
+  "Lui, il est là pour imaginer tous scénarios dans le but de péter la prod, prod qui n'en est pas une puisqu'elle est isolée, et derrière déclencher le système pour qui, en gros, son objectif c'est de continuer de résoudre l'incident tant qu'il l'a pas résolu."
+ ],
+ [
+  2997,
+  "Et de pouvoir faire ça. Donc voilà. Donc ça c'est vraiment ce processus d'auto-apprentissage. Donc on me signale que c'est terminé. Si vous avez d'autres questions, je me ferai un plaisir d'y répondre en aparté. Et je vous remercie encore une fois."
+ ]
+]

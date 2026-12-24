@@ -1,0 +1,666 @@
+[
+ [
+  10,
+  "Bonjour à toutes et à tous. Bienvenue pour cette session sur un jeu vidéo mythique, Another World. On va parler d'architecture logicielle essentiellement pendant ces cinquante prochaines minutes. Donc Another World, une belle leçon d'architecture logicielle."
+ ],
+ [
+  27,
+  "Alors vous avez vu là pendant les quelques minutes qui ont précédé le talk, il y avait cette petite présentation là, donc qui est la scène d'introduction du jeu, qui est générée en temps réel par le moteur du jeu vidéo lui-même que j'ai capté. Ça vous a permis de Pour celles et ceux qui connaissent le jeu, de vous remettre un petit peu dans l'ambiance de l'époque, et pour celles et ceux qui ne connaissent pas, de voir un petit peu ce que c'est, comme au moins d'avoir une petite once de mystère sur le jeu vidéo."
+ ],
+ [
+  52,
+  "Mais déjà, Another World, qu'est-ce que c'est ? Alors déjà, c'est un jeu vidéo culte, et je dirais même cultissime. Alors, voici le logo du jeu, et voici la pochette du jeu vidéo. Alors, ce jeu vidéo, en fait, je vais vous mettre un petit peu de contexte."
+ ],
+ [
+  70,
+  "Raconte l'histoire d'un chercheur, d'un scientifique qui s'appelle Lester Shaking, qui travaille sur son accélérateur de particules. Voilà, il a un accélérateur de particules à disposition. Et un soir d'orage, pendant qu'il est en train de travailler sur ses différentes expériences, le foudre tombe sur son laboratoire et le projette dans un monde parallèle duquel il doit essayer de sortir."
+ ],
+ [
+  90,
+  "Donc là, vous voyez déjà, c'est une histoire qui est quand même plutôt assez sympathique. Et donc tout le tout le tissu de l'histoire du jeu est brodé autour de ça. Alors, en quelques mots, Another World, qu'est-ce que c'est ? Donc déjà, c'est un jeu d'aventure action cinématique."
+ ],
+ [
+  107,
+  "L'idée du jeu, c'est de vous proposer une expérience vidéoludique qui est très cinématographique. Si pour celles et ceux qui connaissent le jeu, vous voyez que c'est une trame qui est très, qui est très axée un peu construite comme un film. Ça a été imaginé, conçu et réalisé par un seul homme, quasiment un seul homme qui s'appelle Eric Chaï."
+ ],
+ [
+  125,
+  "Voilà. La seule chose sur laquelle il n'a pas travaillé, c'est la musique. Donc, il s'est acociné d'un de ses camarades qui lui a fait la musique, qui est Jean-François Fretas. Ça a été publié donc par Delphine Software, donc qui est un éditeur de jeux vidéo qui est aujourd'hui disparu, mais qui était très en vogue à la fin des années 80, début des années 90."
+ ],
+ [
+  143,
+  "Et ça a été publié par Interplay aux États-Unis, donc grosse boîte de jeux vidéo sur le sol américain, nord-américain principalement. Et ça a été commercialisé en novembre 1991. Alors, vous dites novembre 1991. C'était vraiment il y a trois mille ans, franchement."
+ ],
+ [
+  160,
+  "Et ouais, c'était il y a trois mille ans. Et j'étais là. Mais pourquoi parler d'un jeu vidéo d'à peu près trois mille ans ? Bah parce que déjà, première chose, c'est que j'aime les gros pixels, pour commencer."
+ ],
+ [
+  175,
+  "Mais pas que. J'aime beaucoup l'architecture logicielle, et vous allez voir dans les prochaines minutes, je vais vous exposer un petit peu comment ce jeu a été construit et conçu. Et il y a énormément de choses à dire, énormément de choses à apprendre. De quelque chose d'aussi simple, si j'ose dire, qu'un jeu vidéo d'il y a plus de 35 ans."
+ ],
+ [
+  191,
+  "Alors, je vais vous parler du paquetage du jeu vidéo. Le paquetage d'Unosword c'est un petit exécutable qui pèse seulement 24 kilooctets. Je parle bien en kilooctets, on n'est pas méga ou gigaoctets, on est loin d'une pèse simple. Des assets et des ressources pesant au total 1,2 mégaoctets."
+ ],
+ [
+  210,
+  "Remétez-vous ce que c'est que des mégaoctets à l'époque. Le tout tenant sur une seule disquette d'un mégap 44. Il y a peut-être des gens qui n'ont pas connu les disquettes ici. Non, je pense pas. Je vois qu'à peu près normalement tout le monde a connu les disquettes. Donc une disquette haute densité 1 mégap 44, c'est quand même pas grand-chose."
+ ],
+ [
+  229,
+  "Et en termes de technique, le jeu s'appuie sur un moteur graphique polygonal 2D, ce qui est assez innovant pour l'époque, puisque si on se remet dans les caractéristiques des machines de l'époque. Peu de machines étaient capables de générer du polygone à la volée à une vitesse, une cadence suffisante pour avoir des animations fluides et qui jure pas un petit peu qu'on n'ait pas cet effet de lag, etc."
+ ],
+ [
+  251,
+  "Donc là, ça a permis de construire aussi un jeu qui est à la fois fluide et qui propose une expérience cinématographique sans avoir à dessiner des gros, des grosses sprites, des gros pixels. Ça peut montrer un exemple, ça aurait tenu beaucoup plus d'espace et donc il aurait fallu plus qu'une disquette pour faire tenir les assets."
+ ],
+ [
+  266,
+  "Il y a un moteur sonore quatre pistes PCM. Quatre pistes PCM pour l'époque sur le matériel de l'époque et je rappelle qu'un PC à l'époque ça faisait juste bip bip, voilà. Donc ça permet de jouer de la musique. Il y a pas beaucoup de musique dans le jeu, elles sont nombre de trois et par contre il y a pas mal d'effets sonores, donc des effets sonores PCM quand on tape quelque chose, etc."
+ ],
+ [
+  285,
+  "etc. Donc c'est plutôt c'est plutôt sympathique pour l'époque. Et surtout en termes techniques, c'est ça qui va beaucoup nous intéresser. Le moteur du jeu dispose d'une machine virtuelle. Avec un bytecode qui est vraiment dédié, qui a été conçu pour l'occasion, qui permet de piloter."
+ ],
+ [
+  300,
+  "L'intégralité du jeu, c'est-à-dire que le jeu en lui-même, si vous prenez l'exécutable, que vous le décompilez, il n'y a aucune logique de jeu dedans. Il y a juste une machine virtuelle qui est chargée avec des assets, et c'est ces assets qui vont faire tourner le jeu. Alors, avant de rentrer dans la technique, je vais vous parler d'Eric Sheaï, qui est un peu le magicien de cette histoire."
+ ],
+ [
+  319,
+  "Eric Sheaï, petite bio express, donc c'est un développeur, game designer, qui est relativement connu, qui est né en 1967 hier dans le 91. Il fait vraiment partie des pionniers du jeu vidéo en France. Pour celles et ceux qui sont un petit peu anciens comme moi, qui ont peut-être dépassé la cinquantaine, vous souvenez peut-être de ce nom, parce qu'il a marqué un certain nombre de jeux."
+ ],
+ [
+  343,
+  "Il a énormément posé sa patte dans les années 80-90 et début des années 2000. Il a commencé en 83, il avait 16 ans chez ASN Diffusion, voilà, pour développer des jeux comme Frog et Carnaval sur Oric Atmos."
+ ],
+ [
+  358,
+  "Ensuite, il a travaillé sur une Software architecture qui est chère à mon cœur, qui est l'Amstrad CPC, sur des jeux qui sont assez connus comme Infernal Runner, par exemple, ou le Pact. Donc, ils sont des jeux qui ont un peu marqué leur époque aussi sur ces plateformes. Et ensuite, il a rejoint une société qui s'appelait Chip sur lequel il est passé plutôt sur Atari ST et Amiga, donc qui vont devenir un petit peu les plate ces plateformes de cœur sur laquelle il va un petit peu exploser en termes techniques et artistiques."
+ ],
+ [
+  381,
+  "Donc, il a travaillé sur des jeux comme Jeanne d'Arc ou Voyage au centre de la Terre, qui sont des jeux aussi qui ont pas mal marqué leur époque. Et ensuite, il a rejoint en 1989 Delphine Software pour travailler sur les Voyageurs du Temps, donc qui était une assez grosse production de Delphine Software à l'époque, pour travailler comme graphiste côté de Paul Cuisset, qui n'est autre que le cofondateur de Delphine Software."
+ ],
+ [
+  401,
+  "Une fois qu'il a travaillé sur ce jeu, fin 1989, eh bien, il commence à travailler seul dans sa chambre chez lui sur Another World, et il développera ce jeu seul quasi pendant deux ans. Pour développer un jeu, il y a deux choses."
+ ],
+ [
+  417,
+  "Il faut coder, c'est une première chose, coder le jeu. Mais comme vous le savez aujourd'hui et de plus en plus aujourd'hui, on a besoin d'outils pour développer un jeu. Il faut des outils pour dessiner les assets, pour composer la musique, pour créer des niveaux, etc., etc. Donc la première chose qu'il a faite, c'est pas tellement de travailler sur le jeu, c'est travailler sur les outils dont il avait besoin."
+ ],
+ [
+  437,
+  "Donc à l'époque, il va s'adjoindre d'un matériel que je vais qualifier un peu le top de l'époque. Donc voici Eric Shea dans sa chambre à l'époque. Il avait 22 ans et donc il va travailler avec un Amiga 500, donc qui est une machine multimédia assez avancée pour l'époque, donc qui disposait d'un mégaoctet de RAM et d'un disque dur de 20 mégaoctets."
+ ],
+ [
+  459,
+  "Encore une fois, je parle en mégaoctets. 20 mégaoctets, je pense que même un document Word a du mal à être mis dedans maintenant. Donc un Amiga 500, ça ressemble à ça. Voilà. Sont des machines multimédia assez répandues à l'époque, et c'était une machine multimédia qui était vraiment assez en avance sur son temps, puisqu'elle est sortie en 1985 et qui proposait des capacités dont le jeu hérite directement."
+ ],
+ [
+  481,
+  "Le fait d'avoir un moteur audio 4 pistes PCM, c'est directement hérité de l'architecture de l'Amiga. Le choix du nombre de couleurs, dont on parlera tout à l'heure, qui est disponible à l'écran, c'est directement hérité de l'architecture de l'Amiga. Il utilisait aussi un Genlock."
+ ],
+ [
+  497,
+  "Alors un Genlock, qu'est-ce que c'est ? Un Genlock, c'est un dispositif qui va vous permettre de capturer une image vidéo et avec l'Amiga de pouvoir dessiner en overlay par-dessus. Un Genlock à l'époque c'était très très utilisé, notamment par les chaînes télévisées pour faire le titrage des émissions de variétés par exemple, de pendant le pendant le journal télévisé, d'afficher des légendes, ce genre de choses, etc."
+ ],
+ [
+  518,
+  "Donc l'Amiga avec un Genlock c'était très utilisé déjà dans le domaine de production professionnelle vidéo. Et ceux qui travaillaient dans le domaine du jeu vidéo s'en servaient énormément, par exemple pour faire du détournage de personnages, capter des scènes, faire de la numérisation, etc."
+ ],
+ [
+  534,
+  "Autre outil très puissant qui est utilisé, c'est un magnétophone à cassette pour enregistrer les sons. Donc il a pris son petit magnéto à cassette. Alors l'histoire ne dit pas si c'est exactement celui-ci, mais ça ressemble à peu près à ça. J'en ai eu. Et il partait dans la nature, il allait dans sa dans dans sa cour."
+ ],
+ [
+  550,
+  "Il tapait sur des trucs, il enregistrait des sons, il les numérisait et avec l'Amiga et ça lui a permis de construire sa banque de sons pour le jeu. Et puis voilà un petit peu pour la partie matérielle. Pour la partie logicielle, eh bien il a dû créer vraiment tous les logiciels pour l'occasion."
+ ],
+ [
+  569,
+  "Alors je vais vous montrer un petit peu les différents logiciels. Il a créé des logiciels. Donc l'Amiga disposait donc d'un environnement de développement qui s'appelait le GFA Basic, donc qui était un Basic. assez classique je dirais mais très amélioré avec des extensions multimédia donc qui permettait de faire de l'affichage de piloter le chip sonore tout ça etc etc et donc il a développé tout un éditeur intégré de code qui lui permettait donc de designer de façon vectorielle tous ces personnages tous les éléments de décor tout ça etc donc il a développ de développer ce logiciel, de pouvoir gérer les différentes palettes, de gérer le son et de gérer ce qu'il appelle le script, qui est ni plus ni moins qu'une sorte d'assembleur, qui est le bytecode, qui va être exécuté par sa machine"
+ ],
+ [
+  610,
+  "virtuelle. Donc tout ça, c'est son environnement de développement intégré qu'il a développé, qui va lui permettre de produire les assets qui vont guider, qui vont vraiment piloter le jeu. Donc il a passé un temps assez considérable à développer ces outils. Alors aujourd'hui, c'est quelque chose d'extrêmement répandu quand vous développez un jeu vidéo."
+ ],
+ [
+  627,
+  "Que vous travaillez sur Unity, Unreal, etc. Première chose que vous faites, vous ouvrez votre éditeur et vous travaillez directement dans ces environnements. Donc là, il a développé pour l'époque un petit peu l'équivalent d'un Unreal Editor, mais bien sûr avec les caractéristiques de l'époque. Donc, il lui permettait finalement de pouvoir produire assez rapidement son jeu."
+ ],
+ [
+  645,
+  "Quand je dis assez rapidement, c'est sous deux ans à peu près. Et en termes de techniques, il a utilisé de la rotoscopie, notamment pour certaines animations. Alors, la rotoscopie, ça consiste donc à capturer une image vidéo et ensuite de la détourer directement avec des polygones pour pouvoir avoir quelque chose qui soit à peu près proche de la réalité."
+ ],
+ [
+  665,
+  "Donc, la rotoscopie, voici un petit peu des scènes qu'il a filmées en haut à droite que vous voyez, et donc les scènes que vous voyez dans le jeu vidéo qui ont été reproduites par rotoscopie. Voilà. Alors, selon son propre aveu, la rotoscopie a été un accélérateur, mais pas autant qu'il le pensait, parce que dessiner par dessus une image etc à une fréquence de 24 images par seconde etc ça demande beaucoup beaucoup beaucoup de temps et au final parfois ça lui a pas fait tant gagner de temps que ça et évidemment Eric Chaillé étant un développeur mais aussi un artiste et ben il a réalisé toutes les peintures dessins croquis nécessaires pour le jeu notamment la pochette du jeu mais aussi tous les"
+ ],
+ [
+  707,
+  "niveaux il les a dessinés il les a croqué directement ensuite numérisé sur la Mega et dans son éditeur il a il a il a reconçu les jeux en vect le pardon les niveaux en vectoriel pour pouvoir avoir tous les niveaux du jeu voilà voici le premier niveau entre le croquis et le premier niveau définitif maintenant on va rentrer un petit peu dans le vif du sujet on va parler du moteur parce que je vous ai promis de parler d'architecture logicielle et c'est ça qui va nous intéresser alors le moteur en tant que tel c'est une Software architecture qui est relativement simple Je vais mettre des grands guillemets, mais plutôt plutôt efficace."
+ ],
+ [
+  743,
+  "Donc vous avez une vue très très très synthétique du moteur. Donc sur la partie basse, vous avez le hardware. Rappelons que pour l'époque, fin des années 80, début des années 90, on n'a pas des systèmes d'exploitation tels qu'on conçoit aujourd'hui. C'est-à-dire avec des des hardware abstraction layers qui qui nous oblige à passer par des API pour pouvoir accéder à la carte vidéo, la carte son, etc."
+ ],
+ [
+  763,
+  "C'est-à-dire en fait tout logiciel, notamment que ce soit sur Amiga, sur PC, sur Atari ST et d'autres plateformes On accédait au hardware directement. On allait taper dans des registres de microprocesseurs, de processeurs, coprocesseurs, pour pouvoir effectuer des choses. Donc en fait, tout le moteur du jeu repose directement sur le hardware, et c'est le moteur du jeu qui va apporter cette abstraction hardware en fonction de la plateforme sur laquelle il va être porté, pour pouvoir dire : je souhaite jouer un son tel son sur telle piste, etc., ou je souhaite afficher tel polygone à tel endroit."
+ ],
+ [
+  795,
+  "Donc c'est vraiment le moteur, l'engine, va reposer directement sur la hardware et c'est lui qui va faire les calls directement auprès soit du chip graphique, soit du chip sonore, etc. En haut, vous avez vraiment le chef d'orchestre qui est la VM. Juste en dessous, vraiment en layer intermédiaire, vous avez les ressources."
+ ],
+ [
+  812,
+  "Et comme je vous ai dit, la VM en tant que telle n'a aucune logique de jeu. Elle ne connaît pas le jeu. Techniquement parlant, vous prenez le moteur du jeu, vous le chargez avec d'autres assets, c'est un autre jeu. Il n'y a aucune logique dedans qui est codée. Donc en fait. Tout est piloté par les ressources. C'est pour ça que les ressources vont venir vraiment être une couche très intermédiaire et très importante sur le reste."
+ ],
+ [
+  831,
+  "Et ensuite, vous avez plusieurs sous-systèmes. Il y a le sous-système vidéo pour afficher directement les polygones, etc. Le sous-système audio qui va vous permettre de jouer les sons et les musiques, et le sous-système d'entrée pour pouvoir interagir avec le jeu. Donc, c'est une Software architecture qui est relativement, entre guillemets, assez simple, mais plutôt efficace."
+ ],
+ [
+  848,
+  "Donc, le hardware, l'engine, la VM, les ressources, tout ça, etc. Je vais commencer par vous parler des ressources. Comme je vous l'ai dit, tout est piloté par les ressources et c'est vraiment un peu la pierre angulaire du jeu au-delà de la VM."
+ ],
+ [
+  863,
+  "Alors, les ressources, vous avez sept types de ressources dans le jeu. Vous avez les sons, les musiques, les images, les palettes, les scripts, qui est en fait le bytecode qui va être exécuté par la machine virtuelle, les polygones des niveaux et un certain nombre de polygones qu'on appelle des polygones communs qui peuvent être utilisés à différents endroits du jeu."
+ ],
+ [
+  884,
+  "Ces sept types de ressources sont organisés dans un système de base de données, si j'ose dire. Donc cette base de données est constituée d'un index. Alors si vous prenez la version DOS du jeu, vous allez avoir un fichier qui s'appelle même_list.bin, qui est juste un gros index, comme une base de données."
+ ],
+ [
+  900,
+  "Et chaque entrée de cet index va dire quel est le type d'asset, dans quelle banque de données, donc dans quel fichier la trouver et à quel offset elle est. Et avec un certain nombre de métadonnées, c'est-à-dire sa taille, tout ça, etc. Je vais rentrer dans le détail juste après."
+ ],
+ [
+  915,
+  "Donc là, vous voyez, par exemple, à l'index zéro, on sait que on a un son et que ce son, il est dans la banque un. Donc on va voir treize banques, treize banques de données. Alors pourquoi treize ? Il a décidé que ce serait treize parce que ça permettait de pouvoir gérer des fichiers d'une taille raisonnable pour l'époque, notamment quand on devait recompiler les fichiers, etc."
+ ],
+ [
+  934,
+  "Ça permettait de gagner du temps. Donc vous avez treize banques et un fichier d'index. Et donc chaque entrée va vous permettre de dire, par exemple, que l'entrée 0x81 c'est une bitmap qui se trouve dans la banque 0x0D. Voilà. Je vais vous montrer un petit peu comment se structure une entrée dans ce fichier d'index."
+ ],
+ [
+  952,
+  "Donc là, c'est du code C++, mais ça pourrait être n'importe quel type de code. C'est pour l'exemple. La première entrée, c'est l'état de l'asset. Est-ce que cet asset a été chargé ? Est-ce qu'il est déchargé ? Est-ce qu'on en a besoin ? Est-ce qu'on en a pas besoin ? Ça, c'est un état interne qui est utilisé par le moteur du jeu."
+ ],
+ [
+  968,
+  "Vous avez le type d'asset. Est-ce que c'est un son ? Est-ce que c'est une image ? Est-ce que c'est un polygone, etc., etc. Vous avez l'identifiant de la banque dans lequel on va trouver la banque, donc le fameux fichier bank 0x0 jusqu'à 0x0d. Et l'offset dans la banque."
+ ],
+ [
+  984,
+  "Comme ça, ça nous permet d'accéder très rapidement à cet asset. Et ensuite, vous avez deux informations complémentaires qui sont packet size et un packet size. Ce qui sous-entend qu'évidemment ces assets peuvent être comprimés. Évidemment, vu les contraintes de l'époque et faire tout tenir sur une disquette, il a fallu avoir recours à des techniques, notamment des techniques de compression, tout en essayant de faire en sorte de De garantir que ça va fonctionner à peu près sur toutes les Software architecture sur lesquelles on va porter."
+ ],
+ [
+  1014,
+  "Et donc les données sont compressées avec l'algorithme Byte Killer. Ça fait peur. Byte Killer. On va ouvrir une petite parenthèse sur cet algorithme. Alors, Byte Killer, c'est un algorithme qui était assez répandu sur la scène Amiga."
+ ],
+ [
+  1030,
+  "C'est un algorithme qui est relativement efficace. Il est très économe en mémoire, et ça, c'est un avantage, notamment sur des plateformes qui ont très peu de mémoire. Il est très facile à implémenter. Il utilise un encodage entropique fixe et non adaptatif, c'est-à-dire qu'on sait que certains types de données vont être codées sur deux bits, trois bits, etc."
+ ],
+ [
+  1048,
+  "Ça ne va pas s'adapter, mais ça suffit pour faire ce qu'il a à faire. Il utilise une fenêtre glissante pour la compression et il fonctionne à rebours. Alors, je vais vous montrer un petit peu ce que ça donne. Prenons le fonctionnement de l'algorithme. Allouez un buffer."
+ ],
+ [
+  1063,
+  "Dans ce buffer, vous mettez vos données compressées. Normalement, quand vous prenez un algorithme de compression, vous avez un buffer avec les données compressées, un buffer avec les données décompressées. Mais ça, quelque part, ça presque, ça peut vous doubler votre usage en mémoire. Là, l'avantage, c'est qu'on utilise un seul buffer."
+ ],
+ [
+  1078,
+  "Et on va prendre les données compressées et on va les décompresser à partir de la fin. Et ça, c'est super malin, parce qu'on va utiliser un seul buffer que l'on va alimenter avec les données compressées, qu'on va reremplir par la fin avec les données compressées, sans jamais quitter l'ache."
+ ],
+ [
+  1093,
+  "Et donc, au fur et à mesure de la décompression, Les données décompressées vont remplacer les données compressées jusqu'à obtenir l'asset que l'on souhaite récupérer. Et ça, ça c'est super malin. Et l'algorithme en tant que tel, là vous le voyez, je l'ai réimplémenté en C++. Il tient sur une page de code."
+ ],
+ [
+  1110,
+  "Voilà, c'est un petit peu abscon vu comme ça, mais croyez-moi, c'est franchement quand on rentre dans le détail, c'est très très simple. Vous récupérez un certain nombre de bits et en fonction du code, ça va vous dire combien d'octets aller chercher ou quel Octets que vous avez déjà décompressé, vous allez devoir recopier quelque part dans votre mémoire."
+ ],
+ [
+  1127,
+  "C'est très simple à implémenter, et il y a quelques fonctions périphériques ici qui nous permettent donc de récupérer les prochains bits dont on a besoin, parce qu'on sait que l'algorithme qui est construit de telle manière que j'ai besoin des deux, trois ou x prochains bits nécessaires. Donc en fait, c'est un flux de bits qu'on va récupérer des bits et on va reconstruire les données compressées en données décompressées au fur et à mesure du temps."
+ ],
+ [
+  1148,
+  "Voilà. Je vais fermer la parenthèse sur cette sur cette partie-là. Et en termes de statistiques, pardon, je suis trop vite. En termes de statistiques, on voit que on a 103 sons, on a trois musiques, douze bitmap, neuf palettes, neuf bytecode, neuf pages de bytecode qui correspondent aux neuf niveaux du jeu, neuf types de de pages de polygones, etc."
+ ],
+ [
+  1172,
+  "Et en fait, si on regarde bien à la fin, on obtient un taux de compression moyen de 33%, ce qui est Pas inintéressant. Tout ça, ça a permis de faire tenir l'ensemble des assets du jeu sur une disquette. 33%, c'est pas inintéressant, d'autant plus que les sons, les sons numérisés, c'est quelque chose qui se comprime mal."
+ ],
+ [
+  1189,
+  "Et c'est ce sur lequel on obtient finalement le meilleur rendement, quasiment. Maintenant, je vais vous parler de la machine virtuelle, qui est le cœur du réacteur du jeu. Cette VM, qui est intéressante. était vraiment le chef d'orchestre. Alors cette VM, c'est si on la compare à un microprocesseur moderne, parce qu'elle est conçue un peu comme un microprocesseur, c'est une Software architecture de type Harvard, c'est-à-dire que la mémoire de programme et la mémoire de données sont séparées."
+ ],
+ [
+  1216,
+  "Vous avez le stockage des données qui est fait en big endian, c'est-à-dire les octets poids forts avant, les octets poids faibles après. Pourquoi ? Parce qu'il a développé intégralement son jeu sur Amiga, et l'Amiga est en big endian. Il a respecté par défaut ce choix de rester en bigandiane."
+ ],
+ [
+  1231,
+  "On sait aussi l'avantage, c'est que quand vous lisez en hexadécimal, ça se lit dans l'ordre humain. Il y a les octets poids forts d'abord, les octets poids faibles ensuite. Quand on est en littélandienne, comme sur les processeurs x86 par exemple, on est obligé de permuter, donc ça fait un effort supplémentaire."
+ ],
+ [
+  1246,
+  "Cette machine virtuelle, elle dispose de 64 threads. Alors, ce sont des threads coopératifs. 64 threads, 256 registres et une pile d'appels. C'est du multi-threading coopératif. C'est-à-dire que les threads, quand ils s'exécutent, là on est quand même sur des machines anciennes et on n'est pas sur du multithreading préemptif."
+ ],
+ [
+  1263,
+  "Un thread va exécuter son code et une fois qu'il considère qu'il a fini, il dit j'ai fini, il passe la main au thread suivant. Mais ça permet d'avoir une forme de multithreading qui est plutôt pas inintéressant. On a cinq groupes d'instructions, 29 instructions de base et 219 opcodes en tout."
+ ],
+ [
+  1279,
+  "Donc la machine virtuelle, si on la représente, elle se représente comme ça. Donc vous allez vous retrouver donc avec votre 64 threads en multithreading. Tasking coopératif, 256 registres de 16 bits. Alors les 256 registres de 16 bits, donc ça fait 512 octets de mémoire."
+ ],
+ [
+  1295,
+  "Ces 512 octets de mémoire suffisent complètement à faire tourner le jeu. Il n'y a pas un octet de plus qui est utilisé pour faire tourner le jeu. Le jeu fonctionne avec 64 rails et 512 octets de mémoire. Autant dire que c'est une sorte, une forme d'assembleur bas niveau qui est utilisée pour faire tourner le jeu."
+ ],
+ [
+  1312,
+  "Mais c'est, on voit qu'avec finalement très peu de ressources On peut faire tourner un jeu complet et l'avantage de ça, c'est que ça permet aussi d'effectuer le portage sur plein d'architectures, y compris des Software architecture qui sont moins performantes que l'Amiga. Et pardon, excusez-moi, je suis allé trop vite."
+ ],
+ [
+  1327,
+  "Et donc une pile d'appels, puisque lorsqu'on programme en assembleur et qu'on fait de la programmation un petit peu structurée, on doit appeler des sous-programmes et on doit revenir de ces sous-programmes. Donc cette pile d'appels est faite pour ça. Par contre, elle est partagée dans tous les threads. Ce qui implique que lorsque dans un thread on appelle un sous-programme, Il faut d'abord revenir de ce sous-programme avant de donner la main à notre thread."
+ ],
+ [
+  1347,
+  "Sinon, la machine virtuelle plante. Il n'y a pas deux piles d'appels par thread. Alors, les threads, parlons-en. Je vous parle depuis tout à l'heure de ces threads coopératifs. Ce que va faire la machine virtuelle, la première chose qu'elle va faire, elle va chercher le bytecode qui correspond au premier niveau."
+ ],
+ [
+  1362,
+  "Donc, ça va être chargé dans la VM, dans la mémoire de programme de la VM, et ensuite, on va donner la main au thread numéro zéro. Le thread numéro zéro, son rôle. Principale, ça va être d'initialiser le jeu et la logique du jeu."
+ ],
+ [
+  1377,
+  "Donc, il va aller initialiser éventuellement les threads dont il a besoin, parce que les 64 threads ne sont pas forcément nécessaires tous au même moment. Et là, par exemple, si on suit, pardon, si on suit ici au niveau du thread 0, init 2, ça veut dire il va aller initialiser le thread numéro 2 avec une adresse où il doit exécuter du code."
+ ],
+ [
+  1400,
+  "Ensuite, il va initialiser le thread numéro 9. Avec une adresse où il y a du code à exécuter, etc., etc. Il va initialiser un certain nombre de sous-systèmes. Il va exécuter du code potentiellement. Et à un moment donné, le thread zéro, quand il aura considéré qu'il a fini son travail, il va appeler une instruction particulière qui s'appelle yield."
+ ],
+ [
+  1418,
+  "Yield va permettre de dire à la VM : j'ai terminé mon travail, maintenant donne la main au prochain thread qui a besoin de temps de calcul. Donc, il va passer au thread numéro un, mais le thread numéro un, il n'a pas été initialisé, il n'a rien à exécuter. Donc, en fait, Il saute le thread numéro un et ensuite il passe au thread numéro deux qu'on a ici initialisé."
+ ],
+ [
+  1436,
+  "Il donne la main au thread numéro deux et la machine virtuelle va exécuter tout le code du thread numéro deux. Donc il va faire tout son code logique qu'il doit exécuter jusqu'à ce qu'il rencontre une instruction yield. L'instruction yield va donner la main au thread suivant, etc., etc., jusqu'au thread 63."
+ ],
+ [
+  1451,
+  "Le thread 63, une fois qu'il a exécuté son travail et qui fait yield, il va pas redonner la main au thread zéro. Il va redonner la main à la machine virtuelle et la machine virtuelle va faire un certain nombre de tâches techniques qui vont être par exemple de lire l'état du clavier, du joystick, de la souris, que sais-je encore, d'aller mettre à jour l'affichage vidéo, éventuellement de resynchroniser le son, etc."
+ ],
+ [
+  1473,
+  "Il va faire des tâches techniques et une fois qu'il a fait toutes ces tâches techniques, il va redonner la main au scratch zéro et c'est reparti pour un tour. Et ça a une cadence qui peut aller jusqu'à 25 images par seconde. Alors le frame rate du jeu est adaptatif. C'est-à-dire qu'en fait, c'est la logique du jeu qui va dire à cette période-là du jeu, je dois tourner à 25 images/seconde."
+ ],
+ [
+  1492,
+  "À cette période-là du jeu, je dois réduire à 12 images/seconde. Ce qui lui permet donc d'avoir un framerate adaptatif sans forcément sacrifier la qualité. tout en gardant un gameplay qui soit réactif. Donc tout ça c'est piloté directement par cette VM."
+ ],
+ [
+  1507,
+  "Alors je vous parlais tout à l'heure des registres, des 256 registres de 16 bits, donc qui correspondent à 512 octets de mémoire, donc qui sont la mémoire complète du jeu. Alors cette mémoire c'est de la mémoire à usage généraliste pour pour le moteur pour le moteur du jeu, c'est-à-dire que la logique du jeu, du bytecode, peut utiliser toutes ces cases mémoire un petit peu comme bon lui semble."
+ ],
+ [
+  1528,
+  "La plupart de ces cases mémoire, c'est des threads qui vont dire à la case mémoire 0 ou la case mémoire 1, ça correspond à l'état de l'ennemi Tartempion qui tourne dans le thread dans le thread 7, par exemple. Donc ça, c'est Eric Chaï qui va dire que le thread 7, il a besoin de telle case mémoire à tel endroit et que quand l'ennemi est mort, cette case mémoire elle est de nouveau disponible pour un nouvel ennemi, etc., etc."
+ ],
+ [
+  1552,
+  "Cependant, pour pouvoir dialoguer entre l'espace du jeu, la logique du jeu, le bytecode, Et le comment je dirais la machine virtuelle réelle, c'est-à-dire savoir quel est comment je lis l'état de mon clavier, de ma souris, de mon joystick, tout ça, etc. Il y a certaines variables qui sont réservées."
+ ],
+ [
+  1569,
+  "Alors il y a des variables qui sont réservées, par exemple ici comme la variable 35 ici, qui permettent de savoir si on est quel est dans quelle version du jeu on tourne, si on est dans le jeu Another World qui a été publié en Europe ou si on est sur la version nord-américaine qui a été renommée Out of This World."
+ ],
+ [
+  1586,
+  "Il y a quatre cases mémoires qui sont dédiées à la protection du jeu, parce que le jeu était livré avec un petit livret, une petite roue qui permettait de rentrer un code au début du jeu pour être sûr qu'on n'avait pas une version piratée, voilà. Et donc ces quatre cases mémoires sont vérifiées à intervalle régulier dans le jeu."
+ ],
+ [
+  1602,
+  "Et donc si ces quatre cases mémoires ne valent pas la valeur que le jeu attend, le jeu redémarre. Et vous avez d'autres choses, d'autres cases mémoires pour savoir si, par exemple, ici on travaille sur une plateforme de type DOS, Amiga, Atari ST, etc."
+ ],
+ [
+  1617,
+  "Et donc, en fonction du bytecode, il peut y avoir des petites adaptations qui sont liées au hardware sur lequel ça va tourner. Et ensuite, vous avez ici des valeurs qui permettent de savoir quel est l'état du clavier, de savoir de gérer le scrolling vertical, de gérer la synchronisation avec la musique, de savoir si on a appuyé sur le bouton jump ou down, de savoir si on va à gauche ou à droite, etc., etc."
+ ],
+ [
+  1642,
+  "Donc, ça, c'est la machine virtuelle qui va aller alimenter à chaque tour de boucle ces variables-là. Et le bytecode, lui, va pouvoir s'alimenter dessus pour savoir si, par exemple, l'utilisateur a descendu son joystick, il a appuyé sur un bouton, tout ça, etc. Donc ça, c'est ça qui permet de faire le lien entre le jeu, le jeu virtuel, le bytecode, et ce qui se passe réellement sur la machine."
+ ],
+ [
+  1664,
+  "Tout le reste des cases vont pouvoir être utilisées donc pour la logique du jeu, la logique des ennemis, la logique du niveau, voire de la scène particulière où on est, etc. Et vont changer d'un niveau à l'autre. Donc là, ça nécessite effectivement un petit Petite passe d'optimisation, je dirais, de cette utilisation de la mémoire."
+ ],
+ [
+  1684,
+  "Et le bytecode, en bref, donc chaque instruction du bytecode peut avoir un ou plusieurs opcodes. Chaque opcode est codé sur un octet. Ça, c'est une simplification. Et chaque instruction opcode peut avoir un certain nombre de paramètres."
+ ],
+ [
+  1701,
+  "Le jeu d'instructions n'est pas orthogonal. Alors, dans la théorie des microprocesseurs, l'orthogonalité D'un jeu d'instructions, ça signifie que, en fonction de la case dans lequel est stocké votre code, donc votre instruction, ça va vous dire comment vous pouvez accéder à la mémoire."
+ ],
+ [
+  1718,
+  "Est-ce que c'est un accès immédiat, est-ce que c'est un accès relatif, etc., etc. Là, le byte code n'est pas du tout orthogonal au sens d'un microprocesseur réel. C'est un choix délibéré, et il y a plusieurs raisons à ça. Il y a cinq groupes d'instructions."
+ ],
+ [
+  1733,
+  "Vous avez les instructions de load and store. Donc, qui permettent donc de manipuler les variables. Les 512 octets disponibles. Vous avez des instructions de logique et d'arithmétique. Vous avez des instructions de saut. Des instructions de gestion des threads et des instructions de gestion de ressources."
+ ],
+ [
+  1749,
+  "Avec tout ça, vous pouvez. Vous avez une machine Turing complète. Vous pouvez faire tout ce que vous voulez. Voici la grille qui représente les opcodes. Alors, tout en haut, vous voyez sur les sur les 29 premières lignes, là, il y a 29 premières cases. Vous avez les opcodes qui sont disponibles."
+ ],
+ [
+  1764,
+  "Vous avez par exemple en haut à gauche l'instruction 7i, ça veut dire mettre une valeur immédiate entière dans une case mémoire. L'instruction d'après c'est 7r, c'est-à-dire prendre la valeur d'une case mémoire et la recopier dans une autre case mémoire."
+ ],
+ [
+  1783,
+  "Ensuite vous avez l'instruction add r, donc additionner deux registres entre eux. Voilà, ça devrait commencer à vous percuter. Vous dites, mais pourquoi c'est pas d'abord ad i puis ad r ? Là, c'est ad r puis ad i. Et ensuite, on continue. Vous avez call, ret, yield, jump, star, dbra."
+ ],
+ [
+  1800,
+  "Etc. Je vais revenir un peu sur ces instructions, mais vous voyez que les instructions semblent pas rangées de façon très logique, en tout cas pour un ordinateur. En fait, ce qu'a fait Rikshai quand il a codé sa machine virtuelle, il a codé non pas sous une forme de gros switch-case, mais sorte de if, les uns la suite des autres."
+ ],
+ [
+  1816,
+  "Il a analysé le taux d'utilisation de toutes ces instructions et il a mis en premier les instructions qui sont les plus fréquentes. Donc les instructions les plus fréquentes sont au début du jeu d'instructions et donc elles seront dans les premières branches du if. Donc elles ont une vitesse d'exécution qui sera plus rapide que celles qui sont moins fréquentes."
+ ],
+ [
+  1835,
+  "C'est pas forcément la meilleure façon de faire, mais il a composé avec les contraintes de l'école, de l'époque, pardon, et il a composé aussi avec son savoir-faire à l'époque et ce qu'il voulait obtenir. Voilà, c'était un choix d'implémentation qui est peut-être pas le plus judicieux, mais qui correspondait à son besoin à l'époque."
+ ],
+ [
+  1851,
+  "Et ensuite vous avez un certain nombre d'instructions qui sont totalement inutilisées. Donc celles-ci ne font rien après music là. Et ensuite vous avez des instructions spéciales Poly1. Et poly2, je vais revenir juste après, parce que pour dessiner des polygones, on pourrait se dire qu'ici il y a un gâchis d'espace, et en fait pas du tout, parce que en fonction de quel opcode on va appeler ici, on sait qu'on va dessiner un type de polygone dans un mode ou un autre type de polygone dans un autre mode, et en fonction des bits qui consistent, enfin qui qui constitue l'opcode ici, on va récupérer des paramètres implicites qui vont nous permettre de donner des paramètres codés en dur."
+ ],
+ [
+  1885,
+  "Et ça c'est plutôt malin. On va y revenir juste après. Donc les instructions de load and store, il y a de quoi charger des valeurs. Comme je disais, cette R, charger un registre avec un autre. Donc en gros, c'est registre de destination égal registre source. Cette I, charger un registre avec une valeur immédiate."
+ ],
+ [
+  1900,
+  "Par exemple, le registre 42, je le charge avec la valeur 16. Vous avez l'arithmétique et logique. Donc tout ce qui est arithmétique et logique, vous avez toutes ces instructions là. Donc vous avez de quoi additionner deux registres entre eux, additionner un registre avec une valeur immédiate."
+ ],
+ [
+  1916,
+  "Soustraire de registre, faire un et logique, un ou logique, un décalage à gauche, un décalage à droite. Vous n'avez aucune instruction de multiplication, division, tout ça, etc. Mais avec tout ça, vous pouvez faire toutes les opérations mathématiques nécessaires. Donc, vous avez une machine de Turing complète."
+ ],
+ [
+  1932,
+  "Donc, ce qui nécessite, lorsqu'on code la logique du jeu, le bâcle, d'être assez imaginatif pour dire : là, j'ai besoin d'effectuer une division. Comment j'effectue une division quand j'ai pas d'instruction de division ? Vous avez deux heures."
+ ],
+ [
+  1948,
+  "Les instructions de saut, très classique. Je peux sauter à une adresse particulière de mon bytecode, un peu comme en langage machine. Je peux sauter à une adresse particulière sous certaines conditions. Je peux sauter à une adresse particulière sous certaines conditions avec d'autres paramètres, etc."
+ ],
+ [
+  1963,
+  "Vous avez l'instruction DBRA, qui est une instruction qui existe dans le langage du microprocesseur 68000, qui est utilisé par l'Amiga, la Atari ST, etc. qui veut dire décrémente and branch. C'est-à-dire, vous prenez un registre. Vous le décrémentez quand il atteint zéro, vous branchez une adresse particulière, très utile."
+ ],
+ [
+  1980,
+  "Vous pouvez appeler une adresse, donc une adresse d'un sous-programme, et évidemment vous pouvez en revenir avec l'instruction RET. Et comme je le disais, petite contrainte, c'est avant de changer de thread, si vous avez appelé un sous-programme, vous devez d'abord revenir de ce sous-programme avant de changer de thread, sinon votre machine virtuelle plante."
+ ],
+ [
+  1995,
+  "Donc on va regarder un petit peu les instructions de saut conditionnel, les instructions de saut conditionnel. Donc vous avez l'opcode 0x01 qui permet de dire conditional jump et Juste derrière, vous avez un octet qui vous indiquait le variant, c'est-à-dire dans quelles conditions vous allez effectuer un saut."
+ ],
+ [
+  2012,
+  "Donc ces conditions, vous allez prendre les deux bits de poids fort. Si les deux bits de poids fort valent zéro ici, ça veut dire qu'on va comparer un registre avec une valeur immédiate huit bits. Si ça vaut un, on va comparer un registre avec une valeur immédiate seize bits."
+ ],
+ [
+  2027,
+  "Si ça vaut dix, on va comparer un registre avec un autre registre. Si ça vaut onze, c'est pareil. Et ensuite, les trois bits de poids faibles vont dire, vont donner la condition. Je vais tester, par exemple, pour tester si les registres sont égaux, sont inégaux, s'il y en a un qui est supérieur à l'autre, supérieur ou égal, etc., etc."
+ ],
+ [
+  2046,
+  "Donc, en fonction donc de cet octet qui est le variant, ça va nous dire quelle est la condition de test et quelle est la condition de saut que je vais pouvoir faire. Et derrière, vous avez éventuellement, si vous travaillez sur un registre, le numéro de registre sur lequel vous travaillez, l'argument qui peut être soit un index de registre."
+ ],
+ [
+  2063,
+  "Soit une valeur immédiate 8, soit 16 bits, et derrière l'adresse de saut. Donc, si votre condition est validée, vous sautez à cette adresse directement. Donc, ça c'est un encodage qui est assez compact et simple à implémenter, mais c'est exactement ce que font les microprocesseurs de tous les jours aujourd'hui."
+ ],
+ [
+  2082,
+  "La gestion des threads. Vous avez les threads. Vous pouvez démarrer un thread. Je vous l'ai montré tout à l'heure. Vous pouvez réinitialiser un thread. Vous pouvez passer la main à un autre thread. Où arrêter un thread ? Quand un thread a fini son travail, on dit halt. Le thread est terminé."
+ ],
+ [
+  2097,
+  "Il a fini sa vie. Il attend qu'on le réinitialise avec. Qu'autre chose. Et la gestion des ressources, vous pouvez charger une ressource, c'est-à-dire un son, une image, un polygone, etc. Changer de palette, changer de page dans laquelle vous allez dessiner, remplir une page, etc., etc."
+ ],
+ [
+  2113,
+  "Je passe un petit peu tout ça, il faut que j'accélère. Et vous avez les instructions pour dessiner des polygones. C'est celle que je voulais vous montrer tout à l'heure. Vous avez deux types d'instructions pour dessiner les polygones. Une instruction pour dessiner les polygones de façon complexe, avec beaucoup de contrôles."
+ ],
+ [
+  2129,
+  "Notamment quand on prend un opcode d'un polygone, si son opcode commence par 01, c'est une instruction de dessin complexe d'un polygone. Ça va nous donner le contrôle sur X, le contrôle sur Y et le zoom. Et en fonction de son de contrôle X, Y et du zoom, ça va nous permettre de dire comment je place le polygone à l'écran en abscisse, en ordonnée, et comment je zoome le polygone."
+ ],
+ [
+  2151,
+  "L'avantage, c'est que ça va vous permettre de pouvoir dessiner des polygones avec une grande liberté de mouvement. Vous pouvez dire je dessine ce polygone. À tel endroit, avec tel niveau de zoom, ce qui simplifie énormément la gestion de la cinématique, notamment quand vous avez un objet qui vient vers vous, vers vous, vous dessinez des polygones et vous augmentez le niveau de zoom progressivement."
+ ],
+ [
+  2171,
+  "Ça, c'est les instructions qui coûtent un peu cher, mais qui permettent d'avoir un très grand niveau de contrôle sur le dessin des polygones. Et à contrario, vous avez une instruction simple quand vous avez juste besoin de dessiner des polygones sans grand niveau de contrôle. Vous avez une instruction qui permet de dire : je veux dessiner le polygone."
+ ],
+ [
+  2186,
+  "Donc, si simplement Le bit de poids fort vaut 1 dans la grille d'opcode. Je vais aller chercher le polygone qui a tel offset dans la mémoire, et ensuite je vais lui passer en paramètre les coordonnées x, y, z où je veux dessiner le polygone, tout simplement."
+ ],
+ [
+  2201,
+  "Donc ça, c'est une instruction qui est beaucoup plus rapide, qui est très adaptée à des animations ou un placement d'objets, mais qui n'ont pas besoin d'un niveau de contrôle très précis, notamment du zoom ou du placement un peu complexe. Alors. Je vous parlais de polygone. Ça me permet d'embrayer sur le sous-système vidéo."
+ ],
+ [
+  2218,
+  "Donc le sous-système vidéo. Sachez que le jeu est organisé avec un sous-système vidéo qui est assez simple et qui dispose de quatre pages dans lesquelles on peut dessiner. Il va utiliser un système de page active, page inactive, c'est-à-dire on va dessiner dans un backbuffer toutes les données et ensuite, une fois que le buffer est prêt, on va le présenter à l'écran et on va swapper les buffers."
+ ],
+ [
+  2237,
+  "Et il y a deux autres pages qui permettent de pouvoir préparer des assets en parallèle, de pouvoir aller le redessiner. Et de pouvoir les copier éventuellement sur différents buffers. Donc il y a tout un système qui permet d'avoir un contrôle assez fin sur ce qu'on veut représenter à l'écran. On voit c'est un petit peu comment ça se présente."
+ ],
+ [
+  2252,
+  "Et je vous parlais des polygones depuis tout à l'heure. Et en fait, en tant que polygone, je devrais plutôt vous parler d'objets, parce que les polygones, on peut dessiner des polygones avec un nombre de sommets, je vais vous montrer après, qui est qui n'est pas tellement limité."
+ ],
+ [
+  2267,
+  "Mais en fait, les polygones ont une organisation hiérarchique. C'est-à-dire, vous avez des polygones Qui sont des polygones parents et qui embarquent un certain nombre de polygones enfants, et en fait, vous pouvez avoir des groupes d'objets que vous pouvez dessiner à l'écran. Donc, quand vous dessinez un objet de haut niveau à tel endroit, ça va dessiner toute son arborescence relativement à la position du polygone du haut."
+ ],
+ [
+  2285,
+  "Donc, en fait, on a tout un système d'arborescence et vous pouvez prendre n'importe quel polygone à n'importe quel niveau de la hiérarchie et dessiner qu'une partie de la hiérarchie des polygones. Ça, c'est plutôt malin. Les polygones donc sont comprimés en mémoire et décomprimés et analysés à la volée. Alors, le dessin pardon."
+ ],
+ [
+  2300,
+  "Je me suis trompé. Le dessin d'un polygone, comme je vous le disais, il n'y a pas de nombre de sommets qui est vraiment limité. On peut dessiner des polygones à 50 sommets, il n'y a pas de souci. Par contre, pour avoir quelque chose qui est rapide au rendu à l'époque, notamment par rapport aux contraintes de l'époque, il a développé un algorithme un petit peu spécifique de rendu d'un polygone."
+ ],
+ [
+  2321,
+  "Donc, prenons un polygone ABCDEF. Hop, chacun des polygones est englobé dans une boîte englobante. Ce qui nous permet de pouvoir accélérer les opérations de clipping, donc de savoir si le polygone il est dans l'écran, à moitié dans l'écran ou pas."
+ ],
+ [
+  2337,
+  "Ensuite, il va prendre chaque point, chaque sommet du polygone, il va être dupliqué chacun et chacun être sur le même abscisse, ce qui va permettre de simplifier l'algorithme de rasterisation, puisqu'il va permettre de rasteriser toujours à la verticale sans avoir de gérer la double pente de chaque côté, de gérer des cas particuliers, etc."
+ ],
+ [
+  2356,
+  "Donc ça consomme un petit peu plus de mémoire. Sur l'encodage des polygones, par contre, ça a l'avantage c'est que l'algorithme est très très simple. Il tient en une demi page de code. Et donc ensuite il va rasteriser du haut vers le bas, comme ça. Et vous vous retrouvez avec votre polygone."
+ ],
+ [
+  2372,
+  "Et ça c'est effectué sur tous les polygones qui sont dessinés à l'écran. Et donc le pipeline de rendu, les scènes sont rendues de l'arrière vers l'avant. C'est l'algorithme du peintre, tout simplement. Et toutes les scènes qui sont rendues sont mises en cache. Et les objets ensuite sont les objets mobiles sont rendus par dessus."
+ ],
+ [
+  2390,
+  "Donc pour vous montrer ça, on est vraiment sur l'algorithme du peintre. Alors là, je ne sais pas si on voit bien, mais là, c'est en train de dessiner le premier niveau que j'ai ralenti. Il dessine le premier niveau. Avec tous les polygones, et ensuite, une fois que la scène elle est rendue, elle est mise en cache et réutilisée après à chaque fois."
+ ],
+ [
+  2408,
+  "Et par dessus, il va dessiner les objets mobiles, ce qui permet d'accélérer le rendu. Rien que cette scène-là, pour rendre le décor de la scène d'introduction, c'est 700 polygones. Donc, il pouvait pas se permettre de rendre 700 polygones à chaque image à une fréquence de 25 images/seconde. Donc, en fait, c'est pré-rendu, mis en cache, et ensuite on récupère ce cache et on va redessiner par dessus."
+ ],
+ [
+  2429,
+  "Voilà. Donc ça c'est le principe, pardon, de la mise en cache. Voilà. Donc là vous voyez, on dessine ici, on met en cache, et ensuite on va utiliser ce cache recopier et dessiner, par exemple le véhicule qui fait son dérapage par dessus, systématiquement. Ce qui va permettre de réduire le nombre de polygones à rendre systématiquement."
+ ],
+ [
+  2448,
+  "Ensuite, on va utiliser un certain nombre de palettes. Tous les niveaux disposent d'un groupe de palettes. Chaque groupe dispose de deux sous-groupes de palettes. On a globalement trente-deux palettes à disposition. de seize couleurs encodées en RGB444 pourquoi c'est hérité de la Mega encore une fois et trente-deux palettes de seize couleurs avec des index qui sont des palettes qui sont précalculées notamment pour des cartes GA ou ce genre de choses où les palettes n'étaient pas forcément RGB et qu'on pouvait pas forcément modifier donc les palettes sont encodées comme ça en mémoire donc vous avez deux sous-groupes donc les sous-groupes RGB donc là vous voyez vous avez quatre bits À gauche, là, qui sont inutilisés."
+ ],
+ [
+  2485,
+  "Après, trois groupes de quatre bits à chaque fois pour les palettes RVB, et le deuxième sous-groupe. Vous avez donc quatre bits, pareil, donc qui sont des palettes RGB alternatives, et une palette qui est codée en dur, par exemple si on est sur de l'EGA, du MCGA ou ce genre de choses."
+ ],
+ [
+  2502,
+  "En vérité, pour vous montrer en image, ça c'est la version PC en VGA de 156 couleurs. Si on passe sur la palette alternative, vous voyez que les couleurs sont légèrement différentes. Après, vous avez la palette VGA 16 couleurs, la palette en dur par défaut."
+ ],
+ [
+  2519,
+  "Donc là, on est sur le sous-groupe palette en dur. Vous avez le mode EGA 16, et j'ai créé spécialement pour mon ami Sébastien Blanc, qui adore le mode CGA, le mode CGA 8 couleurs, voilà, avec ce rendu si caractéristique so et tease."
+ ],
+ [
+  2535,
+  "Alors, il y a aussi des systèmes qui sont utilisés, des trics comme la transparence, par exemple, si on utilise une couleur de polygone qui vaut 16 Et ben on va prendre la couleur du pixel arrière sur lequel on va appliquer un OU inclusif 8 qui va permettre donc de pouvoir décaler la couleur."
+ ],
+ [
+  2550,
+  "Pour vous montrer en image un petit peu ce que ça donne, désolé j'accélère, je suis un petit portat. Prenons cette scène là, affichons un polygone dessus, donc toute la partie verte. Cette cette couleur vaut 16. Donc normalement toutes les couleurs qui sont en dessous le polygone vert valent 0 1 2 3 4 5 6 7."
+ ],
+ [
+  2567,
+  "Comme on dit que la couleur du polygone vaut 16, on va appliquer un OU inclusif 8, ce qui va avoir mécaniquement Pour effet de rajouter huit quelque part à la valeur de chaque pixel. Donc on va descendre en dessous et comme la palette elle est habilement constituée, ça va nous simuler la transparence."
+ ],
+ [
+  2585,
+  "Donc ça c'est des trucs qui sont très simples mais très efficaces, ce qui permet de simuler la transparence et donc d'avoir un look qui est quand même un petit peu plus sympa. Vous avez des systèmes de masquage. Si la couleur d'un polygone est supérieure à seize, eh ben on va prendre la couleur du pixel qui est en dessous."
+ ],
+ [
+  2601,
+  "Directement et on va appliquer un masque dessus pour vous montrer. Par exemple, prenons ce cas là où vous avez le héros qui est en haut ici là. En fait, on va prendre ce polygone qui vaut une couleur qui vaut 17 par exemple. On va prendre les pixels qui sont dans une autre page."
+ ],
+ [
+  2619,
+  "Donc là, il est dans une sorte de labyrinthe. Donc comme la couleur elle vaut, elle est supérieure à 16, on va prendre les pixels qui sont dans une autre page. On va dessiner ces pixels et tout le reste ne sera pas dessiné. Donc on va dessiner que la zone du labyrinthe. Donc en fait on ne sait pas dans quoi il se déplace, mais ça permet de simuler."
+ ],
+ [
+  2635,
+  "Voyez un petit peu comme on a un effet de projecteur. On ne voit qu'une partie du niveau. Et ça, on va redessiner le héros par-dessus. Et comme ça, il va falloir progresser un petit peu à l'aveugle dans le niveau. On va parler du système audio. Alors le système audio, comme je vous le disais, il est assez simple puisque on a de quoi Donc, gérer du son et de la musique."
+ ],
+ [
+  2655,
+  "Il y a que trois musiques dans le jeu : la musique d'intro, la musique de fin et une musique en plein milieu du jeu. Mais il y a surtout des effets sonores. En fait, on va utiliser, comme je le disais, un système PCM, donc qui permet de jouer des samples sur quatre pistes en parallèle. Sur la Mega, c'est simple puisque c'était pris en charge par le matériel."
+ ],
+ [
+  2671,
+  "Sur PC, c'est simulé. Il y a un mixeur en temps réel qui va prendre tous les sons, qui va les mixer en temps réel et les sortir sur le haut-parleur. Quand on n'avait pas une carte son, les sortir sur le haut-parleur qui normalement était fait pour faire du bip bip. Donc en fait simplement dans la VM quand la VM tourne elle dit j'ai besoin de jouer tel sample donc qui est tel son qui a été chargé depuis telle banque etc je veux jouer sur le canal un à tel volume donc il va prendre ce son il va l'envoyer sur un autre sur un autre canal on va envoyer un autre son etc voilà et donc tout ça va être mixé en temps réel donc ça ça permet de pouvoir jouer les sons mais aussi la musique et à l'époque la musique Pour faire de la musique entre guillemets un peu"
+ ],
+ [
+  2712,
+  "digitalisée, on numérisait pas la musique parce que ça prenait beaucoup trop de place. On utilisait ce qu'on appelait un tracker. On utilisait une notation musicale qui permettait de dire je souhaite jouer l'équivalent d'un do sur telle piste avec telle sample. Donc ça permettait de pouvoir faire varier le niveau des samples et donc d'avoir de la musique."
+ ],
+ [
+  2731,
+  "Voilà. Je vais peut-être mettre un petit peu de son. Je ne sais pas si on va entendre. Donc toute cette partie-là permettait donc de jouer de la musique, on va dire avec un assez bon niveau de qualité et en multipiste."
+ ],
+ [
+  2755,
+  "Et pour terminer très rapidement le sous-système d'entrée. Alors c'est de loin le système le plus simple puisque à chaque tour de boucle, ce que faisait la machine virtuelle pour interagir avec le jeu, elle allait lire le clavier, la souris. Le Jossic, etc."
+ ],
+ [
+  2770,
+  "Elle allait lire les événements et allait populer directement les bonnes variables dont je vous ai déjà parlé tout à l'heure. Donc c'est très simple. Après le code du jeu lui valir ses variables et réagir en conséquence. Donc pour conclure, j'arrive à la fin. À l'époque, Eric Chaïs s'est dit, ouais, j'ai une idée de ouf."
+ ],
+ [
+  2787,
+  "Il s'est dit, on lui a dit, juste, vas-y, fais-le. Donc c'était quand même assez ambitieux parce que pour l'époque, réaliser ça. Une seule personne sur deux ans, avec les contraintes de l'époque, c'était vraiment très très audacieux, et l'architecture logicielle en tant que telle est vraiment assez audacieuse."
+ ],
+ [
+  2803,
+  "Et encore aujourd'hui, on peut s'inspirer des travaux qu'il a réalisés pour les implémenter nous-mêmes. On voit qu'avec finalement beaucoup de contraintes matérielles et finalement une bonne dose d'ingéniosité, on arrive à implémenter un jeu avec extrêmement peu de ressources. Et l'avantage, c'est que ça a permis aussi de pouvoir porter ce jeu sur un très grand nombre de plateformes, notamment des consoles de jeux vidéo de l'époque qui étaient absolument pas conçues pour."
+ ],
+ [
+  2824,
+  "Et le portage finalement se révélait juste simplement porter la machine virtuelle et globalement presque récupérer les assets, tout simplement. Et l'année dernière, pendant que j'étais en train de préparer ce talk à mon camping sur ma table de mobilhome, j'ai travaillé deux heures par jour en moins de deux semaines j'ai réimplémenté le moteur."
+ ],
+ [
+  2844,
+  "Donc ça permet aussi de se dire qu'on peut apprendre du passé. Et comme je disais tout à l'heure, j'adore les gros pixels. Et puis il faut faire attention parce que bientôt il n'y en aura plus des gros pixels. Et le jeu, je vous montre ça en vrai, vraiment très rapidement. Hop, si j'arrive à retrouver ma souris."
+ ],
+ [
+  2863,
+  "Là, alors le jeu. Donc, comme je le disais, je l'ai réimplémenté. Ah voilà. Je suis sûr qu'il n'y a pas se lancer sur le bon, évidemment, sur le bon écran, comme par hasard."
+ ],
+ [
+  2878,
+  "Donc voici le jeu. tel qui tourne dans la machine virtuelle que j'ai réécrite en C++. Alors, il tourne sous Linux, mais aussi je propose une cible Wasm, donc qui vous permet de générer une cible Wasm et vous pouvez faire tourner le jeu dans votre navigateur."
+ ],
+ [
+  2893,
+  "Je vais vous passer les liens après. Vous pouvez aller sur mon site internet et jouer avec Another World directement dans votre navigateur, puisque je l'ai recompilé avec JavaScript. Le moteur que j'ai réécrit, c'est directement tiré de travaux de personnes qui ont fait aussi du reverse engineering. J'ai fait une grosse part de reverse engineering sur le jeu."
+ ],
+ [
+  2909,
+  "Et ça c'est assez plaisant. Et le moteur est aussi beaucoup instrumenté pour essayer aussi de comprendre comment il fonctionne, c'est-à-dire avec des systèmes de débogage, de la machine virtuelle, etc., etc. Il y a énormément de choses à apprendre. Je vous ai pas vraiment tout dit sur sur le jeu. J'ai pas trop le temps de vous montrer le le gameplay."
+ ],
+ [
+  2927,
+  "Je vais juste terminer rapidement. Voilà. Donc ça c'est mon implémentation. Juste terminer par quelques références parce que je pense que c'est important. Les références que j'ai utilisées : le site d'Eric Chaï à notreworld.fr."
+ ],
+ [
+  2942,
+  "J'ai trouvé des informations assez intéressantes sur le sujet. Gregory Montoir, qui est un développeur de génie, c'est lui qui a été le premier il y a 25 ans à faire le reverse engineering du jeu, et il a reverse engineering l'intégralité de toutes les versions disponibles dans le monde."
+ ],
+ [
+  2957,
+  "Il a fait un travail de ouf. Fabien Sanglard, que certains et certaines connaissent peut-être, qui est aussi un développeur extrêmement talentueux. Qui tient un blog et notamment il a écrit un certain nombre de livres sur comment éco des Doom, Quake."
+ ],
+ [
+  2972,
+  "Il a fait aussi donc toute une série sur Another World qui a été une source d'inspiration. Il avait, il est parti de la VM de Gregory Montoir pour faire sa propre version pour illustrer ses propos. Moi, je suis reparti de leurs travaux, j'ai tout réécrit de zéro et j'ai fait ma propre ma propre version. Pourquoi non ?"
+ ],
+ [
+  2987,
+  "C'est pas de l'ego, c'est juste ça permet de mieux comprendre les choses. C'est important. Donc, je pense déjà avec ces trois versions de code, vous serez peut-être à même de comprendre pas mal de choses. Donc ça c'est sa machine virtuelle que lui la fait. César et Botana qui a fait une Hardware limitations en Rust et aussi qui fonctionne dans le navigateur, si ça vous intéresse, plutôt sympathique avec un débogueur intégré, etc."
+ ],
+ [
+  3010,
+  "C'est plutôt sympa. Donc ça la mienne, voilà. Donc ça vous pouvez tout trouver sur mon site. Donc ça vous pouvez jouer dans le navigateur directement. Vous avez l'adresse ici. Et Juste pour terminer le personal branding, je vous prends vraiment dix secondes."
+ ],
+ [
+  3029,
+  "Donc, je suis Olivier Poncet. Dans le civil, je suis plutôt un geek, etc. Dans le pro, je suis CTO d'une boite. Je fais pas mal. J'ai une chienne Twitch et YouTube."
+ ],
+ [
+  3045,
+  "Voilà. Donc, je traite de pas mal de sujets. Venez voir. Je traite beaucoup de sujets d'architecture logicielle, de sécurité, de pas mal de choses. Je partage pas mal de choses sur mes miroirs Git, GitHub, GitLab, Bitbucket. Ça va de réimplémenter du malloc jusqu'à réimplémenter un Azure Web, en passant par porté doom aussi dans le navigateur."
+ ],
+ [
+  3064,
+  "J'ai fait ce genre de choses. Voilà. Donc tout ça, vous pouvez y aller. Mon site internet c'est maxil.net. Vous pouvez trouver un certain nombre de ressources pour ce sujet. Vous retrouvez l'intégralité méthod sur le site. Et si jamais vous souhaitez me contacter, n'hésitez pas."
+ ],
+ [
+  3079,
+  "J'ai fini, pile dans les temps."
+ ]
+]

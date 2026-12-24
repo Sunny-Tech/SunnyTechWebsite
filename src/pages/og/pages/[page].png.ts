@@ -27,6 +27,11 @@ const PAGES: Record<string, PageSpec> = {
         title: 'Speakers',
         description: `Découvrez les conférencier·e·s de l'édition ${EVENT.year}.`,
     },
+    explorer: {
+        eyebrow: 'Replays',
+        title: 'Explorer les talks',
+        description: 'Cherchez dans ce qui a été dit sur scène et lancez le replay au bon moment.',
+    },
     schedule: {
         eyebrow: 'Programme',
         title: 'Schedule',

@@ -1,0 +1,161 @@
+---
+import LayoutWithTitle from '../../layouts/LayoutWithTitle.astro'
+import ExplorerNav from '../../components/explorer/ExplorerNav.astro'
+import TalkCard from '../../components/explorer/TalkCard.astro'
+import Grid from '../../components/ui-elements/Grid.astro'
+import { getTalks, speakerNames } from '../../explorer/data'
+import { foldAccents } from '../../explorer/text'
+
+const talks = await getTalks()
+const options = (values: string[]) => [...new Set(values)].filter(Boolean)
+const byName = (values: string[]) => options(values).sort((a, b) => a.localeCompare(b, 'fr'))
+
+const filters = [
+    { key: 'day', label: 'Jour', all: 'Les deux jours', values: options(talks.map(({ day }) => day)) },
+    { key: 'category', label: 'Catégorie', all: 'Toutes', values: byName(talks.map(({ category }) => category.name)) },
+    { key: 'room', label: 'Salle', all: 'Toutes', values: byName(talks.map(({ room }) => room)) },
+    { key: 'format', label: 'Format', all: 'Tous', values: byName(talks.map(({ format }) => format)) },
+    { key: 'level', label: 'Niveau', all: 'Tous', values: options(['Débutant', 'Intermédiaire', 'Avancé']) },
+]
+---
+
+<LayoutWithTitle
+    htmlTitle="Tous les talks 2026"
+    title="Tous les talks"
+    metaDescription="Les talks de Sunny Tech 2026 par jour, catégorie, salle, format et niveau.">
+    <ExplorerNav />
+    <talk-filters>
+        <form>
+            <label class="wide">
+                Titre ou speaker
+                <input type="search" name="text" autocomplete="off" />
+            </label>
+            {
+                filters.map(({ key, label, all, values }) => (
+                    <label>
+                        {label}
+                        <select name={key}>
+                            <option value="">{all}</option>
+                            {values.map((value) => (
+                                <option value={value}>{value}</option>
+                            ))}
+                        </select>
+                    </label>
+                ))
+            }
+            <label class="check"><input type="checkbox" name="replay" value="oui" /> Avec replay</label>
+        </form>
+        <p role="status">{talks.length} talks</p>
+        <Grid space="var(--s0)" min="20rem">
+            {
+                talks.map((talk) => (
+                    <div
+                        data-talk
+                        data-text={foldAccents(`${talk.title} ${speakerNames(talk)}`)}
+                        data-day={talk.day}
+                        data-category={talk.category.name}
+                        data-room={talk.room}
+                        data-format={talk.format}
+                        data-level={talk.level}
+                        data-replay={talk.videoId ? 'oui' : 'non'}>
+                        <TalkCard talk={talk} />
+                    </div>
+                ))
+            }
+        </Grid>
+    </talk-filters>
+</LayoutWithTitle>
+
+<script>
+    import { foldAccents } from '../../explorer/text'
+
+    class TalkFilters extends HTMLElement {
+        connectedCallback() {
+            const form = this.querySelector('form')!
+            const cards = [...this.querySelectorAll<HTMLElement>('[data-talk]')]
+            const status = this.querySelector('[role=status]')!
+
+            for (const [name, value] of new URLSearchParams(location.search)) {
+                const field = form.elements.namedItem(name)
+                if (field instanceof HTMLInputElement && field.type === 'checkbox')
+                    field.checked = value === field.value
+                else if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) field.value = value
+            }
+
+            const apply = () => {
+                const active = [...new FormData(form)].flatMap(([key, value]) =>
+                    typeof value === 'string' && value.trim() ? [[key, value.trim()] as const] : []
+                )
+                const matches = (card: HTMLElement) =>
+                    active.every(([key, value]) =>
+                        key === 'text' ? card.dataset.text?.includes(foldAccents(value)) : card.dataset[key] === value
+                    )
+                let visible = 0
+                for (const card of cards) {
+                    card.hidden = !matches(card)
+                    if (!card.hidden) visible++
+                }
+                status.textContent = visible
+                    ? `${visible} talk${visible > 1 ? 's' : ''}`
+                    : 'Aucun talk ne correspond. Retirez un filtre.'
+                const url = new URL(location.href)
+                url.search = new URLSearchParams(active.map(([key, value]) => [key, value])).toString()
+                history.replaceState(history.state, '', url)
+            }
+
+            form.addEventListener('input', apply)
+            form.addEventListener('submit', (event) => event.preventDefault())
+            apply()
+        }
+    }
+
+    customElements.define('talk-filters', TalkFilters)
+</script>
+
+<style>
+    talk-filters {
+        display: grid;
+        gap: var(--s0);
+    }
+
+    form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        gap: var(--s0);
+        align-items: end;
+    }
+
+    label {
+        display: grid;
+        gap: var(--s-3);
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .wide {
+        grid-column: span 2;
+    }
+
+    .check {
+        display: flex;
+        align-items: center;
+        gap: var(--s-2);
+        min-height: 2.75rem;
+    }
+
+    select,
+    input[type='search'] {
+        width: 100%;
+        min-height: 2.75rem;
+        padding: var(--s-2);
+        border: 1px solid var(--border);
+        border-radius: var(--border-radius);
+        background-color: var(--background);
+        color: var(--text);
+        font-weight: 400;
+    }
+
+    [data-talk][hidden] {
+        display: none;
+    }
+</style>

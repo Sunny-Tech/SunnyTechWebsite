@@ -1,0 +1,626 @@
+[
+ [
+  11,
+  "Donc aujourd'hui, je vais vous parler d'un sujet qui m'intéresse beaucoup en tant qu'ingénieur frontaine, qui s'intéresse aussi pas mal à tout ce qui est CSS et accessibilité, etc. Ce sont les Web animations."
+ ],
+ [
+  28,
+  "Donc depuis une dizaine d'années aujourd'hui, les Web animations, comme vous pouvez le voir, elles sont partout. Elles sont là pour nous guider, pour nous captiver. Pour aussi nous donner envie de cliquer quand on navigue sur des sites ou sur des applications."
+ ],
+ [
+  44,
+  "Et donc, c'est au fil des années, les Web animations c'est devenu quelque chose de beaucoup plus vivant, quelque chose de beaucoup plus expressif et qui est beaucoup plus fluide aussi. Et le fait de faire toutes ces Web animations au fil du temps, il y a des avantages, mais il y a aussi des inconvénients à ça, c'est que à force de faire beaucoup Web animations sur le web ça a des des inconvénients, ça le fait de pouvoir les malheureusement les alourdir, les alourdir en poids, les alourdir en termes d'énergie consommée aussi, et aussi en charge cognitive pour les utilisateurs."
+ ],
+ [
+  82,
+  "Et donc c'est un sujet sur lequel j'ai voulu me pencher, sur lequel j'ai j'ai travaillé, étudié, et du coup il y a un concept clé qui en est sorti que je vous présentais aujourd'hui, qui Web animations web responsable. Web animations web responsable, l'idée, c'est évidemment de ne pas brider la créativité des ingénieurs ou des développeurs, ni de faire de moins Web animations ou d'arrêter d'animer, faire des choses moins jolies, etc."
+ ],
+ [
+  107,
+  "L'idée, c'est surtout de faire les Web animations avec sens. L'idée, l'objectif ici, c'est de faire en sorte que les Web animations, elles puissent être présentes pour enrichir l'expérience sans compromettre les Web performance."
+ ],
+ [
+  123,
+  "Sans compromettre l'accessibilité ou la sobriété numérique, et c'est tous ces points-là que l'on va voir ensemble aujourd'hui. Donc, je suis Josiane Macé, je suis ingénieure frontaine chez chez Equinor en région parisienne depuis plusieurs années maintenant."
+ ],
+ [
+  140,
+  "Donc, avant de voir concrètement ce que c'est que Web animations web responsable, on va faire un petit retour en arrière. Et je vais vous parler historiquement de l'histoire un peu des Web animations avec Charlie la chocolatier. Vous me direz quel est le rapport avec Charlie la chocolatier."
+ ],
+ [
+  158,
+  "Est-ce qu'il y en a qui se rappellent du film, qui l'ont déjà vu ? Si vous pouvez lever la main. Ouais. Moi aussi. C'était un de mes films de mon enfance. J'avoue, j'aimais bien le film. Johnny Depp aussi, c'est vrai, dans sa petite phase un peu fantaisiste."
+ ],
+ [
+  174,
+  "Et en gros, quelque part. Les Web animations, ça a quand même étrangement un lien avec ce film parce que ça repose sur l'excès, l'excès visuel, l'excès sensoriel."
+ ],
+ [
+  189,
+  "Dans le film de Charlie la chocolaterie, on se retrouve dans une usine où tout est comestible, tout est coloré, tout est foisonnant, où chaque pièce ouvre des nouvelles, des nouvelles merveilles qui sont impossibles. Vous entendrez un petit peu le son, je pense."
+ ],
+ [
+  208,
+  "Et en fait, le faire des Web animations à cette époque, pour nous, c'était ça. On a découvert qu'on pouvait faire des Web animations. Pour nous, c'était un peu notre boîte de Pandore. C'était un peu la fête. Donc, du coup, on est allé sur les Web animations. On en faisait beaucoup, voire même trop."
+ ],
+ [
+  224,
+  "Et du coup, parfois, ça avait plus forcément de sens. Donc là, sur l'exemple que je vous montre, sur le site de Charlie la chocolaterie, qui est fait en Flash, j'ai connu Flash aussi à l'époque. On faisait plein de gifs aussi, on faisait des Web animations avec du GS à foison."
+ ],
+ [
+  239,
+  "Et du coup, comme vous le voyez sur cet exemple-là, sur ce site que j'ai retrouvé un peu dans les archives du web, il y a des Web animations partout. Il n'y a pas un seul endroit sur le site qui n'est pas animé. Des Web animations, du son, des trucs qui bougent en voici, en voilà."
+ ],
+ [
+  254,
+  "Et donc, il y a quelques années, quand on a découvert qu'on pouvait faire des Web animations, ben on en arrivait là. Et finalement. L'univers de Charlie, de Charlie la chocolaterie, c'était ça. C'est un peu notre univers de notre Charlie la chocolaterie à nous à cette époque de faire des Web animations."
+ ],
+ [
+  273,
+  "Mais il y a aussi un contre-exemple de ça finalement, parce que certes, il faisait, il avait dans son usine des endroits où on pouvait tout découvrir. On avait des fontaines de chocolat, on pouvait se déplacer, on avait des arbres qui étaient comestibles, on pouvait délimiter des zones."
+ ],
+ [
+  290,
+  "Et bien finalement, l'excès il est là, mais il est orchestré et il n'est pas aléatoire. Et c'est là où nous aussi, en termes Web animations, on va tendre finalement. On va passer à quelque chose de l'excès où il y avait trop Web animations, ou voire même au début où on n'avait pas Web animations du tout, à quelque chose de beaucoup plus narratif."
+ ],
+ [
+  314,
+  "Et donc là, il est arrivé aussi HTML5 et CSS3. Avec toutes les propriétés Fluid transitions, Web animations, de transformation, les keyframes. Ensuite, il y a eu flexbox, les grids, etc. Les effets de faire des composants."
+ ],
+ [
+  329,
+  "Pour la première fois, en fait, on s'est retrouvé dans la capacité à faire des Web animations nativement dans le navigateur. Et donc, du coup, on a commencé à faire des Web animations qui étaient moins effets wowou, mais beaucoup plus légers, beaucoup plus accessibles."
+ ],
+ [
+  347,
+  "Et encore plus avec l'arrivée du JavaScript, avec le WebGL aussi, les différentes librairies Web animations que vous pouvez connaître comme Scroll Trigger, Trigis, Frame Motion, etc. Donc là, on se retrouve dans un dans un concept où Web animations elle devient beaucoup plus immersive, beaucoup plus cinématographique, beaucoup plus narrative."
+ ],
+ [
+  368,
+  "Sur l'exemple que je vous montre ici, c'est un template sur un site de réservation de vacances, et là, on voit vraiment que Quand on fait des Web animations, c'est pas juste pour faire des Web animations à tout va. Il y a vraiment l'idée de produire User experience de navigation sur le site pour donner envie à l'utilisateur d'y rester et de pouvoir aller jusqu'au bout du processus de réservation."
+ ],
+ [
+  404,
+  "Donc, comme je l'ai dit en introduction, Web animations c'est partout. On arrive aujourd'hui dans une Web animations UX qui sont utiles, avec des micro Fluid transitions, des Web animations qui sont beaucoup plus douces, avec des Web animations qui permettent aussi de donner du feedback aux utilisateurs, et c'est ce qu'on appelle plutôt des Web animations motion as meaning, avec deux objectifs principaux, c'est-à-dire les Web performance et l'accessibilité."
+ ],
+ [
+  433,
+  "Et donc là, on voit que les Web animations aujourd'hui commencent à ne pas être là juste pour un effet esthétique. Elles ont un rôle. Elles sont là pour créer du rythme, pour captiver, pour guider le regard, et aussi pour renforcer l'expérience utilisateur, pour rendre les Web animations beaucoup plus humanisantes."
+ ],
+ [
+  458,
+  "Et donc le revers de tout ça, comme j'ai dit aussi en intro, cette montée en puissance des Web animations, bah on se retrouve avec parfois des interfaces qui sont beaucoup trop chargées. On se retrouve avec des Web animations qui sont là mais qui n'ont pas forcément de sens, d'utilité dans le processus de navigation des utilisateurs."
+ ],
+ [
+  477,
+  "On se retrouve aussi à force de faire beaucoup Web animations des pages qui sont beaucoup plus lourdes et qui sont beaucoup plus lentes. Encore plus Aujourd'hui, avec l'arrivée des différents devices, les téléphones mobiles, etc., où il faut vraiment faire attention aux Web animations que l'on que l'on fait sur les pages pour éviter de de ne plus naviguer dessus, et des effets visuels aussi qui peuvent perturber certains utilisateurs, voire les exclure."
+ ],
+ [
+  503,
+  "Donc, avec ça, quand on fait des Web animations, finalement, la question qu'on peut se poser, c'est comment est-ce qu'on peut faire pour garder Toujours continuer à porter du mouvement sans basculer dans l'excès. On est passé du coup Web animations avec des effets waouh à des Web animations qui donnent du sens, et c'est ça qu'on va voir par la suite quand je vais parler Web animations web responsables sur différents critères qu'on va voir par la suite."
+ ],
+ [
+  534,
+  "Donc maintenant que le contexte est posé, on va voir concrètement qu'est-ce que c'est, qu'est-ce que ça veut dire de faire des Web animations web responsables. Comme je l'ai dit, ce n'est pas de ne plus animer. Parce que perso, si j'arrête de faire des Web animations dans mon métier d'ingénieur front, je pense que je démissionnerais."
+ ],
+ [
+  553,
+  "Je ferais autre chose, je sais pas. Mais je peux pas vivre sans les Web animations. J'adore faire ça. Et donc l'idée, c'est pas non plus d'arrêter de faire des Web animations parce que c'est écologique, non. Là, il faut trouver un équilibre, un équilibre entre deux aspects, comme vous le voyez là, qui est la forme et le fond."
+ ],
+ [
+  572,
+  "Quand on parle de la forme, c'est la partie visible. C'est ce que nous on fait aussi côté front. C'est ce qui fait briller nos petits yeux. Ça constitue en plusieurs parties. On a le mouvement. On a, c'est-à-dire la fluidité, celle qui donne envie aux utilisateurs de regarder."
+ ],
+ [
+  591,
+  "C'est ce qui permet aussi de transformer une page statique en une page qui est beaucoup plus vivante. On a l'esthétique, justement cet effet waouh qu'on veut quand même garder quand on fait des Web animations web responsables. C'est aussi ce niveau de finition qui va vous permettre de passer en fait d'un produit premium quand on se retrouve sur un produit qui est plutôt basique."
+ ],
+ [
+  615,
+  "On a aussi l'émotion parce que quand on voit des Web animations, eh bien malgré tout ça nous touche, ça peut nous surprendre, ça peut nous rassurer, ça peut même exciter aussi parfois. Donc c'est pas juste là. Pour des raisons fonctionnelles, c'est aussi émotionnel."
+ ],
+ [
+  631,
+  "Et l'identité. On peut le voir, par exemple, sur les sites, exemple classique, les sites d'Apple. Les Web animations sur les sites d'Apple, ils sont fluides, ils sont light. Quand on regarde, avant même de voir le produit, on sait qu'on est sur un site d'Apple."
+ ],
+ [
+  648,
+  "On sait qu'on va avoir User experience qui va être très fluide. Et à côté de ça. On a le fond. C'est là où ça va devenir intéressant. C'est là où on va commencer aussi à se poser beaucoup de questions sur la partie utilité d'une Web animations."
+ ],
+ [
+  666,
+  "Est-ce que Web animations, elle est là pour servir à quelque chose ? Est-ce qu'elle aide l'utilisateur à comprendre ce qui se passe, à savoir où regarder, à savoir ce qui va arriver quand on navigue sur sur le site ? Web performance aussi. Est-ce que mon Web animations, elle tourne à un certain nombre de FPS ?"
+ ],
+ [
+  683,
+  "Est-ce qu'elle n'est pas là pour ralentir la page ? Est-ce qu'elle n'est pas là aussi pour épuiser notre batterie ? La partie accessibilité. Est-ce que mon Web animations, malheureusement, est-ce qu'elle exclut quelqu'un ? Il y a beaucoup de troubles aujourd'hui, sans le savoir, quand on fait des Web animations qui du coup excluent des utilisateurs."
+ ],
+ [
+  701,
+  "Et on le verra par la suite. Il faut aussi prendre en compte ces catégories de personnes et faire attention à eux quand on rajoute des Web animations sur les sites. Et on a le sens. Est-ce que Web animations Elle raconte quelque chose de cohérent quand on navigue sur le site internet."
+ ],
+ [
+  721,
+  "Est-ce qu'elle montre le bon message ? Parce que une Web animations, certes, elle est présente, mais si elle est là pour juste pour faire joli, finalement, on rate l'objectif de pouvoir faire garder l'utilisateur sur le site."
+ ],
+ [
+  740,
+  "Et c'est là tout l'enjeu. Il faut trouver cet équilibre. Quand on fait une Web animations, elle peut être à la fois superbe, elle peut être Web performance, elle peut avoir du caractère et elle peut être accessible en même temps. Elle peut aussi créer de l'émotion et avoir du sens en même temps."
+ ],
+ [
+  757,
+  "Les deux sont possibles. Et le piège, c'est de se dire qu'il faut choisir entre l'un ou l'autre, qu'on est obligé de faire des trucs moches si on va avoir une Web animations qui soit accessible, ou qu'il faut sacrifier les Web performance."
+ ],
+ [
+  772,
+  "C'est pas du tout ça l'idée, c'est complètement faux. Et donc finalement, la vraie question principale qu'on va se qu'on va se poser, c'est finalement est-ce que Web animations elle a une raison d'être ici ?"
+ ],
+ [
+  790,
+  "Et donc dans les sections suivantes, on va voir ce que ça implique de concrètement en termes d'impact environnemental, ensuite en termes d'accessibilité et aussi en termes d'utilité UX. Alors quand on fait des Web animations, c'est du mouvement, et quand on fait du mouvement, ça implique de faire du calcul, du calcul de CPU pour gérer les frames, du calcul de GPU aussi pour rendre les transformations, et faire tout ça, malgré tout derrière, c'est de la batterie consommée."
+ ],
+ [
+  827,
+  "On a souvent, enfin, ça vous est sûrement déjà tous arrivé d'avoir, dès qu'on arrive sur un site avec une superbe Web animations, d'avoir tout d'un coup le site qui commence à ramer. Et donc finalement, quand ça arrive sur sur une personne, ok, et encore, c'est pas terrible, mais sur des millions d'utilisateurs, ça compte énormément."
+ ],
+ [
+  846,
+  "Et donc finalement, l'éco-réponsabilité dans les Web animations, c'est se dire qu'une Web animations, elle doit être là pour servir l'utilisateur. Pas uniquement pour impressionner. Et bien sûr, on doit le faire de manière efficace. Et pour ça, plusieurs bonnes pratiques que je préconise, et aussi quand je travaille au quotidien avec mes équipes."
+ ],
+ [
+  869,
+  "Le premier, c'est de préférer le CSS au JS quand c'est possible. Évidemment, on a des cas particuliers. L'idée non plus, c'est pas uniquement de se forcer à faire les Web animations en CSS, avoir un code qui finalement est immaintenable. Il faut vraiment aussi voir En fonction de votre contexte, mais le plus possible, si vous pouvez, s'il vous plaît, préférez le CSS ou JS pour faire des Web animations et laissez le JavaScript pour les traitements beaucoup plus complexes."
+ ],
+ [
+  899,
+  "Utiliser, en parlant de CSS, justement, utiliser des propriétés qui ne vont pas manipuler le layout. Je vais vous montrer des exemples par la suite, comme les propriétés de transformation et d'opacité, qui elles ne vont pas forcer le CSS."
+ ],
+ [
+  917,
+  "Éviter les Web animations qui tournent sans raison. Quand on fait les Web animations en utilisant les propriétés CSS, ce qu'on oublie souvent aussi, c'est de l'arrêter, même si Web animations n'est plus affiché sur la page. Donc, il faut bien penser aussi quand Web animations est déclenchée, même si l'élément n'est plus visible, de bien penser à l'arrêter, parce que derrière n'empêche, ça consomme de l'énergie et du coup, on perd Web performance."
+ ],
+ [
+  945,
+  "Il y a une propriété CSS aussi qui est intéressante et qu'il faut gérer avec modération. C'est la propriété will-change. C'est très puissant, mais c'est aussi très coûteux. Et elle est là pour des optimisations ponctuelles."
+ ],
+ [
+  960,
+  "En fait, c'est une propriété qui permet de d'indiquer au navigateur un élément qui a tendance à changer. Et ça, ça permet d'augmenter la réactivité avant que Web animations se déclenche. Et en fait, ce truc-là, c'est si on l'utilise trop."
+ ],
+ [
+  978,
+  "Étant donné que le navigateur, lui, il gère déjà par défaut et il optimise déjà les Web animations nativement. Si on utilise De manière intempestive, cette propriété, on va court-circuiter quelque part le travail que Navigateur fait par défaut."
+ ],
+ [
+  994,
+  "Donc, il faut vraiment l'utiliser en dernier recours si vous avez des problèmes Web performance sur les Web animations et que vous avez besoin de régler temporairement ce problème-là. On peut passer par cette propriété CSS, mais par contre, ce que je préconise pour l'utiliser, c'est de l'utiliser avant que Web animations se déclenche, mais il faut surtout l'enlever juste après."
+ ],
+ [
+  1018,
+  "li en lien avec le point précédent de charger uniquement ce qui est réellement visible donc ce qui inclut aussi d'arrêter Web animations lorsqu'elle ne l'est plus et on a aussi des outils dans le navigateur qui nous permettent de de tester les Web animations et ses Web performance donc comme comme LightHouse, Web accessibility ou Grenitey Analysis C'est des outils qui sont plutôt pas mal pour pouvoir voir en fait directement les Web performance des Web animations, voire même la timeline, pour pouvoir exactement voir précisément comment est-ce que Web animations se comporte"
+ ],
+ [
+  1059,
+  "dans les navigateurs et détecter si on a des problèmes Web performance que l'on peut régler. Donc l'idée avec tout ça, c'est de pas faire moins Web animations, mais c'est surtout faire moins de calculs pour avoir le même effet."
+ ],
+ [
+  1074,
+  "Parce que finalement, si c'est ton Web animations, elle est là pour faire ramer ton ordinateur milieu de gamme. Même, c'est même plus du design, là ça devient du gaspillage. Donc je vais vous montrer deux exemples. On va commencer par le premier, qui sont des Web animations qu'on dit junky face à des Web animations GPU frenny."
+ ],
+ [
+  1094,
+  "Quand on parle Web animations junky, ce sont des Web animations qui ne s'exécutent pas d'une manière fluide. Elles sont fluides au début, mais au fur et à mesure du temps, elles commencent à se saccader, elles commencent à être retardées et à avoir des images qui sautent. Donc finalement, ça devient beaucoup plus fluide."
+ ],
+ [
+  1110,
+  "On a un rendu qui accroche. Et pour ces Web animations, ce qui se passe, c'est que derrière, on utilise des propriétés qui vont forcer le navigateur à recalculer le layout à chaque frame. Donc au résultat, on se retrouve avec des Web performance qui sont totalement médiocres et avec des Web animations qui sont saccadées."
+ ],
+ [
+  1129,
+  "Donc là, je vous ai montré un exemple juste ici d'une Web animations et qu'une simple carte qui est au over, je la fais bouger de la de la gauche vers la droite. J'utilise des propriétés qui sont à éviter pour les propriétés de positionnement, left, right, bottom."
+ ],
+ [
+  1148,
+  "Les propriétés de taille, width et height, et les propriétés aussi de de marge, les marges et les padding. Toutes ces propriétés-là, si on les utilise pour faire des Web animations, elles vont déclencher instantanément un recalcul du layout."
+ ],
+ [
+  1163,
+  "Donc, imaginez juste déjà sur une carte, c'est pas terrible, mais imaginez sur des sites internet, on a un nombre incalculable de cartes. Je pense que c'est un des éléments qu'on utilise le plus sur les sur les sites et les applications. Si on utilise ce genre de choses pour pour animer, on va juste tuer les perf."
+ ],
+ [
+  1184,
+  "Et donc à côté de ça, la même Web animations mais version bonne pratique. Donc là, j'utilise des propriétés qui vont être là pour accélérer le GPU. On ne va pas du tout consommer de GPU. Du coup, ça va optimiser le rendu sans recalculer le layout."
+ ],
+ [
+  1201,
+  "Et donc là, je passe par les propriétés de transformation, transform ou opacity par exemple, qui sont des propriétés qui ne vont pas recalculer le layout. Et donc du coup, pour nous, en termes Web performance, on est bon."
+ ],
+ [
+  1219,
+  "Je vais vous montrer un autre exemple qui est plutôt cool aussi. Donc là, on a vu l'exemple avec une seule carte, c'est chouette. Mais quand on a un nombre incalculable de cartes, qu'est-ce que ça peut donner ? J'ai fait un Un exemple avec la propriété scroll timeline en CSS, ce qui est une fonctionnalité peut-être vous avez déjà entendu parler, qui est récente et qui permet de déclencher des Web animations basées sur le scroll sans faire de JavaScript."
+ ],
+ [
+  1244,
+  "Et je vais vous montrer ce que ça donne."
+ ],
+ [
+  1261,
+  "Donc l'idée c'est de passer par par deux propriétés Web animations vous la voyez ici je vais faire la déclencher la mauvaise version donc l'idée ici c'est de au scroll j'ai mis une Web animations qui permet d'afficher les cartes avec un effet d'opacité et avec une translation vers le haut en même temps Donc a priori pas pas hyper compliqué, mais ce que vous voyez et là j'ai simulé en fait le le rendu du qu'on peut avoir sur les navigateurs avec l'API Web performance JS et donc du coup ce que vous voyez c'est"
+ ],
+ [
+  1305,
+  "que dès que je bouge mon mon scroll vous voyez qu'il y a du du riflot qui est fait et et le CPU il monte déjà en flèche. Donc, imaginez ça sur des milliers de pages où on décide de faire ce genre Web animations."
+ ],
+ [
+  1322,
+  "Si on utilise les mêmes propriétés, c'est la mort assurée pour votre site. Donc, ça donne ça. Et le CPU, ils montent direct jusqu'à 80% minimum. Ça peut encore aller plus loin."
+ ],
+ [
+  1339,
+  "Donc, exemple à ne surtout pas faire : utiliser les propriétés qui vont manipuler le layout, c'est pas bon. Et donc à côté de ça, j'ai la version avec version bonne pratique qui du coup ne va pas solliciter le CPU sur lesquels j'utilise aussi le scroll timeline mais avec les propriétés de transformation et d'opacité."
+ ],
+ [
+  1365,
+  "Donc là, j'ai la même chose. C'est juste que je ne consomme pas de CPU. Si vous le voyez bien, un petit peu plus lentement. Mais du coup, ça consomme absolument rien."
+ ],
+ [
+  1383,
+  "Donc attention, même si on utilise les super dernières fonctionnalités CSS, etc., pour faire des Web animations, si derrière on utilise les mauvaises propriétés pour les animer, eh ben dans tous les cas, on va tuer les Web performance."
+ ],
+ [
+  1403,
+  "La souris. Voilà. Donc là, je vous ai remis le code avec l'exemple des mauvaises propriétés qu'il ne faut pas utiliser en CSS pour faire les Web animations de ce type-là."
+ ],
+ [
+  1424,
+  "Et donc là, la version bonne pratique, en passant par les propriétés de transformation. Donc pas de saccades, pas d'accros, et niveau perf, on est bon."
+ ],
+ [
+  1439,
+  "Un dernier troisième exemple que je veux vous montrer aussi. Là, on n'est plus plus dans dans l'aspect Web animations Junkie versus GPFriendly, mais c'est là, c'est vraiment un choix de soit faire des Web animations en JS, soit faire des Web animations en CSS. Donc là, j'ai pris un exemple pour pour une une barre de progression qui, dans la version en JavaScript, je passe par les setInterval pour pouvoir faire augmenter la jauge de la barre, et en fait, en passant par le JS, et bien chaque frame va nécessiter l'exécution du JS, et du coup, en passant par là, ça va solliciter énormément le processeur, et ça"
+ ],
+ [
+  1480,
+  "va consommer beaucoup d'énergie versus la version Qui est possible maintenant en full CSS, qui est beaucoup plus responsable. Pour quelle raison ? Parce qu'on optimise le GPU, on a des Web animations qui peuvent être accélérées matériellement, on a moins de calculs parce que du coup on n'a pas besoin de passer pour le JS pour faire ce type Web animations."
+ ],
+ [
+  1503,
+  "On gagne Web performance dans le même temps parce que du coup le navigateur il peut optimiser lui-même les Web animations CSS. On a une consommation qui est réduite en énergie parce qu'il y a beaucoup moins de cycles de CPU. Et donc, du coup, il y a moins de consommation énergétique, et tout simplement le code est aussi plus simple à maintenir."
+ ],
+ [
+  1526,
+  "Donc, on me pose souvent la question quand on fait du développement dans mon équipe, quand on arrive au moment de faire des Web animations. Est-ce que je dois, comment est-ce que je dois faire ? Est-ce que je dois passer par le CSS ? Est-ce que je dois passer par le JS pour le faire ? La réponse est, comme souvent, ça dépend."
+ ],
+ [
+  1543,
+  "Ça va dépendre de plusieurs choses. Donc là, j'ai résumé dans un petit tableau les différents cas pour estimer à quel moment on pourrait passer par du CSS, à quel moment on pourrait passer par du JS. Donc pour commencer, le premier, pour Fluid transitions qui sont simples, des simples changements d'état, des changements de couleur, les changements de taille de texte, etc., le CSS est l'idéal, c'est fait pour ça."
+ ],
+ [
+  1566,
+  "Passer par du JS, vous vous en doutez, c'est totalement overkill et ça rajoute de la complexité inutilement. Pour tout ce qui est hover, focus, et tout ce qui est état d'interaction, c'est la même chose. Avec le GS, on pourrait, on pourrait passer par GS, par avec les événements mouseenter, mouseleave, focus, blur, etc."
+ ],
+ [
+  1586,
+  "Ça, ça le fait, mais c'est beaucoup plus compliqué. Le CSS le fait, le fait naturellement, et c'est parfait pour ça. Là, quand on arrive sur les timelines qui sont plus complexes, là, il faut imaginer une séquence Web animations avec des délais différents."
+ ],
+ [
+  1601,
+  "Avec des synchronisations qui sont beaucoup plus précises à effectuer. Là, le CSS propose certaines propriétés de keyframes par défaut, qui permettent de définir certaines étapes Web animations. Mais du coup, on commence à être limité à partir du moment où on veut faire des séquences qui sont beaucoup plus complexes."
+ ],
+ [
+  1619,
+  "Si on veut mettre plusieurs Web animations en pause, si on veut les reprendre, si on veut les inverser, si on peut chaîner plusieurs Web animations à la fois, là, le CSS devient limité. Et donc, du coup, C'est quand même mieux de passer par des librairies JS pour pouvoir réaliser ce genre Web animations afin d'en avoir un contrôle beaucoup plus fin."
+ ],
+ [
+  1641,
+  "Pour tout ce qui Web animations au scroll, on l'a vu dans l'exemple précédent. Maintenant, le faire en full CSS c'est possible. En JS c'est possible en passant par les Intersection Observers. Mais maintenant, le CSS continue de se développer au fil des années."
+ ],
+ [
+  1657,
+  "Maintenant, en CSS c'est possible. Avec les Scrolling effects Web animations. Le support, je l'ai pas précisé dans l'exemple, mais le support pour l'instant il reste encore incomplet. Il reste Firefox. Si Firefox m'entend, qu'il peut se réveiller pour pouvoir mettre cette propriété à disposition, comme ça on sera tous contents et on pourra vraiment utiliser cette propriété sans utiliser de fallback."
+ ],
+ [
+  1682,
+  "Voilà, le message est passé pour Firefox. Merci. Mais dans la plupart des cas, le CSS suffit. Pour la majorité. Pour tout ce qui Web animations avec des easing, là, le GS devient nécessaire."
+ ],
+ [
+  1700,
+  "On a des fonctions de easing qui sont prédéfinies aussi en CSS. Si vous voyez les fonctions avec des valeurs comme linear, ease, easing, ease out, qui permettent d'avoir des Web animations qui commencent doucement et ensuite qui accélèrent et ensuite qui décélèrent, on en a un minimum qui sont prédéfinis."
+ ],
+ [
+  1720,
+  "Si on veut avoir un peu plus de précision, on peut passer par les courbes de Bézier. Si on veut aller un peu plus dans la complexité. Mais au-delà de ça, si on peut vraiment pas, même avec les courbes de Bézier, là ça devient très compliqué."
+ ],
+ [
+  1735,
+  "Pour avoir essayé aussi, ça devient vraiment la galère. Donc là pour le coup, c'est mieux de passer aussi par des librairies JS pour ça. C'est beaucoup plus facile à gérer. Et puis le dernier, tout ce qui est interaction gestuelle, là, faut pas chercher."
+ ],
+ [
+  1752,
+  "Tout ce qui est swipe, zoom, pincer, etc. Là, le CSS, c'est pas possible. On va directement chercher la solution JavaScript. Donc, en faisant ce comparatif-là, évidemment, l'idée, c'est pas de diaboliser le JavaScript."
+ ],
+ [
+  1770,
+  "Je fais aussi des Web animations CSS, enfin des Web animations en JavaScript. C'est pas le souci. La vraie question qu'il faut se poser, c'est de savoir utiliser le JavaScript ou pas là où le CSS suffit."
+ ],
+ [
+  1785,
+  "Parce que derrière il y a des problématiques, des impacts niveau Web performance sont importants, et parce que dans ces cas-là, on risque d'alourdir inutilement notre notre site quand on veut faire des Web animations. Et donc quand on fait une Web animations responsable, ça commence aussi par cette question : est-ce que le CSS peut suffire ?"
+ ],
+ [
+  1804,
+  "Si oui, faites-le. Et c'est ce que je conseille à chaque fois. Et aujourd'hui. Avec l'évolution des technos, aujourd'hui on peut faire tout ce genre de choses en CSS uniquement."
+ ],
+ [
+  1821,
+  "Donc ça fait déjà pas mal, et ça continue d'évoluer encore et encore. Et au fil des ans, il y aura encore beaucoup plus d'éléments que l'on va pouvoir réaliser en full CSS, afin de laisser aussi le JavaScript pour les tâches beaucoup plus complexes."
+ ],
+ [
+  1840,
+  "Donc maintenant, on va passer à la partie Accessibilité, qui doit être aussi au service des Web animations responsables. On a parlé donc performance. Maintenant côté humain, qu'est-ce que ça donne ? On a certaines personnes qui, pour les Web animations, ça peut être gênant, ça peut être épuisant, ça peut être stressant et ça peut voire même être dangereux."
+ ],
+ [
+  1865,
+  "Donc avoir, par exemple, des flashs rapides. Ou des zooms qui sont brusques, ou avoir des mouvements parallaxe qui sont vraiment très agressifs. Pour ces personnes-là, il faut aussi penser à eux. Et donc, du coup, il existe un standard clé."
+ ],
+ [
+  1884,
+  "J'ai oublié de lancer. Exemple classique. Je reviens sur Apple. Je suis pas pro Apple. J'ai un Android, mais c'est un bon exemple pour le coup. Sur leur leur site, c'était pour la sortie de leur de leur iPhone."
+ ],
+ [
+  1901,
+  "Du coup, bah, on peut le voir qu'il y a des Web animations des Web animations partout qui sont très fluides, etc. Et donc, je suis aussi allée voir sur leur site s'ils avaient pensé aux points d'accessibilité pour vérifier si leur version de ces pages était accessible et visible correctement pour les personnes qui qui peuvent avoir des des problématiques."
+ ],
+ [
+  1923,
+  "Et heureusement pour eux, c'est le cas. Et donc pour ça, la propriété qui est question, c'est Prefers Reduced Motion. Prefers Reduced Motion, c'est une propriété qui permet de détecter si un utilisateur a activé un réglage qui va lui permettre de lui dire, en gros, merci de réduire les Web animations pour moi."
+ ],
+ [
+  1947,
+  "Et donc du coup, le navigateur, lui, il va faire en sorte que les Web animations ne soient pas déclenchées. Donc elles seront elles seront cachées, voire elles seront supprimées visuellement."
+ ],
+ [
+  1963,
+  "Et donc du coup, la même version de la page, ça donne ça. Et donc du coup, c'est aussi quelque part notre responsabilité en tant qu'en tant qu'ingénieur, en tant que développeur, de penser à eux et d'écouter ce signal-là."
+ ],
+ [
+  1980,
+  "C'est juste un petit geste, vous voyez, c'est deux lignes de code, c'est vraiment pas grand-chose. Mais pour des millions de personnes, ça a un impact vraiment important. Et Web animations responsable, elle est là aussi pour respecter toutes les catégories d'utilisateurs."
+ ],
+ [
+  2006,
+  "Et donc quelques bonnes pratiques pour ça, pour respecter aussi l'accessibilité au niveau des Web animations. Comme je l'ai parlé, je viens de parler avec Preferred User Motion, respecter les préférences systèmes qui sont mises en place. Il faut aussi éviter les les flashs qui sont rapides et qui sont brusques."
+ ],
+ [
+  2026,
+  "Si vous travaillez sur des sur des sites ou des applications et que vous visitez que vous viser pardon un certain niveau d'accessibilité, il faut savoir que le que le WICAG, donc le Web Content Web accessibility Guidelines, il a une règle qui définit qui définit qu'il faut au minimum trois flashs par seconde pour les pour les Web animations."
+ ],
+ [
+  2048,
+  "C'est le niveau minimum, le niveau A qui est obligatoire. Donc il faut aussi penser à ça si vous viser un certain niveau d'accessibilité sur sur vos projets. Et comme et aussi privilégier Fluid transitions qui sont beaucoup plus fluides, beaucoup plus calmes."
+ ],
+ [
+  2071,
+  "Maintenant, on va parler un peu d'Arpaterme. Je pense que vous en avez déjà vu pas mal. On en voit souvent sur les sites ces techniques de manipulation qui permettent, même au niveau des Web animations, de tromper l'utilisateur, de le forcer à prendre des décisions qu'il ne veut pas prendre."
+ ],
+ [
+  2092,
+  "Des exemples, il y en a, il y en a plein. On peut avoir un compteur qui vous dit qu'il reste. Je demande trois places sur vos sites de concerts et puis vous faites vos réservations et puis quand vous revenez, bah le compteur il est toujours là, il s'est réinitialisé en fait."
+ ],
+ [
+  2108,
+  "Ça vous a quelque part poussé à faire un achat, un achat un peu forcé, inutilement. Ou alors un l'odeur infi, un bouton se désabonner qui se charge éternellement, pardon. Ou une fenêtre qui réapparaît tout le temps."
+ ],
+ [
+  2124,
+  "Vous la fermez, elle revient. Vous la fermez, elle revient tout le temps. Donc tout ça, ce sont des effets visuels qui sont trompeurs. Évidemment, nous, il faut aussi qu'on évite ce genre de manipulation. On les classe aujourd'hui, enfin, je peux les classer en trois grandes familles."
+ ],
+ [
+  2142,
+  "On a les Web animations qui sont là pour créer une urgence visuelle. C'est le type Web animations qui sont le plus répandu aujourd'hui sur les sites. On utilise le mouvement pour pouvoir simuler une rareté ou une urgence. Et donc du coup, c'est le part ça crée un état d'anxiété."
+ ],
+ [
+  2158,
+  "Et nous, dans notre cerveau humain, du coup, on est câblé pour réagir à ce genre de choses-là, et malheureusement, on en abuse. On a aussi le fait de faire des Web animations pour guider vers le mauvais choix."
+ ],
+ [
+  2173,
+  "Là, Web animations, elle n'est pas là pour créer une fausse information, elle est là pour orienter le regard vers la mauvaise action qu'on n'a pas forcément envie de faire. Et on a les Web animations qui sont là pour harceler jusqu'à la capitulation."
+ ],
+ [
+  2189,
+  "C'est l'effet de persistance à l'infini. Web animations, elle revient encore et encore et encore jusqu'à ce que l'utilisateur finisse par capituler par épuisement. Et donc, du coup, faire ce genre Web animations, bah, ça crée un biais comportemental. On n'est plus malheureusement dans l'expérience utilisateur, on est vraiment dans la manipulation."
+ ],
+ [
+  2209,
+  "Et nous, bah, en tant qu'ingénieur front, bah, on fait aussi ce genre de, on fait malheureusement aussi ce genre de choses. Et donc Web animations responsable, elle est là aussi pour refuser cette logique. Donc par rapport aux dark patterns, après avoir fait des recherches, aujourd'hui on n'a aucun référentiel vraiment au niveau institutionnel ou au niveau académique qui définisse de manière explicite les dark patterns par leur implémentation, que ce soit CSS ou JS ou peu importe la techno."
+ ],
+ [
+  2243,
+  "Pourquoi ? Parce que ben en fait les Toutes les études existantes, elles sont là en fait pour pour classifier les dark patterns en fonction de de l'intention de l'intention qui est donnée et pas forcément en fonction de de la technique."
+ ],
+ [
+  2260,
+  "Elle c'est juste par rapport à l'effet sur l'utilisateur. Un même dark pattern, par exemple, elle est là peu importe la façon dont elle est implémentée, ben elle est là pour le tromper, c'est illégal. Et l'idée, c'est de juger peu importe la propriété qu'on utilise."
+ ],
+ [
+  2278,
+  "Mais il y a quand même des études intéressantes qui ont été faites par rapport à ça. Donc, je peux vous en citer, je peux vous en citer trois. La première, c'est celle de Coline Amgret, qui est un chercheur à l'université d'Indiana, qui avec un groupe de plusieurs chercheurs, en fait, ils ont consolidé 64 types de dar patterns, avec en combinant 11 sources académiques et réglementaires qui sont existantes."
+ ],
+ [
+  2305,
+  "On a aussi la CNIL, la CNIL qui a proposé une typologie de dar patterns en quatre catégories. Les designs qui poussent à partager plus que nécessaire. On a les designs aussi qui sont là pour influencer le consentement."
+ ],
+ [
+  2321,
+  "On a les designs qui sont là pour créer des tensions dans les actions de protection des données. Et on a aussi les designs qui sont là pour détourner les individus. Et le dernier étude, c'est aussi le Digital Service Act qui est en vigueur depuis peu, c'est depuis deux mille vingt-quatre, qui a un certain nombre de d'articles et qui, dans un article particulier, l'article vingt-cinq, il dénonce et l'interdit les interfaces qui sont là pour tromper les utilisateurs et les influencer."
+ ],
+ [
+  2354,
+  "Donc là, on n'est plus dans l'éthique, on est vraiment dans dans la recherche et ça commence de plus en plus à attaquer au niveau au niveau juridique. Par contre, il y a bien quand même un référentiel que je peux vous citer qui est la référence pour tous les chercheurs et tous les régulateurs, c'est le livre et le site de Harry Brignell."
+ ],
+ [
+  2381,
+  "C'est l'ancien site de darkpatern.org qui est devenu deceptivepatern.com. C'est lui qui a initié le concept et c'est la source qui est la plus citée dans toutes les recherches. Et donc dans son dans son site et dans son livre également, il cite seize types de deceptive design, dont la moitié quasiment se manifeste directement par Web animations et le mouvement."
+ ],
+ [
+  2407,
+  "Et les voici. Donc on retrouve ici tous les types de deceptive patterns qui sont qui sont créés par Web animations et le mouvement, dont certains avec les exemples que je vous cite à la clé."
+ ],
+ [
+  2422,
+  "Donc ça va du fake urgency. au visual interférence à l'obstruction il y en a vraiment pas mal et je vais montrer un exemple de dark pattern que j'ai vu en prod et que j'ai reproduit juste pour le plaisir mais évidemment ne me citez pas ne faites pas sans prod voilà ou si vous le faites vous me citez pas moi je vais me cacher dans dans tous les cas Hop, c'est celui-là."
+ ],
+ [
+  2459,
+  "Donc j'ai mis un mauvais exemple de dark pattern où vous voyez, ben le, si vous voyez peut-être pas, il y a un bouton non merci qui est tout petit là, qui se voit pas du tout, avec un bouton qui est animé pour vous dire abonne-toi maintenant, donc pour bien t'indiquer que c'est ça que tu dois faire, même si tu en as pas envie."
+ ],
+ [
+  2478,
+  "Et surtout, si on ouvre une modal et que jamais tu veux t'en aller, et ben en fait tu peux pas. Voilà. Tu peux pas. Donc je l'ai vraiment, je l'ai vraiment vu en prod. Je ne vais pas citer le site en question, pour pas avoir de problème."
+ ],
+ [
+  2496,
+  "Mais malheureusement, c'est véridique. C'est complètement fou de faire ce genre de choses aujourd'hui. Tout ça pour pour indiquer, pour forcer l'utilisateur à faire un choix. Et donc évidemment, la bonne pratique que je vous montre à côté, où on a deux boutons distincts."
+ ],
+ [
+  2515,
+  "Certes, le bouton pour s'abonner, il est mis en avant avec une couleur, mais il n'est pas animé de façon à induire l'utilisateur à faire un choix. Évidemment, au niveau de la modal, on n'a pas Web animations sur les boutons."
+ ],
+ [
+  2530,
+  "Tout se fait correctement et on peut l'annuler sans problème. Donc, en termes de bonnes pratiques pour les dark patterns, avoir de la transparence, des informations qui sont claires, avec des actions et leurs conséquences, un équilibre visuel, toutes les options doivent avoir le même poids, des Web animations qui sont subtiles, uniquement pour guider, jamais pour manipuler, et le respect du choix, faciliter autant l'acceptation que le refus, et surtout garder un langage neutre, pas de cul de"
+ ],
+ [
+  2570,
+  "pisse. culpabilisation pardon de pression émotionnelle que ce soit. Donc le quand on parle Web animations responsable, on parle aussi Web animations qui ne sont pas là pour manipuler. Et le droit commence vraiment à l'imposer et aussi à le condamner."
+ ],
+ [
+  2586,
+  "Je ne sais pas si vous avez entendu parler d'un cas qui s'est produit en début d'année, en janvier deux mille vingt-six. C'est le cas de eDreams, donc le site de réservation de voyages. Ils ont été condamnés en début d'année."
+ ],
+ [
+  2601,
+  "Vous mettre le montant. Voilà. Ils ont été condamnés à neuf millions d'euros pour des pour avoir réalisé des Web animations sur leur site de deceptive patterns."
+ ],
+ [
+  2617,
+  "Donc l'idée pour eux c'était en gros d'avoir une un effet de fausse rareté sur sur des offres. Ils avaient aussi une option prime plus qui était qui était la plus chère, qui était présélectionnée et qui était animée pour inciter les utilisateurs à aller sur sur ce choix-là, et en plus, ils facturaient plein tarifs après avoir incité les utilisateurs à s'inscrire après un essai."
+ ],
+ [
+  2642,
+  "Bref, CSS un peu la total. Et ce qui est intéressant dans ce cas-là, c'est que c'est la première fois où justement il y a une entreprise, et c'est bien cité dans dans la condamnation, qui sont condamnés de manière juridique."
+ ],
+ [
+  2657,
+  "Pour des Web animations de motion, de déceptifs paternes qu'ils ont réalisés. Donc, ils en ont fait deux et ils ont vraiment été condamnés pour ça. Et c'est vraiment écrit noir sur blanc dans la décision de condamnation. Et c'est la première fois que ça arrive. Là où justement, jusqu'à maintenant, c'était plus des condamnations par rapport à l'impact sur l'utilisateur."
+ ],
+ [
+  2678,
+  "Là, c'est vraiment la technique, la façon qui a été faite qui a été condamnée. Donc, quand on fait des Web animations, il faut le faire, il faut le maîtriser avec éthique et respecter l'utilisateur. L'utilisateur nous le rendra."
+ ],
+ [
+  2697,
+  "Donc, le dernier point, c'est sur la psychologie du mouvement. On est câblé pour capter du mouvement. C'est un réflexe de survie, c'est comme ça. Et donc, quand on anime quelque chose, notre cerveau doit se dire, se dit forcément, regarde ici. Dès qu'il y a quelque chose qui bouge, on regarde ce qui se passe dans la direction."
+ ],
+ [
+  2715,
+  "Et donc du coup, résultat, on se retrouve avec une surcharge cognitive, une certaine fatigue et une perte de hiérarchie visuelle quand il y a beaucoup Web animations. Donc, une Web animations, c'est pas seulement sobre, c'est pas forcément accessible. Elle doit être aussi stratégique, elle doit avoir du sens."
+ ],
+ [
+  2732,
+  "Donc, elle doit être là pour montrer ce qui vient se passer. Elle doit être là pour indiquer ce qui va se passer. Pour aussi, elle peut être là aussi pour confirmer qu'une action a été réussie et pour attirer l'œil au bon endroit, au bon moment. Donc finalement, ça devient aussi un outil cognitif."
+ ],
+ [
+  2748,
+  "C'est pas juste là pour faire joli. Il est là pour structurer le parcours et aussi pour le rendre de manière beaucoup plus humaine. Et je vous ai mis trois exemples ici qui illustrent un peu les trois points pour guider le regard. J'ai pris l'exemple d'un menu, un simple menu dans lequel, au hover, on a l'item qui est sélectionné, qui nous indique avec le regard où est-ce qu'on va aller, où est-ce qu'on va naviguer."
+ ],
+ [
+  2775,
+  "Le deuxième point pour expliquer le processus, un simple l'odeur de chargement, ça indique à l'utilisateur qu'il va se passer quelque chose, donc il doit attendre avant de procéder à la suite de la navigation. Et le dernier point pour fournir un feedback, un bouton valider qui, quand on clique dessus, on a une Web animations avec la coche verte qui indique que ça a été validé, c'est ok."
+ ],
+ [
+  2800,
+  "Donc l'idée, c'est pas, c'est vraiment pas des effets spectaculaires, c'est Juste ce qu'il faut pour pouvoir guider, pour pouvoir rassurer et rendre claire la navigation. Et avec ça, il suffit de vraiment de peu de codes et ça donne énormément de sens."
+ ],
+ [
+  2818,
+  "Et c'est ce qu'on appelle des briques de mouvement responsables. On clique, ça répond, ça confirme. Il n'y a pas besoin de faire 36 000 artifices. C'est pas là pour faire joli, c'est vraiment là pour raconter ce qui se passe de manière claire."
+ ],
+ [
+  2837,
+  "Donc avec tout ça, on a vu pas mal d'aspects sur Web animations responsable. Je vous ai fait une petite une petite checklist pour vérifier que Web animations elle est utile, elle est légère, elle est respectueuse et elle apporte quelque chose à l'expérience. Si ça répond déjà à tous ces critères, on est bon."
+ ],
+ [
+  2854,
+  "Web animations elle a le mérite d'exister. Et si c'est pas le cas, s'il y a un point qu'il faut retravailler ici, bah dans ce cas-là, soit Web animations on l'enlève, soit on fait en sorte que Web animations puisse vraiment servir à quelque chose. Et qu'elle soit responsable. Et j'ai rappelé aussi également les différents outils que l'on peut utiliser pour pouvoir tester des Web animations, vérifier que ça répond à tous ces critères et qu'on est qu'on est ok."
+ ],
+ [
+  2881,
+  "Et donc finalement, c'est comme j'ai dit, c'est ça le design responsable. C'est pas moins, c'est beaucoup mieux avec intention. Donc si je fais une synthèse de tout ça, Web animations responsable c'est une Web animations qui est là pour attirer l'œil."
+ ],
+ [
+  2896,
+  "Elle l'attire sans le fatiguer. Elle guide l'utilisateur, donc elle est utile. Elle ne le surcharge pas ni lui ni le navigateur, donc elle est légère. Et elle respecte tous les publics, elle est inclusive."
+ ],
+ [
+  2911,
+  "On a des outils aujourd'hui qui deviennent beaucoup plus puissants avec les différentes API CSS, JS qu'on peut avoir. Mais plus la technologie devient puissante, plus c'est à nous aussi notre responsabilité de pouvoir de pouvoir gérer ça."
+ ],
+ [
+  2930,
+  "Le motion du futur, pour moi, ce n'est plus une Web animations qui est spectaculaire, c'est une Web animations qui devient intentionnelle. Et donc nous, en tant que acteur du web, on a la responsabilité de rendre ce web beaucoup plus beau, beaucoup plus expressif, humain et durable."
+ ],
+ [
+  2947,
+  "Et maintenant, j'espère que que avec tout ça vous pourrez retourner dans vos projets respectifs et puis vous vous reposer dessus et si vous avez des Web animations sur ces projets vous posez la question est-ce que vraiment votre Web animations elle est là pour exister donc j'ai partagé un certain nombre de sources qui m'ont permis de faire faire cette présentation Merci, merci à tous."
+ ],
+ [
+  2977,
+  "N'oubliez pas les petits open feedback, c'est toujours très utile pour pour nous pour avoir des des retours et continuer d'améliorer cette présentation. Et si vous avez des questions, n'hésitez pas. J'ai encore deux trois minutes, je pense."
+ ],
+ [
+  2992,
+  "Merci à vous."
+ ],
+ [
+  3012,
+  "Est-ce qu'il y a des questions ou maintenant vous allez tous me faire des superbes Web animations responsables ? En trois."
+ ],
+ [
+  3029,
+  "Bah si, pas de questions, si tout est clair pour vous. Merci encore. Ah, il y a une question là. Ah non."
+ ],
+ [
+  3044,
+  "Très intéressant. Déjà que moi, c'est Halloween. En fait, ça dépend de la façon dont ils ont préconçu les Web animations sur ces outils-là."
+ ],
+ [
+  3063,
+  "Je pense quand même que, j'espère pour eux, qu'ils respectent déjà un certain nombre de règles pour pouvoir faire des Web animations qui soient Web performance, surtout au niveau de la manipulation ou Ou pas du layout."
+ ],
+ [
+  3078,
+  "Si je pars sur Tailwind, le fait d'utiliser en fait des classes utilitaires, c'est pas ça en fait qui va changer la façon dont tu fais tes Web animations derrière, à partir du moment où elle respecte un certain minimum de règles CSS ou JavaScript."
+ ],
+ [
+  3102,
+  "Après, ouais, ça, ça dépend de comment ils ont, ils ont fait. Mais je, moi, je suis pas contre d'utiliser de passer par Bootstrap et Tailwind à partir du moment où ils, où ils utilisent des, des propriétés CSS qui sont ok pour pouvoir faire des Web animations."
+ ],
+ [
+  3117,
+  "Et sur, je pense qu'on peut pour avoir quand même utilisé des projets au moins sur sur Tailwind. Je, je sais qu'au niveau Web animations Ils en ont un minimum qui sont corrects au niveau des règles pour pouvoir en faire."
+ ],
+ [
+  3137,
+  "Ils n'ont pas tout parce que sur Tailwind, dès que tu veux chercher à faire des Web animations qui sont beaucoup plus complexes, Tailwind aussi au niveau des classes utilitaires, ça devient un peu limité. Il faut faire du custom. Mais en tout cas, pour le minimum qu'ils ont déjà en place, on peut s'en servir."
+ ],
+ [
+  3155,
+  "Ça pose pas de souci au niveau Web performance autre. Il y a un peu moins, un peu moins de retours sur Bootstrap parce que ça fait très longtemps que j'ai plus utilisé, je ne dis plus Bootstrap, mais à creuser ce côté-là, oui."
+ ],
+ [
+  3174,
+  "Ben si c'est bon pour tout le monde, merci encore et passez une bonne journée."
+ ]
+]

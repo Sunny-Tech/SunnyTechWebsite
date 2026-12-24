@@ -1,0 +1,57 @@
+---
+import type { Theme } from '../../explorer/types'
+
+interface Props {
+    themes: Theme[]
+    showCount?: boolean
+}
+
+const { themes, showCount = false } = Astro.props
+---
+
+<ul>
+    {
+        themes.map(({ id, name, talkIds }) => (
+            <li>
+                <a href={`/explorer/themes/${id}`}>
+                    {name}
+                    {showCount && <span>{talkIds.length}</span>}
+                </a>
+            </li>
+        ))
+    }
+</ul>
+
+<style>
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s-2);
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        display: flex;
+        gap: var(--s-2);
+        padding: var(--s-3) var(--s-1);
+        border-radius: var(--border-radius);
+        background-color: var(--component);
+        color: var(--text);
+        text-decoration: none;
+        transition: all var(--animation);
+
+        &:hover {
+            background-color: var(--brand-solid);
+            color: var(--brand-contrast);
+
+            span {
+                color: inherit;
+            }
+        }
+    }
+
+    span {
+        color: var(--text-subtle);
+    }
+</style>

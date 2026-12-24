@@ -1,0 +1,115 @@
+---
+import LayoutWithTitle from '../../layouts/LayoutWithTitle.astro'
+import ExplorerNav from '../../components/explorer/ExplorerNav.astro'
+import { getTalks, speakerNames } from '../../explorer/data'
+
+const talks = await getTalks()
+const moments = talks.flatMap((talk) =>
+    talk.videoId
+        ? talk.analysis.moments.map(({ start, description }) => ({
+              start,
+              description,
+              id: talk.id,
+              title: talk.title,
+              speakers: speakerNames(talk),
+              color: talk.category.color,
+          }))
+        : []
+)
+---
+
+<LayoutWithTitle
+    htmlTitle="Un moment au hasard – Sunny Tech 2026"
+    title="Un moment au hasard"
+    description={`Une démo, une explication ou une anecdote, tirée parmi ${moments.length} passages des replays.`}
+    metaDescription="Un passage de talk tiré au hasard dans les replays de Sunny Tech 2026.">
+    <ExplorerNav />
+    <random-moment>
+        <article aria-live="polite">
+            <h2></h2>
+            <p class="talk"></p>
+            <a class="watch"></a>
+        </article>
+        <button type="button">Un autre moment</button>
+        <script is:inline type="application/json" set:html={JSON.stringify(moments).replaceAll('<', '\\u003c')} />
+    </random-moment>
+</LayoutWithTitle>
+
+<script>
+    import { timeLabel } from '../../explorer/text'
+
+    interface RandomPick {
+        id: string
+        start: number
+        description: string
+        title: string
+        speakers: string
+        color: string
+    }
+
+    class RandomMoment extends HTMLElement {
+        private queue: RandomPick[] = []
+
+        connectedCallback() {
+            const moments = JSON.parse(this.querySelector('script')!.textContent!) as RandomPick[]
+            const next = () => {
+                if (!this.queue.length) this.queue = moments.toSorted(() => Math.random() - 0.5)
+                this.show(this.queue.pop()!)
+            }
+            this.querySelector('button')!.addEventListener('click', next)
+            next()
+        }
+
+        private show(pick: RandomPick) {
+            this.style.setProperty('--category', pick.color)
+            this.querySelector('h2')!.textContent = pick.description
+            this.querySelector('.talk')!.textContent = `${pick.title}, par ${pick.speakers}`
+            const watch = this.querySelector<HTMLAnchorElement>('.watch')!
+            watch.href = `/sessions/${pick.id}?t=${pick.start}#replay`
+            watch.textContent = `▶\uFE0E Voir à ${timeLabel(pick.start)}`
+        }
+    }
+
+    customElements.define('random-moment', RandomMoment)
+</script>
+
+<style>
+    random-moment {
+        display: grid;
+        gap: var(--s1);
+        justify-items: start;
+        max-width: 50rem;
+    }
+
+    article {
+        display: grid;
+        gap: var(--s0);
+        justify-items: start;
+        width: 100%;
+        min-height: 16rem;
+        align-content: start;
+        padding: var(--s1);
+        border-left: 6px solid var(--category);
+        background-color: var(--component);
+    }
+
+    .watch,
+    button {
+        padding: 0.5rem 1rem;
+        border: 2px solid var(--brand-solid);
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .watch {
+        background-color: var(--brand-solid);
+        color: var(--brand-contrast);
+    }
+
+    button {
+        background-color: var(--background);
+        color: var(--brand-solid);
+    }
+</style>

@@ -1,0 +1,610 @@
+[
+ [
+  11,
+  "Je vais vous parler de deux sujets aujourd'hui différents mais complémentaires, donc le local first et les sync engines en français moteur de synchronization engine."
+ ],
+ [
+  26,
+  "Et me poser la question, est-ce que c'est architecture du futur ? À cette question, prenons notre héros du jour, imaginons un développeur web. Un développeur junior, même si est-ce qui paraît ça existe plus, qui découvre un peu le monde, en conversion ou autre, je sais pas, qui découvre l'état du développement web."
+ ],
+ [
+  48,
+  "Il arrive sur des projets et puis on va lui dire, ok, ben déjà toi tu vas soit faire du front, soit tu vas faire du back, les deux ne sont pas souvent. Et donc il fait, il arrive côté client, il fait son petit développement."
+ ],
+ [
+  67,
+  "En le cas les boom ils livrent et là il y a des bugs de partout. Clique sur les boutons, bah ça met trois cents une seconde à avoir une réponse du back, c'est lent. On peut cliquer plusieurs fois sur le bouton, ça fait péter le serveur."
+ ],
+ [
+  82,
+  "Enfin bref, plein de choses comme ça. Bref, je vais pas faire beaucoup de storytelling sur mon petit dev junior. Juste constater. Alors dans ce talk, je ne vais pas cracher sur l'écosystème Node.js, npm, pnpm, yarn et tout ce que vous voulez."
+ ],
+ [
+  103,
+  "Je ne vais pas cracher sur la taille des bundles JavaScript de nos web applications. Ça ne n'est pas le sujet. Je vais vous parler web applications web, pas de sites web, pas de sites statiques. Voilà, des web applications, des choses où on a de l'interactivité, où on a des formulaires."
+ ],
+ [
+  121,
+  "Où on veut gérer des choses. Aujourd'hui, donc quand même, pour nos ESN, pour nos clients, pour le standard un peu quand on fait du logiciel web, c'est de faire ce genre de architecture dans le cloud, on va dire, avec un client et avec un serveur."
+ ],
+ [
+  145,
+  "Et ce serveur va interroger une base de données. Au milieu entre les deux, le souci c'est qu'on a Internet, donc on va avoir forcément de la latence, potentiellement des erreurs réseau, des coupures, des paquets qui se perdent, des choses bon, ça arrive, c'est la vie, du Wi-Fi pas très stable, etc."
+ ],
+ [
+  170,
+  "Et donc cette architecture là, elle a des avantages, mais elle a aussi pas mal de problèmes. Nous côté front, un des soucis c'est que du coup, on est obligé de tout le temps gérer des race conditions, de gérer le fait que je suis en train d'attendre quelque chose."
+ ],
+ [
+  186,
+  "Donc je vais mettre des loaders, je vais mettre des petits trucs qui tournent, des petites barres de progression. Je vais même parfois faire user interfaces vides avec rien dedans, des squelettes, en attendant que le serveur nous envoie quelque chose."
+ ],
+ [
+  203,
+  "Donc voilà. Autre autre chose un peu critiquable, c'est que du coup, bah mon serveur, mon cloud là Il faut qu'il soit tout le temps disponible. Sinon, je coupe la. Sinon, web applications fonctionne plus. Donc, il faut des astres, de la haute disponibilité, etc., etc."
+ ],
+ [
+  222,
+  "Bref, un truc qu'on, notre cerveau est très mauvais à comprendre, c'est le temps, la notion de latence et de temps. Donc là, c'est un truc à tous les chiffres que les développeurs devraient connaître, les chiffres de latence. Quand on est en haut, on est au niveau du microprocesseur."
+ ],
+ [
+  239,
+  "Le cachetin, etc. C'est de la nano seconde, de la moitié de nano seconde à envisager. C'est des échelles assez compliquées. Plus on descend, on est vers les accès à la mémoire, encore à l'intérieur d'un ordinateur."
+ ],
+ [
+  257,
+  "Et tout en bas, on est dans les accès disque. Accès disque, on est sur dix millions de nano secondes, donc dix millisecondes. Et un paquet qui est envoyé sur Internet entre la Californie et Les Pays-Bas, là, on est plus de l'ordre de 250 millisecondes quand tout va bien, on va dire."
+ ],
+ [
+  276,
+  "Bon, j'ai essayé de refaire des petits schémas pour expliquer visuellement un peu les différences d'échelle, mais en vrai, en vrai, je suis obligé de ralentir à un million de fois, voire cinq millions de fois, pour que au niveau de la nano seconde là-haut, on commence, on ne voit même pas."
+ ],
+ [
+  295,
+  "En fait, c'est entoilé. Du coup. Du coup, faut que je change le focus. La source de ces trucs-là que j'ai récupéré, c'est un article que je vous mets."
+ ],
+ [
+  310,
+  "Alors, toutes mes sources sont normalement un QR code. Si vous êtes rapide pour l'appareil photo, bon, c'était pour illustrer. Il y a aussi une autre source, c'est Ben Dickens sur Twitter qui nous fait des schémas. Il aime bien nous montrer ces boules sur Internet. C'est des boules qui vont à droite, à gauche, etc."
+ ],
+ [
+  326,
+  "Il a fait ça pour plein de trucs. Les différents langages, les différentes techno, bref. Revenons au fait, nos web applications qui sont sur le web, elles sont distribuées, elles sont distribuées sur Internet. Il y a un impondérable qu'on doit gérer, c'est la latence réseau."
+ ],
+ [
+  341,
+  "C'est le fait que je vais forcément avoir physiquement une distance qui nous sépare. Ça, on n'a pas encore inventé la télétransportation là-dessus. Donc même si c'est aujourd'hui avec les vitesses qu'on a, c'est extrêmement réduit comme temps, ça reste."
+ ],
+ [
+  358,
+  "Ça reste à prendre en compte. Un petit rappel tant qu'on est encore sur les notions de temps microseconde. Trois cents microsecondes, c'est millisecondes, c'est à peu près le temps qu'on se permet de faire des animations en front, en disant on va animer des trucs pour qu'on perçoive."
+ ],
+ [
+  377,
+  "C'est à partir de là qu'on va commencer à percevoir la lenteur. Alors ça a été ça a été démontré. En vrai, c'est un petit peu plus. C'est plutôt quatre cents millisecondes. Et en dessous, on est plutôt quand on est un truc qui fait 100 millisecondes, on a une impression d'instantanéité."
+ ],
+ [
+  393,
+  "On n'arrive pas à vraiment percevoir en dessous. Puis bon, ça dépend des gens. Il y a des gens qui arrivent à jouer à 60 FPS et à dire c'est mieux, mais il y en a qui ne voient pas la diff. Bref, c'est pas parce qu'on a on fait des animations à cette lenteur que vos services back devraient se permettre de répondre en ce temps-là."
+ ],
+ [
+  409,
+  "Il faut que ça réponde plus rapidement, bref. Toujours dans l'argumentaire de nos applis web, bon bah tout le monde n'aura pas la fibre. Il y a des cas où on est sur des web applications mobiles ou pas si il y a plus de réseau dans les transports, en conférence, au fin fond de votre bar préférée."
+ ],
+ [
+  425,
+  "Bref, qu'est-ce qui peut mal se passer dans ce code ? À part que ça soit du React, si on oublie ça. C'est assez standard, même si on peut fermer aujourd'hui."
+ ],
+ [
+  441,
+  "Qu'est-ce qu'on fait là-dedans ? On va initialiser trois variables : une qui va contenir ma donnée, on va gérer aussi mon état. Est-ce que je suis en train de charger ? Et puis il faut que je gère les cas d'erreur. Donc assez standard."
+ ],
+ [
+  456,
+  "On fait ça dans un use effect. Je fais ma requête. Je reçois ma réponse, ma réponse gisonne, et puis à chaque fois je vais c'était mes données, c'était mon état, est-ce que je suis en train de charger ou pas ? Et ben qu'est-ce qui peut ?"
+ ],
+ [
+  471,
+  "Et puis à la fin, oui, on dit mon composant là, d'ici loading, bah du coup je mets un petit un petit avertissement que ça charge, ou si je suis en erreur, je mets ma cause d'erreur quoi. Et à la fin, si vraiment on a la donnée, et ben on affiche ma donnée dans un voilà, là on s'en fout."
+ ],
+ [
+  489,
+  "En fait, ce qui peut mal se passer, c'est au milieu là. Vous avez coupure réseau, vous avez une erreur, et donc c'est dans nos codes front qu'on doit gérer ça tout le temps. Tout peut mal se passer."
+ ],
+ [
+  505,
+  "Autre souci qu'on a souvent avec nos web applications SPA, REST, JSON avec Internet au milieu, c'est ok, on a plusieurs onglets ouverts, puis en fait, nos SPA, elles ont un état Qui est conservé en local et qui est pas forcément mis à jour tout le temps."
+ ],
+ [
+  521,
+  "Si vous avez des bons QA sur vos projets, ils vous sortent des bugs parce qu'ils rafraîchissent la page. Parce que vos SPA sont pas forcément, voilà, ils peuvent avoir des trucs. Donc, on est arrivé dans nos web applications web front aujourd'hui à devoir gérer un état, avoir des librairies spéciales pour faire de la gestion d'état, dire OK, je suis en train de charger des trucs, je suis en train d'attendre, etc., etc."
+ ],
+ [
+  545,
+  "Donc, pourquoi, pourquoi une gestion d'état en fronte ? Parce qu'à un moment, on a quand même fait tout un, voilà, on est parti faire du stateless, en disant nos bac ils ne gèrent plus de sessions. C'est pas, c'est peu, ils font plus la session le bac. Ils gardent plus d'infos sur qu'est-ce tu fais."
+ ],
+ [
+  562,
+  "Bon bah c'est côté fronte et ça rajoute à la complexité de tout ça. Je vais aller vite fait. Je suis encore sur mon intro, donc on a plein de gestion d'erreurs à gérer, on a plein de conditions de course, on a plein de soucis de latence et d'attente et de et pourtant il y a, du moins il y aurait des solutions."
+ ],
+ [
+  589,
+  "Et est apparu le premier concept dont je veux vous parler aujourd'hui, c'est le Local First. C'est quoi le local first ? D'où ça sort ? C'est pas moi qui l'a inventé, bien sûr. Je ne suis que le messager."
+ ],
+ [
+  605,
+  "Ne tirez pas sur l'ambulance. Le concept n'est pas de moi. Il vient de Incant Switch, qui est une boite qui fait des web applications local first du coup. Et ils ont fait un long essai sur leur site où ils regroupent plusieurs concepts et plusieurs grands principes."
+ ],
+ [
+  623,
+  "Pour dire, ok, qu'est-ce que c'est que le local first ? Il y en a sept et je vais vous les énoncer dès que je bois un coup. Le premier, il n'y a pas de spinner, il n'y a pas de l'odeur, il n'y a pas user interfaces qui sont vides de squelettes de trucs où on attend des choses."
+ ],
+ [
+  645,
+  "Votre travail est sous vos doigts, c'est-à-dire que vous cliquez, c'est instantané. Il n'y a pas de barre de progression, il n'y a pas de squelettes, etc. Premier grand principe. Deuxième grand principe. Votre travail n'est pas non plus bloqué sur un seul appareil."
+ ],
+ [
+  664,
+  "Évidemment, si on veut des web applications qui n'ont juste pas de temps de chargement, on fait des clients lourds natifs. Tout fonctionne dans le local, voilà. Mais non, nous, on veut faire aussi des web applications web, des web applications distribuées qui peuvent être utilisées sur des appareils mobiles."
+ ],
+ [
+  683,
+  "Des portables, des pas portables, des tablettes, des tout ce que vous voulez, quoi. Donc, il faut aussi que ces web applications local first. Deuxième grand principe. Ok, ben en fait, c'est des applis web, quoi. Vous pouvez. Troisième grand principe, et ça, c'est là où on commence à diverger énormément de ce qu'on fait usuellement."
+ ],
+ [
+  704,
+  "C'est ben le réseau est optionnel, et j'ai pas d'autre illustration que le réseau est optionnel. Pourtant, dans nos web applications, j'ai sauté un petit même. Nos web applications, en bas là, dans la dernière image, c'est NetworK Error."
+ ],
+ [
+  721,
+  "C'est bon, des grands principes, mais en fait, si t'as plus de réseau, l'appli ne marche plus. Quatrième grand principe du local first : une collaboration s'impose donc sans heurts, sans problèmes avec vos collègues. On peut aussi vouloir être plusieurs en fait à travailler sur les mêmes documents, les mêmes choses."
+ ],
+ [
+  740,
+  "à faire des web applications collaboratives et ça dans du local first on va essayer d'éviter de centraliser les choses donc d'éviter de faire ce qu'on fait souvent quand on a des archi cloud avec un serveur t'as deux personnes qui envoient la même modification du même document bah celui qui arrive après il fait non t'as pas droit 400 recommence je sais pas si vous avez déjà vu Le cas à remplir des formulaires ou à modifier des choses et qu'en fait on veut dire bah non en fait tout ton formulaire là je peux pas l'enregistrer donc je te le vide donc tu refais ton travail tu perds tes données etc dans l'idée les web applications de Salesforce vont pouvoir gérer ces conflits"
+ ],
+ [
+  780,
+  "avec enfin voilà on verra un peu comment plus tard cinquième grand principe the long now donc c'est vraiment l'idée alors ça vient pas c'est pas forcément une idée de l'informatique c'est aussi au niveau Du bâtiment, de tout ce qu'on fait en fait, c'est que vous faites, vous réalisez des choses sur le temps long et du temps long, c'est vraiment des siècles et des siècles."
+ ],
+ [
+  802,
+  "C'est pas se dire, ok, on web applications, puis dans cinq ans, de toute façon, on changera la techno fronte, donc faudra tout refaire. Non, là, l'idée, c'est que ces web applications, elles peuvent durer bien plus longtemps et si on redonne, on donne le Elles peuvent fonctionner en local, donc vous avez accès à vos données, vous pouvez les exporter."
+ ],
+ [
+  824,
+  "En théorie, tout ça. Sixième grand concept, c'est sécur et privé par défaut. Je passe vite fait."
+ ],
+ [
+  839,
+  "Sept, ça, c'est pareil, c'est des trucs en théorie. Une appli de Salesforce, elles peuvent fonctionner sans son serveur. Elle est à vous. Elle est une fois que vous l'utilisez, que vous Vous l'installez, veut donner son en local, vous les possédez, vous les contrôlez, et donc voilà, les sept grands principes."
+ ],
+ [
+  857,
+  "Alors, c'est sept principes, c'est bien, c'est des grands idéaux, c'est bien d'en avoir. Dans la réalité, ben, on s'affronte à la réalité de nos clients et de nos usages parfois qui font que c'est pas facile de tous les suivre."
+ ],
+ [
+  875,
+  "Évidemment, ces web applications locales, faire, ça ont des cas d'usage spécifiques. Il y a des choses où vous n'allez pas pouvoir faire. Dès qu'on va parler d'édition de documents personnels, de documents, ça peut aller de d'un simple fichier texte à vraiment aujourd'hui user interfaces où vous connectez des choses avec des nœuds, avec, ben voilà, faire des graffes, des dessins, même de la musique."
+ ],
+ [
+  903,
+  "L'idée, c'est que dès qu'il y a un lien fort, un besoin fort de données personnelles, vous vous dites elles sont sur le poste de la machine, de local en premier. Vous voulez éviter que ce soit centralisé, contrôlé par une seule base de données derrière."
+ ],
+ [
+  920,
+  "Il y a des cas où évidemment non, ça va pas trop passer. Alors des back office de gestion CRUD, ça, moi ça se discute. Bon j'ai repris ces cas d'usage, je les ai repris d'une autre. con que je vous partagerai après mais en vrai si vous êtes en train de de mettre beaucoup de temps dans un formulaire en train d'éditer des choses même si c'est dans un un back office crud si ça prend du temps aussi à faire de la saisie bon ça peut ça peut être intéressant évidemment par contre tout ce qui est réseau social tout ce qui est e-commerce tout ce qui est banque Tout ce qui a besoin pour le coup d'une autorité centralisée qui dit non, l'état de mes stocks, vous n'allez pas les répartir sur les postes de vos clients."
+ ],
+ [
+  963,
+  "C'est un truc qui doit, voilà, ça n'est pas non plus une silver bullet comme on dit. Pour résumer ces grands principes, donc pas de barre de chargement, votre travail sous vos doigts, votre travail n'est pas bloqué sur un seul appareil, le réseau est optionnel, vous pouvez quand même collaborer avec vos collègues."
+ ],
+ [
+  983,
+  "On fait ces web applications local faire sur le temps long et c'est secure privée par défaut et vous gardez le contrôle et la propriété de vos données. Pour moi, les quatre premiers, c'est vraiment c'est ce qu'on veut tous et toutes en tant que utilisateurs d'utilisatrices web applications."
+ ],
+ [
+  1005,
+  "Et puis bah les trois en dessous, c'est quand même bon, c'est c'est plus compliqué à vendre à nos clients en tout cas. Et à dire ok, on va, il y a vraiment un intérêt à ça. Nous, c'est c'est ce qu'on veut quelque part des trucs. Mais bref, pour en revenir à mon sujet, comment on va implémenter web applications local first dans la réalité ?"
+ ],
+ [
+  1029,
+  "Le premier truc, c'est que notre base de données, on va d'abord utiliser une base de données locale. Ce qu'on avait avant dans mes architecture. Cloud first, ma base de données était derrière mon serveur."
+ ],
+ [
+  1044,
+  "Là, on va d'abord la mettre sur la machine de l'utilisateur, et ce qui fait que on va utiliser entre ma base de données, on va continuer à avoir un serveur pour tout ce qui va être multijoueurs, multi collaboration, etc."
+ ],
+ [
+  1062,
+  "Et ce serveur derrière, il va pouvoir attaquer une base de données aussi. Au milieu, ce qu'on va faire, c'est de la synchronization engine, en fait. Mais Web applications front, quand on va faire une action côté front, on va d'abord taper la base de données locale."
+ ],
+ [
+  1080,
+  "Ce qui fait que, au milieu, en fait, je ne vais pas attendre que mon serveur me renvoie des infos. Mon action, elle est côté client, elle est dans la base, et je n'ai pas de latence. Ça peut fonctionner hors ligne, évidemment. On va se dire, ok, la synchronization engine peut arriver après."
+ ],
+ [
+  1096,
+  "Moi, côté front, c'est instantané. Du coup, ma base de données locale On est vraiment, si vous vous rappelez les échelles de temps, on est dans les accès mémoire, les accès disque, ça se voit pas quoi, réactif instantanément. Côté serveur, je peux avoir du downtime du coup."
+ ],
+ [
+  1112,
+  "Et puis ma synchronization engine, si je suis connecté, bah elle va se faire instantanément. On va dire ok, c'est bon, il y a du réseau, ça va partir. Ou s'il y a pas de réseau, bah en différé."
+ ],
+ [
+  1127,
+  "Donc voilà, l'idée. tout tourne en local d'abord alors bon le petit inconvénient je sais que les dev back ne vont pas trop aimer mais c'est que votre logique métier de gestion elle est côté front il y a des techniques pour qu'elle soit côté front et côté back on parle de côté serveur on va parler surtout web applications isomorphiques qui tournent dans Node.js qui vous permettent aussi de partager du code entre la partie synchro côté serveur et la partie client JavaScript aussi Base de données locale nativement dans vos navigateurs, vous avez IndexedDB, qui est un standard."
+ ],
+ [
+  1164,
+  "Il y a aussi moyen d'utiliser SQLite compilé en Web applications. Ça peut tourner dans un navigateur aujourd'hui. Vous avez PG Light, donc tiré de PostgreSQL, pareil compilé en WASM. Vous en avez d'autres, Databases, Trello, DuckDB, etc."
+ ],
+ [
+  1185,
+  "Il y a, alors, j'ai pas voulu forcément me concentrer dans ce talk sur une seule techno, donc j'ai quelques slides où c'est un peu liste à l'après-ver de de techno existante. Vous m'en excusez. Dans l'idée, ces bases de données là, elles vont tourner dans votre navigateur, donc Pourquoi on veut embarquer autre chose qu'un DAXDB ?"
+ ],
+ [
+  1207,
+  "Parce qu'un DAXDB, ok, c'est le standard, mais en fait, pourquoi ces trucs-là existent et on veut faire tourner des bases de données autres que ça ? Bah parce qu'il y a des limites. Notamment, il y a des limites à la taille maximale de ce qu'on peut stocker. Il y a, côté expérience développeur, il y a une gestion d'erreurs qui est pas forcément ouf pour des questions de de réactivité aussi, vous avez pas le fait d'être notifié directement avec une base d'un DEXDB de OK, il y a eu un changement dans ma base."
+ ],
+ [
+  1237,
+  "Et puis, si vous en avez déjà fait, c'est un petit peu complexe. Il y a beaucoup de boilerplate. Et ça, j'ai tiré ça de Dexi, Dexi qui est un système qui se met par dessus un DEXDB, donc ils savent un peu de le local storage, pardon, ils savent un peu de quoi ils parlent."
+ ],
+ [
+  1253,
+  "Dans nos web applications, du coup, on va utiliser souvent un concept qui va s'appeler les live queries. entre mon stockage local, mon IndexedDB ou autre, et mon user interfaces. Mon user interfaces va déclarer des requêtes pour dire OK, moi je veux afficher cette donnée."
+ ],
+ [
+  1271,
+  "Et quand on va faire une action sur user interfaces, ben on va écrire directement dans le stockage local. Les live queries, il y en a pas mal. Encore une fois, donc IndexedDB avec DexiJS."
+ ],
+ [
+  1289,
+  "Par dessus PostgreSQL à un système de live query SQLite encore une fois compilé en wasm en a un aussi. Un petit exemple de ce que ça donne niveau code par rapport à alors c'est encore du React je suis désolé mais l'idée c'est que vous allez déclarer un hook ici dire ok je vais utiliser une live query je vais taper ma DB j'ai ma liste d'amis je leur dis ok super je sélectionne C'est du SQL-like, ça ressemble un peu, et je sélectionne le club des seniors que je transforme en arrêt."
+ ],
+ [
+  1329,
+  "Et puis derrière, j'ai juste à itérer sur mes amis et dire OK, j'affiche leurs noms, leur âge, etc. Notez que là-dedans, du coup, il n'y a pas de promesses, il n'y avait pas de Zen, de callback, de choses asynchrones. C'est directement vous interrogez votre base de données locale."
+ ],
+ [
+  1347,
+  "Vous affichez, on n'a pas à attendre les choses. Après, ça c'est bien, ça fonctionne en local, ma live query. Ce qu'on va vouloir aujourd'hui et après, c'est de synchroniser surtout des données pour les dire, ok, collaborer avec d'autres personnes autour de ces données, même si elles sont locales."
+ ],
+ [
+  1365,
+  "Pour ça, il y a plein de solutions. Alors, j'ai un peu tout mélangé, mais là-dedans, faut différencier une partie qui va vous permettre de faire des bases de données temps réel. Qui vont vous pousser des choses du serveur vers le client."
+ ],
+ [
+  1381,
+  "Donc ça, super base, Firebase, instance de base, etc. Vous pouviez faire la même chose aussi un peu avec. Et puis en fait, il y en a qui sont aussi des bases de données qui synchronization engine. En fait, là-dedans, il va nous manquer une brique pour dire ok, comment on fait pour synchroniser les choses ?"
+ ],
+ [
+  1401,
+  "Il nous faut un moteur de synchronization engine. C'est ça qui va être Donc on va être entre mon user interfaces et ma base de données locale. On garde la même chose qu'avant avec ma live query, etc. Mais derrière, en fait, on va avoir un moteur qui va détecter qu'il y a des changements dans mon stockage en local et l'envoyer à distance."
+ ],
+ [
+  1422,
+  "Ce moteur de synchronization engine, c'est lui qui va s'occuper de dire : OK, vous n'allez pas envoyer toute votre base de données, par exemple, complète à tous vos clients. C'est à ce niveau-là que vous allez dire, bah ok, moi via la live query, je veux récupérer juste un truc paginé, par exemple, juste un petit bout qui me concerne moi, mais pas toute la base en entier."
+ ],
+ [
+  1445,
+  "Et le moteur, c'est lui qui va s'occuper de s'assurer que tout est tout le temps à jour. Comment ça fait ça derrière ? Ça va, alors deux trucs, ça va fonctionner dans un web worker. Un web worker, ce n'est pas un service worker. Service worker, c'est une fonctionnalité de nos navigateurs web qui va nous permettre de on va dire que c'est un gros cache Ça va nous permettre de mettre en cache des requêtes réseau, de mettre en cache vos ressources applicatives, le JavaScript, le CSS, etc."
+ ],
+ [
+  1478,
+  "Ça va vous permettre de faire aussi des pushes, notifications, etc. Que vous dire d'autre là-dessus ? Mon moteur synchronization engine, lui, va fonctionner dans un Web Worker plutôt. Donc."
+ ],
+ [
+  1493,
+  "Petit aparté, si vous entendiez parler de service worker, ouais, ben en fait c'est des progressive web app et tout. Progressive web app, c'est encore un autre truc. C'est plus l'aspect, ok, comment je fais en sorte que web applications sur un appareil mobile ait un look and feel et ait accès à des features natives du genre, je sais pas, l'appareil photo, etc."
+ ],
+ [
+  1514,
+  "Mais on peut faire énormément de choses là-dessus. C'était pas tout à fait le même sujet, mais c'est un peu complémentaire quand même. Si vos web applications local first C'est bien qu'elle puisse profiter de tout ce qu'il y a sur le device."
+ ],
+ [
+  1530,
+  "Les autres intérêts de notre service worker, etc., c'est de se dire, enfin moi, j'ai utilisé ça tout ce qui est service worker. Je vous ai mis un lien d'Angular. Ça va nous permettre de faire du versioning applicatif."
+ ],
+ [
+  1546,
+  "Si vous avez déjà eu, vous êtes connecté sur web applications, puis vous avez une petite notification qui vous fait, hein, une nouvelle version est à jour. Ça c'est faisable en web aujourd'hui, grâce au service worker, parce qu'on a mis en cache localement l'ancienne version, et du coup on va pouvoir améliorer l'update, c'est dire ok ben tu vas virer ton cache local avec ma nouvelle version, etc."
+ ],
+ [
+  1569,
+  "Donc c'était un petit aparté. Je pense que j'ai loupé un slide. Sanpi, est-ce que je le... Tant pis, ça va pas, ça va pas passer. C'était le même slide pour vous expliquer qu'en fait, si vous renvoyez le schéma avec entre mon remote storage et vous avez le web worker, le sync engine fonctionne dans un web worker, web worker qui se connecte en web socket souvent avec votre serveur."
+ ],
+ [
+  1598,
+  "Côté serveur, vous allez avoir une partie qui gère la synchro avec la base distante et donc ça, ça fonctionne en temps réel via les web sockets. Les web sockets, ça va être le transport. Ok, comment on échange ça entre mon client et mon serveur ?"
+ ],
+ [
+  1615,
+  "Le Web Worker, ça va être là où ça s'exécute. L'intérêt du Web Worker, c'est qu' aussi ça ne s'exécute pas dans le thread principal de user interfaces, donc c'est en tâche de fond, on va dire ça tourne. Un autre intérêt du Web Worker, c'est que ça peut être partagé et que du coup, même si vous avez plusieurs instances de votre web applications plusieurs onglets, en fait, vous avez qu'un seul Worker avec une seule connexion databases de données locale, donc voilà."
+ ],
+ [
+  1639,
+  "un même partage de toutes les données et donc comment pour entrer un peu plus dans le détail après le local first et une petite intro du moteur de synchro c'est le pied le moteur de synchro ça va être ce qui manque à notre puzzle entre le client le bac c'est ça qui littéralement va synchroniser mon IHM ma base de données et faire que j'ai plus de j'ai magiquement plus de plus à gérer toutes des requêtes séparées etc etc c'est automatique un peu dans le bon sens à savoir que ça fait le taf pour vous vous avez plus besoin d'y penser puis vous pouvez vous concentrer sur votre modèle de"
+ ],
+ [
+  1679,
+  "données votre problématique métier etc etc qui utilise un moteur de synchro déjà sous une forme ou sous une autre la liste est évidemment pas exhaustive bah tout ce qui est déjà dans la communication instantanée c'est voilà quand vous perdez votre connexion vous voulez quand même garder vos vos messages donc il y en a pas mal Google Docs évidemment Figma Linear Teams etc un moteur synchronization engine on rentre dans le détail si vous faites du dev bon vous en utilisez un qui est pas fou mais qui a le mérite d'exister c'est Git vous faites des développements vous êtes chacun"
+ ],
+ [
+  1721,
+  "de votre côté dans vos features et puis à un moment bah on va merger des trucs on va fusionner Git est un moteur de synchronization engine où c'est à vous de résoudre les conflits. S'il y en a, vu la manière dont ça stocke les données en interne, c'est un changement de ligne par rapport à la ligne précédente."
+ ],
+ [
+  1740,
+  "Donc, si deux personnes changent la même ligne, boum. À un moment, c'est à vous de le résoudre. Une fois fonctionné, voilà, tout est réconcilié. Bref, petite aparté sur Git."
+ ],
+ [
+  1755,
+  "Eviter de faire des mères, j'apprenais à faire des ribais interactifs, ça change la vie. C'est trop bien. Le problème qu'on a, c'est que voilà, dites, il faut résoudre nos conflits tout seul. Dans les différentes solutions qui proposent de faire de la synchronization engine, que ça soit via Air, paouchDB, que ça soit tous les autres, et ben vous avez un mécanisme pour résoudre ces conflits au niveau du modèle de données que vous allez déclarer et utiliser."
+ ],
+ [
+  1782,
+  "Ça c'est un vrai toudou dans une librairie que je ne citerai pas où en fait vous voulez résoudre les conflits, c'est à vous d'implémenter la méthode, le code qui va dire j'ai un objet A, j'ai un objet B. Il faut que je les fasse atterrir à un état éventuellement consistant."
+ ],
+ [
+  1805,
+  "La plupart des solutions de synchronization engine aujourd'hui qui vont, elles vont vous imposer ou en interne elles vous le cachent, mais elles vont utiliser ce qu'on va appeler un CRDT, à savoir c'est un type de données répliquées et sans conflit, conflict free replicated data type."
+ ],
+ [
+  1823,
+  "Ça existe depuis des années. Ça vient de, ça vient des bases de données répliquées. Vous savez, comment faire de la réplication de données côté bac ? Là, l'idée, c'est que ce data types, il va pouvoir être mis à jour de manière concurrente sans coordination."
+ ],
+ [
+  1843,
+  "C'est-à-dire, on a deux versions de mon modèle de données. Ça va se, ça va se résoudre. Parce que dans ce modèle de données, vous allez avoir un algorithme de résolution de conflits qui va être automatique. Et le but, c'est d'arriver à ce qu'éventuellement on arrive à une cohérence."
+ ],
+ [
+  1863,
+  "Il y a plusieurs librairies JavaScript qui permettent d'implémenter un CRDT. Je vais juste en présenter une ou deux. Une seule, ça suffira, je pense. Il y a plusieurs types, avant, oui c'est ça, plusieurs types de CRDT."
+ ],
+ [
+  1881,
+  "Soit vous entre deux, imaginons qu'on ait des conflits, soit vous échangez entre votre client et votre serveur, vous échangez l'état complet de votre objet. Donc vous avez à un instant T tous les attributs, tous les sous-objets, les méthodes, et puis on va avoir une méthode merge qui dit OK, on fusionne tout ça."
+ ],
+ [
+  1901,
+  "Ça c'est basé sur l'état. L'intérêt éventuellement, c'est qu'en fait on ne va pas dépendre d'une temporisation. On va pas parce que et on va pouvoir voilà tolérer des pertes et faire que les choses peuvent arriver dans le désordre."
+ ],
+ [
+  1917,
+  "L'autre manière de faire un CRDT, c'est par opération où là on va pas stocker l'état complet, on va juste envoyer des informations dire ah bah il y a tel attribut qui a changé. Il y a on va envoyer un diff à chaque fois."
+ ],
+ [
+  1932,
+  "Par contre du coup vu que c'est chaque opération les unes après les autres Un des intérêts, c'est que vous avez juste le diff de ce qui a changé. Un des inconvénients, c'est qu'il faut que ça arrive dans le bon ordre. Sinon, c'est un peu le dernier arrivé qui va gagner."
+ ],
+ [
+  1952,
+  "C'est nos moteurs de synchronization engine vont assurer, grâce au CRDT par-dessus, mais qui vont assurer le transport. Qu'il y ait WebWorker, WebWorker ou autre, qui vont dire OK, chaque opération en fait va y avoir un timestamp qui dit C'est elle qui est arrivée la dernière et qui va gagner le jour où on dit on merge tout."
+ ],
+ [
+  1974,
+  "Donc il y a plusieurs librairies modernes. Donc moi je vais vous parler d'YJS surtout. Il y a AutoMerge, il y a Loro, il y en a d'autres. Elles sont plus orientées opérations et font un diff, un delta, voilà."
+ ],
+ [
+  1991,
+  "Avec YJS, là imaginez vous avez Deux documents. Donc, on importe la librairie. On crée un premier document. Donc, on passe par une API de la librairie pour dire voilà mon document quelle structure il a et on va définir que ok il y a une key A avec une value A."
+ ],
+ [
+  2014,
+  "Je crée un deuxième document, imaginons que c'est mon document qui a été créé à distance. Lui, il va avoir une map aussi en interne avec une key B et une value B. Et puis un moment, quand on a les deux qui sont disponibles des deux côtés, on va mettre à jour mon document distant et mon document local."
+ ],
+ [
+  2035,
+  "Et si je veux avoir le résultat, je dis depuis mon document, donne-moi ça en format JSON, donne-moi ça en JS simple. Et du coup, j'ai un objet qui a les deux clés et qui a été automatiquement, les conflits ont été résolus à cette étape-là."
+ ],
+ [
+  2052,
+  "Comment ça marche en interne, c'est que ça va. Vous n'allez pas utiliser des types standards JavaScript du genre number, string, etc. Vous allez utiliser des types un peu plus complexes, des maps, des listes, des textes, des compteurs."
+ ],
+ [
+  2069,
+  "Vous allez aussi pouvoir utiliser des types scalaires, donc un peu plus avancés que, encore une fois, que les types de base de JavaScript. Donc ça, il y a ça dans tous les langages un petit peu plus sérieux. Et ça, ça va permettre aussi au CRDT de gérer la web applications sur le réseau."
+ ],
+ [
+  2087,
+  "C'est lui qui va dire comment il va encoder les choses et comment il va pouvoir gagner de la place sur le réseau, quoi. Et donc vous allez passer par l'API des CRDT pour faire ça. Certains peuvent aussi vous faire du coup de la validation de type et de la de voilà."
+ ],
+ [
+  2106,
+  "Ouais, tout l'intérêt c'est que c'est de la taille réduite par rapport à du JSON. Qu'on échangerait. Là, on va pouvoir optimiser réellement la taille. Bref, la combinaison de tout ça, notre data type, conflict free, les moteurs de synchronization engine, c'est ça qui va nous permettre de faire des web applications hors ligne, multi joueurs quand même, et de gérer toute cette synchronization engine entre le client, le bac."
+ ],
+ [
+  2132,
+  "Les péripéties. Encore une fois, j'ai encore, j'essaie de pas être trop spécifique à une seule techno parce qu'il y a un écosystème, je vais y revenir, qui est assez large. Et donc, il y a plusieurs solutions. Côté base de données, vous pouvez, à l'ancienne, faire avec CouchDB devant du CouchDB."
+ ],
+ [
+  2154,
+  "Electric SQL, c'est une solution que j'aime beaucoup, qui est basée sur PostgreSQL. Donc ils vous fournissent un peu tout clé en main la partie serveur pour interroger du PostgreSQL la partie client qui est sur du Tenstack Query si je dis pas de de bêtises voilà Fireproof Orbit DB il y en a d'autres donc ça c'est plutôt l'aspect ils se vendent comme des bases de données et avec la partie moteur de synchro en plus devant quoi côté Type de données répliquées, donc je vous en ai parlé, YJS, AutoMerge, Loro, tout ça, c'est des librairies JavaScript."
+ ],
+ [
+  2195,
+  "Côté moteur synchronization engine, c'est pareil, on va retrouver Electric SQL dedans parce qu'il se vend évidemment comme un moteur de synchro, mais en fait, il y a la partie data type, puis il y a la partie base de données qui a, il gère tout quoi."
+ ],
+ [
+  2211,
+  "J'ai pas tout testé, moi j'ai testé surtout Zero, j'ai commencé à utiliser Electric SQL aussi. Mais du coup, il y en a plein, dit au convexe. Donc voilà, je les ai pas toutes testées. C'est juste un petit exemple de zéro qui est par les gars de RecyCorp."
+ ],
+ [
+  2230,
+  "On va retrouver. Donc ça, c'est un exemple qui est tiré de leur doc officiel. On est encore sur du React. On va avoir un useQuery ici, donc on retrouve la même likeQuery qu'avant et Dans l'idée, c'est instantané."
+ ],
+ [
+  2245,
+  "Voilà, vous avez fait votre live query, vous avez votre base de données en local. Là, je veux récupérer toutes mes albums avec tous mes artistes, toute une liste de pistes à jouer dans une playlist, quoi. Et ma playlist, j'en fais quoi ?"
+ ],
+ [
+  2260,
+  "Je vais faire une. Alors, notez qu'il y a deux choses à noter avec zéro, et il y a d'autres solutions qui ont aussi cette approche-là, c'est de dire je vais d'abord faire une requête, faire une query. Et puis en dessous là donc je fais un one star si je vais mettre je vais mettre ma track en favori quoi."
+ ],
+ [
+  2278,
+  "Et pour faire ça on va faire une mutation. On appelle zéro point mutate en disant bah met moi à jour ça et metster de à trou quoi. Et et puis bah à la fin bah on affiche notre liste voilà on itère dessus. À noter que bon comme si vous avez fait du GraphQL ça vous parle un peu vous avez que deux verbes au final dans cette API là vous avez mutate et query quoi."
+ ],
+ [
+  2301,
+  "Soit on requête des choses Soit on les modifie. Zéro juste rapidement, c'est encore un petit peu jeune. C'est quand j'ai commencé la course, c'était encore en alpha. Ils sont sortis d'alpha, ils sont à zéro depuis les mois derniers là, donc ils sont pas."
+ ],
+ [
+  2317,
+  "Et c'est pas, ça suit pas évidemment tous les les concepts de local first, mais c'est comme un peu dans tous les concepts un peu avancés, il y a des puristes qui vont vous dire non, pour être local first, il vous faut les sept trucs du début. Et bon, bref."
+ ],
+ [
+  2332,
+  "Mais néanmoins, par rapport à du reste HTTP JSON, j'adore REST JSON. C'est pas, je crache pas dessus. Je bosse avec ça tous les jours. Mais ben, on a quand même une API qui est plus simple à appréhender. Et et bref, voilà, il y a deux verbes."
+ ],
+ [
+  2352,
+  "Maintenant, ces trucs-là, ça va être compliqué. C'est un grand quand même. C'est quand même un gros changement de de paradigme. Avant, sur des web applications local-first, on avait nos composants front qui étaient chargés de, ok, lier mes événements avec une requête de faire un fetch, ok, de faire ma web applications, j'envoie en JSON, je fais une requête en haut qui passe sur le réseau, qui arrive côté serveur."
+ ],
+ [
+  2382,
+  "Le serveur, ben, il va vérifier, est-ce que t'as bien le droit de me faire la requête, est-ce que c'est authentifié. Il va désérialiser les choses, il va valider les données, il va requêter les choses, puis ça va en base de données. Et après, on renvoie dans l'autre sens. Ok, je te renvoie des données que je formate, que je serialise dans une réponse qui arrive côté front, que je déserialise, que je, bref, et que je réaffiche dans mes composants."
+ ],
+ [
+  2407,
+  "Avec des web applications local-first et des moteurs de synchro, en fait, ça devient quand même beaucoup plus simple au niveau du paradigme de développement à se dire : je fais mon front qui tape en local, et puis côté serveur. Le serveur, il va s'occuper de synchroniser les choses, d'autoriser quand même."
+ ],
+ [
+  2426,
+  "On va faire un peu de sécurité, de dire, ben ouais, est-ce que, est-ce que t'as le droit de faire ça ou pas ? Et ce sera pas le premier changement de paradigme qu'on a dans le développement web. On est passé web applications MPA, donc multi-page app, où vraiment chaque changement de page, vous en envoyez une requête complète au serveur."
+ ],
+ [
+  2445,
+  "On est passé sur des SPA, où là, du coup, nos web applications Vous aviez le header qui restait pas. En fait, il y avait qu'une seule page pour le serveur, puis des requêtes JSON, des progressives web apps. On est revenu un peu ces dernières années vers du SPA plus du rendu serveur pour faire du SPA et des MPA parce qu'on s'est dit bah quand même c'est bien d'avoir des sites qui soient indexables et qui fonctionnent sans JavaScript."
+ ],
+ [
+  2472,
+  "Bon, je suis pas Madame Irma, mais je me dis que pour moi peut-être la prochaine étape c'est de se dire ok. nos frameworks qui se sont mis au fur et à mesure à nous offrir tout ça nativement, ben peut-être qu'ils vont se mettre à nous offrir aussi la partie moteur synchro, la partie local first gratuitement."
+ ],
+ [
+  2495,
+  "Bon après faut passer le reste, ça a quand même des comme tout changement dans nos pratiques de dev, ça a des coups d'implesm, qui moi je trouve qu'elle Pas trop d'actualité. On est plutôt dans la course au cloud aujourd'hui, la course à architecture de."
+ ],
+ [
+  2512,
+  "C'est bon. Par contre, nous côté utilisateur, encore une fois, c'est ce qu'on veut. C'est des web applications locales, etc. Partie sécurité, du coup, moi j'ai pas encore creusé, mais c'est votre partie serveur qui va être qui va être la source."
+ ],
+ [
+  2528,
+  "Et puis on reste avec les mêmes problématiques de sécurité d'une web app. Si votre ordinateur est compromis, voilà, il est compromis. Promis en local, votre session elle est pas fermée. Bref. Et l'authent du coup c'est à gérer sur un terme beaucoup plus long parce que vous voulez pas que une fois que vous êtes déconnecté, si chaque fois que vous récupérez la connexion, faut que j'ai des systèmes de rafraîchissement de jeu d'authent en place en plus."
+ ],
+ [
+  2555,
+  "Une des questions que j'ai souvent c'est oui bon ok mais si je veux une API. En fait l'idée c'est que vous pouvez faire les deux. C'est pas complètement anti-nomique. Vous pouvez dire j'ai j'ai une partie de web applications qui va être dans un moteur de synchro qui va être fonctionner en local et et offrir une API à côté."
+ ],
+ [
+  2575,
+  "Même si bon c'est voilà vous pouvez adopter le concept incrémentalement, vous dire ok j'ai juste une partie édition qui a besoin de ça et et faire cohabiter les deux quoi. Mais souvent il y en a certaines des des solutions du coup vous Fond que vous avez une partie moteur de synchro client qui se retrouve à offrir des services côté back."
+ ],
+ [
+  2603,
+  "Oui, mais si on danse encore une fois, juste c'est pas c'est pas une techno qui va tout résoudre non plus. Si vous avez besoin d'une autorité centrale qui valide les choses, si vous avez un besoin, alors c'est pas vraiment de temps réel."
+ ],
+ [
+  2619,
+  "Le terme est mauvais. Ah, d'autorité. Bon, c'est autorité centrale. En fait, je cherchais. Bref, passion. Pourquoi ça m'intéresse tout ça ? Pourquoi moi j'ai fait stock ? Parce que un des premiers trucs que j'ai dans l'intro, c'est que voilà, on va arrêter de gérer de l'État."
+ ],
+ [
+  2637,
+  "On va arrêter de gérer. Est-ce que je suis en train de de charger des choses ? Est-ce que je suis en erreur ? Non. En fait, c'est votre base de données locale qui est l'État de votre user interfaces au final. Il n'y a pas à attendre tout le temps. Un des gros intérêts, c'est qu'on va redonner plus de contrôle, vu que nos bases de données sont locales en théorie."
+ ],
+ [
+  2657,
+  "En plus de tout le bon, ça rejoint les avantages du local first que je vous ai évoqué précédemment. Et bon, pour moi, l'intérêt, c'est que c'est toujours des web applications web. On reste sur la technologie S, on reste sur du HTML, du CSS. Avant, si on voulait faire ces choses-là, il fallait partir sur des applis un peu plus natives, que ça soit en mobile ou ailleurs."
+ ],
+ [
+  2680,
+  "Et donc, bah, ça a plein de, encore une fois, tous les bénéfices dont je vous ai parlé en intro. Bah, il y a pas de l'odeur, il y a pas de squelettes, pas d'asynchrone. La synchrone, c'est quand même compliqué à gérer. Côté bac, vous allez arrêter de payer trop cher."
+ ],
+ [
+  2695,
+  "Encore une fois, je rejoins sur le fait. C'est plus, on n'est plus obligé que ce soit tout le temps disponible. Et ben du coup, oui, bon, je sais, ça plaît pas à tout le monde, mais on va déplacer de la logique le plus proche. En fait, le plus proche de là où il m'a donné, et le plus proche, c'est sur le poste local, c'est sur Fontaine."
+ ],
+ [
+  2713,
+  "Et mon bac va plus que servir qu'à synchroniser et autoriser. Ça a des avantages, ça quand même. Pour faire des prototypes rapidement web applications, quand vous voulez bon valider que votre modèle de données fonctionne, que vos user interfaces sont sympas à utiliser, vous, ça va, voilà, c'est super pour prototyper rapidement."
+ ],
+ [
+  2737,
+  "Et puis on s'inquiète une fois que le prototype est validé, que le poc, voilà, après on se dit ok, on va l'héberger sur une base de données, sur du cloud, sur du truc, mais mais voilà. À partir, arrêtons, arrêtons de siloter les DevBugs, les DevFronts."
+ ],
+ [
+  2753,
+  "Faites tout dans le même langage aussi, c'est le bonheur. Bref, tout ça, différentes approches, un même but, agir d'abord et puis en synchronise ensuite. Je vous ai présenté du coup dans ce talk les sept idéaux du Local First, un peu controversé."
+ ],
+ [
+  2773,
+  "Ces deux concepts, Synchronization engine, etc., c'était différents mais complémentaires. La question, c'est est-ce que ça va changer le développement web mobile ? Je ne sais pas, mais peut-être. Encore une fois, je suis pas Madame Irma. Peut-être que ça va devenir le nouveau défaut."
+ ],
+ [
+  2791,
+  "Je précote des retours qu'on m'avait fait quand j'ai fait la première conf. C'est ouais, non mais ça existait déjà, c'est pas neuf ton truc là. Oui, ça existait déjà. Lotus Notes pour les vieux, Exchange, voilà. Il y avait déjà dans ces web applications des moteurs de synchro, etc."
+ ],
+ [
+  2808,
+  "Et ce qui a changé quand même, et surtout, c'est l'écosystème. C'est que aujourd'hui, on a tout un écosystème de frameworks, de librairies, qui vous offre ça, vous offre."
+ ],
+ [
+  2827,
+  "Et donc, si vous n'avez qu'un seul lien à garder de toute cette présentation, c'est celui-là. LocalFirst.fm, c'est un podcast. Il y a LocalFirst.com. conf, si ça vous intéresse, et donc cette page paysage là, elle va vous présenter les différentes technos."
+ ],
+ [
+  2847,
+  "Donc vous avez du auto merge zero dont je vous ai présenté, et à chaque fois vous avez ok comment vous l'avez déployé, vous pouvez le déployer, est-ce que vous pouvez l'héberger vous-même, en quelle techno c'est fait, puisqu'évidemment il y a du node, mais il y a aussi des technos un peu plus Un peu plus native mobile."
+ ],
+ [
+  2870,
+  "Jazz, c'est un autre moteur de. Et bon, ça vous met à chaque fois avec quel framework, c'est à peu près compatible. Avec quelle librairie vous pouvez les avoir. Et donc, il y en a un petit paquet. Et donc, c'est surtout ça qui a changé ces dernières années."
+ ],
+ [
+  2886,
+  "En fait, c'est que tous ces principes là de moteurs synchro et de local first. Eh ben, il y a une flopée de solutions pour les mettre en place à moindre coût. Avant, en fait, c'était à vous de le développer vous-même."
+ ],
+ [
+  2903,
+  "Petite anecdote : moi, je suis passé en 2013 sur des web applications, 2014, je sais plus sur des web applications web pour mobile qui étaient à destination des agriculteurs, donc pour aller aller dans les champs et qui prenaient en compte le fait qu'il y a pas de réseau par endroit, quoi."
+ ],
+ [
+  2921,
+  "Et et ben il y avait tout un système fait maison de synchronization engine de données entre une base locale et distante. Le onboarding avait été un peu compliqué pour entrer dans ce Trello. Bref. Tout ça pour dire que voilà."
+ ],
+ [
+  2942,
+  "Donc ce qui a changé, c'est qu'il y a des frais morts qui vous font ça gratuitement. Enfin gratuitement pour vous. Et bah je pense que c'est on arrive à une ère où les frameworks. Ce qui a changé surtout, c'est que c'est de plus en plus adopté, sans forcément que vous le voyiez."
+ ],
+ [
+  2957,
+  "Je pense que vous avez sûrement déjà utilisé Figma sans vous dire ah ouais il y a un moteur synchro dedans, il y a une base de données locale ce Trello. Bah là en fait parfois c'est tellement bien fait ces web applications qu'on se rend même pas compte quoi. Et voilà il y a une adoption surtout pour toutes ces frameworks, toutes ces librairies de plus en plus grosses."
+ ],
+ [
+  2978,
+  "Pour finir ma conclusion, un des trucs quand même, c'est que ça nous évite de la complexité technique, de gérer l'état, de gérer plein de trucs. La complexité, c'est vos frameworks, vos librairies qui devraient l'absorber la complexité technique."
+ ],
+ [
+  2993,
+  "Comme ça, vous vous concentrez sur la complexité métier. L'applicatif. Derniers inconvénients quand même que je n'ai pas évoqués parce que je suis fan du truc. Donc, le premier chargement de vos documents quand vous initialisez la base locale à partir d'un truc distant, voilà, c'est ça peut être lent."
+ ],
+ [
+  3011,
+  "Il y a toujours la problématique de parfois résoudre des conflits. Faire des web applications distribuées, ça reste compliqué. Un des gros inconvénients que je vois quand même qui reste, c'est que certaines des solutions vous imposent soit une certaine base de données, soit un certain hébergeur. Donc bah du coup faut faire gaffe à ça qu'elles sont pas toutes auto hébergables n'importe où quoi."
+ ],
+ [
+  3031,
+  "Bref, au minimum bah pensons-y. Surtout faites d'époque, essayez vous-même ces trucs-là. Moi je trouve ça bien, mais faites-vous votre propre avis. Je m'appelle Benjamin Le Grand. Vous pouvez me contacter sur les réseaux sociaux sous le nom Benji Le Nyar."
+ ],
+ [
+  3047,
+  "Je travaille pour One Point à Nantes et c'est eux qui me sponsorisent, donc merci à eux. Et je voudrais remercier avant de finir ces trois personnes sur sur Twitter que c'est grâce à eux et leurs échanges et leur partage le truc que j'ai découvert les sujets."
+ ],
+ [
+  3062,
+  "Je vous remercie de m'avoir écouté. Jouer Hollow Knight et Six Flags sont des très bons jeux. Et vous pouvez avoir m'envoyer un petit feedback ou retrouver mes slides et mes sources. Voilà. Merci pour tout."
+ ]
+]

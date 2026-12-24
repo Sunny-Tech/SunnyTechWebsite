@@ -1,0 +1,630 @@
+[
+ [
+  11,
+  "Bonjour à toutes et à tous. Bienvenue à ce talk sur WebMCP. Merci d'être venu en nombre pour assister à ce talk. Donc aujourd'hui on va parler de WebMCP et la tagline qui vous a peut-être attiré ici, c'est offrir une API aux apps web qui n'en ont pas."
+ ],
+ [
+  29,
+  "Alors moi je me présente, je m'appelle Thomas Simonet, je viens de la société Whiskel, donc je suis staff ingénieur front-end full stack. Chez chez WeScale et donc WeScale est une ESN qui est à la fois basée à Paris et à Nantes et qui propose des expertises sur du Dev et de l'Ops comme vous le voyez mais de façon augmentée ou non d'ailleurs mais de plus en plus augmentée voilà et on recrute donc ce qui va vous intéresser aujourd'hui est-ce que vous avez déjà vu ou vécu ou subi peut-être un ERP dans votre entreprise où il n'y avait pas API Un portail administratif labyrinthique où l'interface n'est pas du tout intuitive, une app métier où chaque"
+ ],
+ [
+  72,
+  "clic est une épreuve, ou alors un vieux site légué, intouchable. Quand on a des expériences comme ça, en fait, on n'a pas envie de vivre cette expérience-là, de cliquer, d'y aller, etc. Que ce soit pour les tâches répétitives ou pour aller chercher de la donnée au fin fond du site. Et donc, quelle est la question qu'on se pose à ce moment-là, à chaque fois ?"
+ ],
+ [
+  88,
+  "C'est : est-ce qu'il y avait une API ? Il faudrait juste une API, mais il n'y en a pas. Les méthodes actuelles pour pallier à ça, parce que quand il n'y a pas API, il faut bien aller chercher la donnée soi-même. Donc soit c'est à la mimi, évidemment, mais quand on veut automatiser ça, on peut évidemment utiliser Playwright, on peut utiliser Selenium ou n'importe quel Cypress ou autre framework qui permet de faire du end-to-end."
+ ],
+ [
+  113,
+  "Mais comme vous le savez, c'est très fragile. Dès qu'il y a un moindre changement de sélecteur CSS, votre script il est dans les choux. Il n'y a pas de compréhension sémantique, c'est-à-dire que C'est juste, il se base sur le rendu de l'application, il se base que sur des secteurs CSS, et donc là maintenant c'est permanente."
+ ],
+ [
+  128,
+  "Voilà, on peut se baser sur des data-testid, sur des choses un petit peu souples, etc. pour faire en sorte que ça soit stable, mais ça reste quand même très fragile. Il y a une autre façon de faire qui est beaucoup plus récente maintenant, c'est l'IA vision. Donc vous êtes dans votre cloud ou whatever LLM que vous préférez et vous lui demandez, bah va sur tel site et trouve-moi de la donnée."
+ ],
+ [
+  148,
+  "Et donc là c'est à ce moment-là qui va Prendre tout le site, parser tout le DOM, vous mettez trois huit secondes par action. C'est super gourmand en tout cas, et surtout c'est non déterministe. Faire ça pour aller chercher une recette de tarte à la fraise sur Marmiton, ok, mais pour aller manipuler un ERP ou des time sheets qui sont très sensibles, non, on ne va pas demander à une IA de faire ça parce qu'elle peut quand même se planter, ou alors faire des vérifs, etc."
+ ],
+ [
+  171,
+  "Enfin, tout un des mécanismes qu'ils ont vraiment en plus pour éviter que l'IA se plante. Donc, on est devant un constat. C'est qu'en fait, on n'arrive pas à parler aux applications web autrement qu'en naviguant, qu'en prenant leur rendu et en l'interprétant."
+ ],
+ [
+  190,
+  "Donc, et si le problème ne venait pas de l'IA, donc par rapport à cet usage IA vision, mais de la façon dont le web lui parle ? C'est la question à laquelle on va essayer de répondre aujourd'hui. Petit disclaimer. Ça, c'est ma tête quand j'ai vu la spec de WebMCP, le fait que ça émerge, etc."
+ ],
+ [
+  208,
+  "Et quand je me dis c'est trop bien, j'adore ce sujet, en plus j'essaie vraiment d'automatiser plein de trucs, etc. Je vais proposer un CFP à Unity, en plus c'est trop bien parce que la vision de l'IA, enfin quand il prend des screenshots, il mange des screenshots, etc. C'est vraiment beaucoup trop lent et WebMCP ça va carburer de ouf."
+ ],
+ [
+  223,
+  "Et ça c'est ma tête quand j'ai découvert MCP Dev Tools. Voilà. Donc MCP Dev Tools est sorti, je vais entrer plus en détail après, est sorti officiellement en mars en 1.0 est sorti en mars avril. Bah j'avais déjà fait mon CFP, donc ça existait depuis bien plus longtemps, mais voilà."
+ ],
+ [
+  243,
+  "Donc j'ai la suite de ce talk parlera aussi de MCP Dev Tools, là où le mon abstract, enfin mon CFP n'en parlait pas, donc ne vous étonnez pas. Il y a toujours de la comparaison avec l'IA Vision plus réduite en mode je fais que des screenshots et je manipule pas les MCP Dev Tools, mais bon, en tout cas on l'intègre."
+ ],
+ [
+  261,
+  "Donc on va parler du mur du dôme. Le dôme est un mur que vos IA se mangent de façon permanente et perpétuelle pour justement réussir à faire ce que vous leur demandez."
+ ],
+ [
+  276,
+  "Donc vous avez l'option A quand vous justement quand vous percez un site web avec votre IA, c'est que en fait vous avez une image de pixels. Donc l'IA lit l'écran et en fait c'est comme avoir un humain sans yeux. Donc vous avez simplement Vous prenez vos plus beaux OCR, enfin l'agent prend ses plus beaux OCR et puis interprète l'image et puis essaie de faire des trucs et fait screenshot par screenshot."
+ ],
+ [
+  298,
+  "Vous avez l'option B. La nouvelle maintenant, qui est d'utiliser des MCP tools. Dans ce cas-là, c'est plus une image qu'elle prend, c'est un DOM, et donc c'est ce qui est utilisé maintenant dans la plupart des cas. Et donc, par contre, ça reste toujours un arbre HTML de 40 000 nœuds."
+ ],
+ [
+  313,
+  "Voilà, tout ceci difficilement compréhensible, déparseable les uns que les autres. Mais en tout cas, il y a une sémantique, il y a quand même un arbre HTML. C'est mieux que rien. Mais la réalité, c'est que ni l'un ni l'autre ne représente l'intention de l'AP. C'est pas un screenshot de votre AP qui va dire ce qu'elle veut faire."
+ ],
+ [
+  330,
+  "Et c'est pas non plus son domaine, parce que c'est pas en fait le rôle de ni de l'une ni de l'autre. Donc, si on se focus un peu plus sur l'IA vision, donc les agents sont capables de voir ce qui se passe sur un site, mais comme je vous ai dit tout à l'heure, ça nécessite beaucoup de snapshots, de screenshots, etc."
+ ],
+ [
+  347,
+  "Donc, on a dit à peu près entre trois et huit secondes par action. Donc, screenshots, analyse, action. Je suis où ? Screenshots, analyse, action. Et ça commence à coûter. Là, on est à peu près sur une moyenne de 1500-3000 tokens par screenshot."
+ ],
+ [
+  362,
+  "Ça fait énormément de tokens et ça monte très très vite. Et sur des UI qui sont très très denses, sur des UI pas très intuitives où il y a beaucoup beaucoup d'informations, il y a des taux d'erreurs élevés parce que justement, il n'arrive pas à deviner comment faire."
+ ],
+ [
+  378,
+  "Et évidemment, comme je vous l'ai dit tout à l'heure, aucune connaissance sémantique de l'app. Donc cette méthode-là, elle est bon, maintenant définitivement morte à cause de MCP, grâce à MCP tools. Mais je pense qu'on peut totalement l'oublier. Ça fonctionne pour des usages ponctuels, mais absolument pas pour la production à l'échelle et l'automatisation."
+ ],
+ [
+  396,
+  "Et donc, MCP DevTools arrive à la rescousse. Donc, comme je vous ai dit tout à l'heure, la 0.1.0, c'était le 7 septembre 2025. La 1.0 est sortie le 18 mai, de cette année. Donc là, où j'avais déjà fait mon CFP. Donc c'est quelque chose que vous pouvez utiliser, qui est stable, qui marche très très très très bien."
+ ],
+ [
+  415,
+  "Qu'est-ce que ça fait concrètement ? C'est un serveur MCP qui permet de contrôler les DevTools de votre Chrome, Chrome, sans intermédiaire. C'est-à-dire qu'il peut aller regarder les logs, regarder le network, regarder tout ce qui se passe dans votre navigateur par les par les DevTools."
+ ],
+ [
+  433,
+  "Et ça révolutionne, si vous en savez pas déjà, servez-vous-en en tant que développeur front-end. Ça révolutionne la façon dont on code de façon agentic une application front-end parce qu'en fait Ça fait, enfin ça, ça code, ça, enfin ça code."
+ ],
+ [
+  449,
+  "Vous codez, l'agent sait exactement ce qui se passe. Il a tous les tous les diagnostics de performance ici, si vous voulez, sur améliorer les performances. Et en fait, il se fait ses boucles tout seul jusqu'à atteindre votre objectif. Le A ou avant, vous deviez copier-coller des des logs à l'intérieur de votre de votre de votre LM."
+ ],
+ [
+  465,
+  "Je vous conseille un talk de Simon Akad d'AWS qui qui l'a fait à DevOps 2026. Voilà. Allez regarder ça, je vous donnerai les liens des sites à la fin de la présentation. Mais voilà, il résume très très bien comment ce qu'est MCP DevTools, pourquoi c'est bien."
+ ],
+ [
+  481,
+  "Si je vous ai pas déjà convaincu. Pour s'en servir, c'est très simple. Vous allez dans votre config d'agent et dans le MCP serveur, vous mettez Chrome DevTools et vous servez juste de ça. Et là, vous avez accès aux DevTools de votre navigateur."
+ ],
+ [
+  497,
+  "Enfin, Claude. Ou n'importe quel agent. On va dire Claude, parce que si c'est n'importe quel agent à chaque fois, ça va être pénible. Claude aura accès aux DevTools de votre Chrome. Petit point de détail quand même : il faut que votre Chrome soit en remote debugging ouvert."
+ ],
+ [
+  515,
+  "Je suis dans un client actuellement en mission où on n'a pas le droit, par des raisons de sécurité, d'avoir un port de remote debugging ouvert sur notre navigateur, donc je ne peux pas m'en servir et ça fait mal. Si on se focus maintenant sur les scripts d'automatisation, si on revient sur sur sur Playwright et autres, oui effectivement ça par contre c'est on peut le mettre dans une CI et on peut faire en sorte que ça soit distribué etc c'est vraiment la façon la plus efficace et la plus déclarative et structurée de naviguer sur une API de faire ce qu'on veut."
+ ],
+ [
+  546,
+  "Mais malheureusement comme vous le voyez en fait maintenant avec les Chrome Dev Tools c'est plus pertinent du tout. Il y a trop de changements quasiment possibles on en a déjà parlé il faudrait adapter sans cesse donc ça prend du temps même si on fait coder ça à des à des agents, finalement, ça prend du temps quand même, et des tokens."
+ ],
+ [
+  563,
+  "Et les agents, nous, font maintenant bien mieux ça, bien mieux que ça, avec les MCP DevTools. Donc, en fait, on peut quasiment jeter nos scripts Playwright à la poubelle dans ce cas d'usage-là. Attention, voilà. Pour tout ce qui est test end-to-end, etc., vérifiez si votre truc qui part, si votre asset il est bon pour partir en prod."
+ ],
+ [
+  582,
+  "Évidemment, ne faites pas ça. Donc pourquoi on passerait par un framework externe, type Playwright, Cypress, Selenium et autres, alors qu'en fait l'agent peut discuter directement avec le navigateur. Au final, on peut se poser la question."
+ ],
+ [
+  598,
+  "En tout cas, ce qui est sûr, c'est que ces trois approches, que ce soit l'IA Vision, MCP Tools et les scripts Playwright, Selenium et autres, ne comprennent pas l'application, ils la devinent. Donc la question qu'on se pose, c'est : et si on pouvait donner à l'IA un accès structuré à l'application en elle-même et pas à son rendu ?"
+ ],
+ [
+  615,
+  "C'est exactement ce que fait WebMCP. Donc, on va parler de MCP. On va parler de WebMCP. Qui a des serveurs MCP installés sur sa machine ? Ok."
+ ],
+ [
+  630,
+  "Qui ne sait pas du tout ce que c'est MCP ? Super, trop bien. Bon, donc petit rappel en une minute parce qu'il n'y a pas besoin de plus. Donc, spécification open source, entreprise 2024. Ça permet de standardiser la communication entre les LLM et les systèmes externes, et ça propose trois types de ressources."
+ ],
+ [
+  649,
+  "Donc c'est comme un serveur en fait, avec limite qui limite un serveur REST, même si c'est pas du REST parce que MCP est un protocole. Et en fait, il expose des tools, donc des tools qui vont être capables de justement faire des choses et de modifier l'état sur un serveur."
+ ],
+ [
+  665,
+  "des ressources donc des données lisibles donc justement votre serveur dans quel état il est donc quel est l'état quel état du serveur le contexte etc et des prompts d'exemple aussi là on ne voit pas forcément tout le tout le temps mais il y a aussi des prompts d'exemple dans les serveurs MCP et en fait si vous voulez creuser si jamais voilà je vous conseille le talk de Monsieur Bertrandau qui qui a fait un très bon un très bon article là dessus par la pratique WebMCP qu'est-ce que CSS pas du tout MCP mais Ça y ressemble, c'est un, on va dire un sous-ensemble, quasi."
+ ],
+ [
+  698,
+  "En fait, WebMCP ne prend que les tools, et il va vous exposer des tools dans votre navigateur. Voilà. Mais la comparaison s'arrête là, c'est tout. Donc avant, avant WebMCP, avant l'apparition de WebMCP, donc c'est une, donc c'est une spec qui est très jeune, qui est expérimentale, qui ne tourne que dans Chrome et qui date de février."
+ ],
+ [
+  723,
+  "Donc avant WebMCP, on a donc des agents IA qui passent par des MCP des tools avec un DOM à interpréter. C'est lent, coûteux, fragile. Mais la promesse de WebMCP, c'est d'avoir justement directement avoir accès à ce qu'on appelle un navigator.modelContext, dont je vous parlais tout à l'heure, qui colle des tools en JSON et qui est rapide, plus structuré et fiable."
+ ],
+ [
+  746,
+  "Parce qu'on est vraiment au cœur de l'application et surtout c'est l'application qui déclare ses propres outils. On ne sait pas les deviner. Comment ça marche concrètement ? Il y a deux approches pour déclarer un tool WebMCP. La première, c'est de faire d'appeler document, alors même maintenant navigateur, parce que ça a changé depuis, navigator.modelContext point register tool."
+ ],
+ [
+  765,
+  "Vous lui donnez un nom. Donc là, je suis dans le cadre d'une application qu'on a en interne à Whiskel, que ça s'appelle Whisherolot. Et en fait, on fait tous les mois des mini conférences à Whiskel, où en fait, on a une journée déstaffée chez les clients, et en fait, on est tous au siège et on se fait une conférence entre nous."
+ ],
+ [
+  781,
+  "Et donc, on a un outil. une web app pour faire ça, pour gérer ça, qui s'appelle Wisherollot. Voilà. Donc là, on est dans ce contexte-là, cette application. Donc j'ai un outil qui s'appelle Create Talk. Je lui donne une description. C'est très important, c'est même requise d'avoir une description pour un pour un outil, parce que ça va dire au à l'agent à quoi sert l'outil."
+ ],
+ [
+  799,
+  "Voilà. CSS un peu comme votre en tête dans votre skill dans votre skill d'agent. C'est pour savoir pourquoi il appellerait ce skill ou pas. Bah là, c'est exactement pareil. Pourquoi il utilise il appellerait ce tool ou pas ? Donc là, on crée un nouveau tole qu'on utilise à l'heure connectée. Le tole qui est écrit en brouillon et puis ensuite soumis à une session."
+ ],
+ [
+  816,
+  "Et ensuite, vous avez l'input schema. L'input schema, c'est concrètement tous les paramètres qui vont pouvoir être donnés à votre tout le WebMCP. C'est pas obligatoire. Vous pouvez juste lancer quelque chose comme ça, un prompt qui va appeler le tout et il n'y a pas besoin de paramètres. Mais souvent, quand on veut des réponses un peu personnalisées, il y a des paramètres à mettre."
+ ],
+ [
+  831,
+  "Et donc là, on a nos fameux titres du tole et on a l'abstract. Voilà. Donc pareil aussi, tous les tous les dans le schema, les paramètres. peuvent avoir des descriptions. Attention, cette spec est encore jeune, donc mettre des descriptions à l'heure actuelle et des minets, des maxlex, ça fait planter l'outil qui découvre les tools."
+ ],
+ [
+  851,
+  "Donc ce que je vous montrerai tout à l'heure dans le code, c'est il n'y aura pas de descriptions, il y aura juste des types, mais c'est pour les bienfaits de la démo. Et enfin, c'est cool, on a l'entrée, mais maintenant il faut la sortie. Qu'est-ce que ça fait concrètement ? Ah pardon, on a require aussi, évidemment, et On a la fonction exécute."
+ ],
+ [
+  869,
+  "Donc, qu'est-ce que va vraiment faire votre tool ? Donc, votre tool. Pardon, j'ai appuyé deux fois. Voilà. Pardon. Exécute. Voilà. Donc, exécute. Là, concrètement, je suis dans une application qui requiert de l'authentification."
+ ],
+ [
+  885,
+  "Donc, voilà. Donc, require auth. Si en gros, si tu n'es pas authentifié, ça se trouve et ça s'en va. Et après, on va interpréter, parser les différents les différents paramètres, évidemment. Et après, c'est là qu'est le sel de l'outil. En fait, on appelle directement le service, on appelle API de Wisher Olot, qui n'est pas accessible à l'extérieur, elle n'est accessible que par cette application-là."
+ ],
+ [
+  906,
+  "On l'appelle directement au sein du body de ce tool, et en fait, bah, ça fait ce que l'utilisateur a demandé de faire. Donc, en fait, c'est comme si l'application était un pont vers API. On pourrait très bien faire un serveur MCP sur API, etc., alors on est accessible, etc., mais c'est pas le sujet. Ensuite, Une fois qu'on a fait ça, on retourne un succès."
+ ],
+ [
+  923,
+  "Vous pouvez retourner à peu près tout ce que vous voulez. Il faut juste que ça soit compréhensible par un LM, parce qu'après il va parser ça et il va comprendre si ça s'est bien passé ou mal passé. Bon, généralement quand ça se trouve, c'est que ça s'est mal passé. Donc là, c'est l'approche impérative. Vous avez une deuxième approche qui est l'approche déclarative, où là, en fait, vous n'avez même pas besoin de JavaScript."
+ ],
+ [
+  940,
+  "En fait, vous, enfin, qu'est-ce qu'on dit ? Vous n'avez pas besoin de JavaScript ou presque. Ou en fait, là, dans votre formulaire, au niveau HTML, vous allez pouvoir donner des attributs supplémentaires. Qui ont été créés spécialement pour cette spec là, qui sont Tool Name, donc là vous avez votre nom d'outil, Tool Description, donc la description de l'outil, je vais pas avoir à revenir là-dessus, et dans vos inputs vous pouvez faire des Tool Param Description, de la même façon que vous faites la description pour les paramètres de façon impérative, qui vont permettre tout simplement d'avoir plus de détails sur chaque paramètre."
+ ],
+ [
+  970,
+  "Alors vous voyez un petit Andela Jump Submit ici, là effectivement il y a du JS parce qu'on veut faire des choses un peu plus évoluées, mais vous pouvez très bien vous passer de JS aussi pour le faire. Vous pouvez passer sur une action classique. Donc là, ce qu'on a mis dans l'Action Meet, on a un native event, c'est du classique en JS."
+ ],
+ [
+  989,
+  "Par contre, ce qui est moins classique, c'est que maintenant il y a un Action Invoked et Respond With dans ces native events. Donc Quand on a agent invoked et respond with, ça veut dire que c'est notre agent qui a appelé ce tool."
+ ],
+ [
+  1004,
+  "On fait un form data classique, on parse la donnée avec form data, et c'est là que c'est intéressant. On répond à l'agent avec respond with, d'accord ? Donc on appelle native pour respond with, et c'est là que du coup on fait à peu près la même chose qu'on a fait tout à l'heure en impératif."
+ ],
+ [
+  1021,
+  "Mais on l'a fait en déclaratif dans le formulaire, mais avec un petit peu de JS pour la logique. Derrière. Voilà. Donc c'est les deux approches pour créer un tool WebMCP sur votre sur votre application."
+ ],
+ [
+  1036,
+  "Donc l'AP déclare ce qu'elle sait faire, et donc l'IA n'a plus besoin de deviner. Voilà. Donc à partir de ce moment-là, en fait, on a les outils pour que n'importe quel agent qui arrive sur notre site via un navigateur, évidemment via Chrome pour l'instant, puisse connaître dès le départ toutes les fonctionnalités."
+ ],
+ [
+  1052,
+  "Là ou dans une Dans une expérience, on va dire à peu près normale d'un utilisateur, il arrive sur votre site, bah il a accès à votre DOM page et puis il va devoir fouiner, il va devoir fouiner, etc. pour trouver des des fonctionnalités. On reviendra sur cet usage utilisateur un peu plus mainstream plus tard."
+ ],
+ [
+  1069,
+  "Là, on va se focaliser sur sur les sur l'aspect tech. Comment on teste ? Bah, ce que je vous conseille de faire, c'est pour la, en tout cas pour la création de tools, de prendre ce script-là. Moi, je l'ai appelé WebMCP Build parce que Par opposition au WebMCP Run que je vous présentais tout à l'heure, qui concrètement c'est un peu la bible pour construire des tools WebMCP."
+ ],
+ [
+  1092,
+  "Donc vous pouvez le faire en approche déclarative ou impérative. Je vous conseille l'impératif, c'est plus simple. Et quand on a utilisé, par contre, là donc comme je vous l'ai dit, c'est que Chrome et c'est depuis la version 146, la stable 146, qui est sortie le 10 mars."
+ ],
+ [
+  1111,
+  "Il faut avoir les Chrome flags de MCP de Denabled et vous vous avez deux façons de voir les tools à l'intérieur de ce de Chrome c'est soit vous allez dans votre dans l'application WebMCP soit vous avez un extension Chrome officiel de Google qui permet d'inspecter ces ces ces tools et plus encore alors je vais vous faire une pardon oui désolé et pour une utilisation agentique donc je vous parlais du skills WebMCP Il y a Cloudflare, on y reviendra tout à l'heure sur Cloudflare, qui propose un skill WebMCP Run pour le coup."
+ ],
+ [
+  1146,
+  "Là, pour le coup, c'est dire à un agent, en fait, tu vas juste utiliser les tools et tu vas rien faire d'autre. Tu vas pas faire de screenshots, etc., pour vraiment avoir une utilisation la plus performante qui soit de WebMCP. Donc, je vais faire une petite démo."
+ ],
+ [
+  1163,
+  "Je vais vous montrer. C'est OK si je m'assois ? Je vais vous montrer du coup cette magnifique application dont je vous parlais tout à l'heure. Alors, est-ce que ah bah évidemment comme j'ai reboot mon PC, bougez pas, j'arrive."
+ ],
+ [
+  1182,
+  "Vous voyez bien là où on va zoomer un petit coup, hein. Ouais, c'est mieux là. Bien comme ça, super. Alors, on y retourne."
+ ],
+ [
+  1203,
+  "Hop là, super, super, très bien. Donc voici notre application, qui est encore en cours de développement, mais ça fait totalement le taf pour cette conférence."
+ ],
+ [
+  1224,
+  "Voilà. Bon, alors maintenant qu'on y est, on va inspecter. On va lancer les DevTools et on va zoomer. Voilà. Et donc comme je vous disais tout à l'heure, on a deux façons de voir ces DevTools."
+ ],
+ [
+  1239,
+  "On a applications, d'accord ? Donc applications, vous voyez que maintenant, je suis allé un peu trop vite en besogne. Je vais vous montrer. Voilà les flags qu'il faut enable. Donc vous allez dans vos flags de Chrome et en fait vous avez deux flags. Vous avez WebMCP Support et WebMCP for Testing."
+ ],
+ [
+  1255,
+  "WebMCP Support, c'est tout simplement pour voir les outils WebMCP. WebMCP for Testing, c'est pour pouvoir les tester. C'est-à-dire, il y a vraiment un modèle contexte testing où en fait, on pouvait les run à l'intérieur en JavaScript en impératif. Donc, j'ai enabled les deux comme ça, il n'y a pas de souci."
+ ],
+ [
+  1271,
+  "Donc, on disait les dev tools. Comme j'ai enabled ce flag de WebMCP, j'ai maintenant dans l'application WebMCP. Vous voyez que j'ai trois tools d'enregistrer. Vous avez le fameux Create Talk que je vous ai montré tout à l'heure. Vous pouvez créer aussi une session. Donc, on a des conférences qui s'appellent des Wishers."
+ ],
+ [
+  1287,
+  "Donc, c'est une session, c'est un Wisher. Et on crée un talk, qu'on crée une session, et puis après, on peut soumettre un talk à cette session avec des détails supplémentaires tels que dans quel lieu il sera joué, combien de temps il dure, etc. Donc, Create Talk."
+ ],
+ [
+  1302,
+  "Si on clique dessus, en fait, on voit que vous voyez bien. Ouais, c'est bon. Créez un nouveau talk dans le Wisher, un utilisateur connecté. C'est exactement la description que je vous disais tout à l'heure. y. On a des paramètres, d'accord ? Donc les fameux paramètres, ils sont là. Et là, on peut mettre n'importe quoi, c'est des strings."
+ ],
+ [
+  1317,
+  "Si vous avez des DOM, il va vous proposer automatiquement les choix quand vous voulez cliquer dessus. Voilà. Donc c'est quand même un tool qui est intéressant, qui fait des choses. On va créer un tool. On va créer un tool qu'on va l'appeler via application et abstract."
+ ],
+ [
+  1336,
+  "On va vérifier. Hello Sunnytek via application. Voilà. Et on va run le tool. Donc, vous voyez qu'il y a un zéro fail, ça c'est bien. Maintenant, est-ce que je vais réussir à vous le montrer ? Parce que, ouais, voilà, tac."
+ ],
+ [
+  1351,
+  "Créer un tool complet. OK. Donc, vous avez des inputs. OK. Et les outputs. Donc, la output, c'est exactement c'est ce qu'on a renvoyé derrière dans dans dans l'exécute. Et en fait, si je vais donc sur mon application, quand je vais dans mes tools, j'ai mon Hello Selenium Tech via l'application."
+ ],
+ [
+  1368,
+  "Donc, ça a fonctionné. Une démo qui fonctionne. Encore trois. Maintenant, ça c'est cool, mais c'est pas foufou. Donc, si on pouvait utiliser une interface un peu plus sympa pour pour parler avec nos outils du WebMCP, bah ça existe."
+ ],
+ [
+  1384,
+  "Comme je vous ai dit tout à l'heure, c'est l'extension officielle de Google. Donc, modèle context tool, l'inspecteur que je vais aussi zoomer, si je peux. Je peux pas. Super. Bon. Très bien."
+ ],
+ [
+  1399,
+  "Alors, je vais vous décrire ce qui se passe. Donc, vous avez les tools en haut, d'accord ? Donc, les tools sont décrits. Et en fait, vous avez là accès à un agent. Vous voyez qu'il y a marqué Up. Enfin, vous voyez pas, mais il y a marqué Update Gemini API Key. En fait, j'ai mis une clé Gemini pour pouvoir utiliser en fait Gemini Chrome."
+ ],
+ [
+  1416,
+  "Même si, voilà, c'est pas le vrai Gemini Chrome parce qu'on n'a pas le droit d'utiliser. Il y a que pour l'instant que certains pays qui peuvent s'en servir. En France, on n'a pas le droit. Enfin, en tout cas, c'est pas dispo. Mais en fait, derrière, il y a un agent qui tourne dans le navigateur. Un Gemini en l'occurrence, enfin qui a fait des calls un Gemini pardon côté API, mais en tout cas on a l'interface de prompt dans le navigateur."
+ ],
+ [
+  1435,
+  "Et en fait, ce qui est intéressant aussi, c'est qu'il nous propose des exemples de prompts. Voilà, donc en fait il regarde les tools, il se dit bon c'est quoi le prompt qui pourrait être utile pour pour ça. Et donc là il me dit pardon, il me dit pourrais-tu créer une nouvelle session WeShare pour 15 septembre 2026 ? J'aimerais aussi que tu crées un tool intitulé Introduction à Kubernetes, que tu te soumets à cette session en tant que conférence d'une heure en présentiel depuis Paris."
+ ],
+ [
+  1455,
+  "Ça me semble pas mal. On va essayer. Donc je lui envoie ça. Et là, vous avez donc en noir le retour du prompt. Je suis désolé, je peux pas zoomer, c'est l'enfer. Mais bon. Donc là, il me dit que toutes les actions sont faites. Donc là, ça a duré trois secondes. Et en fait, si je dézoome maintenant et que je vais sur mes talks, ben en fait, il a créé une introduction à Kubernetes."
+ ],
+ [
+  1477,
+  "Il m'a créé mon Wechar de septembre. C'est qui le a dit ? Et et il a soumis, il a soumis ce talk à ce Wechar. Voilà. Donc en fait. Avec un prompt, j'ai réussi à faire les actions, à utiliser les touches de WebMCP. Ça, c'est cool, mais est-ce qu'on va forcément avoir besoin d'aller dans le navigateur en permanence et d'ouvrir ça pour interagir avec les touches de WebMCP ?"
+ ],
+ [
+  1498,
+  "Non, je vous rassure. Ok, je vais accélérer un petit peu. Donc, ça, c'était notre démo. On revient à la question : pourquoi WebMCP plutôt qu'un serveur MCP ? Bah oui, on pourrait avoir un serveur MCP qui fait ça, crée-moi un tolk directement sur la paie côté serveur."
+ ],
+ [
+  1517,
+  "En fait, oui, mais il ne faut pas comparer les deux. WebMCP va ouvrir une catégorie de d'expérience et de d'usage des sites web au grand public, plus que être un jouet pour ou un outil, pardon, pour les pour la tech."
+ ],
+ [
+  1535,
+  "Je pense. C'est mon point de vue. Imaginez une époque où on aura Gemini Chrome, où tout le monde aura son Gemini Chrome parce que tout le monde sera, même le grand public, tout le monde sera averti et aguerri sur sur l'IA."
+ ],
+ [
+  1550,
+  "Ben en fait, tu iras sur ton site, tu vois ton Gemini Chrome et tu feras des prompts. Trouve-moi, va sur ce loger, trouve-moi la maison que je veux, etc. Les critères que je veux. Et là, les outils de MCP ont une vraie importance parce que là, je vous ai montré que des outils qui créent des choses côté API, c'est pas fifou, mais par contre Comme vous êtes au sein même de votre framework front-end, que ce soit du React, de l'Angular, etc., ou même de l'HTML5 par exemple, vous pouvez en fait contrôler l'état de votre application front-end."
+ ],
+ [
+  1577,
+  "C'est-à-dire que, ben en fait, ok, tu m'as demandé ça, très bien, ben je vais sur la liste des maisons, etc. J'active la bonne transition, etc., pour te montrer des choses belles à l'écran, et puis à la fin, t'as ton résultat avec ce que tu m'as demandé. Voilà. Donc ça, ça va vraiment modifier les expériences. Si ça sort un jour, attention, ça va vraiment modifier les expériences des utilisateurs."
+ ],
+ [
+  1596,
+  "Quel qu'il soit et pas forcément tech. Dans tous les cas, ce qui est intéressant ici, c'est que côté authentification et ce qui pose aussi des problèmes de sécurité évidemment, mais en fait, ça réutilise la session d'utilisateur déjà connecté. Comme vous l'avez vu, j'étais dans mon authentique, je me suis connecté avec mon Mon esso, et en fait, il a réutilisé ma session, en fait, avec mon access token, parce que le serveur derrière API que j'ai appelé, elle a besoin d'un access token."
+ ],
+ [
+  1624,
+  "Voilà. Bon, concrètement, vous connaissez déjà MCP. C'est la principale différence, c'est que faut pas comparer les deux, simplement. Comme je vous disais, c'est encore une spécification expérimentale. W3C certe, mais expérimentale, c'est en draft."
+ ],
+ [
+  1639,
+  "Donc il y a quand même des gens qui s'intéressent à ça fortement et qui bossent bien sur le sujet. Il y a un groupe donc vous pouvez faire partie si vous voulez. Vous pouvez vous inscrire et recevoir régulièrement dans vos mails une espèce de gros document qui met à jour régulièrement pour pour suivre l'évolution de la spec."
+ ],
+ [
+  1654,
+  "Comme je vous l'ai dit, il y a que Chrome 146 qui supporte API. Edge est attendu. Edge je pourrais peut-être le supporter. Enfin en tout cas CSS pas confirmé. Et par contre Firefox et Safari ils ont dinguettes pour l'instant. On s'en fiche. Donc c'est pas un standard."
+ ],
+ [
+  1669,
+  "L'appi peut encore changer évidemment. Si on pouvait parler d'alpha, beta, on n'est même pas en alpha là. C'est vraiment genre les prémisses. Donc c'est pour l'instant c'est un concept. Et comme je vous en parlais tout à l'heure, Claude Ferl a intégré en beta dans son service browser run."
+ ],
+ [
+  1684,
+  "Donc browser run c'est quoi ? C'est ça fait ce que ça dit. Ça vous lance un navigateur sur un serveur et en fait vous pouvez tout simplement appeler ce serveur là en donnant des instructions et ça va ça va exécuter les instructions dans le browser. Et ben maintenant ils ont une bêta WebMCP pour Browser Run, où en fait vous pouvez utiliser des tools WebMCP sur un serveur qui a un navigateur d'ouvert."
+ ],
+ [
+  1705,
+  "Donc là on commence à toucher du doigt l'appéhification des apps, des web apps. Après voilà, faut voir le cas d'usage. Je vous dis pas que c'est ce qu'il faut faire tout le temps, évidemment, parce qu'il y a des choses beaucoup plus performantes. Mais en tout cas c'est possible."
+ ],
+ [
+  1722,
+  "On parle de performance. Donc du scan de pixels au tout le collin natif, vous avez vu que c'était, enfin c'était ultra rapide. Vous avez, je vous ai mis un tableau comparatif entre iA Vision, MCP Chrome Dev Tools et WebMCP."
+ ],
+ [
+  1737,
+  "Où là, concrètement, on est sur des temps de 100 millisecondes. C'est les tokens, j'en ai pas parlé, mais WebMCP, vu que c'est des tools, des petites tools, c'est pas beaucoup de tokens à consommer, ne serait-ce qu'en termes de pour les récupérer et pour les exécuter."
+ ],
+ [
+  1754,
+  "On a un taux de succès qui est beaucoup plus grand, phénoménal. Enfin, on n'est pas non plus sur du déterministe parce que quand on appelle quand même un agent pour pour exécuter les tools, mais quand on les démarre à la mano dans dans le navigateur, bah là on est à 100% parce que concrètement c'est comme si on exécutait une fonction JavaScript."
+ ],
+ [
+  1770,
+  "La maintenabilité est super forte. Vous avez votre site, vous développez votre site. Bah j'ai des tools WebMCP, je les expose à mes utilisateurs. Bah c'est moi qui les contrôle. C'est pas, je vais pas juste parcédudom et faire des screenshots en essayant de trouver des des façons de faire."
+ ],
+ [
+  1785,
+  "Par contre, évidemment, la couverture des sites, elle est très faible. On est sur une version de Chrome. Alors, Chrome stable, elle le supporte, mais comme vous avez vu, il faut des flags. Personne va activer les flags si il n'est pas dans la tech. Et surtout, il y a très peu de sites qui ont intégré effectivement des tools de WebMCP."
+ ],
+ [
+  1802,
+  "Il y en a, il y en a très peu. Et par contre, il y a pas mal d'entreprises qui se prêtent au jeu et qui commencent à l'intégrer dans leurs sites. Et qui étudie ça avec beaucoup beaucoup d'attention. Et par contre, je vous ai mis un petit facteur global là sur par rapport à toutes ces statistiques."
+ ],
+ [
+  1819,
+  "Mais voilà, on est sur un truc qui va quasiment douze fois plus vite, entre huit et douze fois plus vite. Donc, c'est comme je vous l'ai dit en titre. Là, c'est beaucoup plus efficace, mais c'est encore très limité. Alors, toujours dans cette optique de performance, on va demander à Claude."
+ ],
+ [
+  1840,
+  "Donc, on va ouvrir deux clauses en parallèle qui vont utiliser deux méthodes différentes. Donc, on a notre démo fusion, donc classique Chrome DevTools, tel qu'on fait de nos jours, et on a une démo WebMCP."
+ ],
+ [
+  1863,
+  "Ok. Alors, un petit coup d'œil sur les promptes, quand même. Un coup d'œil. Zoomé. Donc, est-ce que vous voyez bien en noir sur blanc ? Il faut que je change le thème. Enfin, blanc sur noir, pardon. C'est bien ?"
+ ],
+ [
+  1878,
+  "Ok, super. Donc, alors ça c'est pour celle d'après. Donc, là, le prompt c'est pour la démo, en tout cas, démo vision. Je te dis sur le calot 5173, donc là où il y a Wisherolot. Tu crées un talk, machin, tu crées une session et tu soumets le talk."
+ ],
+ [
+  1893,
+  "Classique. Pareil pour ce prompt là, évidemment c'est pour WebMCP, mais c'est évidemment un tool que différent, un titre différent. Mais ce qui est intéressant c'est au niveau des Claude.md que je lui ai mis. Pour la démo vision, je lui ai dit tu n'as pas le droit de se servir de WebMCP. Utilise un onglet d'un Chrome déjà ouvert, là donc le Chrome Canary que j'ai ouvert avec le remote debugging."
+ ],
+ [
+  1915,
+  "Et pour la démo de WebMCP, je lui ai dit charge le skill WebMCP Run, donc le skill dont je vous ai parlé tout à l'heure de Claude Flair. Utilise WebMCP et voilà. Il fait ce que tu as, fait ce que tu as à faire concrètement. Donc, on va lancer ça, en espérant ne pas avoir défié des mots."
+ ],
+ [
+  1931,
+  "Normalement, j'ai plein de tokens. Fable 5 is back. Tout à fait. Alors, donc, on va lancer en disant exécute le prompt.md."
+ ],
+ [
+  1947,
+  "Exécute le prompt.md. Je vais quand même vérifier que j'ai bien ouvert un navigateur. Je l'ai bien ouvert. Voilà. Très bien, il est bien sur Chrome Canary. Eh ben on est parti, c'est parti. Donc à gauche vous avez la démo Vision, à droite vous avez WebMCP."
+ ],
+ [
+  1968,
+  "Donc là où il lit le prompt, là il charge le skill comme je lui ai demandé. Là il va utiliser Chrome Dev Tools, donc l'onglet déjà ouvert, ok. Donc et là il va en mode Full Chrome Dev Tools. Et là ici il a juste trouvé la tab avec Chrome Dev Tools."
+ ],
+ [
+  1985,
+  "Il voit qu'elle est déjà ouverte et par contre là il va checker les tous les MCP. Donc je lui ai dit un petit truc le troisième dimanche de janvier 2031. Donc il a fait son petit calcul etc. Il va créer le talk, il crée son talk, il crée la session et il réfléchit."
+ ],
+ [
+  2006,
+  "Voilà. Et donc là il a terminé en 45 secondes. Là ou à gauche, il est obligé d'interpréter l'application. Donc il a trouvé le bouton Créer, donc il clique sur le bouton Créer, j'remplis le formulaire, le toit a été créé, voilà. Et alors je ne sais pas s'il a encore créé la session, parce que j'ai mis une petite farce quand même."
+ ],
+ [
+  2022,
+  "Je lui dis janvier 2031. J'ai volontairement dans le dans l'application un widget calendrier où en fait il faut cliquer à l'infini pour réussir à à changer d'année. Donc c'est un petit peu le piège. Évidemment vous pouvez taper à la mano, bien sûr, mais si tu veux changer d'année, faut cliquer plein de fois."
+ ],
+ [
+  2040,
+  "Et donc là, est-ce qu'il va tomber dans le piège ou pas ? Je passe à la création de session. Donc il galère un petit peu, il nous dit rien. Est-ce que je mets un terme à cette non ? Ça va, on est bien."
+ ],
+ [
+  2060,
+  "Bon, voilà, il galère. Mes tests c'est 2 minutes 2 minutes 44 pour la version Vision et 44 secondes pour la version WebMCP. Donc on est sur quelque chose. S'il y avait encore besoin de vous convaincre, on est sur quand même quelque chose de beaucoup plus performant."
+ ],
+ [
+  2078,
+  "On retourne à la presse. Donc ça c'est cool, c'est quand on a la main sur le site. Mais quand on n'a pas la main sur le site, comment on fait ? Si on voulait injecter des tools WebMCP sur un site, est-ce qu'on pourrait ? Bien sûr que oui. ce qu'on peut ingérer du code JavaScript et ce qu'on ferait pas une extension pour ça donc c'est ce que j'ai fait alors le code est ultra simple mais en tout cas c'est juste un proof of concept donc j'ai appelé WebMCP anywhere le nom est très pompeux mais ça marche donc le principe de WebMCP anywhere c'est quoi c'est on va analyser ce que on va être au sein de l'application dans un premier temps au build on va analyser ce qu'elle fait ce"
+ ],
+ [
+  2118,
+  "qu'elle peut faire Et en fait, via à la fois le DOM mais à la fois le network. D'accord ? Donc là, vous voyez que par exemple pour Wisherolot, ça fait un call API. Donc en fait, ça passe par le network. Là, concrètement, on va se donner toutes les armes possibles imaginables. Et en fait, on va regarder dans le site, en lui demandant de faire une action."
+ ],
+ [
+  2135,
+  "Bah vas-y, code-moi une config pour ce site avec des tools WebMCP qui pourraient se baser à la fois sur le network ou sur le DOM. Donc on parcourt le DOM, on identifie les actions possibles et les données disponibles. Et au run, donc quand l'extension va run dans votre navigateur, on injecte les tools WebMCP, donc directement via le navigator.modelContext, et le navigateur, in fine, voit des tools propres, parce que il fait aucune différence entre les tools qui ont été injectés et les tools qui étaient là de base dans le code."
+ ],
+ [
+  2167,
+  "Voilà comment ça marche à peu près. Vous avez votre extension Chrome avec donc un script, une config avec des service workers. Un serveur web, pardon, et ce que vous avez votre application. Et en fait, l'extension Chrome va injecter donc le code dans l'application."
+ ],
+ [
+  2184,
+  "Et derrière, ces tools, pardon, vont être enregistrés dans navigator.modelContext et vont pouvoir servir du DOM, du network, du States et tout remonté du coup à l'agent IA qui pilote qui pilote votre votre MCP enfin votre votre navigateur avec l'extension Chrome."
+ ],
+ [
+  2206,
+  "Donc est-ce qu'il y a des joueurs de TCG dans la salle ? Waouh, je suis tout seul. Bon, très bien. Bah c'est l'instanerd. Donc en fait, alors je voulais vous faire une montrer je voulais montrer une une démo de d'un comparateur d'assurance s'appelle le Lince."
+ ],
+ [
+  2223,
+  "Ou en fait concrètement la config, remplir les formulaires c'est l'enfer et donc j'ai écrit un MCP Dev Tools pour un MCP Tools pardon pour pour remplir tout automatiquement à partir d'un seul prompt. Sauf que la démo ne marche pas, ça ne marche pas. Donc bon j'ai fallback sur une autre que j'ai faite."
+ ],
+ [
+  2241,
+  "Donc moi je joue à un TCG, s'appelle Rivborn en l'occurrence. Vous n'avez pas besoin de savoir, mais c'est juste un jeu de cartes à collectionner. Et en fait ma carte préférée dedans c'est Immortal Phoenix. Il faut le savoir. Donc Le principe que je vais vous exposer là, c'est qu'en fait, je vais aller sur un site où il y a plein de decks, donc plein de listes de cartes de decks à jouer qui est de référencer, qui s'appelle Rive Decks, et où en fait, bah là il y a pas de tout le MCP."
+ ],
+ [
+  2267,
+  "On est sur, on est sur une communauté de dev qui est un petit peu, qui est bien, mais mais qui vibe code et qui est pas non plus au top de la tech, mais ce qui est normal. Et donc si je reload, voilà, vous voyez qu'il y a pas de tout le."
+ ],
+ [
+  2282,
+  "Ok, il y a pas de tools. Par contre, là, je vais activer mon extension, ma BCP anywhere. Je vais la pin aussi. Voilà. Donc là, j'ai une petite extension. Et là, je lui dis, elle me dit quels sont les tools qui ont été injectés."
+ ],
+ [
+  2298,
+  "Et là, maintenant, automatiquement, j'ai des tools. Voilà. Donc, vu qu'il y a personne qui joue au TC, je ne vais pas rentrer dans le détail. Mais ce qui est intéressant, ce qui m'intéresse de savoir, ma carte préférée, j'ai envie de savoir quel est le tech qui joue. Qui joue sept exemplaires, enfin cette carte en trois exemplaires parce que c'est le maximum qu'on peut faire, et qui en plus performe super bien parce que j'ai envie de jouer ça aussi, etc."
+ ],
+ [
+  2319,
+  "Donc évidemment, la façon de faire, c'est de naviguer dans le site. Sauf que cette feature-là, il faut aller dans trois menus, etc. Il faut aller regarder tous les decks un par un, etc. C'est super, c'est super compliqué. Enfin, en tout cas, c'est long, pas compliqué, mais plutôt long. Donc, j'ai fait un tool, je ne sais plus pour le faire."
+ ],
+ [
+  2334,
+  "Et donc, là, le principe, c'est que je ne vais pas, je ne vais pas vous le faire comme ça. Je vais passer par Claude. Et on va faire encore un cran au-dessus, c'est qu'en fait, j'aime tellement ça qu'en fait, je vais lui, je vais dire tiens, je vais, je vais en parler au prochain Wechard."
+ ],
+ [
+  2351,
+  "Je vais créer un tool là-dessus. Donc en fait, je vais appeler à la fois les tools de RiveDeck et aussi les tools de Wechard-Allot, et on va voir ce que ça donne. Donc on va être dans Multi-Web MCP."
+ ],
+ [
+  2366,
+  "Très rapidement, le prompt Le prompt est très. Alors justement, c'est le but quand même de de la démo et d'expérimentation, c'est que le prompt, pardon, est très concis. Donc, trouve-moi les cinq meilleurs écrivains qui jouent trois copies d'Immortel Phoenix. Puis, prends le meilleur, écris-moi un taux lié à son sujet."
+ ],
+ [
+  2382,
+  "Je dis même pas d'aller sur Wisherlot ou Localhost, vraiment. Je dis voilà, qui sera donné en janvier 2027 sur Paris. Ce taux durera une heure et ça sera une conférence. Je triche un petit peu. Dans Claude.md, je lui dis que par contre, quand ça parle de taux ou de conférence, va sur Va sur Wisherolot et quand ça parle de Reefband, tu vas sur Reefdex."
+ ],
+ [
+  2400,
+  "Donc on va lancer ce script et on va voir ce que ça donne. Et on a, on est plutôt pas mal. Donc j'y suis, c'est parti. Donc exécute, lance le prompt.md."
+ ],
+ [
+  2415,
+  "Alors, donc comme indiqué, il prend son script WebMCP de Cloudflare. Il prend son petit pont."
+ ],
+ [
+  2430,
+  "Voilà. Je vais laisser bosser. Ok. Et on viendra après parce que sinon j'aurais pas le temps de tout vous dire et ça, ça serait dommage. Donc, hop, je laisse bosser. Promis, on y revient juste après. Donc, ça, c'est ce que je vous ai montré avec DOM Univers, c'est vraiment le fond du garage."
+ ],
+ [
+  2449,
+  "C'est vraiment en termes de sécurité, c'est dans les choux et ça. Enfin, on n'en parle même pas. Mais par contre, ça marche. Vous allez le voir, ça marche. Donc en fait, si vous voulez une version moins fin fond du garage, en fait, il y a déjà des initiatives qui ont été faites et qui recensent des configs déjà faites, donc des configs des tools pour chaque site et qui, donc pour l'instant, il y a un WebMCP qui recense des tools pour news.google.com, x.com, etc."
+ ],
+ [
+  2475,
+  "et qui propose eux aussi une extension, une extension Chrome. Donc dans ce cas-là, ça va télécharger les configs et puis ça va les injecter sur un site pour les exploser. Il y a aussi une donc c'est une version communautaire de notre expérimentation à l'instant et on voit il y a aussi API, API, pardon, qui pour le coup est pas trop maintenu parce qu'ils là ils sont en train de passer en version payante alors qu'ils étaient en free etc voilà dans tous les cas Attention à tout ce que vous téléchargez avec ça, parce que évidemment les risques de sécurité sont infinis, vraiment."
+ ],
+ [
+  2505,
+  "Parce que concrètement, c'est vous téléchargez du JavaScript, vous l'exécutez sur n'importe quel site. Si c'est sur votre site, ça peut lire vos passeports, ça peut lire plein de trucs. Vraiment. Donc attention, testez, mais testez dans un environnement vraiment sandbox cloisonné, parce que c'est, voilà, c'est pour la science, mais faut quand même pas se brûler en même temps, quoi."
+ ],
+ [
+  2523,
+  "Les techniques, ouais. Ah, attendez. Est-ce que ça a marché ? Donc qu'est-ce qu'il nous a dit notre notre ami Claude ? Ah non, ah non Claude, ah you had one job. Bref, donc en tout cas il a trouvé le meilleur deck, voilà donc c'est Rexy, c'est une légende il faut le savoir."
+ ],
+ [
+  2540,
+  "Avec trois exemplaires, je passe maintenant à Wisherlot pour créer le talk. Donc déjà il a réussi à récupérer l'info via le webtool que je lui avais injecté et ensuite il il va le il va créer le talk sur Wisherlot. Je passe au takeaway et après je vous montre la je vous montre la finalité."
+ ],
+ [
+  2555,
+  "Takeaway. Donc WebMCP, c'est la couche sémantique qui manquait à la relation entre les agents et le web, d'accord ? Donc HTTP transporte, HTML affiche, et WebMCP parle directement aux agents. Ça sera, comme je vous ai dit tout à l'heure, ça sera encore plus puissant quand il y aura Jamini Chrome dedans, dans nos Chrome."
+ ],
+ [
+  2572,
+  "Quand on aura le droit de s'en servir, en tout cas quand ça sera proposé en France, parce que là, effectivement, ça va démocratiser cette approche-là, et en fait, je reste persuadé qu'en fait, les gens navigueront totalement différemment. J'imagine un futur lointain ou pas, j'en sais rien, où les gens promptent directement dans leur navigateur pour faire les choses, plutôt que parce qu'ils ont juste la flemme tout simplement d'aller cliquer partout."
+ ],
+ [
+  2596,
+  "Donc ça pose d'autres questions après sur le futur du design, des UX, etc. Mais en tout cas, c'est une solution qui émerge. Donc il y a des solutions acquis telles que notre WebMCP anywhere qui émergent aussi. Donc voilà, qui peuvent faire des ponts vers le legacy."
+ ],
+ [
+  2611,
+  "Donc votre fameuse ERP, votre fameux truc inutilisable vous pouvez injecter des tools ou MCP directement pour pouvoir le pour pouvoir le contrôler et c'est le bon moment si vous voulez tester c'est le bon moment maintenant alors évidemment la PI elle change parce que c'est une spec expérimentale etc donc vous allez forcément devoir changer des trucs mais vous avez vu que c'est très minimal on a quoi on a mis 50 lignes de code et en fait on a un tool qui permet de automatiser notre notre application web donc pour un vous avez un gros gain de valeur pour peu d'effort donc Je vous encourage très fortement à tester."
+ ],
+ [
+  2646,
+  "Pour l'essayer, donc lisez l'aspect WebMCP, voilà, ça reste une tech spec, et donc intégrez un navigator.modelContext dans votre prochaine app React ou Angular. Moi, je fais surtout du React, mais par exemple pour Angular révus, je ne peux pas vous dire, mais pour React, on a déjà un hook qui existe qui s'appelle use WebMCP et en fait qui va pouvoir register des tools tout simplement."
+ ],
+ [
+  2668,
+  "Et vous pouvez aussi tester la extension MCP Universe si vous voulez avoir ici les périls. Mais voilà, je vous ai mis le QR code du GitHub. Il est vide, pas de souci, c'est normal. C'est parce que quand on change les styles à la dernière minute, ça sert à rien de les uploader."
+ ],
+ [
+  2684,
+  "Donc je vous pousserai ça tout le code une fois que ça sera bon. Donc ça sera aujourd'hui ou demain. Mais voilà, donc je vous donne en tout cas le QR code du GitHub et on va voir si il a bien marché. Donc on retourne sur Witcherlot. Ah pardon. Claude Code, voilà, qui me dit qu'il a créé la session et qu'il a, voilà, il m'a créé, il m'a trouvé, il m'a trouvé des decks, il m'a pris le meilleur."
+ ],
+ [
+  2706,
+  "Et donc si je retourne sur mon WeCharlotte, on voit dans mes talks que effectivement, on a un talk avec ça, Immortal Phoenix, anatomie d'un deck top trois en meta Spirit Forge. Ça ne veut rien dire pour vous, mais en tout cas c'est très pertinent pour moi. Voilà, donc en fait, il a pris les tools de deux sites, il a réussi à les combiner et en fait à faire à faire à faire ça."
+ ],
+ [
+  2727,
+  "Donc, imaginez les possibilités avec dix, quinze, vingt, trente sites. Voilà. Donc, c'est très puissant, très dangereux, mais très puissant. Merci beaucoup."
+ ],
+ [
+  2750,
+  "Et on a parfait, nickel. Yes. Les ressources."
+ ],
+ [
+  2765,
+  "Oui. Au hasard."
+ ],
+ [
+  2781,
+  "Tout à fait. Alors oui, la question c'est WebMCP n'expose pas ressources et promptes comme WebMCP, donc On va par exemple pour requêter une liste de tools qu'on va être obligé de d'avoir un tool pour faire ça. On va même se payer. Oui, tout à fait, tout à fait."
+ ],
+ [
+  2796,
+  "Tu es obligé d'avoir un tool qui va te dire liste liste tools. Tout à fait. C'est évidemment tous les tools que tu fais vont accélérer l'expérience que tu vas avoir, parce que même MCP des tools est capable de le faire évidemment, mais tokens, screenshots, temps, etc."
+ ],
+ [
+  2812,
+  "Donc évidemment, plus tu fais de tools avec des bonnes descriptions, etc., et qui vont faire des choses unitaires, plus ces interactions vont être puissantes. Effectivement. Tout à fait. Pardon. Désolé."
+ ],
+ [
+  2833,
+  "Exactement. Il a pas accès à l'État. Il a pas accès à l'État. Il a accès à ce qu'on lui donne et c'est via effectivement les execute les executeurs des tools. Tout à fait. Donc c'est lui qui va être capable d'aller chercher donc via un contexte pour du React ou un store ou whatever les rendre accessibles à l'intérieur des fonctions execute des tools pour justement qu'ils puissent savoir ce qui se passe dans le site, ouais, tout à fait, tout à fait, merci"
+ ],
+ [
+  2881,
+  "à toi. C'est super fragile. C'est totalement. En fait, là, c'est vraiment un poc, mais c'est basé sur le network et sur des sélecteurs CSS, tout compléter. Voilà."
+ ],
+ [
+  2896,
+  "Donc c'est pas la solution. La solution, c'est d'intégrer vous-même des tools MCM sur vos applications. Par contre, si tu as une application que tu ne contrôles pas, qui est super vieille, qui est intouchable, il y a peu de chances qu'elle soit mise à jour, donc tu peux te permettre de faire ça. Par contre, pour des applications que vous construisez et qui du coup sont en développement permanent."
+ ],
+ [
+  2914,
+  "Là, oui, faut pas, faut pas faire ça parce que sinon vous allez passer votre temps à modifier la config, à fixer la config de votre, de votre extension. Tout à fait. Yes."
+ ],
+ [
+  2939,
+  "Tout à fait. Totalement. Je suis totalement d'accord. Après, j'ai du mal. Alors, la question c'était est-ce que pas de tuer Internet et la façon dont on l'utilise actuellement avec justement ces outils-là."
+ ],
+ [
+  2955,
+  "Oui, oui, je suis totalement d'accord. Mais t'inquiète pas, les publicités, elles trouvent toujours life finds a way. Aucun problème. Donc, non, non, je suis d'accord, mais j'arrive pas encore à me dire. J'ai pensé à cette réflexion et je suis pas, je suis encore en train de me dire, est-ce que c'est parce que je suis trop nostalgique de la façon dont je me sers des choses et dont j'ai appris à me servir des choses."
+ ],
+ [
+  2976,
+  "Et du coup, faut juste laisser la place au progrès. Ou aussi, effectivement, c'est juste néfaste et faut pas faire ça. Ou alors, faut faire ça que dans des cas d'usage bien précis. Je sais pas. Ce qui est sûr, c'est que ça va changer. Si ça c'est adopté, c'est mainstream, ça va changer pour moi la façon de consommer, de consommer des applications web et d'internet en général via navigator.modelContext."
+ ],
+ [
+  2994,
+  "Merci. Bah c'est pas dernière question du coup. Fini. Bon, désolé. Je reste après si vous voulez pour d'autres questions. Merci beaucoup."
+ ]
+]

@@ -1,0 +1,47 @@
+---
+const items = [
+    { label: 'Rechercher', route: '/explorer' },
+    { label: 'Tous les talks', route: '/explorer/talks' },
+    { label: 'Carte', route: '/explorer/carte' },
+    { label: 'Au hasard', route: '/explorer/surprise' },
+]
+const current = Astro.url.pathname.replace(/\/$/, '')
+---
+
+<nav aria-label="Explorer les talks">
+    {
+        items.map(({ label, route }) => (
+            <a href={route} aria-current={route === current ? 'page' : undefined}>
+                {label}
+            </a>
+        ))
+    }
+</nav>
+
+<style>
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s-2);
+    }
+
+    a {
+        padding: var(--s-3) var(--s0);
+        border: 1px solid var(--border);
+        border-radius: 48px;
+        color: var(--text);
+        text-decoration: none;
+        transition: all var(--animation);
+
+        &:hover {
+            border-color: var(--brand-solid);
+            color: var(--brand-solid);
+        }
+
+        &[aria-current] {
+            background-color: var(--brand-solid);
+            border-color: var(--brand-solid);
+            color: var(--brand-contrast);
+        }
+    }
+</style>

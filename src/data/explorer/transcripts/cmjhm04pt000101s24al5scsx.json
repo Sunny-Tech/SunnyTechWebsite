@@ -1,0 +1,646 @@
+[
+ [
+  10,
+  "Eh bien, bonjour à toutes et à tous. J'espère que vous allez bien. Nous sommes partis pour une deuxième journée de Sony Tech. Sony Tech que je remercie encore une fois pour l'invitation. Donc, merci à vous d'être là. J'ai commencé par une petite question : Qui est Tech de l'autre en salle ?"
+ ],
+ [
+  25,
+  "Beaucoup de gens. Parmi vous, qui fait de la prod au quotidien ? Ok. Et qui a déjà géré des incidents de jour comme de nuit ? Ah ouais, j'ai la pression du coup là. Je pensais pas qu'il y avait qu'un peu. Tant de gens, c'est la moitié de la salle à peu près."
+ ],
+ [
+  40,
+  "Moi, je vais me présenter. Je m'appelle Sébastien. Je travaille chez Orange Cloud en tant qu'ingénieur logiciel depuis maintenant cinq ans, et plus généralement, je fais ce métier depuis maintenant quatorze ans. Je parle un petit peu de moi vite fait. J'ai un chat. J'habite à Nantes. Je publie toujours un début de conf. Je suis un ancien bec, et je suis plus ou moins toujours, donc c'est pour ça qu'en vous l'entendrez, vous ne serez pas surpris."
+ ],
+ [
+  58,
+  "Et je veux aussi vous raconter un petit peu ce que j'ai fait avant, pas du tout pour vous raconter ma vie, mais parce que ça a un sens pour la suite. Moi, j'ai commencé en tant que développeur web à la base. Ensuite, je suis devenu spécialiste. En intelligence artificielle, en deep learning, et ensuite j'ai rejoint une équipe en cybersécurité pour faire de l'AIAM."
+ ],
+ [
+  74,
+  "D'ailleurs, j'en parle dans ma prochaine conférence à 14 heures #autopromo. Et pourquoi je vous raconte tout ça en fait ? Parce que ce sont diverses expériences professionnelles où je n'ai pas fait de prod du tout. À votre place, je n'aurais pas levé la main à ce moment où j'ai posé la question. C'est-à-dire que j'avais quasiment jamais touché à de la prod ou très très peu, pour diverses raisons."
+ ],
+ [
+  91,
+  "Je n'étais pas responsable de ça ou il n'y en avait juste pas assez. Et donc, en fait, si je vous résume ma vie de dev en trois étapes. Git commit, Git push, et après je m'imagirais en donne. Je suis très content, j'ai fini mon travail et s'il y a un problème production, c'est pas le mien."
+ ],
+ [
+  107,
+  "Du moins, ça c'était ma vision de pure dev jusqu'à ce que je rejoigne l'équipe Service Integration and Automation et qui, comme son nom l'indique, fait de l'intégration et de l'automatisation de différents services au sein du SI interne de VHCL. Et donc on a un périmètre qui est très large."
+ ],
+ [
+  122,
+  "On va le voir en fait. Nous, le principe de notre équipe, c'est qu'on fait la glue entre nos équipes et qu'on a Un prémètre qui est très large en termes de microservices et donc va falloir passer d'un projet à l'autre plusieurs fois. Donc, on va parler de run, de gestion d'incident et de trouble shooting. Vous avez vu le titre."
+ ],
+ [
+  137,
+  "Et si vous ne connaissez pas ces termes, eh bien, je suis là pour ça. Il y a eu le nombre de gens qui ont levé la main. Je pense qu'il y en a beaucoup qui savent ce que c'est. Mais peu importe, je vais en parler. Vous ne verrez pas. Il y aura une partie un peu carrée. Vous ne verrez pas taper sur un terminal parce que j'ai pas eu envie de casser la prot de OVH pour cette conférence."
+ ],
+ [
+  154,
+  "Mais il y aura des vraies histoires que je vais vous raconter. Mes meilleurs ennemis passés à débuguer. Ça c'est moi. C'est ma conférence, je fais ce que je veux. Je rejoins l'équipe. Comme je vous ai dit, moi, j'avais jamais fait de prod en dix, douze ans de carrière à peu près."
+ ],
+ [
+  169,
+  "Et mon chef m'appelle et me dit : Ok, tu vas avoir deux missions pour commencer ton année, deux missions pour commencer ta première année en tant qu'ingé de run. Tu devras être capable de faire du run au bout de trois mois. Et ensuite, tu devras être capable de rejoindre la strinte et de rotation là pendant la rotation et la strinte nuit et week-end deux mois plus tard."
+ ],
+ [
+  185,
+  "Ce que moi j'y réponds, ouais, c'est bien, super, super. C'est, c'est, c'est quoi le run ? Tu commençais pas en parler. Pour ça que ça passe que ça, en fait, vous connaissez sûrement le build, sans forcément savoir ça s'appelle comme ça. Le build, c'est vraiment comme son nom l'indique, là, vous allez construire l'application, donc c'est ce qui vient après, le design. Vous allez mettre en place l'infrastructure, vous allez développer les features."
+ ],
+ [
+  201,
+  "Donc voilà, c'est vraiment la construction du projet. Et c'est là où ma vie s'arrêtait dans ce que je vous racontais plus tôt. Et en fait, un logiciel, une fois qu'il est développé, il va vivre sa vie. Et la vie d'un logiciel, c'est pas toujours tout repos. Et c'est ça qu'on appelle le run. Donc le run, en fait, en Amos, c'est vraiment s'assurer qu'un logiciel production reste en vie."
+ ],
+ [
+  219,
+  "Donc ça passe par la maintenance, ces différentes opérations et bien évidemment la gestion des incidents. Et donc ça c'est vraiment tout ce qui concerne les systèmes production. Moi je suis partisant qui a mis un péda à la strine de deux jours parce qu'en fait c'est vraiment ça le run, c'est vraiment à la strine de deux jours."
+ ],
+ [
+  234,
+  "La seule différence entre la strine de nuit et la strine de jour, c'est que la strine de jour déjà c'est deux jours, mais comme c'est deux jours du coup on va gérer tous types de priorités là où la nuit on va se faire éveiller pour les cas les plus critiques. C'est pas éveillé pour rien. Ça fonctionne souvent par rotation. Donc là, c'est ça dépend totalement les équipes."
+ ],
+ [
+  249,
+  "Moi, mon cas, il est pas du tout général. Mais nous, on fait ça par semaine. Donc moi, je suis de run une semaine sur cinq, une semaine sur cinq. J'ai un quotidien qui est celui que je vais vous raconter. Parce qu'en fait, nous, on est encore développeurs. En fait, on est développeurs, C.H. développeurs. Je ne sais pas trop ce qu'on est. C'est pour ça d'ailleurs que je fais une conférence pour en parler."
+ ],
+ [
+  265,
+  "Mais l'idée, voilà, c'est que une fois, une fois, une semaine sur cinq, pour nous, on est vraiment de run. Alors, en quoi ça consiste ? Ça c'est moi, du coup j'arrive dans l'équipe. Oui là, je suis tout content, je suis tout dynamique. Je me dis, waouh, trop chouette, des nouveaux défis. J'aime bien découvrir un peu un nouveau travail."
+ ],
+ [
+  282,
+  "Et là, mon chef me dit, je te préviens, nous on a une difficulté chez nous, c'est qu'il faut faire du context switching, c'est-à-dire qu'il faut être capable de passer très rapidement d'un projet à l'autre parce que tu vas être amené à bosser sur plusieurs projets dans la même journée, même même des projets que tu ne connaîtras pas forcément très bien. Et moi je lui dis, t'inquiète pas, ça va, j'avais quand même dix, douze ans que je bosse, je sais, je sais gérer des petits."
+ ],
+ [
+  300,
+  "sur projet j'ai déjà passé sur deux trois projets en même temps il y en a combien chez vous il y en a six sept huit il me dit non non il y en a cinquante Mais mine de rien, ça sortirait aujourd'hui d'ailleurs. Donc là, à ce moment-là, je suis un peu moins serein. Je suis un peu moins serein parce que je me dis, ok, moi, je dois faire du run dans trois mois."
+ ],
+ [
+  316,
+  "Ça veut dire que je vais être capable d'opérer sur ce périmètre dans trois mois. Et dans trois mois, il n'y a aucun monde où je connais tout ça, aucun. C'est-à-dire que dans le meilleur des cas, je vais connaître très bien un ou deux projets, peut-être trois. Après, j'en connaîtrai un petit peu d'autres que je connaîtrai un petit peu moins bien. Mais la grande majorité, j'ai connu très très peu, voire pas du tout."
+ ],
+ [
+  332,
+  "Et là, je me dis, ouais, en fait, j'ai un petit peu menti au début. J'ai déjà fait un petit peu de prod. Même si c'est très peu, mais sur des projets que j'avais déjà moi-même développés, que j'avais moi-même mis en place. Et quand on doit faire du troubleshooting, je reviendrai sur le mot plus tard. En gros, mais c'est quand on quand on doit gérer des incidents sur des projets, sur des incidents qui surviennent sur des projets qu'on connaît, qu'on connaît, qu'on connaît très bien."
+ ],
+ [
+  353,
+  "C'est normal d'avoir l'intuition. J'ai développé les projets, donc je vois l'erreur, ça me parle. Maintenant, comment on se forge un nouveau type d'intuition sur des projets qu'on connaît très peu, voire pas du tout. Et c'est ça en fait qui m'a surpris, c'est voilà la question que j'avais en tête à ce moment-là. Cette question, je la pose d'ailleurs à mon chef, parce que je suis un peu inquiet."
+ ],
+ [
+  369,
+  "Comme vous le voyez, elle lui dit : « Inquiète pas, ça va très bien se passer. » Ça va très bien se passer. Et moi, je lui dis : « Ah ouais, c'est sûr. » Et je me suis dit : « Ça, c'est marrant. Mon nouveau chef, que je viens à peine de rencontrer, il a plus confiance en moi que moi en moi. Je ne sais pas comment ça se fait."
+ ],
+ [
+  385,
+  "Et en fait, ça se fait parce que lui, il sait dans quelle équipe je suis tombé. Il sait qu'il y a tout un tas d'outils qui ont été mis en place, et notamment des méthodologies. » Et c'est donc de ces méthodologies que je vais vous parler en fait. Donc, je vais vous parler un peu cas pratique, mais il y a aussi beaucoup de méthodologies. L'idée de cette conférence, c'est pas de vous présenter des outils."
+ ],
+ [
+  400,
+  "Moi, je vous en parle à la fin. On fait du centré, du graphique, tout ça. Mais peu importe. Moi, ce que je veux, c'est parler de façon de réfléchir et de types d'outils qu'on utilise. Alors déjà, il y a des incidents qui vont tomber un peu partout. Ça, je l'ai dit. Comment on fait pour se fournir un outil d'intuition ?"
+ ],
+ [
+  416,
+  "Déjà, qu'est-ce qu'on a à notre disposition quand un incident survient production ? On a plein de choses à disposition. On a l'incident, on a l'alerte quand j'ai un incident, on a les logs, le monitoring, le code source, l'infra. On a pas mal de choses. C'est bien. On a beaucoup d'infos, mais moi je suis toujours un petit peu perdu. Alors du coup, par quoi ça commence la gestion incident ?"
+ ],
+ [
+  433,
+  "Par quoi ça commence une journée de drone typique ? Une journée de drone typique, ça commence comme toute bonne journée. Ça commence par le matin. Je vous présente ce qu'on appelle un dashboard de morning check que j'ai schématisé pour vous. Morning check, en fait, c'est une pratique qui est très courante et que je conseille beaucoup. L'idée, c'est d'avoir un dashboard que vous retrouverez généralement sous la forme d'un dashboard Grafana ou autre, peu importe."
+ ],
+ [
+  451,
+  "L'idée, c'est d'avoir. On oublie les bar charts, les courbes, tout ce qui peut être un petit peu long à lire. Là, vous venez d'arriver, vous êtes, vous êtes pas forcément réveillé. Vous avez, en un coup d'œil très clair, l'état global de votre périmètre avec des gros chiffres, des grosses couleurs. Les couleurs, c'est pas, c'est pas forcément obligé, mais en tout cas des gros chiffres là qui vous expliquent bien l'état."
+ ],
+ [
+  466,
+  "Donc là, je vois bien sur quel projet. On est tranquille et sur quel projet on l'est un peu moins. L'idée, c'est, c'est d'anticiper des problèmes à l'avance. De savoir à quelles sauces on va être mangé pour la journée. Et honnêtement, c'est pas rare qu'on ait été capable d'anticiper des incidents avant qu'ils surviennent dans la journée grâce à ce simple dashboard."
+ ],
+ [
+  483,
+  "Donc là, en un coup d'œil, moyennant quelques scrolls vers le bas, évidemment, mais quasiment un coup d'œil, j'ai déjà un état global sur mon périmètre. Donc ça déjà, c'est une première très bonne pratique, je trouve. Ensuite, ça c'est pour vous expliquer à quoi ressemble le quotidien d'un ingé qui fait du run."
+ ],
+ [
+  498,
+  "Vous allez gérer vos tickets, les tickets d'incidents, évidemment. Ça c'est une semaine de run quand ça se passe bien. Ça c'est une semaine de run quand ça se passe de manière un peu plus réaliste, vous avez plus d'incidents et ça peut même aller encore plus loin. Donc là vous voyez, on a plusieurs choses, on a le nom du projet, on a le type d'erreur, etc."
+ ],
+ [
+  513,
+  "Et on a la fameuse priorité. Ça j'irai bien juste après, mais la priorité c'est ce qui va définir beaucoup de choses. Et on a certaines métriques. La plus importante étant le time to restore service, le temps que vous avez pour restaurer le service pour l'utilisateur, qu'on représente généralement par des barres comme ça. Donc là quand c'est en rouge, c'est qu'on est un peu pressé."
+ ],
+ [
+  530,
+  "Et les métriques en fait, il y en a plusieurs, il y en a deux principales. Il y a le TTA et le TRS. TTA comme Time to Acknowledge et TRS, on vient de voir, c'est Time to Restore Service. Et quand on est restreint de jour comme de nuit, on est objectivé sur ces deux métriques. Le Time to Acknowledge, en fait, c'est hyper simple, c'est le temps qu'on met à prendre connaissance de l'incident."
+ ],
+ [
+  549,
+  "Généralement, ça se manifeste par une sonnerie sur un téléphone, une bouteille d'eau, mais c'est comme un téléphone, on va dire. J'appuie, je dis OK, j'ai lu, je l'ai, j'appuie, j'ai pris connaissance. L'idée, c'est pas juste appuyer à l'arrache, sinon ça sert à rien. On va quand même lire, on va scroller un peu. On va prendre connaissance de l'incident et vérifier que la priorité qui a assignée c'est bien la bonne aussi parce qu'il peut y avoir des erreurs et c'est notre rôle en tant qu'humain, c'est notre valeur ajoutée en tant qu'humain de vérifier ça."
+ ],
+ [
+  570,
+  "Donc Time to Merge, c'est vraiment l'idée. The management, ta meilleure prise générale, c'est vraiment de dire, ok, vous en faites pas, il y a bien un humain qui a pris connaissance d'un incident et il va s'en occuper dans le temps à partie. Temps à partie qui est défini par le TRS, Time to Restore Service."
+ ],
+ [
+  585,
+  "Et comme j'allais le dire, c'est donc la contextualisation, le trouble shooting, encore une fois, on y revient, jusqu'à la résolution durable de l'incident. Ces métriques, elles sont pas fixes, elles vont dépendre des niveaux de priorité, on y vient, qui vont généralement de P5 à P1."
+ ],
+ [
+  600,
+  "Donc là, c'est pas exhaustif, ça dépend des équipes, mais c'est quelque chose qu'on va retrouver très souvent. P5, c'est pas très urgent, vous avez généralement la semaine pour le faire, mais ça reste un incident, donc il faut s'en occuper. P2, P1, c'est critique, c'est les incidents typiquement qui vont vous réveiller la nuit. Donc là, quand c'est une P1, par exemple, tout le monde lâche le clavier, il n'y a plus que c'est plus juste la personne qui est de run, tout le monde va dessus, quoi."
+ ],
+ [
+  620,
+  "Donc là, ça devient la priorité globale de l'équipe. Nous, par exemple, on est réveillé que pour les P1, mais souvent on est réveillé pour P1, P2. Justement, plus on partra plus tard d'astreinte de nuit. Alors ça, c'est pour vous donner une idée un peu de ce sur quoi on est objectivé quand on fait du run. Et à ce moment-là, on pourrait se dire, on pourrait se dire qu'il suffit de regarder les priorités et pour savoir sur quoi travailler en priorité justement."
+ ],
+ [
+  644,
+  "Et là, un incident survient et je me dis, ok, c'est bon, j'ai encore le temps pour celui-là. Il y en a un qui est dans le rouge, il faut que je m'en occupe absolument parce que je suis un petit peu à la bourre. En fait, sauf que là, mon rôle, c'est quand même de regarder l'incident et je me rends compte que ça impacte plus de gens que prévu."
+ ],
+ [
+  659,
+  "y a une petite erreur donc je réassigne je réaffecte la priorité je dis ok non ça c'est une p2 il y a des gens qui peuvent plus bosser et donc ça devient la priorité malgré le fait que qu'ils soient en rouge donc voilà c'est vraiment n'oubliez pas que votre valeur ajoutée c'est d'être un humain on pourrait penser du coup que quand on est quand on est de run on fait on fait un petit peu tout en coin en gérer tickets en gérer les incidents dans l'ombre et c'est un peu tout le contraire en fait quand on fait de l'incident quand on est de run pardon on est le point de contact son équipe."
+ ],
+ [
+  689,
+  "Soyez le point de contact de votre équipe. En général, quand je mets juste une petite phrase sur une slide toute blanche, je sais que c'est important. Donc là, c'est important : être le point de contact de son équipe. Parce qu'en fait, nous, on est responsable d'une cinquantième, soixantième microservice, et donc ils sont pas que pour nous. Il y a plein d'équipes en interne qui vont y toucher."
+ ],
+ [
+  706,
+  "Et si ça, et ça va pas, qu'il faut faire des mises à jour, etc. C'est nous qu'on va venir les contacter. Et quand je dis nous, c'est pas la personne de l'équipe qui a du temps. Si c'est ça, personne répond. Ça sera pas simple parce que j'ai jamais le temps. Donc c'est la personne de Run qui va répondre. Quand tu es de Run en fait, tu es responsable de la communication de l'équipe sur sur tout ce qui est point de contact."
+ ],
+ [
+  725,
+  "Et inversement d'ailleurs, moi quand j'aurai besoin de contacter notre équipe pour des choses qui les concernent, eh bien je vais contacter la personne de Run. Donc en fait quand on est de Run, on a cette responsabilité, la surveillance, et ça ça passe par surveiller bien les mails plus que d'habitude. Ça passe par bien surveiller les canaux Webex."
+ ],
+ [
+  742,
+  "Alors nous on utilise Webex mais peu importe Jabber ce que vous voulez. Voilà donc c'est on a vraiment un devoir Une surveillance qui est beaucoup plus accrue que quand on n'est pas drone. Ça c'est très important, ça demande pas mal de rigueur. Et ensuite on va pouvoir passer à ce qui intéresse tout le monde, le très bel shooting. Après une légère transition bouteille d'eau."
+ ],
+ [
+  762,
+  "Transition terminée. Le très bel shooting en fait c'est c'est un peu dur, c'est un peu À définir. Donc moi j'aime bien faire des définitions maison. Pour maître bushwhacking c'est le moment où vous allez transformer votre travail en votre meilleure partie de cluedo, c'est-à-dire que vous allez commencer à récolter les indices, les empreintes, trouver l'erreur du crime, remonter la piste pour trouver l'erreur sous-lascendante de l'incident et le résoudre durablement."
+ ],
+ [
+  785,
+  "Ça passe par une étape qui est primordiale qu'on appelle la root cause analysis. Je pense que ça parle à plein de gens, la fameuse RCA. La root cause analysis c'est exactement ce qui est représenté. Ça c'est remonter la piste pour trouver quelle est l'erreur qui a causé Tout le problème le plus global."
+ ],
+ [
+  801,
+  "Là, j'étais, je suis encore un peu sur la partie théorique. Moi, j'aime bien savoir ce que dit la littérature sur le sujet, donc j'ai regardé ce que dit la littérature sur la root cause analysis et on retrouve une quarantaine d'approches. Donc, je vais toutes les lister une par une et on va toutes en ranger. J'en ai choisi deux, deux qui me semblent importantes."
+ ],
+ [
+  820,
+  "La méthode basée sur l'historique. Celle-là, c'est pas celle que je conseille, tutu d'ailleurs, mais c'est hyper intéressant d'en parler pour deux raisons. D'abord parce que c'est humainement la plus intuitive et de toute façon même si je vous le dis pas vous allez le faire quand même. Historique c'est vous venez d'arriver et vous dites ok il y a un incident qui tombe."
+ ],
+ [
+  835,
+  "Non on gère une quarantaine d'incidents par semaine donc l'incident qui tombe sortait de projet qui m'a l'air assez classique. Il y a forcément un copain qui l'a déjà eu dans une autre équipe donc j'ai forcément aller demander. Hey frérot comment t'as fait ? Ah d'accord c'est trop bien et voilà. Donc ça c'est hyper pratique c'est cool et ça vous sert à rien dans votre base de connaissances parce que du coup vous n'apprenez rien."
+ ],
+ [
+  853,
+  "Je vous parlais plutôt de comment on se forge un nouveau type d'intuition sur des projets qu'on ne connaît pas. Eh bien, ça, c'est vraiment le troubleshooting, c'est vraiment la phase hyper intéressante dans ce qu'elle a, parce que vous n'avez peut-être pas développé le projet, mais vous allez intervenir sur un incident, un incident concret qui survient sur une partie du code, et donc vous n'avez pas vraiment une connaissance globale, vous avez une connaissance qui est plus sur certaines parties, et des parties intéressantes parce qu'en plus, ce sont des parties qui peuvent casser, et donc aller à la facilité."
+ ],
+ [
+  878,
+  "C'est un peu dommage pour vous. Et puis, je ne sais pas si vous avez vu Matrix, mais le chat est passé deux fois. Parfois, c'est pas le même chat. Donc, on ne peut pas avoir l'impression de déjà vu. Et en plus, même si cette technique marchait très bien, on est forcément limité aux incidents qui sont déjà connus parce que c'est le principe d'un historique."
+ ],
+ [
+  894,
+  "Donc, moi, j'ai plutôt parlé du contraire, qu'on appelle le drill down. Le drill down, c'est vraiment, c'est d'anglais, c'est creuser vers le bas. Donc, en fait, vous allez partir d'une erreur très large et creuser de plus en plus. Donc, ça, c'est vraiment ce qui ressemble le plus à la définition qu'on se fait généralement de la Root Cause Analysis. Donc, l'erreur c'est le service ne marche pas ou erreur 500."
+ ],
+ [
+  911,
+  "Ok, c'est très vague. Et ensuite, ça ne marche pas parce que il y a un call de fonction qui renvoie une erreur parce que cette fonction n'a pas une fonction qui n'a pas une fonction qui n'a pas une fonction qui appelle une base de données. La base de données ne répond pas. Ok, c'est la base de données qui a fait remonter l'erreur. C'est un peu très résumé, mais grosse maille, c'est un peu ça, la Root Cause Analysis."
+ ],
+ [
+  926,
+  "Enfin, c'est plutôt ça. Pardon, je veux dire April Dawn. Donc, cette technique, elle est bien parce qu'elle est rigoureuse. Comme je vous ai dit, c'est un très bon moyen de se former sur un périmètre sur lequel on débute et puis même c'est un moyen de se forger des types d'intuitions en fait on travaille ils sont intuitions avec ça on se construit un petit peu un sixième sens il y a forcément des défauts à toute méthode cette méthode là elle prend du temps surtout si on creuse dans mauvais sens donc ça demande d'autant plus de rigueur mais voilà ça c'est le drill down il y en a une aussi assez intéressante moi j'utilise pas trop parce que c'est ça me concerne pas trop mais c'est le bottom up c'est pas du tout pareil mais je la mets dans la catégorie parce qu'on trouve les mêmes avantages inconvénients C'est l'approche"
+ ],
+ [
+  967,
+  "qui consiste à aller du bas vers le haut, d'un point de vue physique en fait. Donc, donc, on commence par le physique, on va vers le logiciel. Typiquement, les couches du modèle OSI. L'idée, c'est de se dire, si un service ne marche pas, est-ce que la prise est toujours branchée ? Donc, là, ça, c'est pas quelque chose que je fais au quotidien, mais c'est quand même, ça concerne plein de métiers, donc c'est toujours hyper intéressant."
+ ],
+ [
+  987,
+  "Et le problème, j'ai un peu spoilé, pardon, c'est qu'il y a beaucoup de gens, moi y compris, qui s'arrêtent là. Qui s'arrête là parce que moi je me suis dit ok bah trop cool un incident arrive j'ai hâte du coup de perfectionner mon cinquième sens j'ai hâte de faire ma meilleure partie clou et eau et on m'a dit en fait les gens qui font du run au début oublient souvent de se poser une question essentielle c'est quoi le problème que je voulais résoudre à la base le problème en fait c'est pas de résoudre un bug le client lui il se fiche qu'il y a un bug il se fiche de savoir que vous êtes en train de jouer votre meilleure partie clou et eau lui ce qu'il veut c'est que son service remonte le problème que je voulais résoudre c'est remonter un service et ça C'est très théorique comme façon de parler."
+ ],
+ [
+  1025,
+  "Je vois bien qu'on n'est pas encore en pratique. Et pourtant, c'est tellement essentiel d'avoir ça en tête. Juste le simple fait d'avoir ça en tête, ça change tout parce que remonter le service et corriger un bug, c'est pas forcément la même chose. Si vous pouvez corriger rapidement un bug, tant mieux. Mais parfois, ça va prendre du temps. Et parfois, juste, on peut avoir des approches pour remonter un service."
+ ],
+ [
+  1041,
+  "Donc, le respect à avoir, c'est comment comment je peux faire en sorte que ça se fonctionne, du moins en best effort pour l'utilisateur. Et après, je vois comment corriger le bug. Moi, mon chef me disait : c'est bien, c'est bien. T'as corrigé un incident. T'as mis trois heures. T'aurais pu mettre trente minutes."
+ ],
+ [
+  1057,
+  "T'aurais pu, pas que le incident, mais t'aurais pu au moins restaurer les utilisateurs. Et donc là, ça fait un petit moment que je vous parle de théorie. Je suis sûr que vous avez hâte que je vous parle un petit peu d'un cas pratique. Et donc justement, on va y venir. Je vais ouvrir une petite parenthèse. Pour moi, un moyen très très pratique d'illustrer ce que je viens de vous dire en fait, la priorité à la restauration du service, c'est de présenter des cas d'astreinte de nuit."
+ ],
+ [
+  1080,
+  "C'est une conférence qui parle de reine, mais un petit peu à la fin de nuit aussi. Et donc, je ouvre une parenthèse où le soleil va se coucher et on va. Et je vais raconter ce que j'ai vécu à la nuit. Alors, le village s'endort. Les incidents se réveillent."
+ ],
+ [
+  1096,
+  "Incident service Verris lao. Ok, service très très lent. Qu'est-ce qui s'est passé ? Je vois que c'est un projet qui est l'autoban de six sur trois machines virtuelles. C'est pas de chance. C'est un projet. C'est un vieux projet que je connais pas très bien. Je sais au moins qu'il a commencé. J'ai J'ai les IP qui sont sur la Docte, donc éventuellement nous connecter."
+ ],
+ [
+  1113,
+  "Premier réflexe, je vais estimer l'impact sur du monitoring. Le monitoring, c'est vraiment le premier point d'accès, la visibilité, c'est là où on va estimer un impact. Là, je vois qu'il y a plein d'erreurs, plein d'erreurs à 500. Je dis OK, mais effectivement, ça correspond. On a du lag. Effectivement, ça correspond aussi à ce que je vois."
+ ],
+ [
+  1130,
+  "Et pardon, c'est oui. Pardon, on a oui non, on a du lag ici à l'attente et on a du 200. C'est très important en fait de bien contextualiser avec des 200 parce que Les erreurs, c'est intéressant, mais les erreurs n'ont que peu de valeur si elles ne sont pas comparées à des succès. Et donc, c'est bien de voir que le service fonctionne encore."
+ ],
+ [
+  1145,
+  "Le service, il n'est pas dense, il est lent. Donc voilà. Là, on a du succès, on en a moins, et on a surtout beaucoup d'erreurs. Donc, on a le service qui est dégradé, trop dégradé pour répondre à nos engagements et qualités, donc suffisamment chiant pour que ça me réveille la nuit. Je regarde les logs et je vois qu'effectivement, on a des problèmes."
+ ],
+ [
+  1162,
+  "Les logs me confirment, et je vois surtout que, on le voit. Il y a une instance BSC et moi je lui dis tiens mais il y a une instance qui envoie jamais d'erreurs. C'est peut-être pour ça d'ailleurs que le service il est dégradé mais pas mort. Peut-être qu'il y a une des machines qui marche mieux que les autres. Donc là il est trois heures trois quatre heures du mat."
+ ],
+ [
+  1177,
+  "Je suis pas très réveillé. Je vais pas chercher des trucs très compliqués. Je vais juste marmer de ma meilleure commande SSH et commencer à me connecter individuellement sur chaque machine. Machine un ça marche très bien effectivement. Je peux faire des commandes et je peux m'abattre dedans et voir un peu comment ça marche. Et les deux autres ça marche très mal."
+ ],
+ [
+  1193,
+  "Mais genre très très mal. Les machines ne sont pas mortes. c'est pour ça que le banisseur d'ailleurs quand il ah ben on s'est dessus mais ça met une méga plombe à me renvoyer la main c'est-à-dire de mémoire ça mettait trente secondes juste à avoir un retour à ses saches et derrière pour faire un quatre ou quoi que ce soit c'était la mort et quand j'avais enfin péniblement affiché un pauvre stop je me retrouve avec avec ses puits la ram capper à cent pour cent et là j'ai un problème je n'ai pas la mander de ce qui se passe je n'ai pas la mander de quoi faire et j'ai trop peur de redémarrer et machine parce que je je sais pas ce qui C'est pas si vite capable de redémarrer correctement."
+ ],
+ [
+  1227,
+  "Là, c'est vraiment pas de chance là pour le coup. C'était, c'est un projet, son projet que je maîtrisais le moins. C'est pas grave. La priorité, c'est pas de trouver ce qui se passe. Je pourrais en creusant, j'aurais fini par trouver. Mais déjà, moi, ce que ce que je veux, c'est résoudre rapidement l'incident."
+ ],
+ [
+  1242,
+  "Et je me dis, bah, on est la nuit, on a un trafic qui est considérablement réduit quand même. Qu'est-ce qui se passerait si je coupais le lien du blind source et de machine PT pour embêter tout le trafic ? Le monitoring n'est pas pour décorer, il est quand même là pour protéger vos machines, mais enfin pour protéger votre service et pour pour ce qu'elle est."
+ ],
+ [
+  1257,
+  "Mais là, je me dis, pour la nuit, ça devrait quand même pouvoir suffire. Et ça suffit effectivement. Moi, je regarde les les logs, enfin les monitoring, et je vois qu'effectivement, on a toujours à l'attente parce que parce que la machine qui se prend tout. Mais le service fonctionne. Il tient sur une patte, mais il fonctionne."
+ ],
+ [
+  1273,
+  "C'est ça en fait qui est important, c'est que du point de vue utilisateur, le service est rétabli. Je reste quand même en hyper care une bonne heure. C'est comme ça qu'on dit quand on quand on reste en surveillance. Le temps assurer que ça ne répète pas derrière. Et donc là, je peux me recoucher tranquillement. Et ensuite, on résout tous ensemble l'incident le lendemain, et on a pu résoudre durablement l'incident de la manière des façons qu'il soit."
+ ],
+ [
+  1294,
+  "Donc là, c'était vraiment une façon illustrée de priorité restauration d'un incident, restauration d'un service, et ensuite on corrige le bug durablement. Deuxième incident, ça s'est arrivé quelques mois après, Too Many 500 erreurs. Donc il y a plein d'erreurs 500. Donc là, c'est pareil, le service est dégradé."
+ ],
+ [
+  1309,
+  "Il y a des gens qui ont des requêtes qui droppent. Et c'est des requêtes qui sont importantes. L'utilisateur a besoin de faire quelque chose à ce moment-là. Là, je regarde le monitoring encore une fois et je vois qu'on a deux pics ou plutôt deux plateaux d'erreurs 500. Ce que je remarque, c'est qu'un a été trop petit pour être en dessous du seuil du red limiteur et le deuxième était justement assez grand."
+ ],
+ [
+  1328,
+  "Donc en fait, là, c'est le red limiteur qui a levé l'alerte, qui a attention, on a trop d'erreurs 500, enfin on a un trop de requêtes, donc on va on va drouper des requêtes et elles vont passer en 500. Du coup, je me dis ok, qu'est-ce qui se passe ? Je regarde les messages de log et je vois database connection failed partout, database connection failed."
+ ],
+ [
+  1346,
+  "Donc là, déjà, moi, j'ai une idée. Ce qui se passe, du moins, j'ai l'issue, je vois database connection failed. Je me fais chier un peu et j'en déduis alors qu'on a un problème de connexion vers une base de données. Et ça, je le sais parce que je suis bilingue. Et du coup, ça me ça me donne idée de regarder."
+ ],
+ [
+  1361,
+  "En fait, on va regarder côté base de données. Et effectivement, je vois qu'on a deux gros piques de connexion vers des bases de données. C'est là où le récepteur nait. Pas content. Première question : est-ce que c'est une attaque ? Ça ressemble pas à une attaque, ça ressemble plus à quelqu'un qui utilise très mal un trépied et qui la bourine, que mieux ne faudrait pas."
+ ],
+ [
+  1379,
+  "Donc question : qui est cette sombre personne qui est en train de défoncer un trépied en ce beau clair de lune alors que j'aurais préféré dormir ? Pour le utilisateur quarante-deux. Moi, ce que je vois, c'est que là où nos utilisateurs les plus brillants font entre douze, seize, dix-huit requêtes par seconde, lui, il en fait cent quarante par seconde."
+ ],
+ [
+  1398,
+  "Et donc là, il y a des requêtes qui droppent. Moi à son âge, je me dis bon bah tant pis pour lui, il avait qu'il utilisait mieux le AP. Ce qui m'embête plus moi, c'est qu'il y a des gens qui n'ont rien demandé et qui se retrouvent dommage collatéral parce que leur rocket se retrouve en plein milieu du burst et eux ils ont des rockets qui drop alors alors qu'ils utilisent le AP de manière tout à fait normale."
+ ],
+ [
+  1415,
+  "Donc moi c'est c'est plus pour eux que que je voudrais pas pour tout le monde envers, mais j'ai envie de réparer le service. Et ce que je remarque en fait, c'est que ça a déjà baissé en plus. Donc globalement parfois le parfois la sprint c'est juste surveiller aussi que ça va bien en fait."
+ ],
+ [
+  1430,
+  "genre si le truc continue il y a besoin d'intervenir mais c'est aussi de donner un regard humain en l'occurrence je vois qu'on est juste au dessus du red limiter un tout petit peu pour faire pour faire peut-être l'alerte donc moi je me dis que en augmentant un tout petit peu le red limiter ça peut corriger le problème prudence le red limiter il est pour protéger la machine donc on peut pas faire n'importe quoi moi je le monte un tout petit peu c'est un fixe très temporaire mais derrière parce que moi j'ai déjà en tête à ce moment là ce qu'il faut faire mais je sais que j'ai pas la nuit pour le faire voilà ajouter ajouter du assez assez de cash améliorer le scaling tout ça donc ça c'est et des choses qu'on a ensuite fait ensemble entre équipes et puis aussi voir pourquoi est-ce qu'on a un utilisateur qui qui fait n'importe quoi donc ça c'est des choses qu'on voit quand on est réveillé ensemble le lendemain mais déjà voilà priorité c'est restaurer le service ou du moins s'assurer que tout va"
+ ],
+ [
+  1471,
+  "bien et ensuite Corriger le bug. Donc voilà, ça c'était vraiment deux cas, deux cas qui m'ont beaucoup marqué parce que c'est des cas qui arrivent la nuit et en plus c'est les premiers cas qui me sont arrivés. Du coup, le village maintenant va se réveiller, le soleil se lève et je vais vous présenter un dernier cas parce qu'on va prendre un cas un peu plus de run."
+ ],
+ [
+  1490,
+  "Quand c'est du run, c'est moins l'urgence, c'est moins c'est moins le rush et c'est moins critique, mais on en a quand même plein et j'ai géré je pense une plusieurs centaines de incidents de run depuis que je suis Dans l'équipe, ça fait deux ans et demi. Je suis dans l'équipe bientôt trois."
+ ],
+ [
+  1506,
+  "Et donc je vais vous présenter un incident, un des premiers incidents que j'ai eu. Déjà parce que c'est un des premiers, et donc du coup il a une petite douleur sentimentale. Et puis sérieusement, c'est surtout parce que c'est un des premiers incidents qui m'a donné l'importance de réfléchir en dehors du cadre, qui m'a fait comprendre l'importance de la prise de recul."
+ ],
+ [
+  1522,
+  "Donc déjà, Jack Knowledge, Opération Field. Heureusement que je suis encore bilingue. Je regarde quand est-ce que ça s'est passé. Je regarde les alertes, le monitoring. Je vois qu'un pacte est passé, super élevé, mais qu'on a quand même des roquettes qui droppent et Dans les logs, je vois creating user et password failed. Donc un peu plus d'infos. L'opération a raté parce que j'ai essayé de créer des utilisateurs."
+ ],
+ [
+  1539,
+  "De toute évidence, c'est un service qui crée des utilisateurs quelque part et ça ne fonctionne pas. Donc un service qui ne fonctionne pas comme il faut. Je vous l'ai dit. Alors, pardon. Déjà, je regarde l'opération."
+ ],
+ [
+  1554,
+  "Nous, en fait, on a des, on peut avoir des champs de log et ça se pareil. J'arrive juste après, mais on a des champs qui nous permettent d'avoir un peu plus d'informations sur les logs. Et là, je vois que l'opération correspond à un message, donc c'est bien. Je veux savoir l'opération de création d'utilisateur. Et la question que je me pose à ce moment-là, c'est : est-ce que l'opération qui consiste à créer des utilisateurs ici, elle est cassée ?"
+ ],
+ [
+  1572,
+  "Je vous l'ai dit, en fait, les erreurs n'ont que très peu de valeur, c'est pas comparable à des succès. Donc, je vais regarder un petit peu ce qui se passe en faisant sauter le filtre des erreurs, et je vois qu'on a quelques succès quand même. Donc, l'opération fonctionne. C'est pas l'opération qui va pas, c'est autre chose."
+ ],
+ [
+  1587,
+  "Et là, je sèche. Là, je ne sais pas ce qui se passe. Mon collègue, qui a plus d'expérience que moi, me dit : Est-ce que t'as pensé à regarder d'autres champs ? T'as un champ qui s'appelle Pod ID, qui permet de voir sur quel pod le service tourne et quel pod, du coup, t'a renvoyé le message de log d'erreur ou de log de tour d'erreur."
+ ],
+ [
+  1605,
+  "Et là, on voit qu'en fait, il n'y a qu'un seul pod qui répond depuis le début, depuis plusieurs heures. En fait, il me dit : Ouais, t'es au courant que ce service-là, on le scale sur deux pods. Est-ce que tout à l'heure, il n'y aurait pas un pod qui serait tombé ? Il y a un pod qui se prend tout et du coup, il y a des requêtes qui tombent. Effectivement, je veux connecter ce que j'ai testé."
+ ],
+ [
+  1620,
+  "Je vois qu'il y a un pont à tomber. Je le relève. Il n'y a plus de problème. L'incident est résolu. En fait, voilà, c'est vraiment la prise de recul. Moi, je pensais qu'une opération fonctionnait pas, et j'étais déjà parti pour chercher un code source. Rien à voir avec le code source. C'était purement de l'infra. Voilà, important ceci de la prise de recul."
+ ],
+ [
+  1636,
+  "Et vraiment, le run, c'est que ça en fait. Ça va être que tout le temps se forger des notes, des intuitions sur sur les trucs qu'on connaît pas encore. Et plus on en fait, plus on commence à avoir un peu des idées de ce qui peut se passer."
+ ],
+ [
+  1651,
+  "Je finirais de vous parler du travel shooting par un truc que j'aime bien, c'est FiveWise. J'aurais pu en parler avant, mais nous en fait, on l'utilise pas mal pour les post-mortems. Les post-mortems, c'est ce qu'on va dire quand on a un incident grave pour grandir de l'incident et documenter et apprendre de nos erreurs. Ça consiste tout simplement à se poser la question pourquoi cinq fois de suite."
+ ],
+ [
+  1668,
+  "Donc là, on va le faire très rapidement. Pourquoi les utilisateurs ne peuvent plus accéder à l'authentification ? Ok, pourquoi ? Pourquoi ? Parce que le système d'authentification retourne les 500. Ok, pourquoi ? Pourquoi ? Parce que le service d'authentification n'a pas été capable de corrigé la base de données. Pourquoi ? Parce qu'il n'arrive même pas à atteindre la base de données."
+ ],
+ [
+  1684,
+  "Ah oui, d'accord, ok. Pourquoi ? Pardon, parce qu'il n'a pas pu se connecter à la base de données. Pourquoi ? Parce que parce que la base de données n'est même pas atteignable. Et pourquoi ? Parce que le pare-feu n'est pas d'accord. Donc en fait, il y a certainement eu une configuration de pare-feu il y a pas longtemps qui a fait péter l'accès vers ce serveur de base de données qui était utilisé par le service d'authentification et ça a répercuté dessus."
+ ],
+ [
+  1707,
+  "Donc comme quoi, juste en se posant la question, pourquoi cinq fois de suite ? On peut déjà avoir une prise de recul. C'est pas la méthode la plus, la plus forcément efficace. Genre, on peut utiliser tous les jours. Pourquoi je suis arrivé en retard ? Parce que, parce que, parce que je me suis arrivé en retard parce que mon horaire est passionné parce que j'ai pas pensé à charger mon téléphone."
+ ],
+ [
+  1726,
+  "C'est pas parce que je charge mon téléphone que je vais forcément arriver à l'heure le lendemain, mais au moins ça donne une idée et c'est très pratique pour documenter les post-mortems. Et puis ce que je parle d'ailleurs de documenter ça, c'est un conseil qui est très important en incident, vraiment très important. Même si je vous disais que L'intuition sur l'histoire historique, c'est pas forcément le meilleur."
+ ],
+ [
+  1743,
+  "C'est très important d'avoir un historique sur ce qu'on fait. Donc, documentez vos incidents et documentez vos post-mortems. Faites-le pour ceux qui viendront après. Voilà. Cette conférence aurait pu s'arrêter là parce que là, j'ai fini de vous dire ce que je voulais vous dire sur sur le travail shooting."
+ ],
+ [
+  1763,
+  "Et le run, mais moi c'est pas ça qui m'a donné envie d'écrire cette conférence à la base. Moi, ce qui m'a donné envie d'écrire cette conférence, c'est le fait que j'ai effectivement été capable, comme mon chef l'avait prédit, de faire tout ça au bout de trois mois. Et moi je me suis dit mais comment c'est possible en fait ? Je ne suis pas plus intelligent qu'un autre."
+ ],
+ [
+  1778,
+  "Comment quelqu'un comme moi a pu réussir à faire tout ça ? Quels sont les outils qui avaient été mis en place ? Les méthodologies qui avaient été mis en place en fait ? Et donc d'un point de vue plus technique, qu'est-ce qu'on a mis en place en tant que développeur ? Et c'est là qu'en fait je me Je me suis rendu compte que je n'avais pas la réponse à cette question et ça m'a fait beaucoup déprimer."
+ ],
+ [
+  1796,
+  "Donc, je suis parti m'exiler dans une grotte dans laquelle j'ai rencontré un vieux sage qui m'a donné un parchemin ancestral sur lequel il avait écrit la réponse. J'ai travaillé pour vous. Il a écrit : développez vos applications comme si vous alliez les maintenir parce que c'est le cas."
+ ],
+ [
+  1811,
+  "Ça, c'est un collègue qui m'a dit en visio. J'ai trouvé ça très drôle et en plus très vrai. Cette phrase, en fait, pour moi, c'est la transition parfaite entre le run et le build qui prépare le run parce qu'en fait, on parlait de build et de run au début. Un bon run, ça passe par un bon build. Donc en fait, buildez vos applications comme si vous alliez maintenir."
+ ],
+ [
+  1826,
+  "Ça, c'est le genre de choses que je faisais pas du tout. Donc en fait, qu'est-ce que je ne faisais pas à l'époque où je me préoccupais pas du tout des ops qui passaient derrière ? Ben on va, on va voir un petit peu, on va passer en revue quelques, quelques notions techniques. Déjà les logs, les logs, je trouve ça super important."
+ ],
+ [
+  1842,
+  "C'est un peu le nerf de la guerre de l'information et de l'observabilité. C'est, c'est vraiment les signes de vie de votre application. C'est ce que votre application va vous dire. Sur ce qui se passe, sur votre service. Déjà, qu'est-ce qu'on veut absolument éviter ? Ce qu'on veut absolument éviter, c'est pas évident, mais c'est le manque de données."
+ ],
+ [
+  1857,
+  "Il n'y a pas plus frustrant que d'être sur le point de troubleshooting un incident et de manquer de données et de se dire : je sais qu'il y a un call qui rate. Si seulement je savais où. Je n'ai même pas logué où le call partait. Je n'ai même pas la request ID. C'est déjà arrivé quand on me disait : c'est quoi la request ID de ton truc pour le traquer ?"
+ ],
+ [
+  1872,
+  "Je ne savais même pas répondre. Et là, à part faire un patch pour ajouter du log et reproduire l'incident, vous ne pouvez pas faire grand-chose. Et c'est extrêmement frustrant. Donc ça, c'est bien sûr une chose qu'on apprend ses erreurs. Mais aussi, ce qu'on évite, c'est le bruit, parce que avoir l'information, c'est bien. Ne pas l'avoir noyée sous une tonne d'informations inutiles, c'est mieux."
+ ],
+ [
+  1890,
+  "Comme disait un ancien collègue, pas la peine de logger ce que vous avez mangé la veille. On loge. Ce qui est important, on n'y peut ni moins. Mais ce qui est important quand même. Alors comment on loge ? On loge avec ce qu'on appelle des log levels, parce que en plus d'être ébénard, j'ai un bon accent anglais."
+ ],
+ [
+  1905,
+  "C'est pas vrai du tout. On va logger avec donc les niveaux de log, info, warning, erreur, etc. Et donc en fait, c'est ça permettre de labelliser et de dire quel type de debug vous envoyez. Information, c'est vraiment les informations typiques, genre il s'est passé quelque chose, typiquement."
+ ],
+ [
+  1921,
+  "Warning, c'est quelque chose qui pourrait, qui n'est pas encore une erreur, mais qui pourrait devenir une. Donc c'est un point attention, comme le nom l'indique. Erreur, c'est une erreur. Donc c'est une erreur qui va qui va impacter une ou plusieurs fonctionnalités, tandis que fatal, ça va ça va impacter le service en entier. Donc ça va généralement faire cracher de service."
+ ],
+ [
+  1938,
+  "Debug c'est des logs optionnels qu'on va généralement gérer par des flags. Donc un flag true/false qui va pas mettre justement au développeur d'avoir de l'information pendant sa phase de développement. Et trace c'est pour tout ce qui concerne le profiling. Et qu'est-ce qu'on va logger ? Là c'est impossible d'être exhaustif, mais moi je vais vous donner quelques tips un petit peu qui me concernent moi en tout cas et que je trouve intéressant."
+ ],
+ [
+  1960,
+  "L'arbre ça a dit, j'ai dit avance, hyper important. Si vous faites, si vous si vous loguez sur des microservices, ben envoyez des des logs sur sur les passes que vous essayez de contacter. L'arbre ça a dit, HTTP méthode, tant qu'à faire. L'opération, j'en parlais aussi, c'est important en fait."
+ ],
+ [
+  1975,
+  "Qu'est-ce qu'on était en train d'essayer de faire ? Ça c'est pas, c'est quelque chose qui est qui est rarement essentiel, mais qui fait tellement gagner du temps. Je vois qu'il y a un problème de connexion par une base de données ou autre. Ben je vois en un coup d'œil qu'est-ce qu'on essayait de faire à ce moment-là. C'était pendant qu'on essayait de créer un utilisateur. Donc je vais me diriger vers la partie de l'utilisation qui crée des utilisateurs."
+ ],
+ [
+  1992,
+  "Donc ça c'est très pratique pour gagner du temps. L'aversion mine de rien, c'est important aussi. Et voilà, donc ça c'est hyper important. À partir de là, d'ailleurs, vous avez remarqué que les slides sont un petit peu organisés en mode cheat sheets. Donc comme ça, vous aurez les slides aussi parce que je vais vous prendre des photos. Vous pouvez tout totalement, mais pour vous rassurer, il y aura les slides aussi à la fin."
+ ],
+ [
+  2010,
+  "Donc là, vous pouvez aussi voir qu'en fait, à chaque fois, j'essaie d'être le plus exhaustif possible à ma façon. Donc voilà, c'est un petit peu en mode fiche méthodique. Comment on fait ça ? Comment on loge d'un point de vue technique ? Il a montré du code. Donc ça, c'est du Go."
+ ],
+ [
+  2025,
+  "Pour ceux qui connaissent pas Go, Go, c'est un langage, c'est un langage où les fonctions renvoient plusieurs valeurs et généralement deux : la valeur qu'on voulait renvoyer et l'erreur. C'est tout ce que vous avez besoin de savoir pour cette conférence. Là, on va renvoyer quelque chose, une info."
+ ],
+ [
+  2041,
+  "Donc là, l'utilisateur a été successfully processed, super. Et donc, on va voir ces logs-là. Donc ça, c'est l'information dont j'ai besoin. Et là, je suis content parce que je me dis, bah ouais, personne ne pourra même me reprocher. Là, formation, je sais l'utilisateur, je sais l'ID, je sais ce qu'on voulait faire. Si mon chef me demande si si l'utilisateur qui a 42 a été processé avec succès, je peux lui répondre oui."
+ ],
+ [
+  2060,
+  "Ou pas forcément. Parce qu'en fait, le problème, c'est que moi, j'ai écrit mon log comme je le voulais, mais peut-être que mon voisin qui va écrire le même log, lui, il va l'écrire dans un français différent, en mettant un cod 40 verbes. Chacun, par exemple, va le faire comme il veut. Et en fait, je me dis, si mon chef, dans les centaines de milliers de logs, me demande, est-ce que tu peux me confirmer que ce log existe, à part faire des regex dans ma base de logs, je ne peux pas faire grand-chose."
+ ],
+ [
+  2083,
+  "Et je vous assure que vous n'avez pas envie de faire des regex dans votre base de logs. Déjà que moi, j'aime pas les regex tout court. C'est une base de logs. Encore moins. Non, ce qu'on va faire, c'est les fameux champs dont je vous parlais avant, c'est là qui interviennent. En fait, vous allez écrire un message qui est totalement générique, en fait. Donc là, c'est user processing success."
+ ],
+ [
+  2099,
+  "Donc c'est ce qu'on faisait au moment où on l'a envoyé. Et après, on l'envoie dans des champs de log. Donc force un petit peu comme de la métadonnée du log. En gros, c'est vraiment des champs qui sont relatifs à ce qui se passe. Donc là, c'est user processing success, user id, user name, etc."
+ ],
+ [
+  2114,
+  "Et l'opération. Ça, c'est comme ça qu'on fait. À quoi ça va ressembler ? Ça va ressembler à ça. On va voir ce log-là cette fois-ci. Et quand on cliquera dessus, parce qu'en fait, on va généralement utiliser les logs sur des outils de visualisation de logs. Donc nous, par exemple, on est sur Graylog, mais c'est comme vous voulez."
+ ],
+ [
+  2130,
+  "Eh bien, on pourra tout voir plus facilement. C'est d'ailleurs là que j'ai vu l'opération où le pod a dit quand j'ai trebuchoté tout à l'heure. Et ce qui est cool aussi, c'est que du coup, ça permet de faire des requêtes très rapides."
+ ],
+ [
+  2145,
+  "Et donc ça, c'est une requête Lucene sur Elasticsearch. On peut En une requête, vérifier qu'un log existe ou qu'une information existe. Donc ça, pour le troubleshooting, c'est essentiel. Ok, pardon. Monitoring. Le monitoring, c'est une partie, c'est une partie qui est super intéressante. Malheureusement, dans un format de conférence, je ne peux pas parler en longue large en travers de monitoring parce que ça mérite une conférence à part entière."
+ ],
+ [
+  2167,
+  "Et justement, pour me faire pardonner, je vous ai linké à la fin une conférence qui en parle bien mieux que moi, qui va parler de red use, etc. Donc en fait, c'est une conférence comme la mienne, mais beaucoup plus axée sur le monitoring, mais En résumé, c'est un peu comme les logs, c'est un peu comme le reste. On veut logger ce dont on a besoin."
+ ],
+ [
+  2182,
+  "Donc voilà, les erreurs 500, les 400, les messages de 100. Donc en fait, c'est déjà des trucs qui sont très génériques, comme depuis combien de temps le service est en ligne, combien de fois il a démarré, quand est-ce qu'il a démarré la dernière fois, et des métriques qui sont qui sont relatifs à ce que vous faisiez."
+ ],
+ [
+  2197,
+  "Si c'est un service qui est spécialisé dans la création d'utilateurs, là vous pouvez avoir le faux de création d'utilisateur pendant que vous faites des synchronisations, par exemple. Donc voilà, là c'est très générique, mais c'est un peu comme ça ça se passe et vous pouvez afficher du log si vous voulez aussi de manière plus ou moins jolie pour faciliter la vie."
+ ],
+ [
+  2213,
+  "Et là on est de retour sur les cheat sheets un petit peu. Le code couleur, c'est ce que j'ai dit avant, mais comme ça bon vous l'avez ici et en gros à quoi ça sert le monitoring pour ceux qui ne savent pas, mais je le rappelle toujours, ça permet de communiquer rapidement. En fait, le monitoring via les métriques, c'est vraiment le point d'entrée de l'observabilité."
+ ],
+ [
+  2228,
+  "C'est ce qui permet vraiment d'avoir le premier coup d'œil et ce qui est cool, c'est que c'est même lisible par des gens qui ne sont pas en tech pour peu qu'ils savent lire les courbes. Donc ça c'est Super important de la formation. Quand c'est bien fait, la formation est claire. Et pourquoi ? Parce qu'en fait, on veut pouvoir faire du tracking des performances."
+ ],
+ [
+  2243,
+  "On veut pouvoir détecter les dysfonctions avant qu'elles arrivent. En fait, on veut être réactif. Là, je vous avais prévenu quand on était en mode shit shit. Qu'est-ce qu'on veut monitorer ? Tout ce qui va concerner l'application, la performance, la disponibilité de la base de données, les ressources. Et globalement, en fait, ce que vous voulez monitorer, c'est tout ce qui va lever une alerte."
+ ],
+ [
+  2261,
+  "Ce qui nous fait une magnifique transition vers les alertes. Les alertes, en fait, du coup, c'est ce qui va faire sonner votre téléphone. C'est ce qui, c'est ce qui va générer l'incident généralement. Et ça peut être généré par plusieurs sources : les logs, les métriques et les erreurs au niveau applicatif."
+ ],
+ [
+  2280,
+  "Les logs, je le mets en gras pour faire Georges en parler, mais en fait, parce que ça existe, mais c'est pas le plus intéressant. C'est vous pouvez faire des règles en disant : OK, si j'ai reçu cinq logs d'affilée qui font peur, dans ce cas, je lève une alerte. Ça fonctionne. C'est, c'est quand même très pratique pour dépanner. Mais en fait, on peut faire exactement pareil, mais en mieux, avec des métriques."
+ ],
+ [
+  2297,
+  "Et donc là, c'est typiquement ce qu'on peut retrouver sur Stack Prometheus, Mimir, tout ça. Donc, je peux vous montrer un exemple avec l'alert manager et les prometheus alerting rules. Et les règles d'alert prometheus, elles peuvent être super simples, enfin elles peuvent être super compliquées comme super simples."
+ ],
+ [
+  2315,
+  "Généralement, elles sont plutôt simples. Donc là, c'est un truc qui est vraiment générique. C'est je veux juste monitorer le nombre de requêtes 500. le nombre de requêtes qui sortent en 500 dans les cinq dernières minutes et donc en fait tout va passer par l'expression ici et donc là en fait j'utilise la fonction rate de Prometheus et je dis ok sur la métrique qui s'appelle http total avec un label si il y a si il y a au moins 5% de requêtes qui finissent en 500 dans les cinq dernières minutes et que ce problème dure depuis deux minutes ça c'est mon déclencheur le fort depuis deux minutes eh bien je lève l'alerte avec un summary une description et la description c'est ce que je viens de vous dire Et on va mapper tout ça sur une sévérité, et la sévérité, c'est généralement ça dont on va se servir"
+ ],
+ [
+  2356,
+  "pour. Le niveau de priorité. Donc là, c'est critical, donc on sera sur une P2 ou P1. Et c'est tout en fait. C'est super simple d'écrire une règle d'alerte pour Metius. Donc ça, déjà, on peut en faire plein de génériques comme ça. Donc au moins, peu importe le service, on peut déjà avoir des alertes sur sur ce qui se passe de manière critique."
+ ],
+ [
+  2371,
+  "Et après, on peut en faire de manière plus ou moins custom. Donc ça, c'est hyper essentiel pour Metier sa prod. Et ensuite, les alertes au niveau applicatif, parce qu'en fait, vous, votre votre votre code va renvoyer des erreurs. Et je voulais dire en Go, les erreurs sont souvent renvoyées en deuxième paramètre."
+ ],
+ [
+  2386,
+  "Votre code va renvoyer des erreurs et ce sont ces erreurs qui vont parfois être l'objet d'un incident avec des fonctions comme failure error etc. J'aimerais dire de plus qu'il existe dans la plupart des langages de programmation une fonction qui permet de lever des erreurs, des incidents pardon à partir d'erreurs."
+ ],
+ [
+  2402,
+  "Moi ce qui m'intéresse, c'est d'expliquer comment on renvoie des erreurs de manière propre. Pour faire ça, là c'est une fonction en fait qui appelle un ORM en l'occurrence, DB point fail user donc j'essaie de trouver un utilisateur et Il y a une erreur, donc je renvoie une structure vide et l'erreur."
+ ],
+ [
+  2420,
+  "Et du coup, l'erreur qui est le cas d'incident, c'est record undefined. C'est une erreur que j'ai créée moi-même, ça. C'est une erreur qui sort de l'ORM, donc c'est une erreur qui est très générique. Et moi, ça me fait une très belle joie d'avoir ça, ce que mon ORM j'utilise partout dans mon code, pour créer, pour faire des choses, pour faire du select. Et donc record undefined, je sais qu'il y a mon ORM qui est pas content."
+ ],
+ [
+  2436,
+  "Quelque part, je suis moins content quand je passe trois heures à regarder où est-ce que ça s'est produit. Mais en fait, il y a une pratique qui est très bien, qui s'appelle faire de l'erreur wrapping. Et donc l'idée en fait, c'est au lieu de renvoyer l'erreur, on va renvoyer une nouvelle erreur qu'on crée uniquement, qui encapsule, qui wrap l'erreur sous-jacente."
+ ],
+ [
+  2452,
+  "Alors on garde toujours, il ne faut jamais perdre d'information sous-jacente, mais au moins j'ai un propre erreur qui s'appelle fetching user et je sais où ça s'est produit dans le code. Et c'est pas juste une concaténation de strings, c'est pas juste une phrase plus claire, c'est vraiment on a vraiment un vrai type d'erreur et dans le typage on a vraiment le type d'erreur qu'on a créé avec le sous-type."
+ ],
+ [
+  2473,
+  "Ce qui fait qu'en fait quand on quand Quant à l'autre, on peut faire des tests ou autres. On peut vraiment faire la comparaison et de dire est-ce que mon erreur appartient à cette erreur que j'ai frappé. Donc ça, c'est quand même très pratique. Et donc là, je peux me retrouver avec ce genre d'erreur un peu plus jolie à voir aussi."
+ ],
+ [
+  2490,
+  "J'irai cette conférence sur l'amélioration continue parce que gérer l'incident, c'est bien. Éviter qu'ils surviennent, c'est mieux. Et ça, c'est ce qu'on appelle l'animation continue ou le line et faire du line en fait c'est vraiment ça c'est essayer de réduire à des techniques faire mesurer du temps et dans les pratiques de line en fait c'est un truc qui a été chopé au monde de l'indus à la base c'est d'allouer du temps par semaine vraiment à ça à faire de l'animation continue moi quels sont les conseils que je donne là-dessus parce qu'il y en a plein et je suis pas un expert du sujet donc moi je vous donne ma vision déjà utiliser un archétype Si comme moi vous êtes amené à développer des dizaines microservices et que vous savez"
+ ],
+ [
+  2532,
+  "qu'ils appartiennent tous au même écosystème, vous savez pas développer cinquante fois quelque chose qui va se connecter à votre SSO, qui va être relié à votre Git, etc. Donc en fait, faites un archétype qui est cohérent avec votre écosystème pour partir une bonne base commune."
+ ],
+ [
+  2547,
+  "Et en plus de ça, ça permet d'avoir un squelette de base pour reprendre démarrer. Donc passez du temps à faire ça, c'est tout zéro temps perdu, c'est hyper rentabilisé. Et on peut même l'appliquer à un niveau encore Encore en dessous, ce qu'on appelle les common packages. Nous, on en a d'ailleurs qu'on appelle très sobrement le common package, mais ça peut s'appeler comme on veut."
+ ],
+ [
+  2563,
+  "Il y en a plein sur GitHub et vous pouvez faire votre. C'est que si vous savez que vous allez faire, que vous faites du log, du profiling ou du debug dans toute dans toute votre fonctionnalité, et si vous savez que vous faites, vous allez faire du log d'une façon particulière ou autre, eh bien vous n'allez pas vous n'allez pas développer ça au niveau microservice."
+ ],
+ [
+  2583,
+  "Faites-le au niveau une lib. qui sera qui sera appelé en tant que dépendance sur vos services et du coup en fait le simple fait de tirer automatiquement vos dépendances via renovate ou dependabot comme vous voulez vous allez déjà réduire considérablement la dette technique en fait vous faites bénéficier tous vos projets en développant au bon endroit en fait c'est ça vraiment le le message c'est développer au bon endroit pour pour être très rentable en termes de d'évitage de dette technique je faisais une conférence sur tout un déconseille ça il y a des gens il y a des gens qui sont pour et des gens qui sont contre mais moi je suis très très pour utiliser un linter un linter c'est ce qui permet là j'ai pas le temps d'en parler en détail donc je vais j'ai survolé un petit peu mais linter en gros"
+ ],
+ [
+  2625,
+  "c'est un outil d'analyse syntaxique qui va syntaxiquement analyser notre code et l'idée c'est de prendre un code qui fonctionne et de le rendre encore mieux donc l'idée c'est c'est plusieurs choses savoir savoir notre code cohérent sur une base commune c'est à dire que vous êtes sûr que tout le monde code pareil donc déjà pour la lisibilité et la maintenabilité c'est excellent Ça, ça peut simplifier le code."
+ ],
+ [
+  2645,
+  "On te dit, ok, ton code il fonctionne, il aurait pu être plus simple, et ça peut même prévenir des erreurs. Ah ouais, même, elles arrivent. Attention, mec, t'as pas géré, c'était. C'est le retour d'erreur ici. Fais-le parce que sinon, quand ça va péter, tu ne pourras rien faire production. C'est le rôle du linter de faire ça."
+ ],
+ [
+  2660,
+  "Comme je vous l'ai dit, j'ai malheureusement pas le temps d'en parler. Il me faudrait une conférence entière pour vous en parler. Et ça tombe bien parce que cette conférence, elle existe. Je l'ai donnée chez qui l'année dernière avec un collègue où on l'a coécrite ensemble. Donc n'hésitez pas à regarder ça. Et cette fois-ci, c'est vraiment la fin de cette conférence."
+ ],
+ [
+  2678,
+  "Quelques sources ici. Je vous avais promis la conférence sur monitoring efficace. Elle est Excellentes. Les images des bonhommes que vous avez vues par endroits ont été faites par une artiste en thèse que je connais très bien, donc merci à elle. D'autres ressources ici."
+ ],
+ [
+  2693,
+  "Et je vous avais dit que j'avais un chat. C'est une femelle. Elle s'appelle Kimi. Elle est adorable. Elle porte le nom de mon blog sur lequel vous pouvez retrouver éditoriaux, articles techniques. J'ai écrit deux articles là-dessus d'ailleurs. Un article sur le run en général et un autre sur le développement résilient. Donc en gros, c'est les deux parties de la conférence."
+ ],
+ [
+  2709,
+  "Et un de ces L'article a été publié sur sur le numéro 274, je crois, de Programé. Donc, si vous l'avez chez vous, ben n'hésitez pas à regarder. L'article est dedans. Et sinon, il est gratuit sur mon blog actuellement. Donc, je rentre beaucoup plus dans les détails, surtout ce que je ne peux pas dire en cinquante minutes."
+ ],
+ [
+  2726,
+  "Si vous avez aimé cette conférence et ma manière de vous présenter, ben n'hésitez pas à regarder ça. Je vous remercie pour votre écoute et je remercie encore une fois Sunnytek pour l'invitation. Et très important, si vous pouvez me laisser un petit feedback, j'assume que tout le monde demande ça, mais vraiment. Ça prend cinq secondes, ça prend juste quelques tampons."
+ ],
+ [
+  2742,
+  "Et en plus, vous êtes juste devant moi, donc je peux vous voir si vous le faites ou pas. Non, je t'école. Voilà, n'hésitez pas à faire un feedback, c'est toujours pratique pour progresser. Merci encore une fois pour votre écoute et passez un bon reste de journée."
+ ],
+ [
+  2761,
+  "Est-ce que c'est bon pour les questions ? Ok, cool."
+ ],
+ [
+  2777,
+  "Ah pardon oui. Ok alors la question c'est le la question est qu'il est si la question c'est quel le critère pour savoir si on intervient nuit ou pas."
+ ],
+ [
+  2793,
+  "Enfin que ça c'est assez bien documenté sur internet en plus je sais plus exactement de manière exhaustive mais en gros c'est tout ce qui va toucher tout ce qui va tout ce qui va toucher directement des gens donc Ce qui va impacter des humains. Alors, travail. Typiquement, si vous avez des gens qui peuvent qui ne peuvent pas faire un travail, la journée c'est au moins P2."
+ ],
+ [
+  2810,
+  "Et si ça ça ça impacte l'image de l'entreprise ou ça empêche vraiment l'entreprise de fonctionner correctement, donc c'est vraiment ça c'est vraiment logique en fait. C'est-à-dire que si vous avez une fonctionnalité qui est hyper importante, nous par exemple, on est responsable des tickets support. Si des gens ne si des gens ne peuvent plus créer des tickets support, c'est évident que c'est une P1."
+ ],
+ [
+  2828,
+  "Et après, effectivement, je sais que les documentaires sur Internet en plus, il y a une théorie là-dessus, donc. Donc voilà. Autre question, ouais ? Ouais."
+ ],
+ [
+  2850,
+  "C'est-à-dire pardon, c'est les six logs level, six logs level correspondent à quoi ? Moi je dirais que c'est plus de l'info en fait, c'est l'information que tu que tu que tu donnes sur ton système quoi, donc. Voilà. Ouais. Ouais."
+ ],
+ [
+  2871,
+  "Ah si si. Enfin, j'ai parlé, j'ai pas les infos, barnes, etc. Ouais. Mais ça ouais, ce que ça fait ouais."
+ ],
+ [
+  2889,
+  "Ouais. Oui, totalement, oui, totalement. Oui, parce que ça, c'est ça, c'est ça. Moi, je parle plus des logs, des logs en fait que tu utilises plus en tant qu'ingénieur développeur, tu vois. Mais oui, c'est ton syslog, ça correspondrait, ça correspondrait, ça serait plus l'équivalent d'un log d'info que tu fais en tant que développeur."
+ ],
+ [
+  2915,
+  "Ben merci à toutes et à tous."
+ ]
+]

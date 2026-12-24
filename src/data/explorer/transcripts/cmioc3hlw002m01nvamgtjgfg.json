@@ -1,0 +1,670 @@
+[
+ [
+  10,
+  "Alors je suis qui très très rapidement. Je suis Olivier Breda. Ça fait un peu plus de quinze ans que je suis dans la tech. J'ai commencé comme beaucoup de monde dans la tech par être développeur pendant six huit ans, en prenant progressivement des fonctions managériales, delivery manager, engineering manager, head of engineering dans des startups, des scale-ups, des grands groupes, en ESN aussi."
+ ],
+ [
+  30,
+  "Il y a peut-être quelques logos que vous reconnaissez. Et je suis également organisateur bénévole de Agile Tour à Strasbourg. C'est pour ça que je sais c'est quoi la réalité d'organiser des événements. Et que je montre autant de reconnaissance et de gratitude vis-à-vis de tout ça."
+ ],
+ [
+  46,
+  "Sur mon LinkedIn, vous retrouverez un certain nombre d'autres conférences auxquelles j'ai pu participer qui ont été captées. Il y a notamment celles-ci, mais pas que. N'hésitez pas à aller y jeter un œil. Il y a notamment des conférences auxquelles je vais faire référence durant cette présentation."
+ ],
+ [
+  61,
+  "Si le contexte vous intéresse un peu plus, n'hésitez pas à aller y jeter un œil. Alors, pourquoi j'ai voulu donner Cette conférence, au niveau de l'historique un peu, ce qui s'est passé, c'est que quand j'étais chez Couchbase, donc j'étais engineering manager, puis head of engineering chez Couchbase, qui était une scale-up, on est passé de 300 à 800 personnes en six mois, bien grossi très très vite."
+ ],
+ [
+  86,
+  "Le Pair programming et le Mob programming, c'était un standard. Il n'y avait pas de sujet, c'est-à-dire que dans les équipes que j'encadrais, très vite, ça s'imposait comme un standard. Pour parler très rapidement du contexte. La première équipe que j'ai accompagnée, c'était des personnes qui venaient d'une entreprise qui s'était fait racheter par CoachHub, qui du coup arrivaient sur une nouvelle stack, un nouveau produit, bref, qui découvraient tout et qui se sont dit plutôt que de galérer chacun dans notre coin, on va faire un peu tout tous ensemble, ce sera un peu plus facile à vivre."
+ ],
+ [
+  114,
+  "Et c'était en réalité hyper facile à vivre, hyper enrichissant. Bref, j'ai pu voir constater tous les bienfaits que le Pair programming pouvait apporter dans l'équipe que je connaissais déjà, mais bien au-delà, ça a vraiment dépassé le cadre de l'équipe. Et puis, bah, la vie fait son chemin."
+ ],
+ [
+  129,
+  "Je quitte CoachHub et quelques mois plus tard, je rejoins Augury, une autre Scalylop, un peu plus ancienne dans la tech. Et là, bah, quand je commence à regarder un petit peu, enfin, je rejoins donc en tant que coach Agile et quand je commence à regarder un petit peu les boards de différentes équipes, donc j'arrive dans une équipe où il y a huit devs, plutôt gros."
+ ],
+ [
+  149,
+  "Et puis, bah, sur le board, il y a treize tickets actifs, à peu près à chaque sprint. Alors je dis aux gens, bah, ça fait beaucoup de trucs. C'est ouais, mais il y a des choses qui sont bloquées, tu comprends. On attend des retours, d'autres équipes, etc. Je fais ouais, enfin, treize, ça fait quand même beaucoup. Et puis je vois que quand vous lancez les sprints, il y a direct huit tickets directs."
+ ],
+ [
+  167,
+  "Ils me disent bah oui, bah, j'ai qu'un ticket. Je dis ah mais vous arrivez à clôturer les choses un peu tôt parce que quand on regarde un petit peu les burn-down charts, bah ça a tendance à prendre du temps avant que certains trucs sortent. Et puis on nous dit bah c'est juste un ticket chacun, c'est normal quoi."
+ ],
+ [
+  182,
+  "Et Bosser à plusieurs sur des tickets, ah, faire du Pair programming, tu veux dire, c'est ça ? Non, non, nous on fait pas ça ici. On a essayé, ça a rien donné. C'est un luxe qu'on peut pas vraiment s'offrir. J'ai pas cherché plus loin et je me suis dit, si je peux essayer de creuser un peu le sujet, de présenter ça sous un angle un peu différent et essayer de faire réaliser que on a tendance à aller plus vite sur le long terme et à apporter plein de bénéfices, ça peut être intéressant."
+ ],
+ [
+  209,
+  "Et En creusant un petit peu comme ça, en discutant avec des anciens collègues, d'autres boîtes, dans d'autres contextes, j'ai réalisé qu'en fait, Pair programming, tout le monde en parle. Tout le monde dit ouah, c'est génial. Par contre, quand il s'agit de mettre ça en pratique, bah, il y a tout de suite beaucoup moins de monde parce qu'on peut avoir des managers qui sont un peu frileux ou juste tout simplement des développeurs qui aiment bien être un petit peu dans leur petit coin."
+ ],
+ [
+  232,
+  "Donc, j'espère vous apporter un certain nombre d'arguments pour partager ça autour de vous et vous aider à évangéliser la bonne parole autour du. Du pair et du good Pair programming, montrer qu'en fait c'est bien au-delà de juste une pratique ou des outils, mais vraiment quelque chose qui peut changer littéralement la capacité qu'a une entreprise à produire du logiciel de qualité et à faire grandir les personnes qui composent cette entreprise."
+ ],
+ [
+  257,
+  "Alors, très rapidement, je pense qu'on est toutes et tous à peu près au clair sur ce que c'est que le Pair programming. C'est deux personnes ou plus qui vont travailler sur une même machine ou à distance. Co-Dev c'était une boîte full remote, donc les gens faisaient ça à distance. En tout cas, on est plusieurs à travailler ensemble sur la même tâche, sur une code base, à faire bouger la code base, améliorer les choses en même temps."
+ ],
+ [
+  280,
+  "On a tendance à avoir un config qui est un petit peu similaire tout le temps. Avec une personne qui au clavier, qu'on peut appeler le pilote, qui va se focaliser sur l'accomplissement de la prochaine étape. On essaie d'avoir découpé les tickets petits. Et l'idée, c'est de réussir à implémenter cette petite étape assez rapidement."
+ ],
+ [
+  296,
+  "Donc la personne qui code se focalise vraiment là-dessus, sans trop chercher à prendre du recul, à essayer d'éviter de se poser des tas de questions sur la manière d'implémenter. L'idée, c'est que cette personne exprime ce qu'elle est en train de faire."
+ ],
+ [
+  311,
+  "Pour essayer de transmettre véritablement sa pensée, le déroulement, le cheminement, et pourquoi elle est en train de faire des choses qu'elle est en train de coder. L'autre personne à côté, qui du coup ne tient pas le clavier, qu'on peut nommer navigateur. Après, les termes, c'est pas vraiment important."
+ ],
+ [
+  326,
+  "C'est juste une histoire de rôle. Cette personne va être en train de faire un peu de la code review en live, directement. Potentiellement intervenir s'il y a quelque chose qui lui semble peut-être un petit peu étrange. Cette personne peut essayer de donner des directions, des indications."
+ ],
+ [
+  341,
+  "à la personne qui est en train de développer et va essayer elle pour le coup d'avoir un petit peu plus de recul sur ce qui est en train d'être implémenté et donc de potentiellement suggérer des choses à la personne qui est en train de coder et essayer de penser aux problèmes qui pourraient survenir après en pensant aux tickets qui arrivent dans la suite du backlog."
+ ],
+ [
+  362,
+  "Donc on voit qu'en fait en pratiquant Scrum ça On n'est pas là pour coder plus vite parce que du coup on est en train de discuter en live, on peut débattre, on peut s'arrêter, on peut retravailler les choses. On est vraiment en train d'essayer de penser tout de suite à une implémentation meilleure ensemble et à collaborer activement."
+ ],
+ [
+  378,
+  "Il n'y a pas une personne qui code puis l'autre, bon, qui scroll, qui s'ennuie un peu et qui finalement ne sert pas à grand chose. Là, pour le coup, on est vraiment dans le Pair programming qui sert à rien, qui ralentit tout le monde, qui frustre tout le monde et derrière, les managers, ils ont bien raison de dire si c'est une Pair programming, moi, ça m'intéresse pas."
+ ],
+ [
+  394,
+  "En termes de style. Moi, ce que j'aime bien proposer aux personnes qui connaissent déjà un petit peu le TDD, c'est de le mettre en œuvre via l'upper Pair programming. C'est-à-dire qu'on va avoir la première personne qui va écrire le test, le fameux test qui vérifie la correcte implémentation de la feature, qui va évidemment être rouge parce qu'on n'a pas encore implémenté la feature."
+ ],
+ [
+  412,
+  "Le fait d'écrire le test en premier, ça permet de se poser véritablement la question de : est-ce que j'ai bien compris ce que je veux implémenter et comment je vérifie que je l'ai correctement implémenté ? La deuxième personne va prendre le clavier, va écrire l'implémentation de ce test. Pour vérifier l'implémentation de la feature, pour vérifier que le test passe, évidemment."
+ ],
+ [
+  430,
+  "Si j'affiche des trucs comme il faut, c'est bon, c'est mieux. Derrière, une fois qu'on a fait passer le test, on fait du refacto A2. Est-ce que B garde le clavier ou A en vrai ? C'est pas hyper important. Et après, on échange les rôles. Dev B commence à écrire le test qui passe rouge."
+ ],
+ [
+  446,
+  "Dev A implémente la solution et on fait du refacto ensemble. Un autre style de Pair programming, une autre approche, ça peut être ce qu'on appelle le style un petit peu plus directif, Strong Style en anglais, où en fait cette fois-ci, ça va être le navigateur, la personne qui ne tient pas le clavier, qui va devoir expliquer à l'autre comment il ou elle a envie qu'il ou elle implémente ce qu'il a à l'esprit."
+ ],
+ [
+  471,
+  "En gros, la personne qui tient le clavier va juste écrire le code qui est directement dicté, mais en tout cas qui est expliqué par la personne qui ne tient pas le clavier. En faisant comme ça, en fait, on s'assure qu'on a vraiment une communication très explicite et claire de ce qu'on souhaite implémenter."
+ ],
+ [
+  490,
+  "Si jamais la personne qui doit du coup expliquer l'implémentation ne le fait pas correctement, n'a pas une pensée claire, ça va être encore plus compliqué de l'écrire derrière. Donc, on essaie vraiment, avant toute chose, de s'assurer que les deux parties ont bien compris ce vers quoi on était en train d'aller."
+ ],
+ [
+  507,
+  "C'est ce que l'on a expliqué. Je trouve que c'est plutôt pas mal. Pour tout ce qui est scénario de transfert de compétences, vous avez quelqu'un qui vient d'arriver dans l'entreprise, qui finalement connaît assez peu la codebase, le produit, et une personne en face qui il ou elle connaît bien tout l'écosystème."
+ ],
+ [
+  522,
+  "Ça va être plutôt intéressant d'avoir cette personne qui connaît bien l'écosystème, de donner un peu des instructions, parce que cette personne va pouvoir, en expliquant l'implémentation qu'elle a à l'esprit, expliquer pourquoi cette implémentation est intéressante, qu'est-ce qu'elle prend en compte dans les différents endroits du système, ça peut."
+ ],
+ [
+  537,
+  "Mais vraiment de transmettre énormément d'informations. Et je trouve que c'est plutôt assez sympa. C'est quelque chose qu'on a pu expérimenter du coup chez Goodshop quand on a eu des nouvelles personnes qui sont arrivées dans l'équipe. Et enfin, un truc plutôt intéressant, ça encourage également tout ce qui est écoute active."
+ ],
+ [
+  554,
+  "L'écoute active, c'est vraiment cette capacité à écouter pour comprendre. Et pas pour répondre. Là, en l'occurrence, la personne qui va développer, elle n'est pas là pour répondre. Elle est vraiment là pour essayer de comprendre ce qu'on est en train de lui transmettre et potentiellement poser des questions supplémentaires pour derrière implémenter quelque chose qui est clair dans sa tête et dans celle de la personne qui vient qui vient de lui expliquer."
+ ],
+ [
+  575,
+  "Et ça permet aussi de partager tout ce qui est ownership autour des décisions. On était ensemble, on a discuté, on a débattu ensemble, et à un moment, on a pris une décision ensemble. Ça ne veut pas forcément dire que c'est toujours la meilleure. C'est pas parce qu'on est plusieurs avorteurs qu'on a forcément raison. Mais ça permet quand même de limiter les risques."
+ ],
+ [
+  590,
+  "Et surtout, ça permet aussi de limiter un petit peu le finger pointing du genre ah mais c'est toi qui a décidé, moi à la base je voulais pas. Non non, on a décidé ensemble. Je fais une petite pause et c'est bien, il n'y a pas d'overflow. Du coup, les gens qui sont en overflow ne sont pas frustrés. Sauf si on a qui ne voulait pas me voir en vrai."
+ ],
+ [
+  607,
+  "Je vais pouvoir vous poser la question : est-ce qu'il y en a dans la salle qui ont déjà fait du Pair programming plutôt récemment ? Et qu'est-ce que vous en avez tiré ? N'hésitez pas à prendre la parole. Moi, éventuellement, je retransmets au micro."
+ ],
+ [
+  624,
+  "Ok, très bien. Ok, d'accord. Donc, tu as eu une expérience strong style, mais davantage en mode navigateur. C'est toi qui donnais les instructions de ce qu'il fallait implémenter à la personne."
+ ],
+ [
+  641,
+  "Et t'en as retiré quoi ? Ouais."
+ ],
+ [
+  656,
+  "Ouais."
+ ],
+ [
+  674,
+  "Hmm. Hmm. Ok, super. Donc juste pour Pour les transcriptions parce que je pense pas que ce soit capté, donc j'essaie de résumer. Donc t'as eu l'occasion de transmettre pas mal de connaissances sur la codebase, techniquement également des tips sur la manière de développer, des raccourcis dans l'IDE, des bonnes pratiques de développement de manière générale."
+ ],
+ [
+  695,
+  "T'en as eu en retour parce que t'avais une personne qui avait aussi des choses intéressantes à te raconter. Plus junior que toi la personne ou pas forcément plutôt un tout petit peu plus junior, donc un niveau à peu près équivalent en termes d'expérience. Et vous avez eu également du coup l'occasion de D'avoir en gros de rencontrer des problèmes et de les résoudre ensemble quand vous aviez un manque de connaissances surtout fonctionnelle pour le coup."
+ ],
+ [
+  718,
+  "Ça marche ? Et quelqu'un d'autre éventuellement qui veut intervenir partager ? Ouais."
+ ],
+ [
+  745,
+  "D'accord. Donc, t'as été dans une expérience similaire avec quelqu'un de plus junior, et t'as constaté que si on manque de confiance, si on manque, s'il y a un petit peu un manque d'empathie, qu'on n'arrive pas à créer un lien un petit peu émotionnel avec cette personne-là, en tout cas empathique, c'est difficile."
+ ],
+ [
+  760,
+  "Ok. On va. Et puis après on poursuit. Sinon après je vais me faire disputer. Ouais, un manque d'interaction."
+ ],
+ [
+  776,
+  "Effectivement, ouais, ouais, ça peut être un des pièges. Je vais avancer encore un petit peu, rapidement, des contre-arguments. Si vous avez voulu mettre ça en œuvre, on vous a répondu quoi ? Quand on vous a dit non ?"
+ ],
+ [
+  791,
+  "Oui. Pourquoi on ferait pas deux futures au lieu de une, vu qu'on a deux développeurs ? Truc classique, c'est finalement on revient un petit peu à ce qu'il y a sur cette Agile. Ça irait mieux si vous portiez chacun un frigo, deux frigos en même temps."
+ ],
+ [
+  810,
+  "D'autres arguments, vous avez pu entendre si vous avez voulu pousser ça. Pourquoi le faire ? Parce que Yaclore, celui-là il est récent d'argument, mais on va y venir à la fin. Il y avait une main levée là-bas aussi."
+ ],
+ [
+  835,
+  "Finir dans un débat un petit peu sans fin. Pourquoi on passerait notre temps à discuter alors qu'il y a temps à coder, il y a temps à écrire. Je ne sais plus si j'ai vu encore une mallevée. Oui, là-bas."
+ ],
+ [
+  851,
+  "Ouais. Effectivement, ça peut aussi casser le rythme si on a des difficultés. En tout cas, ce que les développeurs, développeuses soient disponibles en même temps. On va on va avancer un petit peu et j'espère vous amener un petit peu des clés autour de ça."
+ ],
+ [
+  866,
+  "Il y en a d'autres. On va, je vais essayer de survoler un petit peu tout ça. Et en termes de timing, je suis super bien. On aura même du temps à la fin, je crois, j'espère. On sent le mec super confiant qui a déjà plusieurs fois donné cette conférence. Donc déjà pour moi, un des gros gros points forts du Pair programming et du Mob programming de manière générale, juste développé à plusieurs, c'est que en termes de qualité technique, on va relever la barre très clairement."
+ ],
+ [
+  890,
+  "Ce qui se passe en fait, c'est que on a Code qui est beaucoup plus qualitatif, qui va rencontrer beaucoup moins de Bugs. Et je vais essayer d'expliquer un petit peu pourquoi les différents points. Le premier, déjà, c'est qu'on a. Je crois que la télécommande rend lame ? Non, c'est bon. Le Code en train d'être vu pendant qu'on l'écrit."
+ ],
+ [
+  907,
+  "On évite d'avoir cette boucle de feedback des fois un petit peu longue où on est dans son coin, on écrit du code des fois pendant un petit peu longtemps. On pousse une merge request. Il faut que la personne aille voir cette merge request, prenne du temps, fasse des retours, elle nous renvoie ça derrière. Potentiellement, il peut y avoir plusieurs jours. La réalité des organisations, c'est plusieurs jours, voire des fois encore plus."
+ ],
+ [
+  924,
+  "Qui se passe. Nous, on est passé à autre chose. Il faut revenir là-dessus, rechanger de contexte et potentiellement repérer pas mal de choses. Donc, le fait de voir ça en direct, ça permet déjà de limiter le nombre de soucis qui vont atteindre la production. Le deuxième point, donc, j'en parle rapidement, c'est tout ce qui est pour les requests et merge requests."
+ ],
+ [
+  943,
+  "En fait, c'est beaucoup plus facile et rapide à arriver. Il y a déjà deux personnes qui se sont penchées sur le code, voire même potentiellement plus. Se pose même la question de : Est-ce qu'on a besoin d'encore une personne pour aller valider une PR ? Par du code qui était produit par plusieurs personnes. Nous, au bout d'un moment, chez Code, en fait, à partir du moment où on avait deux personnes ou plus qui avaient bossé sur le code, sauf éventuellement s'il y avait un soin explicite des développeurs que quelqu'un d'autre voit le truc, on ne voyait pas, on faisait confiance et ça partait en production en l'état."
+ ],
+ [
+  968,
+  "Parce que chez Code, les développeurs y testaient aussi beaucoup parce qu'ils n'avaient pas de QA. Et après, quand ils en ont eu, ils n'en servaient quand même pas pour faire ça, donc on a pu faire autre chose et c'était vachement bien. Une autre conférence que j'ai pu donner à Codeur en scène à Brett Zelkraft, je vous encourage à regarder."
+ ],
+ [
+  983,
+  "Le fait d'avoir plusieurs personnes qui réfléchissent à la résolution d'un problème et à l'implémentation d'un problème, ça permet d'avoir des perspectives un peu différentes, des approches différentes. Vous avez des personnes avec des niveaux de seniorité différents, des expériences différentes. Il n'y a pas une manière de résoudre un problème, et le fait d'y penser à plusieurs, on a tendance à attraper un peu plus fréquemment tout ce qui est petite erreur d'implémentation, petite typo qu'on peut assez facilement rater quand on est tout seul et qu'on commence peut-être un petit peu à fatiguer."
+ ],
+ [
+  1010,
+  "C'est la fin de la journée, c'est pas toujours évident. On a ah oui c'est ça. On a une meilleure adhérence à tout ce qui est convention de code. Ouais quand on est tout seul bon ça passe."
+ ],
+ [
+  1025,
+  "C'est pas exactement comme ça qu'on fait mais ça passe. Si la personne qui review la PR est un peu fatiguée aussi on dira rien. C'est pas si grave. Ah non quand on est plusieurs Agile y a un côté un petit peu corresponsabilité tu vois si c'est pas super propre ce qu'on a fait bah là on est deux."
+ ],
+ [
+  1041,
+  "C'est quand même pas cool. Donc l'idée, c'est vraiment de se dire que quand on a deux cerveaux qui travaillent sur un même sujet en même temps, on a tendance à se challenger les uns les autres et surtout à renforcer le sentiment et la nécessité de clarté dans la discussion qu'on a pour implémenter la figure sur laquelle on est en train de travailler."
+ ],
+ [
+  1061,
+  "Sur la partie produit, le constat que j'ai pu faire aussi, c'est que on a des résultats qui sont beaucoup plus cohérents, beaucoup plus pertinents. Déjà. Comme on a tendance à faire sortir les features plus vite, même si on travaille dessus, ça permet d'avoir des retours de utilisateurs beaucoup plus rapides et de pouvoir potentiellement changer ce qu'il y a derrière, ce qui est prévu derrière fonctionnellement, et être beaucoup plus réactif."
+ ],
+ [
+  1089,
+  "Comme si on a un souci fonctionnel qui n'a pas forcément été identifié, couvert dans les critères d'acceptation, dans la description de la feature sur laquelle on bosse, on peut en discuter sur le moment. Trouver une solution, même si potentiellement votre product manager ou owner n'est pas disponible pour répondre à la question."
+ ],
+ [
+  1106,
+  "Deux cerveaux avec une certaine compréhension de la plateforme, on peut essayer de trouver une solution qui nous permette d'avancer et qui soit pas trop idiote, en tout cas assez cohérente avec ce qu'on a compris de manière globale sur le fonctionnement de la plateforme."
+ ],
+ [
+  1121,
+  "On a également la possibilité de s'aligner en direct sur tout ce qui est edge case, testing scope. Est-ce que Quand on est en train d'implémenter tout ça, on est assez d'accord sur comment on va tester cette feature. Comment on va s'y prendre ?"
+ ],
+ [
+  1136,
+  "Je parle du postulat que les développeurs testent ce qu'ils font. Et quand on veut tester ce qu'on fait, on teste pas juste qu'on n'a pas d'erreur, on vérifie que le comportement fonctionnel c'est bon. Et du coup, à plusieurs, on a tendance de nouveau à avoir tendance à trouver un peu plus les angles morts."
+ ],
+ [
+  1151,
+  "En tout cas, moins les ratés. On a moins de rework sur tout ce qui est les attentes qui ont été ratées. On va avoir du coup la possibilité d'itérer plus vite et de gagner en confiance. C'est ce que je livre."
+ ],
+ [
+  1166,
+  "Ça remonte Weinberger. C'est plus complet, c'est plus exhaustif, et que pendant que j'ai implémenté les choses, je me suis rendu compte régulièrement des petits angles morts que j'aurais pu rater plus tard, qui auraient pu me faire mal plus tard. J'ai gagné en confiance, et ça fait beaucoup de bien de manière générale aux gens."
+ ],
+ [
+  1181,
+  "Donc c'est vraiment, on ralentit potentiellement un petit peu sur la phase d'implémentation. Par contre, comme on est bien, bien meilleur sur le résultat produit à la fin, bien plus aligné sur ce qu'il faut développer. On va finalement plus vite."
+ ],
+ [
+  1196,
+  "C'est vraiment créer une espèce de résilience en termes de qualité, que ce soit technique ou produit, sur ce que vos équipes implémentent, sur ce que vos équipes développent. On a évoqué rapidement tout à l'heure tout ce qui était partage de connaissances, plutôt que d'avoir des personnes qui se spécialisent un petit peu, parce qu'on aime bien son petit pré carré technique et fonctionnel."
+ ],
+ [
+  1217,
+  "Ah, la feature là, c'est Maxime. Maxime, il connaît super bien. Ça ira vite. Tout le monde va être content. Ça sortira plus vite. Problème de ça, c'est que vous engendrez de la dette organisationnelle, qui est la même la dette de connaissance, qui est un petit peu problématique. Avec du pair et du Mob programming, il y a vraiment un partage de connaissance qui se fait de manière globale sur le produit et sur la codebase."
+ ],
+ [
+  1237,
+  "Ça a tendance à circuler entre les devs. Votre bus factor, il va s'améliorer. Vous aurez plus de silos parce que tout le monde aura un petit peu travaillé partout, en tout cas sur le périmètre. Vous avez vous avez eu l'occasion d'implémenter tout ça et vous avez créé vraiment de l'autonomie."
+ ],
+ [
+  1252,
+  "Au sein de vos équipes, dans les équipes que j'avais chez Code, jamais nous avons donné ce type de réponse. Ah, Benjamin, il n'est pas là, donc ça, on ne peut pas le faire, non ? C'était plus, et pourtant, enfin, donc Benjamin, c'était notre grand senior."
+ ],
+ [
+  1269,
+  "Les autres personnes dans l'équipe étaient beaucoup moins expérimentées que Benjamin. Cela n'empêchait que, comme elles avaient eu l'occasion de travailler sur toute la codebase, que ce soit sur du front, que ce soit sur du back, et dans tout le périmètre technique et fonctionnel sur lequel l'équipe travaillait. Le moindre souci, même si Benjamin n'était pas là, on était capable de l'adresser."
+ ],
+ [
+  1286,
+  "Alors, je dis pas, vous pouvez tomber sur des trucs vraiment tricky et vous rendre compte que finalement la personne la plus senior ou vous auriez besoin d'une personne bien spécifique pour adresser ce problème-là. Mais si c'est quelque chose qui arrive une fois sur cent plutôt qu'une fois sur deux, c'est quand même vachement plus intéressant."
+ ],
+ [
+  1304,
+  "Ça permet également de plus facilement accueillir quelqu'un qui arrive dans l'équipe ou dans l'entreprise. Déjà, ça crée du lien. Puis surtout, ça vous permet de transmettre de la connaissance très rapidement à cette personne, et ça permet également d'encourager à apprendre en faisant."
+ ],
+ [
+  1320,
+  "Je ne sais pas si y en a qui étaient à la conférence d'Estelle hier, mais on apprend pas juste en expliquant des choses. À un moment, il faut savoir faire les choses. On peut lire des tonnes de documentation. Si un moment on fait pas soi-même, le niveau d'apprentissage il reste quand même très très bas."
+ ],
+ [
+  1335,
+  "On assimile pas. Là, on fait ensemble, en environnement sécurisé. Donc, on apprend beaucoup plus vite et beaucoup plus efficacement des choses qui servent vraiment. Et ça permet également de tout simplement responsabiliser un petit peu tout le monde sur tout ce qui est les choix produits, comprendre le business, comprendre le design, comprendre pourquoi on a pris ces différentes décisions-là."
+ ],
+ [
+  1354,
+  "On dépasse vraiment le degré de bah moi juste je code de ce qu'on m'a demandé quoi. Ça demande vraiment de se poser un petit peu plus de questions que ça. Et alors il y a beaucoup d'entreprises où se pose la question de On fait quoi de nos devs seniors ?"
+ ],
+ [
+  1370,
+  "La plus mauvaise réponse, qui est celle qu'on apporte encore un peu trop régulièrement et qui était très systématique il y a peut-être dix, quinze ans, c'était : faut en faire des managers. Très mauvaise réponse. Ces gens-là, il faut leur donner la capacité de grandir et d'avoir un impact très fort dans leur entreprise, tout en restant des contributeurs et des contributeuses individuels."
+ ],
+ [
+  1391,
+  "Les gens, ils aiment coder, ils aiment la tech. Pourquoi on va aller les emmerder à faire du management ? C'est un métier qui est complètement différent. Il y en a qui aiment bien faire les deux et il n'y a pas de problème, mais c'est loin d'être la majorité. Donc ces gens-là, faut leur donner à manger, faut leur donner des trucs à faire pour grandir et sentir que ils font plus de bien dans l'entreprise et donc on va pouvoir les payer plus."
+ ],
+ [
+  1411,
+  "On ne veut pas les payer plus juste parce qu'ils sont là depuis longtemps. Il faut qu'il y ait un impact encore supplémentaire. Pour moi, déjà, quand on voit un petit peu les différents niveaux de seniorité, les seniors dans ce genre de configuration vont avoir tendance à effectivement Apprendre de nouveaux outils, de nouveaux patterns et les nouvelles tendances des juniors."
+ ],
+ [
+  1435,
+  "Parce que des fois, on a un petit peu nos manières de faire. Apprendre de quelqu'un qui débarque, qui a appris d'autres choses à l'école, qui a eu d'autres expériences. Même si cette personne est plus junior, il y a quand même des choses intéressantes à en tirer. Et évidemment, pareil dans l'autre sens, le côté un petit peu plus obvious. Les juniors, ils apprennent des seniors à penser un petit peu plus long terme, à rester dans les solutions les plus simples possibles."
+ ],
+ [
+  1456,
+  "Et tout simplement apprendre un petit peu des bonnes pratiques qui a le côté un peu vieux sage. Et donc, pour ces développeurs seniors, ça crée des opportunités de mentorat. Moi, très très vite, le fait d'avoir du pair et du Mob programming, ça a fait partie en quelque sorte des résultats obtenus, des objectifs de mes seniors."
+ ],
+ [
+  1476,
+  "Il y avait Ce besoin de réussir à transmettre quelque chose à des personnes plus juniors au sein de l'équipe, mais également ailleurs. En faisant ça, on peut justifier le fait que cette personne prenne des responsabilités qui restent des responsabilités autour de la technique pure."
+ ],
+ [
+  1497,
+  "Ça aide les juniors aussi à adopter, enfin, comment dire, développer une capacité à juger techniquement les choses dans un environnement qui soit sain. Quand un junior ou une junior est tout seul devant son écran à développer quelque chose, à se dire merde, là je fais quoi comme choix ?"
+ ],
+ [
+  1513,
+  "Souvent, soit on est avec des collègues qui sont plutôt cool et qui ont montré qu'on peut aller poser des questions, puis on va aller chercher les gens, mais souvent on se dit : « Moi non, faudrait que j'arrive tout seul, faudrait que je me débrouille tout seul. » En étant en Pair programming, comme il y a de l'échange, comme il y a du questionnement permanent, ça devient normal de poser des questions, ça devient normal de pas savoir et de pouvoir potentiellement dire : « Écoute, moi mon avis c'est celui-là. » Qu'est-ce que t'en penses, toi qui sais potentiellement un peu mieux que moi ?"
+ ],
+ [
+  1541,
+  "Comment on débat ? Comment on fait grandir un petit peu le niveau de qualité ? C'est déjà fini ? Pas de souci. Et donc, comme on disait avant, ça renforce vraiment la culture d'apprendre en faisant."
+ ],
+ [
+  1558,
+  "Clairement, quand on a un Pair programming qui marche, tout le monde apprend, que ce soient les juniors, les seniors ou des personnes de niveau équivalent, tout le monde a la possibilité de transmettre quelque chose à l'autre personne. Et c'est pour ça que des fois on peut avoir des seniors qui sont un petit peu réticents à l'idée d'aller faire du pair avec les juniors."
+ ],
+ [
+  1573,
+  "Il y a quelques choses à en tirer. Je viens de leur montrer ça en fait. C'est pas parce que t'es senior que tu sais tout plus et que la personne avec qui t'es en train de bosser, elle a pas des choses intéressantes à te transmettre. Et ça crée de la confiance entre les personnes. On en parlait un petit peu plus tôt dans la conférence."
+ ],
+ [
+  1590,
+  "Ce que j'aime bien dans le Pair programming, c'est que on galère sur des petits challenges et Au bout d'un moment, on y arrive. Donc, on peut célébrer ça ensemble à développer cette feature. C'est quoi être content ? Je ne sais pas comment vous vous créez de la confiance et du lien entre les équipes."
+ ],
+ [
+  1606,
+  "Moi, c'est pas en allant boire des bières le jeudi soir. C'est en réussissant à faire des choses ensemble, en se sortant de situations compliquées ensemble. Ça, ça crée du lien. Ça, ça crée des équipes qui, quand la galère frappe un peu violemment à ta porte, restent soudées, restent solides et arrivent à sortir de la crise en gardant un vrai respect et une vraie confiance au sein du groupe."
+ ],
+ [
+  1629,
+  "Si vous avez des environnements qui sont assez asynchrones, avec du remote, éventuellement pourquoi pas plusieurs time zones, ça permet de créer des moments où on est quand même ensemble, un petit peu, où on crée un petit peu plus de liens humains. Pour tout ce qui est les différences culturelles, les différences en termes de langage, d'expérience, de discuter directement avec les gens, avec un humain, on apprend à mieux les connaître, on apprend à mieux cerner tout ça, on apprend à se rapprocher, tout simplement."
+ ],
+ [
+  1657,
+  "Et ça. C'est quelque chose d'indispensable dans nos organisations. On ne va pas juste au bout d'un moment se mettre à dialoguer juste avec Claude. Il faut qu'on continue à travailler avec des humains. Et ça, ça se travaille. C'est pas magique. Ça, c'est l'occasion de faire ça en petit comité sur une tâche utile avec des personnes qui sont vos collègues du quotidien."
+ ],
+ [
+  1678,
+  "Et puis, comme je le mentionnais un petit peu avant, mais tout se recoupe un petit peu finalement, ça permet d'intégrer les gens et de partager du temps ensemble. Sur un sujet précis avec un objectif précis qu'on atteindra au bout d'un moment et qu'on pourra potentiellement célébrer ensemble."
+ ],
+ [
+  1695,
+  "Et ça aide aussi avec tout ce qui est sujet d'inclusivité. Ça crée un espace où on se sent entendu, on se sent vu. Il y a quelqu'un qui est en train de regarder ce que je suis en train de développer. Alors potentiellement il peut y avoir la peur du jugement, bien sûr, mais passer cette épreuve, j'ai envie de dire une fois qu'on a constaté qu'en fait le jugement il est bienveillant, que on sait reconnaître que tiens."
+ ],
+ [
+  1718,
+  "Ça c'est une bonne idée. Je n'avais pas pensé. Vas-y, on va suivre ton idée. Ou je ne suis pas forcément d'accord, mais écoute, c'est en même temps difficile de trouver un contreargument qui soit très fort. Alors on va suivre ce que tu as à l'esprit et on va voir ce que ça donne. Ça crée des espaces en fait où ça devient normal de poser des questions."
+ ],
+ [
+  1733,
+  "Il y a beaucoup de boîtes où les gens n'osent pas poser des questions et ils préfèrent chercher dans leur coin. Ça m'a, à un moment, ça m'a pas mal remis en question au début de ma carrière de manager. J'avais un dev qui avait tendance à avoir son idée grand ouvert et à avoir une toute petite fenêtre Internet comme ça sur le côté quand il savait pas un truc."
+ ],
+ [
+  1748,
+  "Pour aller chercher, mais il voulait pas trop que les voir, que les gens voient qu'il avait dû chercher tout seul une syntaxe SQL ou que ça. Il dit mince, il y a un problème là. Il doit pouvoir demander à quelqu'un d'autre plutôt que de se galérer un peu tout seul dans son coin."
+ ],
+ [
+  1764,
+  "Ça va avoir tendance à amplifier la culture de l'équipe. Alors, ça peut être un double tranchant si, de manière générale, il y a une culture un peu toxique. Pousser du Pair programming, c'est peut-être pas la meilleure idée. C'est bien un moment de commencer par un peu assainir tout ça avant d'essayer de créer un petit peu plus de collaboration, ou alors vraiment de contrôler ce qui se passe et de s'assurer qu'on n'est pas en train d'empirer la situation."
+ ],
+ [
+  1785,
+  "Ça va encourager le fait de démontrer une certaine vulnérabilité. Moi, je trouve que c'est hyper important dans les équipes de savoir dire : je sais pas, je galère, je me suis trompé. J'ai eu une conférence aussi là-dessus. C'est évidemment ce mec qui parle de tout en conférence. Le fait juste de se retrouver en échec, ça doit être possible et on doit être capable de le communiquer au sein des équipes."
+ ],
+ [
+  1804,
+  "C'est quelque chose que je fais dès que j'arrive dans les équipes, montrer que c'est pas plein de trucs. Je sais pas. C'est une réponse que j'essaie de donner beaucoup pour encourager les gens à faire de même. Par contre, quand je sais, je le dis. Là, je sais. C'est essayer de montrer que on est faillible mais compétent."
+ ],
+ [
+  1821,
+  "Je sais des trucs. Par contre, quand je sais pas, je sais pas et je n'accepte. Et je le transmets pour qu'on puisse ensemble m'aider à pallier. Parce que je sais pas. Pour les personnes un peu plus introverties, ça permet de s'exprimer dans un cadre un petit peu plus rassurant."
+ ],
+ [
+  1836,
+  "On n'est pas dans une équipe de huit, dix, même des fois encore plus de monde. On est avec une ou deux personnes avec qui on peut se sentir mieux, ou en tout cas avec qui on peut commencer à développer un lien de confiance. Moi, j'ai vu vraiment des personnes littéralement se transformer par cet exercice-là. Des personnes qu'on n'entendait jamais en réunion, des personnes qui osaient pas aller review des PR de personnes dans d'autres équipes."
+ ],
+ [
+  1858,
+  "se mettre à le faire, se mettre à discuter, se mettre à sociabiliser un petit peu plus, parce qu'elles se sont rendues compte que discuter avec des gens sans se sentir jugé ou peu légitime, en fait, c'est quelque chose finalement qui n'arrive pas systématiquement. Que des fois, on peut faire un peu plus confiance et se rendre compte que ça fait du bien, que ça marche et qu'on peut grandir et en même temps transmettre des choses à d'autres personnes."
+ ],
+ [
+  1881,
+  "Et ça permet aussi, comme je vous disais, il y a un côté amplificateur de culture. Ça permet de rendre les patins un peu toxiques. Plus visible. Si vous avez une personne qui a tendance à pas discuter, à pas vraiment écouter, à jamais être d'accord, ben vraiment ça encore plus visible. Alors l'idée c'est de pas laisser durer le truc et de s'en occuper assez rapidement."
+ ],
+ [
+  1899,
+  "Si vous êtes manager, il y a des managers dans la salle ? J'en ai vu au moins un là-bas. Deux, trois, donc assez peu finalement. Donc à vos managers, si jamais il y a ce genre de choses. Donc les managers déjà, ben l'idée c'est que ça soit ça va être visible et il faut l'adresser sans tarder."
+ ],
+ [
+  1915,
+  "Et pour les personnes qui vivent ça. Remontez ça à vos managers. L'idée c'est pas d'aller cafter. L'idée c'est de rendre les choses visibles pour que derrière les managers puissent intervenir et essayer d'expliquer à la personne ou aux personnes potentiellement qui ont des comportements un peu toxiques, qui se rendent pas forcément compte, l'intention est quand même assez rarement assez rarement mauvaise chez les gens."
+ ],
+ [
+  1936,
+  "Expliquer pourquoi en agissant comme ça, ça crée un problème. Et comment on peut faire ensemble pour le résoudre. Donc j'aime bien ce schéma qu'on trouve sur l'article de Martin Fowler autour du Pair programming. À votre avis, donc ça résume un petit peu les différents bénéfices que j'ai pu que j'ai pu vous partager."
+ ],
+ [
+  1956,
+  "À votre avis, parmi tout cela, qu'est-ce qui pourrait bénéficier le plus dans vos organisations à vous ? En vous disant demain on met du Pair programming, on va potentiellement bénéficier de tout ça. C'est lequel qui va être le plus impactant ? Il est aussi là."
+ ],
+ [
+  1974,
+  "Onboarding, vous avez beaucoup de turnover. Gardez le whip. Ben, oui. Ok."
+ ],
+ [
+  1990,
+  "D'accord. Pour toi, dans ton organisation, le fait de développer un ownership global de la codebase, ça serait le bénéfice le plus intéressant pour ça. Ouais. Hmm."
+ ],
+ [
+  2010,
+  "Ça marche, merci. Donc globalement, ownership, même avec beaucoup de seniors, ça permet d'éviter un peu le côté Agile et sur spécialisation des personnes. Oui."
+ ],
+ [
+  2025,
+  "Oui, keeping the whip low. Ça, c'est vrai que c'est pas forcément un sujet qu'on a trop trop abordé, mais effectivement, on amène les choses au bout, et ça, c'est vraiment vraiment important pour améliorer l'efficience des organisations. Oui."
+ ],
+ [
+  2040,
+  "Ouais, dormir la nuit, effectivement, tu fais des astreintes un peu, un petit peu. Désolé, j'en ai jamais fait, mais je compatis. Chez mes clients, ils font des astreintes. Autre chose que vous voyez pour vos organisations, parmi tout ça."
+ ],
+ [
+  2057,
+  "Oui. Code review en de go. Ça a tendance à traîner un peu. Effectivement, ouais, ouais, on le fait sur le moment et le côté review one de go, ça a tendance aussi à nourrir keeping the whip low."
+ ],
+ [
+  2078,
+  "On termine les choses, on les emmène véritablement au bout. Alors rapidement, sinon se lever puis faire comme ça, tu sais, comme dans les trucs de catch. Il nous reste quinze minutes."
+ ],
+ [
+  2094,
+  "Clairement, il y a rapidement des pièges et des choses qui peuvent potentiellement mal se passer. Le Pair programming, c'est pas magique. Ça prend du temps à se mettre en œuvre et il faut y aller vraiment progressivement. Donc, ce que vous pouvez rencontrer potentiellement, on l'a évoqué tout à l'heure, un déséquilibre dans la communication."
+ ],
+ [
+  2112,
+  "Il y a une personne en gros qui parle, qui parle, qui parle et qui prend toute la place, même si c'est pas la personne au clavier, ça peut être problématique. C'est important de trouver un équilibre. Même en Stormstyle, ça peut pas rester Stormstyle en permanence. Et même si vous avez des personnes qui apprécie d'être un petit peu plus en retrait et d'écouter et en gros de dire non non mais moi je fais ce qu'on me dit c'est important d'équilibrer et de changer les rôles régulièrement faut faire gaffe à tout ce qui est burnout et fatigue socialement énergiquement c'est assez épuisant c'est assez drainant comme exercice dans les équipes où j'étais je vous disais on était à 80 90 % de tout ce qui sortait c'était fait en paire ou en mob ça veut pas dire que les gens étaient 90 % de leur journée En paire ou"
+ ],
+ [
+  2153,
+  "en mob. Il y avait des moments solo où des gens faisaient d'autres choses et c'était ok. Et je pense que c'est important de garder ce temps-là. Il faut faire gaffe à tout ce qui est différence de niveau et de confiance entre les personnes. C'est pas forcément un problème."
+ ],
+ [
+  2168,
+  "J'avais des personnes de niveau très très variés. Il y en a une qui venait de finir son alternance et l'autre qui avait dix ans d'expérience dans l'équipe, qui faisait régulièrement du Pairing ensemble. Ça se passait bien, mais c'est pas systématiquement le cas. Il y a des gens à qui ça peut poser problème. Donc il faut être aussi très attentif à ça."
+ ],
+ [
+  2183,
+  "Faut faire gaffe aussi à tout ce qui est incompatibilité en termes de style. Ça ne veut pas dire que les gens ne peuvent pas travailler ensemble. Ça veut dire qu'ils ont besoin d'être accompagnés pour pouvoir le faire. Moi, j'y crois pas un o. Ah, mais moi, j'arrive pas à travailler avec lui ou avec elle. On n'est pas compatible. Ça, ça n'existe pas. En quinze ans dans la tech, je suis jamais tombé sur quelqu'un avec qui j'ai pas réussi à travailler."
+ ],
+ [
+  2201,
+  "Faut prendre le temps d'apprendre à connaître les personnes, de comprendre leur mode de fonctionnement, potentiellement les aider un peu à mettre un peu de l'eau dans leur vin sur certaines choses. En expliquant pourquoi c'est un vrai problème, en tout cas, pourquoi on le vit comme un vrai problème, et à partir de là, moi ça s'est toujours bien passé."
+ ],
+ [
+  2217,
+  "Et dans mes équipes, j'ai jamais eu d'incompatibilité de ce genre non plus. Ça s'est toujours bien passé. Pas de confiance, ça marche pas. Quand on fait du Pairing ensemble, on se juge l'un et l'autre, d'ailleurs naturellement, pas nécessairement avec malveillance, mais en tout cas, on se met un petit peu à nu sur notre manière de travailler, notre manière de réfléchir."
+ ],
+ [
+  2238,
+  "Il faut se sentir bien et en confiance pour pouvoir le faire. Et je l'évoquais un petit peu avant, le temps tout seul, c'est important. Et c'est très variable selon les personnes. Il y a des personnes potentiellement qui pourraient faire du Pair programming huit heures par jour, ça les dérangerait pas. Il y en a d'autres, c'est beaucoup moins vrai."
+ ],
+ [
+  2253,
+  "Il faut être attentif à ça et faut adapter la pratique à ça. C'est pour ça que finalement, je suis passé assez peu sur comment véritablement faire du Pair programming, parce qu'en vrai, ce qui va importer comme tous les sujets d'organisation dans vos équipes et dans vos entreprises."
+ ],
+ [
+  2270,
+  "Faut essayer des choses, voir ce qui marche, inspecter pourquoi ça marche, pourquoi certaines choses n'ont pas marché, et adapter votre pratique. Il n'y a pas une une silver bullet, sinon il y aurait déjà des bouquins écrits dessus et tout le monde le ferait, on n'en parlerait plus. Et moi j'aurais plus de travail."
+ ],
+ [
+  2287,
+  "C'est clairement, si c'est pas fait correctement, ça peut faire très mal aux gens, à la confiance, au moral. Donc si vous voulez expérimenter ça, allez-y tranquillement, progressivement, et surveillez ce qui se passe. Et prenez le temps vraiment de revenir dessus. C'est, j'y reviens un petit peu après, des choses bien spécifiques auxquelles il faut faire attention."
+ ],
+ [
+  2306,
+  "On est focalisé quand on fait du Pair programming. Je pense qu'il y a rien de plus frustrant que d'être en session de pair ou de Mob programming et de se rendre compte que l'autre personne, en fait, elle s'en fout, elle est plus là. Si jamais c'est le cas, on lève. T'arrives plus à suivre, t'es plus là. Il n'y a pas de souci, on peut s'arrêter, faire autre chose. Mais on peut pas continuer tout seul pendant que l'autre est en train de faire autre chose."
+ ],
+ [
+  2324,
+  "Il faut que ça reste une discussion ouverte. On n'est pas en train de micro-manager ce que la personne est en train d'écrire, même si la personne est plus junior. Elle peut avoir des idées, elle peut avoir des choses intéressantes à mettre sur la table. Faut laisser de l'espace pour tout le monde. Faut pas être impatient. Même si on est en train de regarder ce que la personne Code qu'on a l'impression qu'elle va dans le mur, faut laisser du temps."
+ ],
+ [
+  2342,
+  "Faut laisser faire. Faut essayer de prendre du recul. Est-ce qu'il n'y a pas quelque chose que j'ai mal compris ? Ou poser des questions plutôt que de dire papa papa ça c'est pas bon là ce que tu fais. Faut que tu changes. Ça reste une discussion. S'assurer qu'on change les rôles régulièrement, je l'ai évoqué juste avant, et donc éviter de faire ça toute la journée."
+ ],
+ [
+  2358,
+  "C'est épuisant. Et au bout d'un moment, ça peut même décourager des gens. Donc, les meilleures pratiques. Et là, pour le coup, tout ça fait super vite. Définissez le ton au début. Mettez-vous d'accord sur la manière dont vous voulez lancer la séance. Et c'est pas systématiquement toujours la même chose, même si la paire est identique."
+ ],
+ [
+  2375,
+  "Il y en a un moment qui peut dire, bah, le côté TDD. Moi, j'ai trouvé ça plutôt sympa, mais cette fois-ci, je préférerais un truc un peu plus strong style. J'ai plutôt une idée assez assez aboutie. J'y ai pas mal réfléchi et j'aimerais bien, voilà, essayer de te la transmettre et voir si si on est aligné là-dessus."
+ ],
+ [
+  2391,
+  "Changer les rôles régulièrement, faire des pauses. C'est un peu con comme ça, mais faire des pauses, c'est important. Et pas forcément se dire, ça fait deux heures, on fait une pause. C'est se mettre d'accord l'un et l'autre dès qu'on sent qu'on commence à lâcher un peu, on lève la main, on s'arrête, et on suit le rythme de la personne qui a besoin de pause le plus tôt."
+ ],
+ [
+  2408,
+  "Créer de l'espace pour les questions, pour le fait d'être pas d'accord, et de créer vraiment des débats, fait qu'on va réussir à avancer au bout d'un moment. Je sais plus c'est qui dans la salle qui avait partagé. C'était toi. Passer plus de temps à discuter de ce qu'on va faire que de réellement le faire derrière. Au bout d'un moment, il faut effectivement faire le job."
+ ],
+ [
+  2425,
+  "Commencer petit sur une équipe, sur juste même deux personnes qui ont envie. Commencer par des gens qui ont envie et montrer que ça fonctionne bien. Et puis après, essayer d'essayer un petit peu les choses juste en inspirant les gens, pas en forçant les choses. Je discutais hier, mais je me rappelle plus ton prénom."
+ ],
+ [
+  2442,
+  "Je suis vraiment désolé. Oui, Mathieu. Je discutais avec Mathieu hier. d'endroits où c'est un petit peu forcé. On dit maintenant vous allez faire du Pair programming. Ah c'est pas non non non on va pas commencer comme ça. On suggère, on propose, on trouve des gens qui ont envie et on expérimente."
+ ],
+ [
+  2458,
+  "Et après on montre aux gens regardez ils ont fait ça voilà ce qu'on a obtenu. Et je le mets à la fin dérouler des rétrospectives. Réfléchissez à comment ça s'est passé prenez le temps de vous pencher sur la question et partagez communiquez autour de ce que vous avez obtenu comme résultat."
+ ],
+ [
+  2474,
+  "Alors quand j'ai écrit cette conférence c'était il y a Il y a un peu plus d'un an, l'IA générative en termes de code, c'était pas ouf. Et puis, il a fallu que j'essaie de trouver, du coup, je rajoute cette slide et que je trouve un petit peu une illustration marrante."
+ ],
+ [
+  2489,
+  "Et en cherchant, j'ai à peu près tout ça qui s'est mis. Alors, je vais les remettre. Est-ce qu'il n'y a pas un truc qui vous choque ? Sur le premier ?"
+ ],
+ [
+  2507,
+  "Alors, y a ça, y a quoi d'autre ? C'est tout le temps l'humain qui a le clavier. Moi, c'est pas ce qui me choque. Crépale lien, ouais."
+ ],
+ [
+  2522,
+  "Y a pas de femmes sur les images. Ça m'a tué. Alors que sur d'autres illustrations que j'ai pu trouver sur le Pair programming entre humains, il y a régulièrement des femmes. C'est plutôt chouette. Par contre, quand on parle d'IA, on voit un bonhomme avec un robot."
+ ],
+ [
+  2537,
+  "Ça c'est le premier truc qui m'a choqué. Donc globalement, en fait, quand j'ai commencé à réfléchir un petit peu sur le sujet et à voir comment les choses évoluaient, ce qui se passe, c'est qu'aujourd'hui on a de l'IA qui produit plein de code, beaucoup de code, de plus en plus qualitatif."
+ ],
+ [
+  2552,
+  "Donc se pose véritablement la question, comme je disais en début de conférence, ces gens un peu psychopathes qui continuent à écrire du Code la main, si en plus ils font ça à plusieurs, effectivement, on va vraiment beaucoup, beaucoup, beaucoup ralentir. En admettant qu'on utilise des agents pour pouvoir Produire du code."
+ ],
+ [
+  2567,
+  "Est-ce que finalement ça reste, enfin ça devient non pertinent de créer du lien entre les gens, de garder du contrôle sur ce qu'on est en train de produire. Quand je dis garder du contrôle, c'est garder de la compréhension, garder un bon niveau de qualité, comprendre ce qui sort, comprendre nos architectures."
+ ],
+ [
+  2584,
+  "Est-ce que ça n'a pas de sens de réduire notre bus factor ? Tout ce que je vous ai présenté en fait jusqu'ici, pour moi, ça reste très pertinent, même. Dans une configuration où vous utilisez énormément d'IA pour générer du code, si vous voulez garder du contrôle, va falloir lire un minimum ce code-là."
+ ],
+ [
+  2604,
+  "Est-ce que vous voulez que ce soit une personne toute seule qui va des fois se balucher des PR peut-être un petit peu grosses ? Bon, après vous pouvez configurer vos IA pour faire des trucs petits et digeste. Mais est-ce qu'on a envie de se retrouver de nouveau dans des configurations où on a des gens qui font de la review tout seuls, qui promptent de l'IA tout seul et qui finalement reste dans la configuration d'avant où on a des trucs silotés, du bus factor, des angles morts à côté desquels on est passé."
+ ],
+ [
+  2632,
+  "Peu importe les outils, même du speckit, des choses comme ça, c'est pas magique non plus. Donc moi ce que je crois vraiment, c'est que même avec de l'IA, comme on génère plein de code, continuer à travailler de manière collaborative. Est-ce qu'on ne doit plus appeler ça Pair programming ? Franchement, j'en sais rien."
+ ],
+ [
+  2648,
+  "Mais je pense que garder des pratiques collaboratives autour de tout ce qui est définir. On veut produire et contrôler ce qu'on a produit et ce qu'on va pousser en production, ça reste indispensable. Et que tout ça, ça reste vraiment, vraiment d'actualité, et que tous ces bénéfices-là, vous pouvez les garder dans vos organisations, même si on écrit de moins en moins de Code la main."
+ ],
+ [
+  2669,
+  "Ça, c'est un petit peu les sources que je me suis peluchées pour essayer de sortir une présentation qui ait du sens et qui parle de choses avec des vrais retours terrain. N'hésitez pas à jeter un œil. Je pense qu'on partagera certainement les slides des speakers un peu plus tard via Sonitech, si ça vous intéresse."
+ ],
+ [
+  2685,
+  "N'hésitez pas. En tout cas, moi, je les partagerai. Merci pour votre attention. Et maintenant, il y a l'espace des questions-réponses. C'est marqué qu'il ne faut pas applaudir. Peut-être plus tard. Et si vous voulez, pendant qu'il y a des questions-réponses, n'hésitez pas à prendre quelques minutes pour me donner un feedback via Open Feedback."
+ ],
+ [
+  2705,
+  "C'est hyper important. Ça me permet de faire évoluer cette conférence et ça permet également aux organisateurs, aux organisatrices de Sonytec, de savoir si c'était un bon choix de me faire venir ici. Est-ce qu'il y a des questions ou des fides ?"
+ ],
+ [
+  2724,
+  "Merci. Oui. Alors c'est vrai que je suis parti du principe que c'était un terme qui était connu, visiblement pas tout le monde. Merci de poser la question. Le map Pair programming, c'est quand on est plus que deux."
+ ],
+ [
+  2741,
+  "Et c'est un terme qui est assez mal, enfin je crois qu'il y a une connotation pas géniale en anglais. Je suis désolé de l'avoir beaucoup utilisé. C'est plus que deux. Et du coup, en gros, tu me dis, on fait comment pour mettre en place du Mob programming ?"
+ ],
+ [
+  2761,
+  "Alors, nous, ce que j'ai pu observer dans les équipes qui mettaient ça en place, c'est qu'on avait toujours effectivement une personne qui était au clavier et qui développait, et les deux autres personnes avaient tendance à rester pas mal impliquées."
+ ],
+ [
+  2776,
+  "Et ce que j'ai pu observer au bout d'un moment, c'est que quand on dépassait trois personnes, à partir de quatre, on avait un petit peu des espèces de sous-pairs qui se créaient avec deux personnes qui faisaient évoluer la codebase en même temps, mais toujours au sein du même ticket. C'est-à-dire qu'en gros, tu avais une personne qui était en train de bosser sur la partie fronte pendant que la personne bossait sur la partie back, et tout le monde partageait les écrans dans le call pour pouvoir s'assurer que, en termes de contrat d'appel, on était bon, qu'on renvoyait bien les données de la bonne manière, au bon format, etc."
+ ],
+ [
+  2803,
+  "Donc Est-ce qu'il y a un setup qui marche mieux qu'un autre ? Je ne sais pas dire. Je pense que ce qui marche bien, c'est d'avoir une personne qui soit attentive justement à ce qui est, personne qui reste sur la touche et aller chercher des fois les personnes qui peuvent sortir un petit peu de la discussion parce que bah finalement il y en a deux qui discutent déjà pas mal et moi je me je me sens un petit peu à côté."
+ ],
+ [
+  2829,
+  "Oui."
+ ],
+ [
+  2853,
+  "Pis en fonction du nombre de personnes, les setups vont pas mal varier. Comme je disais, à trois, on restait dans une configuration qui restait très proche du Pair programming, avec une personne qui développe et deux qui supervise, qui surveille et qui crée de la discussion. Quand il y a plus que ça, c'est difficile d'avoir un temps de parole équilibré et suffisamment important par personne."
+ ],
+ [
+  2869,
+  "Pour garder un engagement, donc avoir potentiellement plusieurs personnes qui développent, mais toujours sur la même feature, sur le même ticket que tout le monde. Nous, en tout cas, c'est ce qu'on avait tendance à mettre en place et ça marchait plutôt bien. Ils étaient trois au début, ils ont été quatre au bout d'un moment, puis bah sur les sujets un peu difficiles, on y va tous, on va apprendre."
+ ],
+ [
+  2887,
+  "Où il y avait aussi, quand on allait dans une partie de l'application qui était assez peu connue de plusieurs personnes dans l'équipe, ça avait tendance à créer un appel d'air, en disant ah le ticket là, ouais ouais non non, vas-y, on va le faire tous ensemble, comme ça on va apprendre. J'ai jamais fait de Kafka, j'ai jamais fait truc comme ça, je vais découvrir. Oui."
+ ],
+ [
+  2903,
+  "Ouais. Ouais."
+ ],
+ [
+  2920,
+  "Hmm. Hmm. Ouais."
+ ],
+ [
+  2944,
+  "On peut avoir tendance à beaucoup trop réfléchir, ben. Alors, je ne crois pas que ce soit parce qu'on est plusieurs à réfléchir à une solution qu'elle va nécessairement être plus complexe."
+ ],
+ [
+  2961,
+  "Ça, c'est le premier point. Le deuxième point, moi, quand je manage des équipes, je ne suis pas juste autour des pratiques. Il faut aussi un moment savoir mesurer la performance des équipes en question. Et aujourd'hui, des indicateurs pour mesurer la performance d'une équipe, il y en a une détrachie. Il n'y a pas forcément besoin."
+ ],
+ [
+  2976,
+  "Il y a plein de bouquins qui se penchent sur le sujet. Tu prends tout ce qui est métrique de temps de cycle, le temps nécessaire à faire de la review. Tu peux avoir des métriques autour de la qualité du code que tu produis. Pour moi, en fait, on n'est pas du Pair programming, du Mob programming en place parce que c'est cool."
+ ],
+ [
+  2992,
+  "On met ça en place potentiellement pour répondre à un problème organisationnel ou quelque chose qu'on a envie d'améliorer au sein de son équipe. Pour moi, ça adresse tellement de choses que en faire un standard, c'est juste génial. En tout cas, moi, j'ai pu expérimenter ça et c'était top. Donc, l'idée, c'est tu veux faire du pair du Mob programming."
+ ],
+ [
+  3008,
+  "Ok, t'as potentiellement peur de ça. Monitor, surveille. Tu vas pas mettre ta boîte. Dans le mur, si pendant deux mois t'expérimentes ça et tu constates que bah en l'état ça marche pas."
+ ],
+ [
+  3031,
+  "Ouais. Alors il y a comme je disais. Tout n'est pas nécessairement fait en paire ou en Mob programming, et même en session de paire ou de Mob programming, il peut y avoir une certaine liberté, une certaine souplesse."
+ ],
+ [
+  3050,
+  "Ça nous arrivait. On avait certains tickets, on avait une développeuse front qui aimait des fois peut-être un peu plus que les autres ce côté un peu solo pour certains sujets. Des fois, elle disait ça, je prends, je sais où je vais, ça va être vite plié, je m'en occupe. Elle prenait ça, elle l'amenait rapidement au bout, et c'était ok pour tout le monde."
+ ],
+ [
+  3065,
+  "C'est trouver son équilibre. Et quand je disais nous, on était à 90-95%. De tickets faits au minimum en pair ou en Mob programming, je donne cet indicateur-là pas pour que ce soit une cible pour quelqu'un. Ce que je veux dire, c'est que le pair, le Mob programming, ça adresse un certain nombre de choses dans les organisations et que si t'as envie de les faire évoluer, ça peut être une bonne solution, ça peut être un bon outil."
+ ],
+ [
+  3086,
+  "Il y en a plein d'autres. Reddan, si besoin, je suis encore là jusqu'à 13 heures. N'hésitez pas à venir me chercher dans les couloirs ou là juste un peu après. Merci beaucoup."
+ ]
+]

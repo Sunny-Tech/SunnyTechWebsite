@@ -1,0 +1,622 @@
+[
+ [
+  10,
+  "Et je vais vous présenter en gros comment fonctionne le moteur d'Analytics Elasticsearch. En gros, on va ouvrir le capot. Moi, j'aime bien ouvrir le capot. Toute méthode, c'est on ouvre le capot et on descend au fond. Je vais vous expliquer en gros comment ça marche entre ce qui se passe quand vous tapez une requête et vous avez les résultats au bout."
+ ],
+ [
+  26,
+  "On va on va ouvrir la boîte et on va voir ce qu'il y a dedans. Donc, je me présente rapidement. Donc, Sylvain Valette, je travaille chez Elastic depuis bientôt dix ans. J'ai le joli titre de principal ingénieur, donc en gros ça veut dire, bah c'est les vieux quoi, les vieux qui sont là depuis longtemps, qui savent, qui connaissent bien la boutique, qui sont experts sur un peu tout un tas de sujets."
+ ],
+ [
+  44,
+  "Moi je travaille donc dans l'équipe analytical engine, qui est celle qui développe le moteur de requête Elasticsearch, donc je suis vraiment au cœur du acte. Et je vais vous expliquer aujourd'hui, bah en gros ce sur quoi je travaille au quotidien."
+ ],
+ [
+  61,
+  "Donc déjà petit sondage. Qui utilise Elasticsearch ? Ça, c'est pas étonnant, c'est bien, c'est cool. Qui utilise le langage ES|QL ? Il y en a moins. Et question aussi intéressée : qui est client chez Elastic ?"
+ ],
+ [
+  79,
+  "Voilà, il y en a quatre, cinq. Ouais. Donc, ce que j'aime bien dire, c'est qu'en gros, il y a les trois quarts de la salle, voire plus, qui ont dit j'utilise Elasticsearch, et il y en a quatre qui ont dit je suis un client qui paye. Et ça, c'est le modèle open source qui est intéressant, c'est-à-dire que finalement, il y a une portion infime des utilisateurs qui sont effectivement clients."
+ ],
+ [
+  100,
+  "Pour autant, ça permet de faire une boite comme Elastic qui a maintenant treize ans, trois mille cinq cents employés, coté en bourse, on va bientôt atteindre les deux milliards de chiffre d'affaires. Donc, le modèle open source, c'est quelque chose qui peut fonctionner. C'est pas évident, mais ça fonctionne."
+ ],
+ [
+  116,
+  "Et là, je vais citer. Et après, on arrivera sur ES|QL. Donc, une petite citation de Shay Banon, donc le créateur Elasticsearch, qui dit : l'open source n'est pas un business model, c'est un business, c'est un modèle de distribution. Donc, en gros, le fait d'être open source nous permet d'aller, d'arriver auprès des utilisateurs."
+ ],
+ [
+  133,
+  "Vous allez l'installer chez vous, vous allez commencer à l'utiliser, trouver que c'est cool ou pas, il jeter, c'est ok. Et puis, un moment, ce produit que vous utilisez gratuitement va prendre suffisamment de place dans votre infrastructure. Pour que vous décidiez de devenir client, parce que vous voulez les extensions commerciales qui apportent de la valeur ajoutée, vous voulez du support, vous voulez du consulting, etc."
+ ],
+ [
+  151,
+  "Donc, c'est un modèle qui fonctionne et il y a des grosses boîtes qui se montent sur ce modèle-là. Alors, la présentation, on va parler donc de ES|QL. Je fais bien la différence entre les deux. On va voir pourquoi. Donc, un query language basé sur des pipes."
+ ],
+ [
+  167,
+  "Ensuite, on va rentrer qu'est-ce que c'est un query engine, donc un moteur de requête. Qu'est-ce que c'est à l'intérieur ? Quelles sont les différentes étapes ? On va voir aussi le modèle d'exécution. Qu'est-ce qui fait que c'est performant ? Les structures données à l'intérieur, le Query planner en six phases."
+ ],
+ [
+  184,
+  "C'est compliqué. Il y a beaucoup de phases. Et puis après, on va voir au niveau exécution sur un petit exemple comment ça se traduit concrètement. Alors d'abord, le langage ES|QL. Donc j'ai dit ES ES|QL. C'est pas c'est pas Elastic ES|QL."
+ ],
+ [
+  199,
+  "C'est Elasticsearch Query Language avec un pipe au milieu. Pourquoi ? Parce que Ça reprend. Alors, c'est une tendance émergente dans les dans les systèmes d'Analytics. On peut utiliser du ES|QL. Par contre, faire des Analytics avec du ES|QL, c'est pas sympa, quoi."
+ ],
+ [
+  216,
+  "C'est des requêtes qui sont extrêmement compliquées, qui sont qui sont souvent alambiquées à écrire. Et donc, il y a un mouvement qui a été initié par Splunk il y a un moment déjà, où dire, bah, on va prendre des données et on va les passer dans une file successive. de filtrage, d'agrégation, de transformation, avec la filo Unix, le double pipe, où chaque chaque élément du pipe va apporter un traitement unitaire sur la donnée."
+ ],
+ [
+  242,
+  "Donc, on va commencer avec l'intégralité des données. Vous allez nommer une table ou un index, et petit à petit, on va filtrer, on va affiner, on va agréger, et la sortie de chaque étape devient naturellement l'entrée de la suivante. Donc, comme je disais, c'est pas unique à Elastic."
+ ],
+ [
+  258,
+  "Splunk a commencé ça il y a Je pense que c'est plus de dix ans en fait qu'ils ont commencé à faire ça. Nous, ES|QL chez Elastic, on a commencé à travailler là-dessus en 2002. Le langage ES|QL Parser en version GA, donc General Availability, comme on dit, donc en prod en 2024."
+ ],
+ [
+  279,
+  "Et donc ça fait ça fait deux ans maintenant que c'est en prod et que ça évolue. Donc on retrouve cette notion de pipe aussi chez chez Azure avec leur langage qui s'appelle Custo. Est-ce qu'il y a des gens qui connaissent qui connaissent ça ? Ouais. Voilà. Query planner a rajouté aussi cette cette approche pipe assez récemment."
+ ],
+ [
+  298,
+  "On trouve le projet Data Fusion chez Apache qui est un moteur d'Analytics basé sur du ES|QL qui lui aussi a ajouté cette cette syntaxe pipe. Les choses intéressantes, c'est que Google a sorti un papier plus orienté un petit peu analyse langage sémantique du du ES|QL pour montrer que dans un usage d'Analytics ES|QL n'était pas forcément la meilleure approche."
+ ],
+ [
+  319,
+  "Et ils disent voilà, ES|QL a des problèmes, on peut les corriger avec la pipe syntaxe. Donc il vient de sortir en 2024, quand nous le produit était déjà sorti. Alors déjà, c'est petite à partir, c'est un lien là."
+ ],
+ [
+  335,
+  "À la fin, vous aurez un QR code qui vous amène sur les slides directement. Donc pas forcément la peine de prendre les photos, etc. Vous aurez le lien à la fin. Donc on va prendre un exemple qui va nous servir de fil rouge un peu tout autour de la présentation. Imaginons j'ai ma base de données employés qui est indexée dans Elasticsearch et puis j'ai mon service RH qui veut faire un peu une analyse sur les salaires."
+ ],
+ [
+  356,
+  "Exemple arbitraire, il dit voilà, donne-moi la moyenne des salaires par des employés qui gagnent plus de 50 000 dollars boîte américaine et tu me donnes ça par par département voilà donc truc simple filtrage agrégation et groupement donc si vous utilisez du Elasticsearch vous connaissez bien ce truc là où en gros il faut écrire la requête en JSON c'est pas très sympa mais c'est lié aussi à l'historique Elasticsearch qui a commencé comme un moteur de recherche qui a ensuite ajouté des agrégations Donc si on regarde un petit peu ce qu'on appelle le query DSL chez Elastic, on va commencer par dire je fais"
+ ],
+ [
+  396,
+  "un post sur mon index employé. Voilà, sur le je dis que je veux faire un search. Première chose, je vais définir une query. Donc en gros, quels sont les documents auxquels je veux m'intéresser ? On dit voilà, je veux que le salaire soit plus supérieur à 50 000."
+ ],
+ [
+  412,
+  "Ensuite, je vais dire size 0. Pourquoi ? Parce que comme c'est une query sur un moteur de recherche, par défaut, il va dire ok, mais je te remonte L'intégralité des documents qui matchent ta query. Nous, on veut juste des agrégations. Donc on dit, je veux pas de documents. Tu me renvoies zéro document."
+ ],
+ [
+  428,
+  "Et ensuite, on va définir les agrégations. On va dire, je veux une agrégation par département sur le champ département de mon index, sur lequel je vais faire une agrégation average salarié, qui est un average, donc une moyenne sur le champ salaire."
+ ],
+ [
+  443,
+  "Ça se comprend. Faut un petit peu sans permis de conduire, faut l'habitude. Quand vous rentrez dans Elasticsearch au début, vous êtes là, waouh, c'est quoi ce truc ? On s'y fait. C'est pas forcément, pas forcément évident. La version ES|QL, elle est plus sympa."
+ ],
+ [
+  458,
+  "On Parser employés, on dit from employés, donc là vous voyez la parenthèse avec avec ES|QL. Pipe, where salaire supérieur à 50 000, on filtre. Voilà. Et ensuite pipe Un opérateur d'agrégation des statistiques où on va dire, je crée un champ virtuel, average salary, qui est la moyenne des salaires par département."
+ ],
+ [
+  480,
+  "Donc là, agrégation, grouping. Alors évidemment, il faut le encapsuler dans une requête HTTP. Bon ça, il n'y a pas de mystère. Et le résultat, vous pouvez l'avoir par défaut au format JSON parce que c'est le format classique Elasticsearch."
+ ],
+ [
+  500,
+  "Alors honnêtement, il est pas sympa à traiter parce qu'il va vous sortir des colonnes en JSON avec des tableaux, etc. C'est un peu dégueulasse, faut bien le dire. Il peut vous le sortir au format texte, une jolie table bien formatée, format CSV, et aussi mon petit chouchou, le format Arrow, qui est en gros le format Data Frame si vous utilisez du pandas en Python."
+ ],
+ [
+  522,
+  "En dessous, le format de représentation en mémoire, c'est le format Arrow. Donc Arrow est de plus en plus le format d'interopérabilité dans tous les systèmes d'Analytics. L'intérêt de ce format, c'est que, en gros, il n'y a pas de serialisation. On dump directement quand tu le la mémoire sur le réseau et de l'autre côté, on le monte en mémoire et on le travaille directement."
+ ],
+ [
+  540,
+  "Donc on élimine tous les coûts de serialisation et de déserialisation. Voilà. Donc exemple sur le format format texte. J'ai une jolie une jolie table. Donc si vous êtes habitué au JSON Elasticsearch, vous dire, ah là, c'est sympa. Moi, moi humain, je peux le lire."
+ ],
+ [
+  555,
+  "Ça c'est plutôt cool. Une chose aussi, donc au-delà de la syntaxe, une énorme différence par rapport au système de recherche classique dans Elasticsearch, c'est que c'est un moteur qui a été intégralement réécrit de zéro."
+ ],
+ [
+  572,
+  "Donc on va voir sous le capot comment c'est fait. Ça se traduit au niveau perf Parser performances qui sont significativement meilleures. Donc là, l'illustration, c'est nos benchmarks. Vous avez le lien en bas."
+ ],
+ [
+  587,
+  "C'est des benchmarks qu'on passe toutes les nuits et qui nous servent à suivre l'évolution de la performance Elasticsearch, voir si ça s'améliore ou au contraire si ça se dégrade. Si ça se dégrade, automatiquement, ça crée des issues dans GitHub pour qu'on aille voir ce qui se passe, etc. Et l'illustration qu'on voit ici, c'est qu'en gros, on a des benchmarks qui comparent sur des requêtes similaires, qui donnent les mêmes résultats."
+ ],
+ [
+  607,
+  "Les temps d'exécution sur le moteur, on va dire legacy, le moteur original, donc avec la syntaxe JSON, et le moteur ES|QL. Alors vous voyez que pour les requêtes similaires, on fait un x3 à x10 en performance."
+ ],
+ [
+  623,
+  "Donc, si vous utilisez la ES|QL Search et qu'il y a certaines requêtes qui vous trouvez qu'elle rame, je vous invite très fortement à les essayer en ES|QL. Vous risquez d'avoir une surprise. L'autre chose aussi, c'est que si vous êtes sur une version 7 ou une version 8, faites des mises à jour parce que sans arrêt, on fait des améliorations sur le moteur."
+ ],
+ [
+  644,
+  "Et là aussi, simplement en changeant de version, les données vont être indexées et réorganisées, et vous pouvez encore avoir un fois cinq fois dix en performance. Donc, c'est important d'une part d'être à jour, et d'autre part, ce moteur, il a été intégralement réécrit pour la performance. Alors, on voit ici, malgré tout, petite chose intéressante là : pourquoi est-ce qu'on a ce Ce décrochement ici, c'est parce que le moteur ancien Elasticsearch, on continue à l'améliorer."
+ ],
+ [
+  672,
+  "On continue à l'améliorer, donc il y a des améliorations de perf, et en particulier, un benchmark intéressant ici. Là, on a fait un backport d'une grosse partie, enfin une partie importante du moteur ES|QL dans l'ancien moteur, et d'un seul coup, on a certaines requêtes dans nos benchmarks qui sont Parser de 25 secondes, boum, à combien là ?"
+ ],
+ [
+  694,
+  "5 secondes. Donc, on continue aussi d'améliorer l'ancien moteur, mais malgré tout, il reste trois à dix fois plus lent que le nouveau. Voilà, parce que sinon, il faudrait tout réécrire. Donc, maintenant, on va ouvrir le capot."
+ ],
+ [
+  710,
+  "Qu'est-ce qui se passe ? Donc, fondamentalement, qu'est-ce que c'est un langage de requête ? C'est un domaine spécifique language. C'est pas un langage de programmation parce que c'est pas Turing complet. Encore que ça dépend. Ça, ça parle plutôt un langage de script."
+ ],
+ [
+  725,
+  "Et puis c'est ce langage combiné à un moteur d'exécution qui doit être le plus efficace possible. Donc chez Elasticsearch c'est du traitement orienté colonne, on va voir ce que ça veut dire, qui permet de faire du calcul vectorisé. Il est Parser parce que en gros quand on décompose la requête on voit qu'il a plusieurs chemins qui sont indépendants qu'on va pouvoir paralléliser."
+ ],
+ [
+  746,
+  "Il est distribué. Elasticsearch est un système distribué. Donc tout ça contribue à la performance, mais aussi évidemment à la complexité. Donc Ce qui se passe entre les deux, c'est ce qu'on appelle le Query planner. Query planner, j'imagine, vous avez entendu parler de ça quand il vous fait du PostgreSQL ou d'autres bases de données classiques."
+ ],
+ [
+  764,
+  "Là, ce qu'on va voir, c'est qu'est-ce qui se passe à l'intérieur. Donc, pour moi, le Query planner, je considère que ça s'apparente à un compilateur just-in-time qui va découvrir le modèle de données au moment de l'exécution, de la compilation entre guillemets, quelles sont les propriétés de mes De mes index, quels sont les types de ces colonnes, et on va Parser travers, comme un compilateur, une série de règles d'optimisation, de transformations."
+ ],
+ [
+  793,
+  "Alors certaines sont statiques, simplement par analyse de la requête, et d'autres vont être dynamiques par rapport à ce qu'il y a effectivement dans mon index. C'est-à-dire que la connaissance de mes données stockées sur disque va me permettre d'activer certaines optimisations."
+ ],
+ [
+  810,
+  "Et on va essayer au maximum aussi, comme on est sur des systèmes distribués et des systèmes qui sont où on lit des données sur disque, de pousser le plus loin possible le filtrage et le calcul de façon à limiter au maximum le mouvement de données. Quand je dis mouvement, c'est à la fois lecture sur disque et aussi transit sur le réseau entre les différents nœuds du cluster."
+ ],
+ [
+  827,
+  "Donc ce qu'on appelle le Filter pushdown, la projection et Filter pushdown. On va y revenir dessus. Donc le mot en exécution. Je vous ai parlé de données orientées colonnes. Ça vous dit quelque chose ou ouais. Ok, c'est cool."
+ ],
+ [
+  842,
+  "Donc, quand on a besoin de représenter des données, en gros, il y a deux approches vraiment orthogonales. Donc là, ça s'est tiré d'une présentation que j'ai fait sur Apache Arrow l'année dernière à Devox et ici à Sonitek. Donc, si ça vous intéresse, vous pouvez aller voir."
+ ],
+ [
+  858,
+  "Alors, Sonitek c'était pas enregistré, Devox a été enregistré. Donc, imaginons, on a une table, un index qui a trois champs A, B et C, et puis on a nos records. Nos enregistrements avec A1, B1, C1 jusqu'à jusqu'à A4."
+ ],
+ [
+  873,
+  "Donc, si on veut, imaginons, je veux faire la moyenne de ma colonne A. J'ai deux façons d'aborder les choses. La vue ligne row où je vais lire ligne par ligne, monter ça en mémoire et puis les mettre mettre mes enregistrements à la cueillette en mémoire."
+ ],
+ [
+  890,
+  "Donc, je vois A, B, C, à nouveau A, B, C pour le deuxième, etc., etc. Ou je peux dire, je lis tous les A d'un coup, tous les B d'un coup. Tous les c'est d'un coup, et en gros je groupe en mémoire colonne par colonne ou segment de colonne par segment de colonne, si y en a beaucoup, de façon à ce qu'elles soient colocalisées."
+ ],
+ [
+  908,
+  "Alors, inconvénient de l'approche record, c'est que on va tout lire. Donc, si vous vous intéressez uniquement à la colonne A, vous allez aussi lire le B et C. Donc là, on fait des ayios qui sont inutiles. Quand vous voulez calculer votre moyenne, vous allez sauter en mémoire De A en A, en skipant, en passant par-dessus les B et les C."
+ ],
+ [
+  929,
+  "Donc là, votre cache CPU, il sert à rien. Il sert à rien parce que vous Parser votre temps à aller taper en mémoire à des adresses très différentes. Quand vous avez la vue colonne, au contraire, on peut ne lire que ce qui nous intéresse. Donc si on fait la moyenne sur les A, on va carrément pas lire sur disque les B et les C."
+ ],
+ [
+  948,
+  "On a de la memory locality. Donc là, ça veut dire que on va pouvoir monter des segments entiers de données dans le cache du processeur, ce qui va réduire les temps d'accès d'une part, mais aussi nous permet d'utiliser les instructions vectorisées, les instructions SIMD. Tous les processeurs modernes maintenant savent manipuler, faire des opérations numériques sur des segments qui vont de 8 à 16 valeurs numériques en une seule instruction."
+ ],
+ [
+  971,
+  "Donc ça veut dire que potentiellement votre traitement il va être huit à seize fois plus rapide pour pour des mêmes données par rapport à si vous deviez sauter en mémoire alors même plus que ça parce que chaque axe mémoire est super coûteux donc là on a des gains de perf qui sont qui sont colossaux donc là-dessus pour plus de détails je vous je vous invite à si ça vous intéresse à aller voir l'enregistrement de ce que j'ai fait à Dvox et Sonitek voilà donc nous pour ES|QL donc l'ancien moteur d'agrégation il est basé sur une vue document donc la première Le nouveau ES|QL est basé sur une vue colonne."
+ ],
+ [
+  1007,
+  "C'est ce qui explique en partie la différence de performance. Ensuite, si on regarde l'architecture globale, avant de rentrer dans le détail, Elasticsearch est un système distribué."
+ ],
+ [
+  1022,
+  "Donc, tous les nœuds vont stocker des données. Généralement, alors sur les très gros déploiements, on va dédier des nœuds à être, on appelle, des coordinateurs. Si le déploiement est plus petit, chaque nœud peut être un coordinateur. Donc, coordinateur, ça veut dire c'est celui qui reçoit les requêtes."
+ ],
+ [
+  1038,
+  "Donc, il reçoit la requête, il va faire le parsing, il va faire l'analyse, la planification, et ensuite il va déclencher l'exécution. Comme le coordinateur ne contient pas forcément les données qui doivent être traitées, il va déléguer une partie du travail sur les nœuds du cluster qui contiennent les données."
+ ],
+ [
+  1057,
+  "Donc, on va pousser en gros du traitement une partie des requêtes. Sur les nœuds qui effectivement stockent la donnée, de façon à ne pas remonter l'intégralité de la donnée brute à travers le réseau, mais faire le traitement local. Donc, soit on le voit sur les deux premiers, sur un stockage attaché à la machine, donc là on a un index Lucene local."
+ ],
+ [
+  1075,
+  "Soit dans notre architecture dite serverless des données qui sont stockées sur S3. Donc, on a une version Elasticsearch dite serverless où là on n'a plus de disque local, tout est stocké sur S3. J'ai pas mentionné d'ailleurs."
+ ],
+ [
+  1090,
+  "Ce sur quoi je travaille moi chez Elastic, c'est ce qu'on appelle les external data sources, c'est-à-dire qu'on s'est rendu compte qu'il y avait des qu'on ratait des opportunités parce qu'il y a des gens maintenant qui stockent des petaoctets de données sur des fichiers format parquet, JSON, etc."
+ ],
+ [
+  1106,
+  "Donc c'est des data lakes en fait, et que Elasticsearch, en imposant d'ingérer et d'indexer les données, finalement, ne pouvait pas exploiter ces données Parser volumes sont trop gros. Ramener tout ça dans Elasticsearch, ça serait il y aurait des questions du coût et de temps d'indexation qui font que c'est pas possible donc moi sur ce quoi je travaille c'est dire bah on va aller taper directement sur la donnée là où elle est on va pas l'indexer ça va être plus lent mais par contre on va aller on va aller taper sur du parquet du gisone du iceberg et toutes toutes les data lakes donc on est en train de transformer Elasticsearch en data lakes ça c'est ça va arriver dans quelques mois ça et donc à ce titre ça sera plus des data nodes ça sera simplement des nœuds de calcul local qui nous permettent de distribuer la charge sur sur"
+ ],
+ [
+  1146,
+  "l'ensemble du cluster Donc, j'ai dit c'est Parser et distribué. Donc, il y a deux aspects là-dedans. Donc, le Filter pushdown, c'est en gros dire on va lire uniquement ce dont on a besoin."
+ ],
+ [
+  1163,
+  "Le filtrage. Donc, le Filter pushdown, donc, c'est la projection. On va lire uniquement ce dont on a besoin et le filtrage, pareil, sur les champs qu'on a sélectionnés, filtrer ceux qui sont réellement utiles. C'est-à-dire que quand on a un index."
+ ],
+ [
+  1179,
+  "On va aller lire des segments de l'index qui correspondent à des segments de données qui vont effectivement comment dire matcher les filtres. Quand on a quand si les données sont triées sur disque, on sait quand on a un range de valeurs, on sait où ça démarre et on sait où ça s'arrête."
+ ],
+ [
+  1195,
+  "Donc on va lire uniquement cette section-là. Parallélisation, donc il y a la distribution sur le cluster et puis aussi Le Query planner va identifier des choses, des segments qui sont indépendants et les exécuter en parallèle."
+ ],
+ [
+  1210,
+  "Donc, on a la parallélisation d'exécution et la distribution qui est une parallélisation au niveau inter-machine. Donc, le Query planner. Alors, si vous avez envie de voir ce qui se passe à l'intérieur de la mécanique Elasticsearch, vous mettez ça sur sur une machine de dev pour voir ce qui se Parser vous allez avoir tous les logs du Query planner qui va dire tout ce qu'il fait."
+ ],
+ [
+  1232,
+  "Alors, c'est gros. Donc, l'activez pas en prod parce que là Les fichiers log, ils vont grossir. Donc, les différentes phases. Donc, je parlais des six phases. Il y en a cinq qui se passent sur le noeud de coordination, qui est la préparation, et la dernière qui est la qui est qui est une optimisation locale liée liée aux données."
+ ],
+ [
+  1253,
+  "Donc, on va Parser va Parser revue ces différentes phases. Première phase, donc, on va Parser la requête. J'ai du texte. Qu'est-ce que j'en fais derrière ? Donc, la analyse de la grammaire, etc. L'analyse, vérifier que la query est cohérente, vérification, vérifier tous les types, etc., que en gros on n'essaye pas d'additionner des choux et des carottes ou des chaînes de caractères avec des nombres, par exemple."
+ ],
+ [
+  1274,
+  "Ensuite, on va rentrer dans les optimisations donc logiques, simplement en observant la requête sans s'intéresser aux détails du stockage, et ensuite traduire ça en plan physique, c'est-à-dire quelque chose qui est exécutable. Alors le parsing, on est en Java."
+ ],
+ [
+  1289,
+  "Le Parser standard, c'estANTLR. Qui connaîtANTLR ? Yes. Donc vous décrivez votre grammaire et ensuite ça passe dans un donc l'outil ANTLR qui vous génère le parseur sous forme de code Java et ce code Java vous produit ensuite un arbre syntaxique qui représente ce que vous aviez en entrée."
+ ],
+ [
+  1310,
+  "Donc là, ce que je vous montre, c'est bah c'est un extrait du code source Elasticsearch. C'est open source, vous pouvez aller voir. J'ai fait juste des extraits. Donc, on retrouve notre Query planner qui dit c'est source commande. Donc, c'est mon from pipe. Donc, ça c'est le caractère pipe et derrière des commandes de processing."
+ ],
+ [
+  1328,
+  "Vous voyez les commandes de processing. On va retrouver le where que je vous ai montré, le keep, les limites, choses comme ça. Donc, toutes les toutes les instructions qui vont être le premier mot en fait après un pipe sont listées ici. Et ce qu'on voit, c'est que le where, bah, c'est suivi d'une expression booléenne qui peut être un not, qui peut être un identifiant, des combinaisons avec des and, des or, etc."
+ ],
+ [
+  1351,
+  "Donc là, on a, on a exactement, en gros, la syntaxe qui est écrite. Ça génère derrière, donc, un parseur, un parseur en Java, qui va nous produire donc cette, cet arbre syntaxique. Donc, si on regarde dans les logs Elasticsearch, on va le trouver sous cette forme qu'on voit en bas."
+ ],
+ [
+  1369,
+  "Où ce qu'on voit, c'est que mon from a été remplacé, enfin substitué, traduit par quelque chose qui s'appelle une unresolved relation. C'est-à-dire qu'on sait que ça va être une source de données, on ne sait pas encore ce que c'est. Est-ce que c'est un index ? Est-ce que c'est un fichier parquet sur S3 ? On ne sait pas."
+ ],
+ [
+  1386,
+  "On ne connaît pas les types, on ne connaît pas les champs. Ensuite, on voit que mon where il a été traduit par un objet qui s'appelle filter, voilà, et qui a son expression logique à l'intérieur. On sait déjà que le 5 000 c'est un entier."
+ ],
+ [
+  1402,
+  "Par contre, on voit qu'on a un salarié. Point d'interrogation. C'est quelque chose. On ne sait pas ce que c'est. Ça doit probablement venir de ce qui est des indices de la source de données associée. Et puis, on a une une agrégation qui nous dit que c'est une agrégation sur département."
+ ],
+ [
+  1420,
+  "Je ne sais pas encore ce que c'est. Qui appelle une fonction qui s'appelle average à ce niveau-là. Je ne sais pas ce que c'est. Est-ce qu'elle existe réellement ou pas ? Je ne sais pas encore. Sur mon champ salaire et là as avreche salarié. Donc on crée une variable synthétique qui est le qui est le nom qu'on a donné à l'agrégation."
+ ],
+ [
+  1439,
+  "Alors vous constaterez que c'est inversé. Pourquoi ? Parce que le moteur ES|QL c'est un moteur qui fonctionne en pool, c'est-à-dire que en gros l'agrégation va être connectée à un filtre, elle va tirer en gros des données du filtre jusqu'à ce qu'on n'en ait plus."
+ ],
+ [
+  1457,
+  "Le filtre lui-même, il va tirer ses données de la relation. Donc, en gros, en procédant comme ça, naturellement, on va limiter les volumes de données qui sont qui sont tirés, parce que chaque élément va renvoyer au niveau supérieur uniquement ce qui correspond à sa fonction, à son traitement."
+ ],
+ [
+  1478,
+  "Donc à ce niveau-là, on a uniquement validé la syntaxe. On sait qu'elle est bonne. On n'a pas du tout vérifié l'existence des index, l'existence des champs, ni leur type. Donc la deuxième phase c'est l'analyse. Donc la deuxième phase, on va dire, ben voilà, on a identifié qu'il y avait des relations, on va vérifier qu'elles existent, et de là on va trouver le type des champs."
+ ],
+ [
+  1499,
+  "Donc on va vérifier aussi que les fonctions sont effectivement des fonctions qui existent, que le nombre de paramètres est le bon, et aussi que le type des paramètres est le bon. Alors toutes les fonctions sont polymorphiques, c'est-à-dire que comme on a des types de données, des entiers, des flottants, des choses comme ça, quand vous voyez average En fait, il y a quatre, cinq, six versions d'average qui sait traiter différentes combinaisons de types en entrée."
+ ],
+ [
+  1526,
+  "Donc, c'est là aussi qu'on voit le type inference and promotion parce que, par exemple, on a des opérateurs qui vont travailler uniquement sur des doubles. Si la donnée en entrée c'est un float de 32 bits, bah, on n'a peut-être pas forcément implémenté le calcul sur 32 bits. On va faire une promotion vers du 64 bits."
+ ],
+ [
+  1543,
+  "Donc, c'est le AST en fait qu'on trouve classiquement dans les dans les langages de programmation. Et après cette phase d'analyse, le plan, il est intégralement résolu. On connaît les sources de données, on connaît les champs, on connaît leur type, et on a pu vérifier en fait que tout est cohérent."
+ ],
+ [
+  1561,
+  "Donc là, concrètement, ça nous a donné une transformation. Mon unresolved relation, il devient es Elasticsearch relation, c'est-à-dire qu'on a vu que c'était effectivement un un index."
+ ],
+ [
+  1576,
+  "Au passage, ce qui vient après, la département et salaire, c'est donc une projection Filter pushdown, ce qu'on appelle, c'est-à-dire qu'on a identifié que dans la requête, on utilisait uniquement les champs département et salaire. Donc, on va dire sur la relation Elasticsearch qui est l'index employé, tu ne remontes que ces deux champs-là."
+ ],
+ [
+  1593,
+  "Les autres, je m'en fiche. Et puis il y en a vingt-cinq à côté, on ne va même pas aller les voir. Et puis, ce qu'on voit, c'est que toutes nos points d'interrogation, quelque chose, ont été cette fois-ci résolus comme étant des champs de mon index, le petit f qu'on voit qui dit que c'est un field."
+ ],
+ [
+  1615,
+  "Et la fonction average a été identifiée comme une fonction qui existe réellement, donc là pareil, il y a eu résolution. Et puis, voilà, là on est prêt à ce niveau-là, on sait que c'est prêt à être exécuté. Donc Voilà. Donc, avant de Parser la phase d'optimisation, il y a une phase de vérification finale, donc qui valide tous les types des arguments, qui vérifie que les agrégations sont cohérentes au niveau de leur typage, et qui, en gros, va vous renvoyer toutes les erreurs en une fois."
+ ],
+ [
+  1645,
+  "Alors, si vous utilisez des compilateurs, un truc comme ça, il n'y a rien qui est plus pénible que les machins qui vous disent une erreur à la fois, parce que vous corrigez l'erreur, vous recommencez, une autre erreur, machin, etc. Là, pardon. Au maximum, on va essayer d'identifier toutes les erreurs et de vous les renvoyer en un seul paquet."
+ ],
+ [
+  1660,
+  "Comme ça, vous développeurs, vous pouvez prendre la liste et tout corriger. Donc à ce niveau-là, le plan il est validé, il est vérifié, on sait qu'on va pouvoir l'exécuter. Sauf si les machines crash, évidemment, mais on sait autrement qu'il est cohérent et qu'on peut l'exécuter."
+ ],
+ [
+  1677,
+  "Donc à ce moment-là, on peut passer sur des transformations plus profondes puisque on sait qu'on n'aura pas d'erreur à monter l'utilisateur. On passe dans la phase préparation de l'exécution. Alors, on a ce qu'on appelle un plan logique."
+ ],
+ [
+  1692,
+  "On n'a pas encore fait de mapping physique sur sur des opérateurs exécutables, et on va Parser travers, en gros, 80 règles. Il y a 80 règles qui vont transformer mon plan pour l'optimiser."
+ ],
+ [
+  1707,
+  "Donc, on va voir qu'il y a différentes phases. Il y a des règles de substitution. qui vont qui vont remplacer par exemple il y a des opérations qui se qui se décomposent on va le voir sur la moyenne qui se décomposent en opérations plus unitaires ensuite il y a des des optimisations c'est-à-dire qu'on va identifier par exemple les expressions constantes et les et les précalculés on va pousser le plus bas possible le ce qu'on appelle le column pruning c'est-à-dire identifier quelles sont les colonnes réellement utilisées et pousser ça le plus bas possible pour limiter encore une fois les les mouvements de données On va redonner certains filtres dont on sait qu'ils sont plus discriminants que d'autres."
+ ],
+ [
+  1744,
+  "Et ce mécanique-là, ce qui est intéressant, c'est que on va itérer. On prend notre plan, on passe toutes les règles, et on continue jusqu'à ce qu'aucune règle, en fait, n'ait été déclenchée. Là, on sait que notre plan est arrivé dans un état stable. Une fois qu'on a ça, on passe sur une dernière phase de nettoyage, petite combinaison finale."
+ ],
+ [
+  1764,
+  "Donc, exemple de substitution. Mon salaire, pardon, ma moyenne. Quand je veux faire une moyenne, si je suis sur un cluster où les données sont distribuées sur plusieurs nœuds, je ne peux pas demander à chaque nœud de me faire une moyenne Parser de la remonter parce que vous savez que les moyennes ne s'agrégent pas en fait."
+ ],
+ [
+  1783,
+  "Donc, qu'est-ce qu'on va faire, c'est qu'on va dire, quand je vois une moyenne, je la décompose, je la remplace par. Non, pardon, les bêtises. Là ici, c'est qu'on a average avec une avec une expression. L'opérateur average, il ne sait pas évaluer des expressions."
+ ],
+ [
+  1799,
+  "Il lui faut une valeur finale. Donc, la transformation va consister à dire : je crée une variable synthétique zéro et que j'évalue, et c'est cette variable qui sera l'objet de l'agrégation."
+ ],
+ [
+  1814,
+  "Donc, l'agrégation, elle voit juste une valeur. Elle ne voit pas une expression. Là, c'est ce que je disais, c'est que sur un cluster distribué, on peut pas faire d'agrégation de moyenne. Donc, ce qu'on fait, c'est que les moyennes, on les transforme en une somme des valeurs, un nombre, donc un count, et ensuite, on va pouvoir réagréguer."
+ ],
+ [
+  1835,
+  "Donc là, on est dans une approche un peu après duuce. On va pouvoir sur le coordinateur Parser les sommes et les counts venant des différentes sources et calculer la moyenne finale. Donc, vous voyez, là, le petit miseur. Va décomposer le average en disant je calcule une somme, je calcule un count et mon résultat c'est l'évaluation de la somme divisée par le count."
+ ],
+ [
+  1857,
+  "Terminé. Après on a des règles un petit peu plus surprenantes mais on va voir qu'elles ont un gros intérêt. Une que j'ai découverte je me suis dit mais pourquoi quoi ? C'est que les valeurs littérales on les déplace vers la droite."
+ ],
+ [
+  1876,
+  "Pourquoi ? bah parce que si vous avez si vous avez par exemple un plus x plus trois vous mettez les valeurs littérales constantes vers la droite vous vous retrouvez avec x plus un plus trois et là vous pouvez savoir que le un plus trois c'est une constante Et donc évaluer ça avant l'exécution."
+ ],
+ [
+  1896,
+  "Donc en gros, on va faire remonter petit à petit toutes les valeurs littérales constantes sur la droite, et ce qui nous permettra dans une phase ultérieure de dire ah ça c'est une expression constante, je la résous. Donc c'est la première phase. Voilà, on les pousse vers la droite, et du coup on peut identifier ces expressions constantes et les évaluer de façon à ce qu'on n'est même pas à faire le calcul."
+ ],
+ [
+  1916,
+  "Pareil, simplification des expressions booléennes. Si on voit un X et vrai, ben on sait que c'est X, et Il y a des choses un peu plus avancées aussi. Si on voit qu'on a x un test sur sur x là et que après on a une condition disant est-ce que c'est supérieur à zéro, on sait que on peut virer la partie la partie inégalité."
+ ],
+ [
+  1940,
+  "Alors vous allez me dire quel a l'intérêt, pardon, de tester, enfin qui, quel développeur saint d'esprit irait écrire x and true dans sa requête ? Ça n'a aucun sens. Ce qu'il faut savoir, c'est que ce trou-là, il pourrait très bien venir d'une variable de la requête."
+ ],
+ [
+  1957,
+  "Les notions de prepared statement qu'on trouve en ES|QL, où vous avez des variables qui sont qui sont données par l'utilisateur et qui dépendent de l'exécution runtime pour une requête, elle qui est figée et qui est tout le temps la même. Donc finalement, ces valeurs qui viennent de l'utilisateur à travers les les variables de requête, du point de vue du Query planner, sont des constantes."
+ ],
+ [
+  1975,
+  "Donc il se peut très bien que ici, par exemple, on ait un x égal Une variable et x supérieur à zéro. Si la variable c'est moins un, il faut qu'on conserve le supérieur à zéro, voire même on va dire bah c'est jamais vrai. Donc on remplace ça par false."
+ ],
+ [
+  1991,
+  "Donc l'optimisation, elle est en partie dynamique avec les valeurs qui viennent de l'utilisateur. Donc une fois qu'on a ça, on a aussi donc d'optimisation, on va faire on va réordonner certaines instructions."
+ ],
+ [
+  2007,
+  "Par exemple ici. Imaginons, j'ai un index avec avec des avec des logs d'un serveur HTTP et je veux avoir mesuré les temps de réponse de toutes les requêtes qui ont un statut code supérieur à 200, peu importe. Donc ce qu'on voit, c'est que moi, naturellement, j'ai dit, bah, je veux calculer la durée là où la statut code qui est supérieur à 200 et puis à la fin tu m'affiches la durée, le statut, les autres changements affichent."
+ ],
+ [
+  2035,
+  "Donc un moteur d'exécution un peu bête, on va dire. Il va dire, bah, pour toutes les requêtes, je vais calculer la durée, et ensuite je ne conserve que celles qui sont qui ont un statut score supérieur à 200. Donc, en gros, on a fait beaucoup de calculs qui servent à rien."
+ ],
+ [
+  2051,
+  "Donc, on va réordonner la closeware de façon à la faire remonter jusqu'au niveau où aucun de ces éléments n'est utilisé dans les phases dans les phases qui sont qui sont au-dessus. Ce qui nous permet, comme ça, de déplacer le filtrage au point le plus optimal."
+ ],
+ [
+  2068,
+  "De façon, encore une fois, à limiter les mouvements et les traitements de données. Et au-delà de ça, on va aussi insérer des clauses de filtrage sur les champs, c'est-à-dire que quand on voit notre expression, on sait que dans tout ça, on a besoin que du status et du end et du start."
+ ],
+ [
+  2089,
+  "Donc, on va rajouter une clause keep qui va faire du filtrage de champs. De façon encore une fois à limiter les données qu'on va aller lire en mémoire. Après, la dernière phase, dite de cleanup, va consister à recombiner certaines opérations."
+ ],
+ [
+  2109,
+  "C'est-à-dire que du point de vue sémantique de haut niveau, notre utilisateur va dire je fais un sort et ensuite je limite le nombre de résultats. Mais on a dans Lucene, qui est la librairie qui est en dessous Elasticsearch, des opérateurs prédéfinis qui combinent les deux. Donc, on va recombiner certaines opérations. Une fois que tout a été optimisé, on peut identifier ces patterns."
+ ],
+ [
+  2125,
+  "Et à ce moment-là, on recombine ces opérations parce qu'elles sont implémentées d'une manière plus efficace. Si on regarde un petit peu concrètement comment ça se passe, parce qu'on a des développeurs, on a envie de voir comment ça se passe en dessous."
+ ],
+ [
+  2140,
+  "Là, je vous ai montré une qui est assez rigolote, c'est l'optimisation du like, donc avec un pattern avec des wildcards. Si vous faites un like tôt ou étoile Finalement, c'est quoi ?"
+ ],
+ [
+  2155,
+  "C'est pas une expression régulière, c'est simplement du prefix matching. Donc, on a des règles qui vont analyser le LIKE et identifier un certain nombre de patterns. Si c'est un LIKE étoile, c'est pas l'appel d'aller faire une expression régulière. C'est simplement que la valeur est non nulle, qu'elle existe, puisqu'on va matcher toutes les valeurs."
+ ],
+ [
+  2172,
+  "Pareil, si c'est une valeur constante, on transforme ça en un égal. Et puis, si on a un fou étoile et un étoile fou, on va transformer ça en starts with, ends with ou contains. Alors au niveau du code, n'ayez pas peur."
+ ],
+ [
+  2188,
+  "Donc la, une règle typiquement c'est ça. Donc ça c'est du code que j'ai sorti Elasticsearch. Un petit peu simplifié pour que ça rentre dans la slide. Donc on a une règle qui a en entrée un regex match. Donc c'est dans mon AST, donc mon arbre syntaxique, ce qui identifie le like."
+ ],
+ [
+  2207,
+  "Ça prend en paramètre un contexte qui est la liste de tous les champs qui existent avec leur type, etc. Et ça va me renvoyer une expression. Donc mon regex match, c'est lui-même une expression. C'est la classe parente. Donc il prend un plan, il fait ce qu'il veut et il renvoie un autre plan."
+ ],
+ [
+  2223,
+  "Et là où on sait que la règle s'arrête, c'est quand le plan qui est renvoyé est le même que celui qu'on lui a donné en entrée. Elle a rien fait la règle. Donc première phase, on va dire si mon pattern, c'est un pattern qui est un match all, c'est-à-dire que c'est juste une étoile, on va dire tu me renvoies une nouvelle instruction."
+ ],
+ [
+  2239,
+  "C'est plus un regex match, c'est un is not null. C'est tout. Voilà. Donc c'est une autre expression dans dans l'arborescence des expressions de Elasticsearch. Si c'est un exact match, c'est-à-dire qu'il y a pas de wildcard. On renvoie un littéral."
+ ],
+ [
+  2260,
+  "Pardon, on renvoie un equals sur sur la valeur littérale qui était qui était donnée dans l'expression. Là, je vous en fais je vous en fais grâce. Pour les trucs un peu plus compliqués, donc on a une autre fonction qui va tester les préfixes, les suffixes, etc., et qui, pareil, va nous renvoyer des expressions simplifiées. Donc littéralement, les règles d'optimisation du Query planner, c'est ça."
+ ],
+ [
+  2281,
+  "Alors. Donc, une fois qu'on Parser notre premier planeur, qu'est-ce qu'on voit, c'est que notre agrégation average. Donc, comme je vous disais, elle a été transformée en une agrégation qui combine donc une une somme et un comptage."
+ ],
+ [
+  2300,
+  "Par défaut, on met une limite à mille parce qu'on sait que les gens, en fait, souvent oublient de mettre la limite. Donc, plutôt que de dumpé des téraoctets de données dans notre navigateur, On met une limite implicite à mille. Si vous voulez plus, vous le spécifiez."
+ ],
+ [
+  2316,
+  "Ce qu'on voit, c'est que la limite, elle a été insérée. Donc dans le plan logique, elle était tout en haut. Elle a été descendue au niveau des calculs de somme et de comptage, parce que l'agrégation, enfin comment dire, la partie calcul de la moyenne, on va la calculer uniquement sur les dix mille éléments, les mille pardon."
+ ],
+ [
+  2338,
+  "On voit qu'on a remonté au plus haut niveau donc la projection qui est la liste des champs qu'on va effectivement utiliser. Tac, qu'est-ce qui s'est passé là ? Voilà. Donc là, on a notre plan logique optimisé."
+ ],
+ [
+  2353,
+  "Après, on va Parser plan physique. Donc là, on était sur une représentation abstraite. C'est pas quelque chose qui est exécutable. On va traduire maintenant toute cette arborescence en quelque chose qui est effectivement utilisable. Donc, on va sélectionner pour chaque opération celle qui correspond au type de données, selon que c'est un entier, un long, un flot, etc."
+ ],
+ [
+  2374,
+  "Et ensuite, on va envoyer ça, identifier les parties qui doivent être déportées sur les sur les nœuds calcul. Donc, on va le découper selon plusieurs critères. Donc, déjà, on va identifier des pipelines qui sont indépendants."
+ ],
+ [
+  2391,
+  "Donc, cela, on va les grouper. Dans ce qu'on appelle un driver, le terme vaut ce qu'il vaut, et qui vont être envoyés au nœud de données. Cela sont des choses indépendantes qui ne concernent qu'un seul index. On les envoie sur les nœuds de données, et ensuite on a aussi des choses qui sont plus des agrégations, et on va faire des évaluations partielles sur les nœuds de données, et on va agréger tout ça sur le nœud coordonnateur."
+ ],
+ [
+  2418,
+  "Donc, au niveau de la transformation de ma requête. Va identifier en fait cette limite, donc la limite en fait de la distribution. Tout ce qui est au-dessus, c'est de la responsabilité du coordinateur."
+ ],
+ [
+  2435,
+  "Tout ce qui est en dessous, Parser sur les nœuds de traitement. Donc, si vous connaissez la radius, on retrouve un peu ces choses-là. L'agrégation en mode initial, qui se fait sur les nœuds de données, c'est le map. Et l'agrégation en mode final, qui se fait sur les nœuds coordinateurs, c'est le radius."
+ ],
+ [
+  2454,
+  "Alors, je vous ai dit on envoie les champs sur les noms de données. Il y a encore une optimisation supplémentaire qui se fait à ce niveau-là, parce que mon coordinateur, il sait quels sont les index qui existent, il connaît les champs, il connaît leur type, mais il ne connaît pas le détail des données. On va savoir, par exemple, que sur certains index, un champ, la valeur va être constante ou tout le temps nulle, par exemple."
+ ],
+ [
+  2477,
+  "C'est des choses qu'on trouve beaucoup dans les applications un peu type IoT, par exemple, où on a des valeurs de capteurs. qui sont qui sont comment dire qualités toutes les minutes et qui changent qui changent rarement donc dans ce cas-là on peut avoir des segments de données où la valeur est toujours constante donc plutôt d'itérer sur un paquet de valeurs constantes on va dire je vais calculer une fois et je renvoie un vecteur qui est juste une indication du fait que j'ai une valeur répétée n fois et ça c'est quelque chose qu'on connaît au niveau du codex Et puis tout ce qui est indicatif filtrage écrit écrit comme on est basé sur la librairie Lucene qui fait tout ça de manière extrêmement efficace, on va traduire les"
+ ],
+ [
+  2517,
+  "plans d'exécution de filtrage directement en requête Lucene. Donc là on retrouve un petit peu les choses qu'on avait au tout début dans notre rédacteur Lucene parce que la partie filtrage, elle est codée directement à l'intérieur de Lucene. Voilà."
+ ],
+ [
+  2532,
+  "Donc, on avait beaucoup de choses. Comment ça se passe donc vision exécution ? Donc j'ai mon coordinateur qui casse la requête, qui envoie l'exécution sur les différents nœuds de données. Donc là, on voit que chacun fait son petit boulot. Là, j'ai un nœud qui m'a renvoyé des choses pour le département engineering et l'autre pour le département marketing."
+ ],
+ [
+  2553,
+  "Il me renvoie uniquement des sommes et des count. Et l'agrégation finale, il faut se faire au niveau d'une coordinateur qui lui va nous renvoyer, va nous renvoyer les moyennes. Conclusion. Donc en fait, entre votre recette et les résultats, voyez, il y a quand même du monde qui."
+ ],
+ [
+  2572,
+  "Alors, donc on a un Parser de langage, on a un just-in-time compiler. Moi, j'aime bien l'appeler compilateur, parce que c'est les mêmes techniques que ce qu'on trouve dans les compilateurs. Et on a plein de paniers de disque qui lui va optimiser les expressions en fonction de vraiment la nature de vos données et la façon dont ça est représenté sur disque."
+ ],
+ [
+  2588,
+  "La distribution le rend beaucoup plus calable, mais aussi plus complexe, parce qu'on va découper notre notre notre requête en petits morceaux de disques et on va pousser ça plus près de la donnée. qui évite les doublons de données et permet aussi d'optimiser les opérations en fonction de ce qui est effectivement sur le disque."
+ ],
+ [
+  2607,
+  "On n'a que 50 minutes, donc je ne vais pas parler en détail de la livraison. Ça sera une autre conférence. On peut y Parser semi-tel quartier là-dessus si on veut. Mais voilà, je voulais vous donner un aperçu un peu de ce qui se passe quand vous tapez une requête."
+ ],
+ [
+  2623,
+  "Quelques liens. Donc la doc ES|QL où il y a une intro qui explique un petit peu tous ces concepts là. Le papier de Google que j'ai mentionné est intéressant à lire parce que c'est une critique de la sémantique ES|QL qui en gros maintenant est tordu en fait pour pour le faire rentrer dans des use cases pour lequel il n'était pas fait en fait."
+ ],
+ [
+  2642,
+  "Le Parser si vous avez un jour à écrire une grammaire en Java. Et puis en dernier aussi si le sujet vous intéresse c'est Andy Grove c'est un monsieur qui est le créateur de Data Fusion chez Apache."
+ ],
+ [
+  2659,
+  "Il a écrit un livre en ligne appelé How a Rocket Engine Works. En gros, c'est un cours où de zéro, il écrit un moteur de requête avec les concepts que j'ai un peu illustrés en code libre. Ça se lit super facilement, c'est limpide, et si le sujet vous intéresse, allez voir ça."
+ ],
+ [
+  2679,
+  "Ça se lit assez rapidement, c'est vraiment vraiment intéressant. Voilà, je vous remercie. Cuire code dans les slides, le feedback, mettez un pouce bleu."
+ ],
+ [
+  2698,
+  "Et on a peut-être quatre minutes encore pour quelques questions ou pas ? Non, je suppose trois minutes. Bon, Est-ce qu'il y a à répondre d'autres questions ? Questions."
+ ],
+ [
+  2713,
+  "Oui. Donc la question, c'est que le corréplaneur, il a un coût et est-ce qu'il y a des cas où ça peut ralentir la requête ? Alors, je dirais que non, parce que généralement, le volume de données que tu vas traiter est généralement grand."
+ ],
+ [
+  2731,
+  "Et les temps d'exécution de la requête vont être beaucoup plus gros que la prise d'analyse. Ceci dit, on a quand même tout un système de cache. Si tu veux, quand j'ai dit par exemple les analyses, on va aller voir les types, les machins, etc. On a quand même un système de cache qui nous permet d'éviter un certain nombre de ES|QL quand des requêtes similaires reviennent."
+ ],
+ [
+  2750,
+  "Donc c'est bien sûr qu'on joue pour réduire encore les temps de l'analyse, mais ça coûte forcément. Par contre, ce coup, tu le compenses par le gain de performance que tu as derrière."
+ ],
+ [
+  2771,
+  "La question, c'est est-ce que ES|QL, donc en gros les pipeline languages, c'est ça, peuvent remplacer ES|QL, c'est ça. Alors, pour moi, je pense qu'on va avoir une divergence, c'est-à-dire que de la même façon qu'on a les bases de données OLAP et alors je ne sais jamais si c'est sur l'ETP ou l'EDTP, online transaction processing, c'est ça, les bases plus transactionnelles et les bases analytiques."
+ ],
+ [
+  2795,
+  "Je pense que les pipe languages vont devenir de plus en plus populaires dans la partie analytique. Par contre, dans la partie transactionnelle, ES|QL garde tout son sens. Alors aussi pour une raison assez simple, c'est-à-dire que si tu reviens sur l'image de la différence entre ce que je faisais de l'approche sur le record, tout ce que l'analytique, l'approche colonne est vraiment celle qui est utile et nécessaire pour avoir de la perf."
+ ],
+ [
+  2819,
+  "Par contre, au niveau transactionnel, elle n'a aucun intérêt parce que tu vas travailler au niveau du record. Donc pour moi, on va avoir une divergence si tu veux de l'analytique versus le transactionnel et avec des langages qui ont évolué dans chaque année de méthode."
+ ],
+ [
+  2840,
+  "Oui, Donc la question, c'est les donc les externalisations que j'ai mentionnées. Alors j'ai mentionné, mais je n'ai pas pesanté là-dessus parce que c'est encore en développement."
+ ],
+ [
+  2855,
+  "Ça va arriver à l'automne, en gros, hein. Ou peut-être même avant, c'est la 9.5 qui doit sortir courant l'été. En gros, c'est de la même façon que tu as vu le ES Relation à un moment, c'est-à-dire que on identifie l'index et on dit c'est une relation Elasticsearch."
+ ],
+ [
+  2872,
+  "Les les data sources externes vont être entre guillemets montées comme des index virtuels, tu leur donnes un nom, tu leur donnes un nom qui fait que ça devient juste un nom au même titre que les index dans le dans le langage. Et c'est au niveau de l'analyse où on va dire c'est pas un index Elasticsearch, c'est une external data source qui est de type Au démarrage de la première version, on va avoir affiché."
+ ],
+ [
+  2894,
+  "des fichiers sur du s trois qui respectent la syntaxe hive, ou en gros on peut avoir une abondance de fichiers dont les noms de répertoires sont des genre month égal douze, donc tu fais un filtre directement sur l'abondance de données. Donc en premier on va avoir ça, on les adore parquet."
+ ],
+ [
+  2912,
+  "Ensuite on fait du iceberg, détaille car il fait tard. On va avoir aussi des connecteurs sur du jdbc parce qu'il y a aussi beaucoup de données qui sont dans du ES|QL et aussi on s'est dit tiens nos amis nos amis chez Splunk leurs données ils les stockent sur du S3 pourquoi est-ce qu'on n'irait pas lire directement les données au format Splunk sur leur S3 comme ça les gens qui veulent passer de Splunk à Elasticsearch Ok, changez rien."
+ ],
+ [
+  2942,
+  "Branchez Elasticsearch, je vous remets sur votre nesplaque. Voilà. Donc là, c'est une activité qui démarche. Elasticsearch, on commence avec quelque chose de très simple aujourd'hui, qui est l'US3 avec du parquet, du gisone, du CSV. Ensuite vient l'iceberg, qui est un peu le standard de fête maintenant. Et après, on va ouvrir sur des collections de connecteurs."
+ ],
+ [
+  2961,
+  "La chose intéressante, c'est que tout ce mécanisme de Filter pushdown que j'ai décrit, il est directement applicable sur sur ces sujets. C'est-à-dire que quand on a du parquet, on a des groupes qui ont des statistiques, qui ont pu faire du filtrage directement sur le contenu du fichier parquet en poussant les expressions de la même façon qu'on les pousse sur sur Data Science."
+ ],
+ [
+  2984,
+  "Donc, il fait que sur des pétaoctets de données, en fait, tu fais une requête sur des pétaoctets de données, on doit lire quelques centaines de mégas, par exemple. Voilà. Je pense que c'est fini. Voilà. Je vous remercie."
+ ]
+]

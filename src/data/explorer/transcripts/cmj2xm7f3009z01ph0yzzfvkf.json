@@ -1,0 +1,266 @@
+[
+ [
+  10,
+  "Eh bien bonjour à tous, merci d'être venus. On va parler d'un sujet assez concret, Terraform, notamment Terragrunt plus précisément. Je vais vous parler de comment orchestrer proprement avec Terragrunt Stacks."
+ ],
+ [
+  25,
+  "Moi c'est Stéphane Trognon, je suis staff platform engineer au centre Filigrane, une startup qui fait de la cybersecu, et je suis aussi bénévole pour les restos du cœur, notamment sur le projet Club du cœur en tant que lead chapter et CEO. Mais c'est pas le sujet du moment aujourd'hui. On va voir Terragrunt."
+ ],
+ [
+  41,
+  "Alors, avant de commencer, dans la salle, à main levée, est-ce que certains parmi vous ont déjà lancé des Terraform Apply ? Super. Est-ce que vous avez déjà eu plusieurs modules à lancer les uns après les autres ?"
+ ],
+ [
+  59,
+  "Parfait. Maintenant, est-ce que vous avez déjà dû attendre plusieurs minutes pour pouvoir déployer votre Terraform ? d'une traite l'ensemble de vos modules. Ok, jusque là pas de souci."
+ ],
+ [
+  75,
+  "Et est-ce que vous avez déjà dû attendre une dépendance ? Ok, quelques personnes. Eh ben, on va parler surtout des stacks pour les dépendances notamment. Donc la méthode habituelle, c'est assez simple. Généralement, vous rentrez dans votre module."
+ ],
+ [
+  90,
+  "Donc là, en l'occurrence, un VPC. Vous faites CD. Je fais mon Terraform Apply. Je passe au suivant et ainsi de suite. C'est comme ça qu'on gère la dépendance. On la gère l'une après l'autre manuellement. C'est simple, il y a pas beaucoup de modules, donc très facile. Qu'est-ce qui se passe quand on passe à dix modules ?"
+ ],
+ [
+  107,
+  "On commence à appliquer la même chose. On rentre dans le VPC, dans le security group, dans la base RDS, dans le K8s, dans le backend. Sauf que bon, au bout d'un moment, ça commence à être un peu lourd. On Orchestration tout ça avec un bon script Bash, puisqu'on aime bien ça, pour faire tourner la CI."
+ ],
+ [
+  123,
+  "On fait un beau plat spaghetti. Mais bon. À une dizaine de modules, ça reste encore à peu près gérable. Et maintenant, vous faites comment à 50 modules ? Vous allez encore faire une surcouche sur vos scripts et ainsi de suite, les lancer les uns après les autres et gérer les dépendances."
+ ],
+ [
+  139,
+  "Puis, si elle modifie, qui la modifie, vous revenez en arrière. Ça devient un cauchemar complet. On rentre dans l'enfer des dépendances. Donc, on va essayer de voir comment on peut gérer ça sur des environnements massifs, complexes."
+ ],
+ [
+  155,
+  "Sans forcément avoir d'intervention manuelle aussi. Donc c'est pour ça que Terragrunt Stacks rentre en jeu. Amalvé qui a déjà utilisé Terragrunt pour voir. Ok. Dans Terragrunt vous avez déjà pour historique pour ceux qui connaissent pas trop ou qui connaissent pas Terragrunt à la base c'est un vrappeur dry pour Terraform et gérer aussi les backends."
+ ],
+ [
+  179,
+  "On peut aller un peu plus loin maintenant. Il a bien évolué l'outil. Il peut permettre de vraiment Appliquer les modifications que vous voulez faire avec Terraform. Donc, on peut faire un run all et ça applique toutes les choses. Mais cependant, on a quand même certaines limites : des dépendances implicites, des choses difficiles à visualiser, la paralisation qui peut rester limitée."
+ ],
+ [
+  200,
+  "Et Stacks, en fait, va venir corriger un peu tout ça. Comment ça se passe pour Stacks ? Stacks fonctionne avec trois piliers. Le premier, c'est l'unit. L'unité, en gros, pour faire simple, ça va être à peu près la forme de votre module Terraform."
+ ],
+ [
+  218,
+  "Jusque-là, tout va bien. Ensuite, on a ce qu'on appelle la stacks. La stacks, c'est là où vous allez définir l'ensemble de vos modules qui vont ensemble. Donc, ça vous fait un autre ensemble global, pardon, qui vous permet d'avoir tous vos modules les uns après les autres."
+ ],
+ [
+  234,
+  "Et enfin, comme je l'ai dit tout à l'heure, il y a aussi la notion de dépendance. Et là, c'est le troisième pilier où rentre stacks, c'est qu'il va pouvoir vous Vous permettent de gérer des dépendances explicites avec des outputs bien typés. On va déclarer clairement de quoi on consomme, et c'est pas de la magie noire, c'est juste une déclaration pure."
+ ],
+ [
+  253,
+  "On va voir ça juste après. Donc, pour résumer, soit vous faites du mode impératif, soit du mode déclaratif. Concrètement, qu'est-ce qui change ? Ben en fait, les dépendances cachées vont être gérées dans un dans un DAG, pardon, centralisé, explicite."
+ ],
+ [
+  271,
+  "Lors d'exécution, va être géré nativement. On va plus tout exécuter au rien. On peut cibler des unités très précises. C'est là où il y a un intérêt. Et bien sûr, on va pouvoir optimiser la parallélisation. De façon intelligente."
+ ],
+ [
+  287,
+  "Alors, ce que je vous propose, il y a le lien de mon GitHub, c'est un peu petit, mais il y a le QR code qui va bien. Je vais vous présenter ça un peu en termes de code, à quoi ça ressemble, pour que vous puissiez avoir un peu concrètement comment ça se passe. Alors là, on va jouer avec."
+ ],
+ [
+  306,
+  "Si je trouve ma souris. Eh bien, ah, la voilà."
+ ],
+ [
+  323,
+  "Changer, hop. Est-ce que vous voyez bien ? Vous avez besoin que j'agrandisse ?"
+ ],
+ [
+  339,
+  "Hop. Donc, vous pouvez retrouver un petit repo qui permet de vous montrer une petite, faire une petite démo très simpliste de trois units, donc trois modules Terraform, un DAP, un de storage et un network."
+ ],
+ [
+  354,
+  "Tout ça tourne localement, donc vous n'avez pas besoin d'avoir un compte AWS, GCP ou je ne sais quoi. Le but étant de juste de tester la forme de Terragrunt, pas forcément les modules ou Cloud provider à côté. Vous retrouverez aussi un répertoire stacks. Du coup, là, vous allez définir À quoi ressemble une stack ?"
+ ],
+ [
+  372,
+  "Donc, quel module elle contient avec les dépendances ? Et enfin, vous aurez votre fichier principal que moi j'ai mis dans live, qui correspondra à l'ensemble de l'ensemble des stacks que vous voulez déployer. Je résume : le live, c'est l'ensemble des stacks."
+ ],
+ [
+  389,
+  "Le stacks, c'est l'ensemble des units qui forment une stack. Et enfin, les units, c'est un module Terraform. Alors, hop. Pour ça, c'est très bête."
+ ],
+ [
+  405,
+  "Donc, je vais dans live, comme je vous ai dit. Il y a une commande toute simple, Terragrunt Stacks, et après, vous pouvez lancer plein de choses. Tout d'abord, Stack doit générer ce qu'il a besoin."
+ ],
+ [
+  423,
+  "Donc, pour fonctionner, on fait un Terragrunt Stacks, generate. Voilà, j'ai un beau message, et on peut observer un truc assez sympa. C'est que vous l'avez vu là dans le fichier, dans les répertoires, j'ai pas de définition plus que ça d'environnement ou quoi que ce soit."
+ ],
+ [
+  438,
+  "Là, il a réussi à me générer plusieurs environnements. Si je vais dans Live tout en haut, si vous voyez bien, j'ai maintenant trois environnements : un Dev, un Staging et un Prod. Si je les ouvre un peu plus, vous allez retrouver le fichier Terraform stacks évalué."
+ ],
+ [
+  457,
+  "Je vous montrerai juste après. les values qui vont bien pour que les modules fonctionnent et dans point Terragrunt Stacks je retrouve mes modules pour ma stacks je vais rentrer ensuite maintenant dans le fichier principal qui permet de définir alors faut faire un peu attention à la nomenclature c'est ça a changé récemment donc vous verrez peut-être des choses avec marqué stack point tsg point hcl si je me souviens bien maintenant c'est Terraform point stack point hcl donc dedans je définis une stack Je lui donne sa source comme un module Terraform, un pass où je veux qu'il le génère et les"
+ ],
+ [
+  497,
+  "values dont il aurait besoin. Donc c'est là ce qu'on retrouve juste dans live. Pareil pour la partie staging et production. Maintenant vous me direz OK, mais comment t'as fait pour tes units ? Donc maintenant une stack qu'est-ce que c'est ?"
+ ],
+ [
+  515,
+  "Donc on l'a vu tout à l'heure. J'ai trois modules. Donc concrètement, j'ai défini trois networks. J'ai trois modules Terraform, le network, pardon, donc où je l'envoie vers une unit, toujours, ça se déclare toujours de la même façon. Où je l'envoie vers storage ici, et où plus bas je l'envoie vers app."
+ ],
+ [
+  533,
+  "Et il prend les values qui ont été définies. En réalité, c'est assez simple à comprendre parce que là, on est sur un petit exemple. Maintenant, ce qui est aussi important de comprendre, c'est que là, je vous ai montré, j'ai fait un generate, j'ai généré."
+ ],
+ [
+  549,
+  "Je peux faire un que je me trompe pas. J'ai ma petite anti sèche. Un, je suis bien dans live. Run apply. Donc là, il va me demander est-ce que tu veux lancer pour tout."
+ ],
+ [
+  566,
+  "Moi, je lui ai dit oui, et il va tout générer. Là, j'ai fait mes trois environnements avec mes trois modules, chacun indépendant et avec leurs variables, chacun définies. Maintenant, vous me direz oui, mais moi, je veux déployer que la Dev."
+ ],
+ [
+  584,
+  "Pas de souci. Pour ça, dans l'live, je vais dans mon point Terragrunt Stacks. Je cherche mon environnement, donc dev. Et enfin, je rerelance ma commande. Et là, vous voyez, maintenant, il voit plus que sur dev, j'ai que du storage, du network et du app."
+ ],
+ [
+  604,
+  "J'ai pas les autres environnements. J'ai vraiment que cela. Donc, je vais lui dire oui, et il leur fait. Et vous voyez, là, on est passé à trois. Donc il y a bien que trois unités qui ont été appliquées contre tout à l'heure on en avait bien neuf puisqu'on a trois environnements."
+ ],
+ [
+  620,
+  "L'avantage que ça a, c'est que je peux avoir certaines dépendances. Hop, hop, c'est, je l'ai perdu, l'effet des mots, bien sûr."
+ ],
+ [
+  645,
+  "Je m'y retrouve plus. C'est pas grave. Vous pouvez aussi avoir les outputs de toutes vos stacks ou de d'une seule. Donc, si je reviens en arrière avec la commande stack output, je peux voir tout ce qui a été mis en output assez facilement."
+ ],
+ [
+  670,
+  "Hop. C'est bon. Hop. Alors vous me direz oui. Ok, ça marche."
+ ],
+ [
+  686,
+  "Vous me direz quels sont les gains réels. Alors sur une stack de trente-cinq modules en production, moi j'ai déjà constaté personnellement des améliorations jusqu'à allant de quarante minutes à dix-huit minutes sur une CI/CD, ce qui est quand même pas rien."
+ ],
+ [
+  703,
+  "Pourquoi on observe ça généralement ? Bah en fait. Parce que c'est tout simple, on a une parallélisation qui est plus approfondie, plus améliorée, et surtout, on a enfin un réel ordre qui est totalement automatique. Donc, ça veut dire quoi ? Ça veut dire que vous, quand vous faites votre CI/CD, vous allez mettre dans votre shell le premier module A, le module B, le module C, ainsi de suite."
+ ],
+ [
+  723,
+  "Vous créez vous-même votre dépendance. Sauf qu'en fait, des fois, vous avez des modules qui sont interdépendants les uns des autres. Vous ne voulez pas forcément tout exécuter, mais quoi qu'il arrive, vous allez les lancer dans un ordre en réalité séquentiel. Là, ce qui va se passer, c'est que Terraform, qui va faire le calcul du DAG, et il va pouvoir se dire, ok, pour lancer la production, j'ai besoin du module networking, j'ai besoin du module storage, mais là, en l'occurrence, j'ai pas besoin du module app, donc ça va passer, ça va squeeze, et il va tout lancer."
+ ],
+ [
+  753,
+  "Alors qu'en temps normal, vous auriez quand même peut-être passé le module app avant le storage, en vous disant, bah moi, mon app a la besoin d'être d'abord présente, puis après, elle va écrire des données et enregistrer des choses dans le storage. Mais j'ai besoin que le storage soit créé après, le temps qu'elle démarre."
+ ],
+ [
+  770,
+  "C'est suivant les choix. Donc ça évite ce genre de choses. Ça évite aussi une autre chose qui est vachement intéressante, c'est la duplication. Ça vous évite de limiter votre duplication de code parce que du coup là on l'a fait pour un environnement, mais c'est le même, enfin pour trois environnements pardon, mais c'est le même code pour les trois environnements."
+ ],
+ [
+  786,
+  "Donc vous pouvez avoir le même module, chacun ses propres variables. Vous pouvez même avoir des petites surcharges supplémentaires de modules que Terraform vous permet, mais on en parlera pas trop là. Mais L'important de vous dire, c'est surtout, au lieu d'avoir de dupliquer mon module x fois par environnement, en fait, je l'ai qu'une fois, que je peux démultiplier en fonction de mes values, mais que je peux orchestrer dans mes stacks pour avoir des dépendances qui soient différentes."
+ ],
+ [
+  812,
+  "Et ces dépendances-là peuvent être gérées par stack. Alors, par contre, je vais être honnête avec vous, c'est pas si magique que ça. Il y a quand même une courbe d'apprentissage qui est assez importante."
+ ],
+ [
+  827,
+  "C'est très abstrait, donc le débug d'un DAG peut vite être compliqué et obscur si on comprend pas très bien les dépendances qui sont présentes sur le projet, et si on a même du mal à avoir une visualisation de celle-ci. L'outil est jeune, comme je vous l'ai dit, déjà rien que la forme du fichier de base a changé, donc il vient de passer récemment en version stable et puis bêta, donc ça doit être fin mars, donc c'est encore assez frais, même si ça fait plusieurs années qu'il est là."
+ ],
+ [
+  854,
+  "Et enfin, il y a un autre truc qu'il faut que vous sachiez, c'est que bon, moi je vous ai prononcé ça sur trois petits modules, mais en fait ça sert à rien. Sur trois petits modules, il ne faut pas vous faire ça sur cinq modules. C'est overkill. Vous allez vous complexifier la vie pour rien."
+ ],
+ [
+  870,
+  "Par contre, il y a quand même un seuil critique à avoir en tête. Ce qui est important de savoir, c'est que généralement, on situe à peu près le seuil critique aux alentours de huit, dix modules. C'est à ce moment-là qu'on va rencontrer des cies plutôt lentes parce qu'il y a beaucoup d'interactions, parce qu'il y a beaucoup de changements, parce qu'il y a beaucoup d'environnement."
+ ],
+ [
+  885,
+  "Et ainsi de suite. Donc, ce que généralement on conseille, c'est que à cinq modules, n'y allez pas, c'est pas la peine. Par contre, à huit, dix, commencez à vous poser la question, même si c'est que des modules isolés, très peu nombreux."
+ ],
+ [
+  900,
+  "Il ne faut pas suréngineerer, il ne faut pas se dire on y va à fond. Et pour vous aider, pour ça, je vous ai mis en face une petite grille, parce qu'il n'y a pas que le nombre de modules aussi qui peut jouer à cette compréhension. C'est aussi la maturité de votre équipe."
+ ],
+ [
+  917,
+  "Ce qui est important, c'est bon, on l'a dit, le nombre de modules. Si vous avez des dépendances qui sont vraiment simples et nulles, n'y allez pas non plus. Concrètement, on a bien compris que c'était pour les dépendances. Si vous êtes sur plusieurs équipes, privilégiez quand même peut-être plus Terragrunt Stacks en l'occurrence, parce que justement, ça va vous simplifier un peu plus la vie."
+ ],
+ [
+  938,
+  "Et enfin, dans la CI/CD. Ça fait une Orchestration native quand vous avez beaucoup de modules, quand vous en avez cinq, faire cinq lignes de CD avec un Terraform Apply, c'est pas si compliqué. Et important aussi, si jamais vous voulez vous y mettre, vous vous dites OK, je veux tester ça et ainsi de suite, ne commencez pas par mettre tout votre projet dedans."
+ ],
+ [
+  957,
+  "Faites justement, faites plutôt l'inverse, faites deux trois modules, même si ça vous parait petit. Du coup, cette fois-là, vu que l'objectif c'est de magasiner, parce que si vous allez trop gros, vous allez trop réfléchir sur le graphe de dépendance, et c'est là où vous allez vous dire l'outil est trop complexe pour moi."
+ ],
+ [
+  972,
+  "Donc, faut y aller petit, petit à petit. Si vous avez des questions, sinon c'est tout pour moi. Merci. Et n'hésitez pas à laisser un feedback."
+ ],
+ [
+  1004,
+  "Alors, ouais, ouais, je comprends bien. Alors la question c'est comment on gère les dépendances plus infrastructure plutôt que module."
+ ],
+ [
+  1019,
+  "Alors là, en l'occurrence, c'est pas Terragrunt qui va les gérer à proprement parler, ça va être votre CI/CD parce que Terragrunt lui fait vraiment la dépendance de vos modules Terraform. Après, ben là, ça va être libre à chacun en fonction des besoins qu'il a dans sa pièce ici. Soit il met des tampons, soit il Orchestration d'une autre façon avec d'autres Orchestration."
+ ],
+ [
+  1036,
+  "Il prie, exactement. Moi, j'ai plutôt l'habitude de faire en sorte que plus on les définito, mieux c'est pour l'obscurité du clat de public, parce qu'on le sait tous quand on veut appliquer 25 règles à YAM. Ben en réalité, ça met pas, c'est pas instantané, ça met toujours entre cinq et peut-être 24 heures."
+ ],
+ [
+  1055,
+  "Et ben du coup. Du coup, on est obligé de faire quand même avec. On n'a pas le choix. C'est l'incommodation du clat public. On va dire ça comme ça. Oui."
+ ],
+ [
+  1073,
+  "Alors, c'est à peu près pareil. L'avantage de Terragrunt Stacks, je l'ai pas dit, mais c'est qui permet de gérer vos backends. Ça veut dire quoi concrètement ? Ça veut dire que, alors, c'est pas Terragrunt Stacks, c'est Terragrunt. Peut écherrer vos backends. Du coup, vous pouvez définir vos backends. Vous pouvez le faire toujours à l'échelle d'une unit par environnement."
+ ],
+ [
+  1091,
+  "Typiquement, si vous voulez vraiment en avoir des tout petits, petits, petits, petits, ou alors vous pouvez le faire à l'échelle d'une stack. Terraform, ça, il le fait nativement par défaut. Si vous ne précisez rien, il le fait à l'échelle de la stack. Donc, si vous avez trois environnements, il vous génère trois states. Donc, en cas de drift, ce sera la même chose que pour un state classique."
+ ],
+ [
+  1107,
+  "Le seul truc, c'est que vous, en fait, Terraform, c'est vraiment un vrai peur de Terraform. Donc, il va juste dire. Ok, on le voit pas, c'est abstrait, mais il lance la même commande Terraform et il prépare en fait des modules, comme je l'ai montré tout à l'heure, où il reconstruit le vrai Terraform comme si tu l'avais déjà écrit en fait."
+ ],
+ [
+  1127,
+  "C'est surtout ça. Donc tu peux vraiment aller très loin, comme tu le fais dans tes scripts. Tu peux le faire avec Terraform surcharger des choses que pour des stacks précises, c'est possible. Mais après le drift en lui-même, c'est le même que dans Terraform. C'est plus Terraform là qui porte le state, donc voilà."
+ ],
+ [
+  1146,
+  "Oula. Non, pas du tout. Je n'avais pas eu le besoin d'intégrer l'Atlantis sous thermite. Je peux prendre la dernière rapide ?"
+ ],
+ [
+  1166,
+  "Ouais. Bah pour les stacks, c'est le plus intéressant. Oui, c'est les dagues. Non, Terragrunt. Alors, le mode dépendancy dans Terragrunt, quand tu gères pas de stack, c'est la même chose que créer des dépendances avec Terraform."
+ ],
+ [
+  1189,
+  "C'est vraiment, il va redupliquer tes dépendances. Donc, c'est des dépendances qui vont pas être très optimisées potentiellement. Et ces dépendances-là, si tu fais pas de stack, en réalité, que toi t'as besoin de stacker, c'est surtout là où il y a la notion, c'est que si t'as besoin d'avoir des dépendances différentes, malgré que tu utilises les mêmes modules entre, là, j'ai montré des environnements pour les stacks entre environnements."
+ ],
+ [
+  1211,
+  "Donc Si j'ai besoin d'abord de créer le storage avant de créer le network, par exemple sur nos devs, parce que l'infrastructure elle est faite d'une certaine façon, bah je peux le gérer en faisant du stack et je pourrais pas le faire en faisant du Terraform basique. Voilà, c'est plutôt ça."
+ ],
+ [
+  1229,
+  "Eh ben merci à tous."
+ ]
+]

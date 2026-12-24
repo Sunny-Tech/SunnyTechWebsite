@@ -1,0 +1,334 @@
+[
+ [
+  11,
+  "Aujourd'hui, on va parler TDD et dry Vibe Coding. Je pense que ça fait maintenant à peu près un an et demi que le dry Vibe Coding est à la mode et que on s'est déjà tous pris une claque en parlant avec Claude Code, en lui disant fais cette implémentation, fais ci, fais ça, en disant non, il va pas y arriver du premier coup, non, ça va pas marcher."
+ ],
+ [
+  27,
+  "Et puis finalement, ça fonctionne. On ne sait pas comment. Et puis, on s'est tous déjà pris la désillusion de voir le code produit et de se dire je pense que c'était peut-être pas la bonne solution ou que ça fonctionne pas selon nos standards. Donc, l'objectif de cette conférence. C'est de se demander est-ce que nos pratiques de code comme le TDD qui permet d'avoir du code de qualité, des tests précis, peuvent s'appliquer au Vibe Coding tout en gardant l'agilité du Vibe Coding."
+ ],
+ [
+  52,
+  "Alors, hop, j'ai fait ça ne fonctionne pas. Bon, c'est pas grave, on va faire sans. Donc moi, du coup, c'est Ami Agaouzi. Je suis software engineer chez GoJob depuis maintenant deux ans et demi, et j'ai pu voir la transition du métier de développeur avant le Vibe Coding et avant le Vibe Coding et après le Vibe Coding."
+ ],
+ [
+  69,
+  "Donc ces questions-là de de de clean code et de bonnes pratiques du code j'ai pu les voir émerger au fur et à mesure de l'avancée des différents outillages antiques. Go jobs c'est une boite tech une scale up dans l'ia qui a pour but de faciliter dans le recrutement qui a pour but de faciliter tous les différents process de recrutement via l'ia et les différents process via l'ia et et la tech c'est une scale up de plus de 220 millions de chiffre d'affaires on est sur trois pays La France, les États-Unis et le Japon."
+ ],
+ [
+  100,
+  "Ça dépend encore à jour. Et on est à peu près cinquante dans l'équipe tech. Et on a cette volonté, cette et on a une force culture tech de vouloir garder du code de qualité avec différentes méthodes, la clean archi, le TDD, le clean code et toutes ces toutes ces bonnes pratiques."
+ ],
+ [
+  116,
+  "L'objectif de cette conférence aujourd'hui, ça va être de répondre à deux questions. La première, c'est est-ce que dans un monde où les agents tech existent Ou on vibe code. Est-ce qu'on peut vraiment faire du TDD avec des agents ?"
+ ],
+ [
+  131,
+  "Et si oui, est-ce que c'est une bonne idée ou est-ce que le schéma de pensée qu'on utilise dans le TDD pour faire du code de qualité n'est finalement pas forcément transposable à une différente méthodologie de pensée ? Avant de commencer, on va clarifier certains termes."
+ ],
+ [
+  146,
+  "Qu'est-ce que j'appelle le Vibe Coding et qu'est-ce que ça englobe ? Alors pour moi, le Vibe Coding, je le range aujourd'hui dans la case aussi AEN, c'est-à-dire on va décrire une intention à un agent, à un code. Un agent de Vibe Coding et l'agent va commencer à produire la fonctionnalité. Donc, par exemple, je veux une application de, une application de paris sportifs et Claude Code, Cursor ou autre va réussir à produire cette application complexe from scratch et sans, sans, sans beaucoup, sans beaucoup d'aide."
+ ],
+ [
+  177,
+  "J'englobe aussi la partie I and C, c'est-à-dire quand on va dire review le code généré et quand on a ajouté du harness à tout cet agentique. Pour améliorer la qualité du code produit. Le problème quand on fait du wild Vibe Coding, c'est que oui, c'est super, on itère super vite, ça va vraiment vite, on est capable de créer des applications complexes assez rapidement, beaucoup en beaucoup moins de temps que ce que ça aurait pris sans wild Vibe Coding."
+ ],
+ [
+  198,
+  "Mais par contre, ça a des avantages. Bah, le premier, c'est que la qualité du code, elle n'est pas forcément au rendez-vous, et on peut se retrouver avec du code superflu sans aucune sans aucune raison apparente. On peut se retrouver aussi avec des abstractions prématurées. des choses qu'on n'aurait pas forcément fait de nous-mêmes, mais par contre qui ont été qui des choix qui ont été pris par le libre arbitre de l'agent, des fonctionnalités non demandées."
+ ],
+ [
+  221,
+  "Ça m'est déjà souvent arrivé d'avoir dans le code des edge cases qui sont gérés alors que j'ai pas eu la volonté ou le besoin de les gérer, des use cases qui sont qui sont aussi gérés par l'agent sans que j'en ai demandé. Et tout ça, ça crée une dette invisible qui, oui, la fonction le ce que l'on a demandé est fait c'est fonctionnel mais par contre ça va difficilement scalable et ça va difficilement être repris par d'autres agents ou par d'autres personnes Et là, aujourd'hui, l'objet de cette conférence, ça va pas être de faire un cours sur le TDD et qu'est-ce que c'est."
+ ],
+ [
+  254,
+  "On va juste revenir brièvement sur qu'est-ce que le TDD. Le TDD, c'est un cycle, c'est un rituel, de méthode de développement, le test développement driven, qui permet de réduire la complexité d'une tâche à faire en venant faire des petites itérations. Et dans ces petites itérations, on va prendre le cas le plus intuitif qui nous parvient à l'esprit, écrire un test qui définit ce cas."
+ ],
+ [
+  273,
+  "On va l'écrire, on va écrire ce test et on va attendre que le test soit rouge, c'est-à-dire qu'il y a aucune implémentation de code qui fasse passer ce test. Ensuite, on va écrire la plus petite, la plus petite version du compte possible pour faire passer ce test."
+ ],
+ [
+  288,
+  "Rien de plus que ce que le test exige. Et ensuite, on va passer par une phase de Short Iterations où on va regarder ce qui a été fait et venir l'améliorer. On continue pour savoir est-ce que on a dupliqué des constantes, est-ce qu'on a dupliqué des fonctions, est-ce que la fonction est trop longue."
+ ],
+ [
+  303,
+  "Et on va venir faire ces petites itérations jusqu'à arriver au résultat final. Donc, on va partir d'une tâche très complexe, faire des petites itérations. Pour finir à avoir la tâche complexe faite de manière itérative."
+ ],
+ [
+  318,
+  "Et donc cette méthode de développement, ce qu'elle promet et permet, c'est que déjà le code qui existe est justifié par le test, forcément avec cette étape qu'on a vue du rouge au vert, pas de code mort vu qu'on a l'étape de refacto qui permet de s'assurer que le code produit en diminution d'implication, on vient respecter les différentes phases du clean code, et un design qui émerge sous la contrainte."
+ ],
+ [
+  339,
+  "On va venir prendre une Une fonctionnalité qui pourrait nous paraître complexe, c'est la réduction en termes d'itérations. Donc, au fur et à mesure que l'on développe la feature, on va se rendre compte de qu'est-ce qu'on a besoin et comment est-ce qu'on sait designer notre système. Et donc, tout ça, c'est ce que le TDD promet et c'est ce que le wild Vibe Coding, en tout cas des expériences que j'ai pu avoir, ne fait pas."
+ ],
+ [
+  360,
+  "Donc là, c'est super. On dit, bah, on n'a qu'à dire à l'IA de faire du TDD et tous les problèmes que j'ai pu citer juste avant sont résolus. Sauf que, bah, c'est l'objet de cette enquête et Et c'est l'objet de cette conférence, c'est de savoir est-ce que c'est transposable cette méthode de développement, Oval Vibe Coding, est-ce que ça apporte réellement ?"
+ ],
+ [
+  378,
+  "Pour répondre à cette question, j'ai décidé de prendre un kata. Un kata, c'est un exercice de code que vous avez sûrement eu l'occasion de faire si vous avez passé d'entretiens d'embauche. En tout cas, c'est ce qu'on fait chez Good Job, où on prend un exercice donné et on demande à une personne de le résoudre. On peut le faire en TDD, sans TDD, avec TDD. Et pour tester l'IA sur ces différentes méthodes avec ou sans TDD, j'ai décidé de prendre le kata des chiffres romains, qui est assez simple à compréhension."
+ ],
+ [
+  400,
+  "Ou il faut convertir des chiffres arabes en chiffres romains, par exemple 42 vers XL22, qui veut dire 42, mais je dis XL9 vers 1X. Simple, c'est un kata simple assez connu tous, et c'est l'un des premiers kata que j'ai eu l'occasion de tester en version TDD quand je suis arrivé chez CodeJob pour apprendre le TDD."
+ ],
+ [
+  417,
+  "Donc j'avais un peu les notions où étaient les pièges dans lesquels pouvait tomber. Et une fois qu'on a défini le cadre et qu'est-ce que l'on veut tester, on va définir les méthodes. Donc j'avais des opinions et je voulais tester voir qu'est-ce que ça fait, enfin quelle a été la différence dans le code produit en fonction des méthodes qu'on utilise."
+ ],
+ [
+  436,
+  "Donc la première que j'ai voulu tester c'est d'utiliser du test before. Ça a été de test before, c'est-à-dire de dire à l'IA ok j'ai ce problème j'ai ce kata, maintenant tu vas écrire toute la test suite en avant, en avant et tu vas résoudre et faire passer tous ces tests au vert pour voir est-ce que ça avait une utilité comparé au TDD."
+ ],
+ [
+  453,
+  "Ensuite j'ai aussi voulu comparer le test after, c'est-à-dire que d'abord on écrivait le code qui nous semblait juste pour résoudre le kata et et écrire les tests juste après. Ensuite, j'ai tout simplement dit, bah, fais du TDD sans forcément lui indiquer qu'est-ce qui était le TDD, quelle était la structure, quel est le rituel à suivre."
+ ],
+ [
+  470,
+  "Et pour finir, j'ai forcé le cycle, c'est-à-dire je lui ai demandé en instruction dans le Prompts d'utiliser réellement du TDD en simulant le cycle que j'ai montré précédemment avec le rouge, le vert et l'étape de réfacto. Et donc là, j'avais aucune opinion, je voulais vraiment juste voir qu'est-ce que ça donnait. Et et à ma stupeur."
+ ],
+ [
+  487,
+  "J'ai vraiment été surpris, mais en fait, peu importe la méthode que j'utilisais, le résultat, le code produit, était sensiblement le même avec la même structure, c'est-à-dire des valeurs. Ici, un map, c'était souvent soit un map, c'est un double array contenant les valeurs, c'était exactement les mêmes avec 1000% dx et une boucle for que où on venait traverser ces valeurs et tant que le num était supérieur à la valeur, on ajoutait le résultat du symbole."
+ ],
+ [
+  511,
+  "Et déjà, donc ça, c'est un premier, c'est un premier learning sur un kata connu. Les différentes méthodes de développement qui nous nous permettent d'aller plus vite ou de faire du meilleur code, chez l'IA, c'était pas forcément le plus optimisé, et c'était pas forcément ce qui allait augmenter la qualité de code."
+ ],
+ [
+  526,
+  "Sauf que j'ai dit que ça changeait rien, c'est pas vrai. Ça changeait quelque chose. Ça changeait deux choses. Je suis un petit peu menteur. Ça change deux choses. La première, c'est le temps passé à vouloir résoudre le problème. En fonction de la méthodologie qu'on applique pour résoudre le kata, on peut passer de une minute à 8,5 minutes en passant en insistant sur le cycle forcé du TDD, donc celui qu'on utilise, pour un résultat en termes de code qui est sensiblement le même."
+ ],
+ [
+  550,
+  "Avec le test after, on passe de une à deux à quatre minutes. Et j'ai mis TDD classique. Si on veut le faire de manière TDD classique, bon, si on s'entraîne bien, je pense qu'il y a des personnes qui font plus vite que moi, mais on mettra à peu près quinze minutes. Donc, on met quand même beaucoup moins de temps que en humain, mais on met beaucoup plus de temps que si on l'avait fait en test before ou en test after."
+ ],
+ [
+  571,
+  "Et je me suis rendu compte aussi en faisant cette expérimentation, c'est que l'IA et c'est un sacré menteur lui aussi, et c'est un petit filou. Quand je lui demande des instructions, fais du TDD, avance petit à petit, ne réfléchis pas à l'implémentation en avance, qu'est-ce qui va venir faire ?"
+ ],
+ [
+  587,
+  "Il va venir écrire des tests, les faire passer du rouge au vert. Mais par contre, donc, on a l'impression qu'il fait vraiment cette étape d'itération, en passant du rouge au vert, et cette étape de refacto. Mais quand on utilise une commande qui s'appelle slash byzway, qui permet de communiquer avec l'agent une fois qu'on l'a lancé dans sa tâche, eh bien, quand on lui demande, est-ce que tu connais déjà toute l'implémentation à l'avance ?"
+ ],
+ [
+  606,
+  "Est-ce que tu sais quels tests tu vas faire le deuxième, le troisième, le quatrième ? Eh bien, là, par contre, j'ai remarqué que Il dit la vérité et il dit que oui, je sais déjà qu'est-ce que je vais tester, comment je compte le tester et comment je compte le faire. Donc là, je me suis rendu compte que finalement, ce qu'on appelle, ce qu'on quand on essaie de faire du TDD avec cette IA, c'est pas vraiment du TDD."
+ ],
+ [
+  622,
+  "Il fait un tiers de TDD. Il va réfléchir en avance à toute la problématique parce qu'il est difficile, il réfléchit de manière différente de nous. Donc il va réfléchir à toute cette problématique et il va ensuite faire une simulation de ces différents cycles au lieu de les faire vraiment comme un humain, c'est-à-dire penser itérativement, penser aux tests, résoudre le code, faire la refacto."
+ ],
+ [
+  641,
+  "Donc là, on arrive à un autre problème, à un problème structurel, qui est que le TDD, le TDD humain marche parce qu'on découvre en avançant petit à petit. Quand on a un problème complexe, on peut venir le découper en petites tâches, et du coup, on peut faire émerger un design petit à petit, en itérant, le faire modifier ou changer d'avis si, par exemple, ça nous convient pas."
+ ],
+ [
+  661,
+  "Alors que l'agent, lui, il a un contexte total et il a un degré de complexité supérieur à notre. Donc ce que nous on considère comme complexe, lui ne le considère pas forcément comme complexe. Parce qu'il a déjà été entraîné dessus et il a forcément dans son catalogue d'entraînement déjà fait le roman, le kata roman dizaine de fois ou d'autres kata plusieurs fois."
+ ],
+ [
+  681,
+  "Et donc en fait nous on découvre le design petit à petit, donc on fait cette étape de réfacto, on s'imagine comment le design doit émerger, alors que l'agent lui il a enchaîné toute la solution avant le premier test. Donc le rituel ne fait rien découvrir et on se retrouve plus dans une situation où on fait du test before À la seule différence qu'on a un test rouge qui passe au vert, et même ça c'est pas forcément le cas parce que des fois il va venir faire l'implémentation, écrire les tests et supprimer des parties du code pour faire passer le test rouge et ensuite le rajouter."
+ ],
+ [
+  709,
+  "Donc là c'est des petites des petites filouteries que Clojure est assez bon pour le faire. Et si on n'y prête pas attention, on va pas forcément le voir parce qu'itérativement on va juste voir le test qui passe au rouge et on va juste avoir le le mot bubbling ou je sais plus exactement ce que ce que Clojure Et donc là, là, là, quand j'ai vu ça, je me dis ah, on va su faire."
+ ],
+ [
+  728,
+  "Déjà, comment on va faire pour avoir déjà du bon TDD qui soit fonctionnel avant de se demander si c'est une bonne chose. En partant du principe que l'humain et l'IA ne réfléchissent pas forcément de la même manière, ce qui est applicable pour nous, l'est pas forcément pour eux."
+ ],
+ [
+  744,
+  "Et là, j'ai eu l'idée de me dire bah si le problème c'est le contexte, on a ce qu'on appelle via le value coupling la possibilité de créer des subagents, c'est-à-dire on va avoir un orchestrateur. Qui va avoir tout le problème, tout le contexte en base de connaissances, et il va pouvoir faire spawn, enfin de pouvoir générer des différents sub-ajouts, qui eux n'auront que le contexte, qu'on n'aura qu'un certain contexte."
+ ],
+ [
+  766,
+  "Donc, par exemple, on aura un test auteur qui va avoir, qui va avoir le problème, la liste des intentions, et que sa seule utilité, ça va être juste de créer le test qui lui paraît le plus intuitif. Et donc, il n'aura pas que c'est au code, donc il ne pourra pas tricher pour savoir exactement ce qu'on fait."
+ ],
+ [
+  782,
+  "Ensuite, on a un deuxième subagent. Une fois que ce test a été écrit, on a un deuxième subagent qui va être lancé. Ça va être l'implémenteur. Après, on peut donner le nom qu'on veut. Là, c'est des noms. Je pense que c'est Claude qui m'a suggéré. Mais là, on voit le code. Lui, il voit que le code et la suite de test."
+ ],
+ [
+  798,
+  "Donc, il n'a pas connaissance du problème. Donc, il ne peut pas se dire. Ah, moi, s'il arrive à deviner que le problème est celui-là, il ne peut pas prédire en avance qu'est-ce qu'il va écrire comme code. Donc, il va essayer d'écrire le minimum de code pour répondre à au spec créé par le testeur."
+ ],
+ [
+  813,
+  "Et ensuite, une fois que cette étape est faite, il y a cette étape de refactor où là, on va spawnner un agent qui va venir voir tout le code et le test et il va essayer de nettoyer si justifié. C'est par exemple on a des duplications, on a des fonctions mortes, un peu ce que ce qu'on est censé faire quand on fait du TDD."
+ ],
+ [
+  829,
+  "Et en faisant ça, j'étais assez satisfait. Je me suis dit que honnêtement, là pour le coup, même si vous voulez tricher Il pouvait pas, même si ça dépend, parce que si par exemple des fois ça peut nous arriver de sauvegarder le plan au sein de la codebase et comme le plan est sauvegardé dans la codebase, l'implémenteur il va aller chercher le plan pour aller trouver la solution et donc bah il passait."
+ ],
+ [
+  850,
+  "Donc là aussi on peut aller un cas plus loin, c'est-à-dire lui donner accès qu'à un certain nombre de fichiers pour s'assurer que pour s'assurer que qu'il implmente vraiment que ce qu'il est censé implémenter et pas le reste. Donc c'est un petit peu le jeu du chat et de la souris avec Avec Claude Code, mais c'est assez intéressant."
+ ],
+ [
+  866,
+  "Et donc, quand on fait ça, ce qu'on se rend compte, c'est que pour le coup, sur le même kata, le design il émerge vraiment au sixième cycle. C'est-à-dire que je suis parti récupérer la liste d'intentions du test implémenteur, le code qui a été généré, et je suis parti voir en fait comment est-ce qu'il a réfléchi pour faire le code."
+ ],
+ [
+  881,
+  "Et en faisant ça, il a vraiment fait comme ce que j'aurais pu faire, c'est-à-dire faire tout romain est égal à un, retourne un, après le deux, après le cinq, après le cas du quatre et la soustraction, la soustraction. Alors là, pour le coup, j'étais vraiment assez satisfait parce que je me suis dit bon, ça ressemble vraiment à ce que l'on pourrait faire en tant qu'humain, en tant que TDD, et le code produit, même si c'était le même ce qu'on a vu plus tôt, bah il y avait cette étape de réflexion et je me suis dit sur des problèmes plus complexes, bah on pouvait arriver à quelque chose d'assez similaire."
+ ],
+ [
+  908,
+  "Et par contre, le vrai problème de cette solution qui fonctionne, c'est que c'est un véritable aspirateur à token. Le fait de lancer des subagents, on vient rajouter du contexte à gogo et des fois juste même pour bootstrap un agent il vient récupérer tout il vient reanalyser toute la codebase donc on se retrouve avec pour un même problème sans test consommer trente si tokens et avec notre version un peu plus forcée du TDD à consommer cinq cent mille tokens donc c'est assez énorme surtout pour un truc aussi enfin je dirais pas basique parce que j'ai quand même eu des difficultés à le faire le à la base le kata on consomme quasiment on consomme beaucoup beaucoup plus de tokens et surtout le Le"
+ ],
+ [
+  948,
+  "plus gros problème à mes yeux, c'est le temps que l'on vient passer, parce qu'avec toute cette implémentation, on passe vingt minutes à résoudre le kata, alors qu'on pouvait passer trois minutes. Et donc là, oui, ça fonctionne, mais on perd toute l'agilité que le TDD, que le TDD nous permettait d'avoir."
+ ],
+ [
+  969,
+  "Donc voilà, et c'est pour revenir, c'est que du coup, l'avantage aussi du TDD, c'est que quand je l'ai appris, on m'a aussi dit que, ce qui est vrai, j'allais itérer plus rapidement. Avec du TDD pour résoudre des tâches complexes parce que j'allais décomposer en parties plus compréhensibles pour moi et donc j'allais pas me perdre en termes de complexité."
+ ],
+ [
+  985,
+  "Alors que ce que nous démontre, c'est que ce qui est vrai pour l'humain n'est pas forcément vrai pour la machine qui lui peut aller très rapidement résoudre un problème que nous on considère complexe. Et ce que j'ai dit plutôt sur les méthodes était aussi en partie pas faux, enfin pas mensonger, mais j'ai pas encore mentionné c'est l'avantage du TDD par rapport aux différentes méthodes qu'on a pu tester."
+ ],
+ [
+  1007,
+  "Ça va être la qualité des tests. En faisant du test before, du test after et toutes les autres méthodes, le code produit c'est le même, mais par contre les tests qu'ils ont été implémentés ou qu'ils ont été trouvés par l'IA, il y a vraiment c'est le jour et la nuit. Sur le test before, il y a beaucoup trop de tests. Il a été trop exhaustif, très exhaustif, et donc c'est compliqué pour un humain."
+ ],
+ [
+  1026,
+  "Ça va être du code mort, ça va être du code à relire, du code à maintenir, et donc il a créé beaucoup trop. Je crois que l'a créé plus de dix-huit tests pour pour pour ce catala, alors que pour le TDD on les notait à six ou sept. Concernant le test After, là aussi, il y a un problème."
+ ],
+ [
+  1041,
+  "Pour le coup, c'est que je l'ai pas, j'ai pas eu l'occasion de le rencontrer, mais je sais qu'il peut arriver. C'est que comme on teste le code en After, l'IA, elle va pas, elle va pas se baser forcément que sur les specs, mais sur le code produit pour faire les tests. Donc, il peut arriver que on a la volonté de faire un code qui fasse ça, mais comme le code est buggé, on va avoir un test qui donne le mauvais résultat."
+ ],
+ [
+  1063,
+  "Donc, par exemple, pour neuf to be viv. Alors, ça me fait du mal de le dire, mais je vais le dire. IVIV, alors que c'est pas forcément le cas. Donc, en vrai, on peut avoir l'illusion que le test couvre quelque chose, alors que finalement, il est totalement faux. Donc là aussi, ça peut être problématique."
+ ],
+ [
+  1080,
+  "Et du coup, la question que je me suis posée, c'est finalement, on a pu voir que le TDD pouvait fonctionner avec avec du Vibe Coding. Qui donnait plusieurs choses, qui permettait d'avoir du code de qualité et des tests de qualité supérieur à ce qu'on peut avoir avec le test before ou le test after, mais par contre, ça prend beaucoup plus de temps."
+ ],
+ [
+  1101,
+  "Et la façon la plus pragmatique, c'est de se dire, est-ce que peut-être on peut approcher peut-être le niveau qu'on a avec avec le TDD en améliorant simplement les skills. Donc c'est quelque chose que j'ai pu tester, et je me suis rendu compte qu'en améliorant les skills, quand on lui dit de faire du test before avec certaine la manière dans laquelle je voudrais qu'il teste les choses."
+ ],
+ [
+  1121,
+  "Et ben, on arrive à des tests assez proches du TDD, toujours pas au même niveau, mais en prenant beaucoup beaucoup moins de temps que que ce que le TDD fait immergé comme design. Et pareil pour le clean code, c'est que ben le TDD fait du bon code, mais par contre il y a aussi un problème que j'ai pas vu rencontrer parce que j'ai créé un nouveau repo pour ce problème-là, mais dont je joue conscience, c'est que l'IA va vachement s'inspirer de l'existant de la code base."
+ ],
+ [
+  1148,
+  "Donc on peut faire du TDD, lui forcer à faire du TDD pour avoir du clean code. Mais si le code dans lequel il s'inspire, bah, il est pas bon, bah, il va s'inspirer, il va penser que c'est la bonne chose à faire. Alors que ça c'est pas forcément la bonne chose. Il va considérer que bah, c'est de la dette, c'est considéré ok sur ce repo là. Et donc ça c'est un problème qu'il faut régler plus au niveau du harness et du clean code."
+ ],
+ [
+  1165,
+  "Enfin plus au niveau du harness, des rules et des skills. Et du coup c'est ce que je disais, c'est que le filet de test survit avec bah les différents, je fais un test before, test after, mais Et avec le TDD, le rituel coûte six fois plus pour un filet de tests que le test before donne aussi."
+ ],
+ [
+  1184,
+  "Peut-être pas aussi bien, mais on s'y approche. Et rien, et le seul problème du test before, c'est que rien ne garantit que le test soit bon. Même avec avec notre simulation du TDD, ce que ça permet, c'est de nous assurer que quand on écrit le test et qu'il est rouge, que le code que l'on écrit par la suite, bah, fait passer le, il est fonctionnel et que le test sert à quelque chose."
+ ],
+ [
+  1203,
+  "Ce que j'ai pu observer aussi, c'est que des fois Claude, il écrit du test. Mais qui teste pas vraiment ce que l'on veut, mais comme il est direct au verbe, il considère que c'est ok. Et ça, pour le coup, c'est un vrai problème. Donc c'est un parti pris à prendre que le TDD permet de résoudre, alors que le test before ne permet pas."
+ ],
+ [
+  1220,
+  "Et là, je me suis aussi posé une question. Le fruit de cette enquête, c'est que je me suis dit, ouais, mais finalement, s'il arrive tout simplement que les designs de code convergent, c'est peut-être juste parce qu'il a été surétrainé sur sur ces modèles de code. Et que quoi qu'il arrive, bah s'il a en tête que c'est ça qu'il faut faire, et bah il va le faire, peu importe ce qu'on lui dit, parce qu'il a été surentraîné."
+ ],
+ [
+  1239,
+  "Et là, je me suis posé, c'était un moment un peu, je me suis dit comment faire en sorte d'avoir un kata un peu compliqué, enfin plus compliqué que que ce que j'aurais pu faire facilement, mais pas trop non plus pour que je puisse comprendre ce que quand même il produit, et qu'il n'ait pas été entraîné dessus."
+ ],
+ [
+  1254,
+  "Et là, franchement, c'était c'était l'imagination affûtée, mais affûtée. Et puis j'étais en train de regarder un match de Coupe du Monde, et je me suis dit bah Attends, autant aller lutter, l'agréable, essayer de faire quelque chose qui va me servir pour le reste des matchs. Donc c'est le début de la Coupe du Monde, donc j'ai pas mis forcément de bonnes équipes pour pas pour pas biaiser."
+ ],
+ [
+  1269,
+  "Je sais pas qui et pour qui, même si je pense que c'est tous pour la France. Et donc là, j'ai décidé de créer un kata un peu plus complexe. Pour le coup, j'ai ça inventé où c'est dans un système de poules. Quand on est dans dans une équipe dans un tournoi, ben on on a des matches qui vont jouer et on va avoir un classement."
+ ],
+ [
+  1286,
+  "Et en fonction de ce classement, le dernier jour va y avoir deux matchs possibles. Et en fonction des matchs de si par exemple on est l'équipe T, si l'équipe A gagne, eh ben on est forcément éliminé même si on gagne. Si l'équipe R fait un match nul, ben on est forcément on passe même si on gagne ou si on perd. Donc le but c'est de créer une matrice qui va simuler ce comportement pour une équipe T, toutes les solutions possibles et se définir."
+ ],
+ [
+  1306,
+  "Est-ce que bah là je vais être qualifié ? Qu'est-ce que je dois faire pour être qualifié ? Si un match nul, ben combien doit être la différence de buts pour gagner ? Là je me suis dit que c'est un problème plus complexe que les chiffres romains, beaucoup plus je pense. Et bon je pense qu'il a quand même été entraîné dessus. sera très honnête bon je spoile un peu mais je me suis dit bah là pour le coup je pense qu'il y a beaucoup plus de possibilités qui partent en divergence sur les différentes méthodes et qui fassent du code différent et quelle ne fut pas ma super encore une fois quand je me suis rendu compte que bah les codes émergés et par contre les tests là pour le coup vraiment il y avait une très très grosse différence dans la qualité des tests les codes la structure du code était était franchement assez similaire"
+ ],
+ [
+  1346,
+  "pour les cas de protocole Le code y convergeait comme sur Roman, mais par contre c'était sur les cas tests où là vraiment sur le test before il en avait fait plus de 40. La moitié ben ne servait à rien. Le test after bah pour le coup il s'était trompé, il avait imaginé des cas impossibles donc le test ne ne servait à rien."
+ ],
+ [
+  1365,
+  "Et donc là donc là je me suis dit bah dans tous les cas ma conclusion c'est que la complexité qui est pour moi assez élevée pour lui est assez simple. Donc finalement Le degré de complexité diverge et ce qui est applicable pour nous en tant qu'humain n'est pas forcément ou pas à la même échelle pour pour pour une IA."
+ ],
+ [
+  1382,
+  "C'est-à-dire que le TDD, il n'est pas forcément applicable pour des petites fonctions ou des petits des petits use cases où lui il va il va il va y arriver assez facilement d'une manière assez assez impressionnante. Mais par contre, quand ça monte en complexité, là ça vaut quand même le coup juste pour avoir des bons tests et des tests qui passent d'utiliser du TDD."
+ ],
+ [
+  1402,
+  "Et du coup, pour répondre Deux questions que j'ai pu poser en montrant la conférence. La première, c'est est-ce qu'on peut faire du vrai TDD ? Oui, par isolation, ça coûte cher, c'est fonctionnel, ça permet d'avoir du code de meilleure qualité. On peut aussi le simuler si on veut s'assurer d'avoir des tests qui passent au rouge avant de passer au vert."
+ ],
+ [
+  1419,
+  "Mais par contre, il faut être super attentif à s'assurer qu'il n'essaye pas de tricher. Même en vraiment en forçant les règles, il y a toujours un moment où il essaye d'aller plus vite que ce que l'on voudrait. Et est-ce que c'est une bonne idée ? Là, pour le coup, j'ai mis non. à ma compréhension, ça dépend du sujet et parce que je pense qu'on peut arriver à une suite de tests assez proche du TDD en améliorant les skills qui lui permettent de générer le la test suite en s'y approchant, même si on ne va pas forcément y arriver au même niveau, mais par contre ça va nous faire gagner beaucoup beaucoup plus de beaucoup plus de temps et beaucoup d'économies de tokens."
+ ],
+ [
+  1455,
+  "Et par contre, si vraiment on considère que cette qualité de code, cette qualité de code et de tests vont être intrinsèques à gens Bah, c'est toujours, ça restera toujours mieux de faire du TDD, mais on ira moins vite et on perd un peu l'agilité que nous permet le value Vibe Coding. Donc là, c'est mon opinion et ça peut être différent pour chacun."
+ ],
+ [
+  1470,
+  "Et on peut se dire aussi qu'on peut optimiser cette manière de penser de manière isolée pour vraiment lui donner que des petites itérations. Donc c'est encore, pour l'instant, c'est un travail d'enquête et expérimental. Mais on peut se dire qu'il y a de l'amélioration et on peut peut-être optimiser encore plus le temps."
+ ],
+ [
+  1487,
+  "Donc voilà, du coup, bah, c'est ni un duel ni un duo, parce que du coup, le value Vibe Coding va vite. La compréhension, bah, décide vraiment de la qualité. Comment est-ce qu'on va définir les specs ? Enfin, comment on va définir le problème ? Bah, on va avoir du code de meilleure qualité. Mais par contre, le skill a vraiment un impact plus grand, je trouve, dans la qualité du code que va avoir le TDD."
+ ],
+ [
+  1508,
+  "Et il faut bien faire attention à la tête de suite qu'on va, qu'on veut définir. Est-ce que je n'ai pas à prouver ? C'est une slide d'honnêteté. Déjà, le premier, c'est que j'ai pensé en faisant ma répétition, c'est que j'ai testé sur Claude Claude Sonnet 4.8, donc c'est le même modèle."
+ ],
+ [
+  1525,
+  "Donc peut-être que sur d'autres modèles, OpenAI Grok ou autres, on n'a pas forcément les mêmes résultats. Donc pour le coup, il faudrait encore tester pour en être sûr. La contamination, c'est vraiment c'est vraiment ce dont je me doute, mais j'ai pas réussi à le prouver parce que c'est assez difficile."
+ ],
+ [
+  1542,
+  "J'ai pas accès au data d'entraînement. Mais ça me paraît assez logique que le Qatar romain soit vachement entraîné. Et sur les deux problèmes plus complexes, là aussi, ben, j'en ai aucune idée. Ça se trouve, il y a des gens qui ont qui ont pensé avant moi et pas d'autres. Et par contre, là, et le vrai point d'interrogation, c'est que là, ce que j'ai voulu, c'était une enquête pour voir la qualité du code et c'était que de l'algorithmie."
+ ],
+ [
+  1559,
+  "Et ça n'a pas été sur des systèmes complexes construits de bout en bout. Donc, sur de l'algo, ce que je dis, ça me semble cohérent. Mais par contre, peut-être que ça peut diverger sur la création d'une app de bout en bout avec différents frameworks et différentes choses. Donc voilà. Donc merci de m'avoir écouté."
+ ],
+ [
+  1575,
+  "J'espère que ça vous a plu. Si c'est pas si vous avez des questions et sinon, Ambrus."
+ ],
+ [
+  1596,
+  "Ouais. C'est ça."
+ ],
+ [
+  1638,
+  "Clairement, je suis totalement d'accord avec toi. Et après, en fait, tout va se passer au niveau du test implémenteur. Et qu'est-ce qu'on veut lui donner au fur et à mesure qu'on va venir le faire évoluer. Donc, c'est en fonction des besoins. Et je trouve que ce cas-là, que j'ai pas noté, il est pertinent si on veut utiliser le télé dégourdi. Je pense."
+ ],
+ [
+  1656,
+  "Bah, n'hésitez pas, même si c'était cette chose qui allait pas. Je suis preneur. Vous pouvez venir me voir. Je suis encore disponible. Et merci à vous en tout cas. C'était super."
+ ]
+]

@@ -1,0 +1,282 @@
+[
+ [
+  10,
+  "Bonjour tout le monde. Bienvenue dans cette conférence sur le vibe coding. Donc l'idée aujourd'hui c'est qu'on passe vingt minutes ensemble à discuter vibe coding, peut-être avec un angle un petit peu différent de ceux dont vous avez entendu parler. Donc avec l'acte de la connexion. Comment est-ce qu'on peut augmenter le code et préserver le cerveau ?"
+ ],
+ [
+  29,
+  "Si premièrement on travaille pour Didask, peut-être pour en dire un mot rapide et après on se présentera. Didasque, c'est une plateforme e-learning qui a été créée un petit peu plus de dix ans par des chercheurs qui disaient qu'il était grand temps d'utiliser ce qu'on sait en sciences cognitive load la conception des formations pour les rendre engageantes et efficaces."
+ ],
+ [
+  46,
+  "Je ne vais pas en dire plus maintenant, mais si jamais c'est quelque chose qui vous intéresse, n'hésitez pas à venir nous poser des questions après pendant la pause ou à la fin de la conférence. Cyprien, peut-être je te laisse présenter rapidement. Bon ben rapide, donc je suis staff software ingénieur du coup chez Didasque et je suis aussi occasionnellement formateur Cloud Code."
+ ],
+ [
+  61,
+  "Et moi, du coup, Léa Combette, ça fait un an et demi que je suis à Adidas en tant que Senior Learning Scientist. Et avant, j'étais chercheur en sciences cognitive load, du coup. Et je vous propose qu'on parte tout de suite sur notre sujet de Vibe coding. Alors, le Vibe coding, c'est en vogue depuis un moment. Maintenant, ça fait deux ans que ça a bien explosé."
+ ],
+ [
+  78,
+  "Et en tant que développeur augmenté par lien, maintenant, il y a les paradigmes qui changent un petit peu de développement, de développement produit. Et en fait, il y a un phénomène aujourd'hui qui apparaît, c'est le phénomène du goulot d'étranglement. Aujourd'hui, l'IA produit énormément de code."
+ ],
+ [
+  93,
+  "Elle est très forte pour ça. Elle écrit vite, elle écrit, elle écrit bien, relativement bien. Et l'humain, ben on est, on est lent. On est lent pour la relire, on est lent pour pour la la contrôler. Donc c'est cette espèce de goulot d'étranglement qui est un petit peu le phénomène, le phénomène un peu, enfin standard, on va dire dans l'industrie aujourd'hui."
+ ],
+ [
+  113,
+  "Et en fait, nous, notre notre angle aujourd'hui, c'est de plus vous parler d'un goulot d'étranglement d'étranglement qui est un peu plus pernicieux, un peu plus caché, qui est le goulot d'étranglement metacognition. Donc, il n'y a pas un goulot d'étranglement de productivité pure au sens primaire, mais mais qui a un vrai problème. Comment on va essayer de le montrer ?"
+ ],
+ [
+  130,
+  "Donc, il y a deux phénomènes cognitifs que le vibe coding va venir exploiter. Le premier, c'est la minimisation de l'effort. On sait que le cerveau est assez paresseux, et du coup, quand on a la possibilité de déléguer, ben, on va le faire assez facilement, et on va avoir tendance à se reposer sur les outils."
+ ],
+ [
+  145,
+  "Et d'un autre côté, on sait qu'on a aussi ce qu'on appelle une illusion de maîtrise. On est extrêmement mauvais à comprendre où est-ce qu'on en est dans nos connaissances et dans nos compétences. Et du coup, on va avoir facilement tendance à confondre la facilité avec la compétence. Et quand on est en train de vibe coder, il y a un certain flow, ça va rapidement, c'est facile, il y a un peu moins d'obstacles que quand on code seul."
+ ],
+ [
+  166,
+  "Et du coup, on va facilement avoir tendance à se dire, en fait, je monte en compétence, ou en tout cas, ne pas réaliser que nos compétences sont en train de s'éroder. Donc, deux résultats principaux. D'un côté, on a notre montée en compétences qui va soit diminuer, soit stagner. Nos compétences qui peuvent s'éroder."
+ ],
+ [
+  181,
+  "Et de l'autre côté, on ne va pas s'en rendre compte. On va être aveugle à cette stagnation. Alors, est-ce qu'il faut paniquer ? La réponse, c'est oui et non. Et aujourd'hui, on va essayer de donner un petit peu plus de nuance à cette question-là et puis voir qu'est-ce qu'on peut faire pour éviter que ces compétences s'érodent. Exactement."
+ ],
+ [
+  197,
+  "Et donc, comment on fait une fois qu'on a dit ça pour s'en sortir en tant qu'équipe de développement en particulier ? C'est un peu notre exemple aujourd'hui. Mais quelles compétences on peut mettre en œuvre pour améliorer cette collaboration IA et humain ? Le but n'étant pas de tuer la productivité et les gains que ça amène, l'IA, c'est vraiment pas le but."
+ ],
+ [
+  216,
+  "Il faut trouver des angles un peu plus intelligents et essayer de reconcevoir un peu le métier d'ingénieur produit finalement. Et donc c'est vraiment une question de où est-ce qu'on met les efforts pour pour faire ça."
+ ],
+ [
+  231,
+  "Donc, en fait, avant, on était dans le cas de à gauche ici. Donc, c'est le cas de. On écrivait beaucoup de code. Donc, il y avait une étude ce matin qui était qui a été mentionnée qui disait que l'activité des développeurs c'était environ pour 50% du temps l'écriture de code. Bon, aujourd'hui, je pense que ça a quand même un peu changé."
+ ],
+ [
+  247,
+  "Faudrait de nouveau des études avec avec l'IA. Mais enfin, aujourd'hui, on est en train de se décaler vers vers une nouvelle conception du métier où en fait, nous, on est là plus en position de jugement, de pilote. On orchestre l'IA. On essaie de contrôler ce qu'elle fait au mieux, et on essaie de vérifier ce qu'elle fait au mieux."
+ ],
+ [
+  267,
+  "Et si on pousse le, on va dire le curseur jusqu'au bout du développement agenty qu'il y a, on va dire, on peut imaginer un monde où en fait, ça existe déjà en fait aujourd'hui, mais il y a un monde d'usines de code d'IA où l'humain est clairement mis sur le côté de la boucle."
+ ],
+ [
+  283,
+  "Donc, si on raisonne uniquement en termes de productivité, et ben en fait, ok, c'est Ça produit beaucoup plus de code, beaucoup plus vite. Par contre, si on raisonne en termes de compétences, donc toujours pour revenir sur l'angle, la perspective metacognition, là c'est un problème."
+ ],
+ [
+  298,
+  "Le plus, on sort de la boucle, ça paraît logique, et le moins, on maintient nos compétences et on les fait évoluer. Donc, ça rejoint un petit peu ce qu'on a dit juste avant, c'est qu'en fait, on va faire moins d'efforts parce qu'on va les déléguer. On va avoir une montée en compétence qui ralentit, mais on va aussi avoir moins de moments de friction."
+ ],
+ [
+  316,
+  "On pourrait se rendre compte qu'on est en train de perdre des compétences ou de pas assez les développer, et on va réaliser en fait l'atrophie de ces compétences un petit peu trop tard, au moment où on en aurait besoin. Et ça, ça fait écho à un paradigme qui avait déjà été théorisé il y a longtemps, en 1983, par Lysiane Brandeis, qui est l'ironie de l'automatisation."
+ ],
+ [
+  334,
+  "Donc, comme vous vous en doutez avec la date, elle parlait pas de vibe coding, mais de toutes autres AI delegation de machines, etc. Et ce qu'elle disait, c'est qu'en fait, quand on va augmenter le degré d'automatisation, à côté, on va dégrader les compétences qui elles sont nécessaires à résoudre les problèmes d'automatisation."
+ ],
+ [
+  349,
+  "Donc, quand on perd cette automatisation, on n'a plus les compétences nécessaires pour réussir à réparer ce qui était en cours. Une fois qu'on a dit ça, on peut se demander, bon bah, du coup, si on n'est plus dans un mode de production totale où on va être au cœur de notre métier, c'est l'écriture de code, c'est quoi les compétences ?"
+ ],
+ [
+  364,
+  "nécessaire qu'on ne doit pas vouloir qu'on ne veut pas voir érodé la première c'est comprendre ce que ce qu'on n'a pas écrit ça paraît assez trivial on le disait tout à l'heure bon on a peut-être plus besoin de connaître des syntaxes par cœur en revanche quand on regarde ce qui se passe au niveau des développeurs débutants en fait quand on leur demande d'écrire en langage naturel de dire ce qu'a écrit un LLM en langage naturel ils arrivent très bien à comprendre ce que la fonction va faire en revanche une fois que c'est passé en code Là, ils ont du mal à expliquer."
+ ],
+ [
+  393,
+  "En fait, il y a plus que 32% des développeurs juniors qui arrivent à comprendre réellement quelle est censée être la sortie d'une fonction qui a été écrite par un LLM. Donc, c'est pas forcément un dialogue qui est facile. On va pas réussir intuitivement à interpréter ce qu'un LLM écrit. L'inverse, c'est que s'il faut comprendre ce qui est écrit, il faut aussi essayer de faire comprendre ce qu'on veut que l'LLM écrive."
+ ],
+ [
+  413,
+  "Et là, encore une fois, on se rend compte que c'est pas forcément quelque chose d'hyper intuitif. Quand on regarde encore une fois les développeurs juniors, en fait, si on leur demande D'écrire un prompt pour arriver à un résultat, il y en a que 22% qui vont y arriver avec leur premier prompt, et si on regarde la moyenne de réussite sur tous les prompts, la moyenne de réussite est que de 24%."
+ ],
+ [
+  432,
+  "Donc on voit qu'il faut de nombreuses itérations pour réussir à se faire comprendre et avoir un résultat satisfaisant avec un LLM. Donc ça c'est pour le côté dialogue. Autre chose, c'est qu'il faut réussir à juger une fois qu'on a compris ce qui a été écrit. Il faut savoir est-ce qu'on peut faire confiance ou non à la solution qui nous est proposée."
+ ],
+ [
+  447,
+  "Et ça, encore une fois, on voit qu'on est encore sur un équilibre instable. Alors c'est normal, ces outils sont quand même assez récents à l'échelle du métier. Mais 96% des développeurs ne font pas confiance au code généré par IA, mais à côté, il y a 52% qui déclarent ne pas vérifier systématiquement le code avant de commit."
+ ],
+ [
+  463,
+  "Donc on voit qu'on est dans une dynamique où on se dit bon, je peux pas vers 100% confiance, mais en même temps, je vais peut-être pas tout vérifier. Et l'idée, c'est de réussir à trouver quels sont les facteurs qui fait que je dois aller plus loin et aller dans une vérification plus approfondie. de ce qui a été écrit par un LLM."
+ ],
+ [
+  479,
+  "Autre compétence, le fait de pouvoir déboguer sans filet. Là, il y a une étude qui essayait, qui faisait apprendre une nouvelle librairie à des développeurs. Là, on n'est plus que sur des juniors, on est sur développeurs tout niveau. On leur fait apprendre une nouvelle librairie avec une IA, donc ils peuvent s'entraîner, coder avec l'IA. Et à un moment, leur retire l'IA."
+ ],
+ [
+  494,
+  "Et là, ce qu'on va regarder, c'est OK, où est-ce que ça pose le plus le plus de problèmes ? Et ce qu'on se rend compte, c'est au moment du débogage que là, on va vraiment avoir des soucis pour réussir à déboguer. Et c'est là aussi qu'on peut avoir Parfois, le plus de problèmes quand on va écrire avec des LLM, parfois on se rend compte qu'en fait on va lancer un prod et il y a des choses qui cassent et on va peut-être pas pouvoir réussir à comprendre ce qui se passe."
+ ],
+ [
+  514,
+  "Donc, autre compétence vraiment nécessaire à maintenir. Et dernière, là j'ai pas d'études à citer, mais c'est le fait de réussir à penser en système. Souvent, quand on va utiliser du wild vibe coding, peut-être on va être un petit peu plus focalisé sur une feature en particulier, une partie du code en particulier."
+ ],
+ [
+  530,
+  "Or, on sait que pour avoir une bonne compréhension, il faut réussir à dézoomer. Et continue à comprendre sa codebase, réussir à comprendre comment est-ce que nos features s'articulent entre elles. Et ça, voilà, c'est forcément quelque chose qu'il faut faire avec une intention quand on code avec des LLM. Exactement."
+ ],
+ [
+  546,
+  "Et comment est-ce que donc là, je vais vous expliquer un peu comment on a essayé d'éviter, comment on essaye en fait au présent d'éviter cette atrophie et ce développement de ces compétences un peu trop lent, voire inexistant, donc au sein de l'IT desk."
+ ],
+ [
+  561,
+  "Donc en fait, ce qu'on essaie de faire, c'est trouver le bon, comment on dit, le bon trade-off, pardon pour l'anglicisme, mais le bon compromis entre en fait laisser l'IA faire parce qu'elle sait bien faire et là où elle est rapide et elle est cohérente à être utilisée, avec nous, nous en tant qu'être humain, nos compétences et notre notre humanité en quelque sorte."
+ ],
+ [
+  584,
+  "Donc c'est vraiment l'idée d'articuler voilà ces moments de productivité, ces moments de formation. Et c'est là où c'est vraiment pas évident. Et donc, on va vous montrer. Enfin, je vais vous expliquer un peu ce qu'on essaye de faire. Donc, c'est vraiment des pistes. C'est des pistes. Donc, me posez pas des questions à la fin sur est-ce qu'on a évalué, si on a des métriques, etc."
+ ],
+ [
+  601,
+  "Donc, on n'en a pas. Mais donc, c'est des choses soit qu'on a discuté entre nous, soit qu'on essaye en interne dans l'équipe. Donc là, par exemple, il s'agit d'essayer de se mettre dans l'étape de développement agentique avant la génération de code. Donc, par exemple, on a une fonctionnalité ou un bug."
+ ],
+ [
+  616,
+  "C'est un peu le point d'entrée. Et avant de vraiment lancer l'IA, donc plus ou moins autonome selon son degré de maturité de l'utilisation de l'IA, on veut intervenir à ce moment-là et la contrôler au mieux pour ce qui va se passer ensuite. Donc c'est vraiment l'idée de déléguer, mais déléguer intelligemment."
+ ],
+ [
+  633,
+  "Donc là, c'est des slash commandes. Donc c'est pour ceux qui utilisent Claude Code. Je pense qu'il y a l'équivalent dans les autres. Donc l'idée c'est que c'est vraiment un prompt enregistré en fait tout simplement qu'on lance au sein d'une conversation. Donc là par exemple slash gremlin c'est quelque chose que on va lancer donc au début de la résolution d'un bug ou le développement d'une fonctionnalité pour venir un peu inverser la relation avec l'IA à ce moment-là."
+ ],
+ [
+  654,
+  "Donc c'est à dire que d'habitude l'IA on lui pose une question, le demande de faire quelque chose et bon elle va le faire plus ou moins bien et nous on sort un peu de la boucle à ce moment-là et on lui fait confiance. Et l'idée c'est d'en fait non on va lui dire ok ben en fait essaye de de te servir de moi pour identifier le périmètre, identifier les risques avant de te lancer dans la fonctionnalité, de prévoir l'architecture, etc."
+ ],
+ [
+  679,
+  "Donc c'est un peu l'idée du Grillmy. Donc ça c'est un skill, notamment Matt Pocock, si vous connaissez l'influenceur TypeScript, maintenant influenceur IA, il en il en parle beaucoup. On a aussi une commande à laquelle on a réfléchi qui s'appelle slash des risques. Donc c'est pareil, c'est en fait on a fait des on a fait un peu des interviews d'experts en interne, de staff, de seniors ingénieurs, en disant mais en fait quand on a un projet en entrée, c'est quoi les choses importantes à vérifier, qu'est-ce qui peut mal se passer, etc."
+ ],
+ [
+  704,
+  "En fait tout ça on a un peu codifié, formalisé ça dans un dans un skill Claude. Et donc cette commande là elle vient elle va venir vérifier ça et utiliser l'humain pour dérisquer quelque chose en en amont. Ensuite on peut se poser la question de ok pendant qu'est-ce qui se passe."
+ ],
+ [
+  720,
+  "Donc alors là pendant ça dépend vraiment comment vous utilisez l'IA. Il y a plusieurs écoles. Il y en a qui utilisent ça de manière très, on appelle ça des tight loops. C'est le terme en anglais. Ça veut dire de manière très rapprochée, des cycles itératifs assez courts. Donc on la lance sur quelque chose, on vérifie ce qu'elle fait, elle nous demande quelque chose."
+ ],
+ [
+  737,
+  "Il y a le phénomène de approval aussi. Elle va nous demander des validations sur ce qu'elle est en train de faire. Mais il y a aussi un mode d'utilisation. En fait, on délègue beaucoup et on lui donne une tâche assez large et on lui fait confiance pour qu'elle la réalise. Et nous, pendant ce temps, on fait autre chose. C'est aussi l'avantage."
+ ],
+ [
+  753,
+  "Et donc dans ce mode-là, le danger cognitif il est plus grand, même s'il y a un intérêt en termes de productivité. Donc là, il s'agit d'essayer de détecter les moments. Donc pour la première, on appelle ça explain it back, c'est un peu un placeholder, mais le principe c'est de dire on est capable de détecter dans les tours qu'on fait avec l'IA les moments où on a une interaction trop passive."
+ ],
+ [
+  773,
+  "En fait, elle nous demande quelque chose et on dit ok vas-y. Et ben en fait, des fois c'est ok un vrai ok, des fois c'est ok parce que juste on a la flemme ou on a envie qu'elle avance. Donc l'idée c'est d'aller détecter ces moments passifs et de soi on peut imaginer ça avec un système de hook."
+ ],
+ [
+  790,
+  "Il y a ça dans Cloud Code. À chaque fin de tour, on peut stopper l'action de l'IA parce qu'on a détecté l'interaction passive par exemple. Ça c'est un moyen de le faire. Le problème c'est que ça bloque quand même pas mal le flot. Donc un autre moyen qu'on pourrait imaginer c'est en fait de laisser tant pis l'IA faire."
+ ],
+ [
+  808,
+  "Et en fait on a un système de capture un peu asynchrone, un peu sur le côté. Ou on vient capturer les erreurs qu'on a pu faire, les erreurs humaines du coup qu'on a pu faire au moment de soit des choses qu'il identifie qu'on a mal compris, soit il nous demande quelque chose, on répond à côté. Enfin, il y a plein de moments comme ça dans la conversation en général, dans mes conversations à moi, où je vois que, enfin, l'IA peut détecter que c'est quelque chose que je ne maîtrise pas du tout."
+ ],
+ [
+  830,
+  "Donc c'est l'occasion de le capturer et d'en faire quelque chose après. Donc par exemple en fin de journée ou à la fin de la semaine, on vient lancer un petit dashboard ou et vient nous nous challenger un peu là-dessus. Et l'autre moment, c'est après, donc après qu'on ait développé une fonctionnalité."
+ ],
+ [
+  848,
+  "Donc là, c'est au moment en général où on passe ce qu'a fait l'IA, ce qu'a produit l'IA à l'équipe pour voilà, pour que les collègues la valide, la relise. Donc là, il y a plusieurs moyens, mais par exemple, un truc qu'on utilise beaucoup chez nous, chez Didas, c'est le slash describe PR."
+ ],
+ [
+  864,
+  "C'est tout simplement quand on fait une conversation pour créer une pull request dans GitHub, une contribution de code. Et ben à la fin, il y a beaucoup de choses qui sont passées dans la conversation. Et le décraper, ça permet de capturer ça et venir le nextraire que les informations intéressantes. Toutes les petits pièges qui sont apparus, les décisions qui ont été prises en cours de route, etc."
+ ],
+ [
+  881,
+  "Et ça, c'est important en tant qu'humain de les connaître et de les de les maîtriser. Donc, y compris les collègues qui viennent revoir votre code, c'est typiquement les informations qui sont intéressantes de leur montrer sans toute la pollution et le bruit de toute la conversation. Ça, c'est un truc qu'on utilise."
+ ],
+ [
+  897,
+  "Et l'autre système, c'est le, on appelle ça le PR Try Me, Try Me dans le sens challenge-moi, teste-moi. Donc à la fin d'une pull request, en tant que collègue à qui on a demandé une une vérification de pull request, et bien je demande Alia de me challenger. Donc elle va aller voir la pull request sur GitHub, elle va regarder la description, elle va aller fouiller le code, vérifier des choses par elle-même, etc."
+ ],
+ [
+  919,
+  "En autonomie. Donc il faut quand même des IA intelligentes pour faire ça, et elle va nous poser des questions pour challenger notre compréhension. Donc c'est là où Adidas qu'on a quand même pas mal de d'expertise sur sur ces sujets donc c'est là où on est capable d'aller venir solliciter de manière active et proactive les développeurs là-dessus un petit disclaimer quand même tout ça tout ce tout ce dont j'ai parlé c'est C'est une intention de l'utilisateur."
+ ],
+ [
+  944,
+  "C'est pas quelque chose qui est qui est fait qui est fait pour lui. C'est à nous en tant que développeur de faire l'effort d'aller lancer ces commandes. Donc on retourne un peu dans le piège. Ok, mais en fait là j'ai pas le temps. Il faut que je il faut que je chipe ma feature entre guillemets. Donc voilà. Tout ça c'est ajusté."
+ ],
+ [
+  959,
+  "C'est vraiment une histoire de compromis. On passe à la conclusion. Donc, si il y avait un message qu'on voulait vous faire retenir aujourd'hui, c'est que si on veut du vibe coding qui soit viable, c'est ok de déplacer nos compétences, mais il faut faire attention à ce que ça ne se transforme pas par le fait d'arrêter de développer nos compétences, parce que même si on est plus sur des étapes de production totalement humaines, on a besoin d'avoir une collaboration qui soit encore intelligente avec les LLM."
+ ],
+ [
+  989,
+  "Et pour ça, il faut continuer de développer nos compétences et de comprendre ce qui est en train d'être fait. Voilà. On voulait garder un temps pour les questions, donc c'est parfait. Il nous reste cinq minutes pour les questions. Vous avez un QR code aussi si vous voulez mettre un feedback à la fin, donc n'hésitez pas à le scanner et on va être ravis de répondre à vos questions."
+ ],
+ [
+  1047,
+  "Ouais, c'est c'est une bonne question. Ben on le fait un peu à la bonne volonté de chacun, donc ça marche pas. Donc ça veut dire qu'il faut soit aller du côté des process, mais bon. C'est quelque chose qu'on n'aime pas trop et qu'en général les gens n'aiment pas trop."
+ ],
+ [
+  1064,
+  "En fait, soit intégrer ça vraiment dans le dans le dans le flux de développement. C'est là où je disais potentiellement il y a pas besoin forcément de bloquer à chaque fois, mais tu peux prévoir des temps un peu à côté qui bloquent pas vraiment voilà ta fonctionnalité, mais bon ça te prend quand même un temps pour y re réfléchir a posteriori et au moins apprendre comprendre ce qui s'est passé pour si jamais bah ça ça marche pas à un moment donné au moins tu saches à peu près où c'est dans le code."
+ ],
+ [
+  1089,
+  "Qu'est-ce que ça utilise, etc. Mais bon, c'est clairement la question qui vaut cher aujourd'hui. Après, c'est un petit peu aussi parce qu'on est en début d'utilisation de ce type de, soit de de comportement ou même de vibe coding de manière générale, et c'est le coût d'entrée surtout qui va être qui est cher."
+ ],
+ [
+  1109,
+  "Mais une fois que ça devient un automatisme, ça dev. Parce qu'on l'a, on s'est dit bon bah à chaque fois que je termine telle tâche, en fait, je vais lancer telle commande ou à chaque fois que Je finis tel truc, je fais autre chose. Là, ça rentre dans les habitudes, mais c'est vraiment cette entrée, cette ce changement qui est compliqué à faire, parce que le changement de comportement c'est toujours compliqué."
+ ],
+ [
+  1128,
+  "Après, ce dont on avait peut-être pour donner un petit peu plus de contexte, on avait discuté aussi entre nous parce qu'il y avait forcément cette question flottante et on s'était rendu compte que c'était aussi une question qui se posait aujourd'hui parce qu'on est au début encore une fois du vibe coding, donc on n'en voit pas encore les conséquences, mais qu'une fois qu'on aura un petit peu plus De vue sur quel est l'impact ?"
+ ],
+ [
+  1146,
+  "Est-ce que j'ai perdu des compétences à faire ça ou ça ? Peut-être que là, on sera un petit peu plus incité parce qu'on verra ce qu'on a perdu et du coup, on voudra au moins aller le récupérer. Et comme je disais tout à l'heure, on est très mauvais. On a une metacognition qui est extrêmement mauvaise. On est très mauvais à se rendre compte qu'on perd des compétences ou qu'on ne les développe pas assez."
+ ],
+ [
+  1161,
+  "Donc, quand on sera devant le fait accompli, là, peut-être, ça aidera un petit peu à rentrer ces automatismes. Ouais."
+ ],
+ [
+  1190,
+  "Alors c'est sûr qu'on a moins d'efforts à faire cognitive science parce qu'on va pas être en train de produire. Après, encore une fois, c'est peut-être un combat perdu pour certaines compétences que je pense. On estime pas être forcément au cœur, par exemple, apprendre une syntaxe."
+ ],
+ [
+  1207,
+  "Voilà, tout ce qui était le début du code il y a quelques années, peut-être que c'est quelque chose qu'on peut déléguer et dans lequel on va moins monter en compétences. En revanche, pour le reste, si on a envie de continuer à faire des efforts cognitifs et à apprendre, là pour le coup, avec les commandes qu'on a présentées, par exemple, si on est volontaire à le faire, on va avoir Un effort cognitif."
+ ],
+ [
+  1231,
+  "Si on doit réexpliquer, par exemple, une PR, si on doit essayer de comprendre pourquoi est-ce que le LLM a codé d'une certaine façon pour nous, on va être dans un effort qui nous oblige à prendre du recul et à vraiment réussir à décrypter et à analyser, comprendre certains mécanismes, certaines logiques aussi, parce qu'il y avait tel facteur, alors on est parti vers telle décision."
+ ],
+ [
+  1251,
+  "Et ça, à partir du moment où c'est pas une décision qui se fait passivement, parce qu'on est obligé de réexpliquer, parce qu'on est obligé d'aller tester différentes choses. Normalement, on peut quand même monter en compétence. Ce qui est extrêmement dangereux, c'est la passivité, en fait, et le fait de se dire : \"Oh, c'est extrêmement simple, donc j'ai l'impression de tout comprendre.\" Et en fait, je monte en compétence parce que je suis exposé à quelque chose."
+ ],
+ [
+  1269,
+  "C'est vrai de temps à autre. On le voit par exemple dans les langues étrangères. C'est pas du code, mais on voit que on peut aussi quand même monter en compétence rien que dans le fait d'être exposé à des nouvelles tournures de phrases, des choses comme ça. Et ça peut être pareil dans le code, dans certaines façons, certaines architectures, etc. Qu'on ne connaissait pas auparavant. Mais c'est vrai que c'est de faire un effort qui fait que vraiment on monte en compétence."
+ ],
+ [
+  1287,
+  "Du coup, faut que ce soit intentionnel, encore une fois. Donc, si on ne le fait pas, l'IA va pas nous nous obliger à le faire. Mais si on a cette intention là, a priori, on peut quand même continuer à monter en compétences et à exercer des efforts cognitifs."
+ ],
+ [
+  1325,
+  "Ben nous, nous on review notre code maintenant. On a, on a un peu deux étapes de review. On review, c'est clairement risqué. Ça prend, ça prend du temps aussi. Je crois qu'il y a plus de temps pour les questions. Ah, bon, ça marche. Merci."
+ ],
+ [
+  1340,
+  "Merci."
+ ]
+]

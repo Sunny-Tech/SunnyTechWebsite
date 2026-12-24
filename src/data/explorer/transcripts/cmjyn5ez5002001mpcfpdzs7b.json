@@ -1,0 +1,654 @@
+[
+ [
+  11,
+  "Moi, c'est Julien Sulpice. Je suis lead développeur du design système de Scaleway. Donc, je fais pas mal de CSS, de design. Ça fait longtemps que je manipule les couleurs aussi, parce que je fais de la photo, je fais de l'infographie 2D, 3D, donc pas mal de traitement d'image."
+ ],
+ [
+  26,
+  "Et puis, maintenant, en fait, je suis amené à coder la couleur, soit en CSS ou je fais du WebGL aussi, donc traitement d'image. J'utilise des codes couleurs pas mal, et je me suis amené à me poser la question, du coup, finalement, qu'est-ce que c'est la couleur ? Qu'est-ce que je suis en train de manipuler, de coder ?"
+ ],
+ [
+  41,
+  "Et donc c'est ce que je vous propose de voir aujourd'hui. Donc qu'est-ce que la couleur ? C'est une question qui peut paraître un petit peu bizarre parce que en fait on pourrait se dire tout le monde sait ce que c'est la couleur. En fait depuis qu'on est tout petit on a appris à l'utiliser plus ou moins bien, au moins à la reconnaître. Mais pour autant est-ce qu'on est capable de dire précisément qu'est-ce que c'est ?"
+ ],
+ [
+  58,
+  "Je veux dire physiquement. On sait depuis longtemps qu'on peut obtenir à peu près n'importe quelle couleur avec une combinaison rouge vert bleu. Donc on serait tenté de dire en fait une couleur, c'est une combinaison particulière de rouge, vert, bleu. Si je combine, voilà, les différentes couleurs primaires, on peut obtenir plein de couleurs."
+ ],
+ [
+  76,
+  "Mais du coup, ça pose un autre problème, c'est comment je définis ce vert-là. Du coup, je peux pas dire le vert c'est du vert. Je peux pas définir une couleur en utilisant d'autres couleurs, ça marche pas. Donc, il va falloir aller un petit peu plus loin pour comprendre précisément de quoi on parle."
+ ],
+ [
+  92,
+  "Donc, on a la question de qu'est-ce que la couleur. Une deuxième grande question qu'on pourrait se poser à juste ce titre, c'est Est-ce qu'on a besoin vraiment de connaître tout ça ? La science des couleurs. Alors besoin non, parce que peut-être vous savez pas ce que c'est, puis en fait vous en saurez très bien. Vous faites du design ou autre chose sans avoir la science qui a derrière."
+ ],
+ [
+  108,
+  "Donc c'est pas nécessaire, mais ça peut être utile à comprendre des choses, par exemple des petites bizarreries qu'on peut qu'on peut obtenir avec les couleurs. Par exemple pourquoi sur la roue des couleurs, la fameuse roue chromatique, pourquoi ce bleu là il a l'air plus foncé que ce jaune ? C'est une question importante parce que dans nos interfaces, on a besoin d'avoir un contraste suffisant."
+ ],
+ [
+  126,
+  "Et donc là, ça marche pas du tout avec le même la même couleur de texte. On n'a pas du tout le même contraste entre le bleu et le jaune parce qu'ils ont une luminosité complètement différente. Donc là, on va soit on va bidouiller, trouver des couleurs qui vont bien, ou alors on peut essayer de comprendre pourquoi on a ce phénomène et qu'est-ce qu'on peut faire pour pour ne pas bidouiller."
+ ],
+ [
+  144,
+  "Donc ça, c'est une première première bizarrerie qu'on peut rencontrer. Il y a une autre bizarrerie que j'ai rencontrée il y a longtemps. Donc ça, c'est un vrai vrai truc qui m'est arrivé. J'ai À droite, dans mon logiciel de design, j'ai fait une couleur, par exemple un vert pur 0255,0. J'ai une petite, voilà, une énorme main pour vous montrer, 0255,0 dans le design et je mets ça tout content dans mon CSS 0255,0."
+ ],
+ [
+  166,
+  "Eh bien, il se trouve que c'est pas les mêmes verts à gauche et à droite. Alors là, on voit les mêmes verts parce que à cause de l'encodage de l'écran, qui peut pas restituer la différence, mais je vous assure que sur mon Mac, vous voyez que c'était pas les mêmes verts, alors que c'est le même code couleur. Donc ça, c'est un peu étrange. Et donc, si vous ne croyez pas et vous avez raison, vous pouvez croire peut-être la pipette de couleur de mon Mac, où vous voyez que à gauche, ben, c'est pas le vert que j'ai demandé."
+ ],
+ [
+  189,
+  "Donc ça, pour le coup, c'est un peu plus gênant parce qu'on fait des belles couleurs sur notre design, on met ça dans le code et c'est pas la même couleur. Donc c'est problématique. Donc encore une fois, ça vient de la science des couleurs, de qu'est-ce qui se cache vraiment derrière les notations RGB qu'on utilise. Et donc, ben, on va voir comment, enfin, on va expliquer ça dans la suite."
+ ],
+ [
+  207,
+  "D'ailleurs. À la fin du tour, je vous pourrais montrer sur le Mac pour montrer que je ne vous mens pas. Vous pourrez voir la différence. Ok, donc on va on va commencer par la grande question de finalement qu'est-ce que c'est précisément la couleur. On va parler un petit peu de physique. Je ne vais pas rentrer dans le détail parce qu'on n'en a pas vraiment besoin."
+ ],
+ [
+  225,
+  "Donc la couleur, finalement, c'est de la lumière et la lumière, c'est une onde électromagnétique. Qu'on représente souvent avec une petite vague comme ça. Donc, une onde électromagnétique, comme finalement les ondes Wi-Fi, les ondes radio. Ce qui distingue la lumière visible de ces ondes-là, c'est la longueur d'onde."
+ ],
+ [
+  241,
+  "La longueur d'onde, ce qu'on note avec un lambda, c'est une distance exprimée en nanomètres, qui est la distance entre deux petites vagues sur la, entre deux petites bosses des vagues. Donc, cette onde électromagnétique, elle arrive dans nos yeux, elle va taper sur la rétine, qui est tapissée de petites cellules."
+ ],
+ [
+  258,
+  "Qui vont transformer la lumière en signal électrique, qui est ensuite transféré au cerveau, et le cerveau, il interprète ça comme une couleur. Donc les cellules qui tapissent la rétine, là, il y en a plusieurs types. Il y a les bâtonnets qui sont qui s'activent quand il y a pas trop de lumière dans la pénombre, ils nous permettent de voir un peu dans la pénombre."
+ ],
+ [
+  276,
+  "Ils distinguent pas trop les lumières, mais ils nous permettent de voir au moins distinguer les objets, quoi. Et ensuite, on a les cônes qui s'activent quand il y a un peu plus de lumière, et eux, ils permettent de distinguer les couleurs, du coup. Donc c'est eux qui nous permettent De voir les couleurs. Les cônes, il y en a trois différents, qui sont absolument pas rouge, vert, bleu en réalité."
+ ],
+ [
+  294,
+  "On les note comme ça pour les distinguer. En fait, chacun de ces trois cônes-là, ils vont être plus sensibles à une certaine longueur d'onde. Donc, alors je ne sais pas si on verra bien sur l'écran, mais à peu près. À gauche ici, on a le cône qui est plus sensible aux couleurs à peu près bleues."
+ ],
+ [
+  309,
+  "Au milieu, on a le vert qui est en fait un peu à cheval là sur le vert et le jaune. Et ensuite le rouge qui est en fait jaune, rouge, un peu plus à droite. Et donc, ce qui se passe, c'est que quand on a voilà une lumière qui arrive dans nos yeux, elles vont exciter plus ou moins ces trois cônes, et du coup, le cerveau va interpréter la combinaison du signal électrique des trois cônes pour dire ça, c'est tel couleur."
+ ],
+ [
+  332,
+  "Petite représentation ici, on a un faisceau lumineux en haut là, d'une certaine longueur d'onde, et en dessous, on voit à quel point il excite les trois cônes. Donc là, on a le spectre visible, visible par les humains du moins, qui va du coup du bleu autour de 400 nanomètres là."
+ ],
+ [
+  348,
+  "Jusqu'à du rouge autour de 700 nanomètres. Au-delà, après le rouge, là ici, on a les infrarouges. Du coup, encore après, on a les ondes radio, les ondes Wi-Fi. Et à gauche, ici, on a les ultraviolets. Et encore à gauche, on a les rayons X, rayons gamma."
+ ],
+ [
+  364,
+  "Donc, plus on va vers la gauche, plus il y a d'énergie dans l'onde. Ici, on peut voir quelque chose de très important et très intéressant. On va revenir ensuite. Si vous regardez la luminosité du rayon là au milieu, vous pouvez voir que Sur les côtés, on ne voit quasiment pas, c'est très très foncé en fait."
+ ],
+ [
+  382,
+  "Au milieu, il est très très lumineux et encore sur le bleu, il est très sombre. En fait, c'est assez naturel parce que aux extrémités, c'est la frontière du spectre visible, donc on est très peu sensibles. On peut le voir ici, voilà la réponse des cônes sur les sur les bords du spectre, ils sont très peu sensibles."
+ ],
+ [
+  399,
+  "Et donc on voit dès maintenant que le bleu ici, on le voit comme plus foncé, le rouge pareil, parce qu'ils sont sur les bords. Et en plein milieu, on a le vert et le jaune qui sont, voilà. En plein milieu, ils vont exciter deux des cônes là, et donc on voit ici que le vert et le jaune, on les voit comme plus lumineux."
+ ],
+ [
+  416,
+  "Donc ça, on va y revenir dans la suite. C'est important de distinguer la finalement l'intensité du rayon là, elle ne change pas, c'est la même intensité, mais la luminosité perçue, eh ben, elle change complètement en fonction de ce qu'on appelle vulgairement la couleur. Donc ça, on va y revenir sur la suite. Dans la suite, ce qu'on voit ici, c'est une onde qu'on appelle monochromatique, qu'on représente avec une onde sinusoïdale."
+ ],
+ [
+  438,
+  "Dans la nature, il y a très rarement des choses comme ça. C'est plus sur un truc artificiel qu'on trouve dans les lasers, par exemple. Dans la nature, c'est un peu comme le son. En fait, c'est la lumière, c'est une superposition de plein d'ondes sinusoïdales, plein d'ondes monochromatiques. Et donc, voilà, on a quelque chose de pas du tout sinusoïdal en vrai."
+ ],
+ [
+  454,
+  "Donc, ce qui se passe en réalité, c'est plutôt quand on a un faisceau lumineux. Vous avez sûrement déjà vu. On met un petit prisme. En fait, on peut décomposer la lumière en plein d'ondes monochromatiques. Et donc, le principe est le même. Finalement, c'est juste qu'on n'a pas une onde, on en a plein. Qui vont, pareil, exciter les cônes, et donc, par exemple, si on a une bosse là autour du rouge, et ben, on va voir la lumière comme rouge."
+ ],
+ [
+  474,
+  "Mais en vrai, c'est plus une distribution. On appelle la courbe blanche là, on appelle la distribution spectrale de puissance. Donc, c'est plus la répartition des ondes qui font qui font la couleur. Donc là, on a une lumière qui est colorée. Ça fait une bosse dans la répartition spectrale de puissance."
+ ],
+ [
+  491,
+  "Si, imaginons, on a toutes les longueurs d'onde en quantité égale, qu'est-ce qu'on obtient ? Eh ben, on obtient Du blanc, du blanc ou plutôt un blanc parce que finalement il y en a une infinité des blancs. Ça pour le coup ça arrive jamais qu'il y ait vraiment toutes les ondes en quantité égale."
+ ],
+ [
+  506,
+  "C'est pas possible je pense. Donc il y a toujours un peu plus de rouge par exemple, un peu plus de bleu et c'est ce qui fait qu'on a en fait n'a pas un blanc, on a une infinité de blancs parce qu'en fonction de la répartition ici. Donc là ce que j'ai représenté c'est c'est le fameux blanc avec les différentes couleurs de blanc."
+ ],
+ [
+  525,
+  "Vous savez en Kelvin. Quand on fait la température du blanc dans la photo là, cinq mille six cents Kelvin par exemple. Eh bien, ça change la courbe qu'on voit ici. Quand le blanc il est plus, enfin quand la droite c'est plus soulevé, on a un blanc chaud là, et quand c'est à gauche, on a un blanc froid. Donc ça c'est la c'est la balance des blancs, c'est la température du blanc."
+ ],
+ [
+  543,
+  "Et donc on va le voir dans la suite quand on parle du blanc, par exemple. Bah c'est un jour on s'est mis d'accord pour dire quand on parle du blanc, on parle de celui-là, parce qu'en fait il y en a une infinité. Voilà donc on a fait un petit peu le tour de en fait comment comment comment décrit la couleur physiquement et on a ce qu'il faut pour comprendre La définition de la couleur de Wikipédia, n'est-ce pas merveilleux ?"
+ ],
+ [
+  565,
+  "Donc Wikipédia nous dit que la couleur, c'est une perception visuelle de l'aspect d'une surface ou d'une lumière, basée sur la répartition spectrale de la lumière, c'est la courbe blanche, qui stimule des cellules nerveuses situées sur la rétine, nommées les cônes. Tout ça, on a vu. Donc voilà la définition de la couleur."
+ ],
+ [
+  583,
+  "La prochaine question qu'on va se poser, c'est non pas ça, c'est à quoi ça sert ? Qu'est-ce qu'on va faire de ça ? Donc c'est bien beau d'avoir la définition précise de la couleur, mais moi je peux pas mettre une distribution spectrale de puissance dans mon CSS. Donc il va falloir trouver des notations, des représentations de la couleur pour utiliser dans nos logiciels et dans le code."
+ ],
+ [
+  603,
+  "Donc la deuxième partie va être comment on représente la couleur, comment on trouve des notations là-dessus. Je vais faire un petit historique des différentes notations de couleurs qu'on a connues jusqu'à ce qu'on utilise aujourd'hui pour bien comprendre comment tout ça fonctionne."
+ ],
+ [
+  618,
+  "On va repartir dans les années 1920. Ça remonte un petit peu. 1920, pour vous situer, c'est le début de Charlie Chaplin. C'est le tout début du cinéma sonore, qui fait suite au cinéma muet, et c'est le début aussi du cinéma en couleur."
+ ],
+ [
+  633,
+  "Et à l'époque, ils étaient encore à dessiner sur les bobines de cinéma pour pour faire des couleurs. Mais du coup, ils ont commencé à se poser les questions de comment on peut faire un truc à un minimum objectif, quoi, pour que tout le monde ait les mêmes couleurs. Et donc, ils ont réfléchi à des notations."
+ ],
+ [
+  648,
+  "Donc il y a deux deux monsieurs qui ont fait des expériences. En fait, ils ont fait la même expérience en même temps, mais sans le savoir, parce qu'en 1921, ils pouvaient pas tweeter pour dire \"hey gars, je vais faire un truc\". Donc ils ont fait pareil. Ils ont eu la même conclusion, donc donc c'est tant mieux. Et donc William David Wright et John Guild, ils se sont dit : on sait faire des couleurs d'une longueur d'onde à peu près précise."
+ ],
+ [
+  670,
+  "On sait aussi qu'en combinant rouge, vert, bleu, on peut obtenir plein de combinaisons de couleurs. Donc ce qu'on va faire, c'est que on va prendre Une couleur d'une longueur d'onde donnée, par exemple un jaune 580 nanomètres. On choisit un rouge, un vert, un bleu de longueur d'onde précise."
+ ],
+ [
+  685,
+  "Ils ont dû choisir ça parce que ça les arrangeait. Et ensuite, on va demander à un panel de gens de trouver la combinaison de rouge, vert, bleu qui va bien pour reproduire la couleur qui est à gauche. Donc là, on a du jaune. Je sais que le jaune c'est un mélange de rouge et de vert, donc je vais retirer le bleu, je baisse un peu le vert, et voilà."
+ ],
+ [
+  702,
+  "En gros, on est autour de ça. Je ne sais pas si on voit bien à l'écran. C'est un peu moins beau. Donc là, on a une première notation relativement objective. Ça reste expérimental, mais en gros, on peut dire si tu prends ce rouge, ce vert, ce bleu, tu les combines dans ces proportions, alors tu auras la couleur qui est à gauche."
+ ],
+ [
+  722,
+  "Donc c'est une première notation de la couleur. Et donc ils ont fait ça pour plein de couleurs, de plein de longueurs d'ondes différentes, et ils ont obtenu ces petits rafraîchissements. Ça, c'est pour chaque longueur d'onde. Quelle est la quantité de rouge, vert, bleu qu'il faut pour obtenir cette couleur-là ?"
+ ],
+ [
+  740,
+  "Il y a quelque chose qui est très étrange dans ce graphe. Si vous avez compris, c'est ce qui se passe ici-là. Pourquoi il y a une quantité négative de rouge ? Ça a pas trop de sens. En fait, ce qui se passe, c'est que pour certaines couleurs, notamment dans les tons verts, ils n'arrivaient pas à reproduire la couleur. Il y a aucune combinaison de rouge, vert, bleu qui permettait d'obtenir la couleur."
+ ],
+ [
+  757,
+  "Par contre, s'il rajoute un peu de jaune dans la couleur à gauche, il rajoute du rouge, pardon. Là, ils arrivent à reproduire la couleur. Donc, ils ont rajouté du rouge dans la couleur le vert là, ils bidouillent les sliders pour faire quelque chose qui marche, et après, dans le résultat final, ils retirent le rouge qu'ils ont rajouté."
+ ],
+ [
+  774,
+  "Je ne sais pas si ça fait sens, mais du coup, c'est pour ça qu'on a des quantités négatives de rouge. Bon, c'est un peu étrange, on verra ce qu'on en fait dans la suite, mais voilà, déjà, on a une première notation qui fait que pour chaque couleur, on peut obtenir une coordonnée rouge-vert-bleu."
+ ],
+ [
+  791,
+  "C'est pas le rouge-vert-bleu que vous connaissez, c'est un autre. C'est donc celui-là, il s'appelle CIE RGB, donc fait en 1931. CIE pour Commission Internationale de l'Éclairage, un truc français. Et donc voilà, pour chaque couleur, on a on a une coordonnée rouge, vert, bleu."
+ ],
+ [
+  806,
+  "Ça marche aussi pour les couleurs qui sont pas monochromatiques, parce que une combinaison de par exemple cyan, cyan, bleu et vert, on bah en fait on ajoute les couleurs, on ajoute les coordonnées. Synthèse additive des couleurs. Bon, par contre, on a toujours ce truc négatif là qui nous Pose un peu problème parce qu'on ne sait pas quoi faire d'une quantité négative de lumière."
+ ],
+ [
+  825,
+  "Donc, on va essayer de d'améliorer tout ça. On va construire, on va transformer ces coordonnées. Pour ne plus avoir de coordonnées négatives. Donc, on va faire ce que j'appellerai une une spécification plutôt liste opératoire, parce que c'est plus cool. On va demander une nouvelle notation qui n'a pas de valeurs négatives, parce qu'on ne sait pas quoi en faire."
+ ],
+ [
+  845,
+  "Et puis, tant qu'à faire, c'est une liste opératoire. Ça serait pratique si on avait une des coordonnées qui représentait la luminosité perçue de la couleur. Ce qu'on a vu tout à l'heure, c'est que la perception de luminosité est complètement différente de l'intensité, finalement. Ça serait trop bien si on avait une coordonnée qui nous dit voilà l'intensité perçue de la couleur."
+ ],
+ [
+  861,
+  "Donc on va le mettre sur la liste au Père Noël et puis on verra bien. Et il y avait d'autres choses sur la liste, mais on s'en fiche un peu. On sait déjà pas mal. Donc on a donné ça à des mathématiciens. Finalement, c'est des maths, hein. On avait des chiffres. Donc c'est des transformations de ces coordonnées."
+ ],
+ [
+  877,
+  "On leur a donné ça et ils nous ont sorti ce truc-là. Donc là, on a une nouvelle notation encore qui s'appelle yz, qui est obtenue par transformation des coordonnées rouge, vert, bleu qu'on a vu avant. Donc c'est juste voilà un calcul matriciel et ça donne des courbes comme ça."
+ ],
+ [
+  892,
+  "Donc là on n'a déjà pas de valeurs négatives, c'est un bon point. On va pouvoir utiliser ça comme quantité de lumière et on a la courbe du milieu ici en vert qui est donc la courbe la coordonnée y, la courbe en vert qui représente la perception de luminosité."
+ ],
+ [
+  909,
+  "On appelle aussi l'illuminance. L'illuminance c'est plus subjectif, c'est d'après nos yeux à nous comment on perçoit la luminosité. Ça correspond à peu près à ce qu'on voyait tout à l'heure. On voit que ici, là, c'est très faible. On perçoit les couleurs très peu lumineuses. Pareil sur le bord ici, et puis au milieu, vert et jaune."
+ ],
+ [
+  925,
+  "Là, c'est le pic de luminance du coup. Donc voilà ce qu'on a, la coordonnée x, y, z, qui nous a l'air de bien correspondre à notre liste de Père Noël. Donc c'est plutôt pas mal. Et du coup, de la même façon, on a pour chaque couleur visible, du coup, monochromatique ou non, on a une coordonnée x, y, z."
+ ],
+ [
+  945,
+  "Donc on peut représenter finalement, alors on peut représenter en 3D voilà une représentation de l'ensemble des couleurs visibles. C'est, je dis représentation parce que aucun écran n'est capable de restituer l'ensemble des couleurs visibles par nos yeux. Donc voilà, on fait juste une forme pour voir un peu ce qui se passe."
+ ],
+ [
+  961,
+  "On voit du coup, on voit bien la coordonnée verticale ici le y, c'est l'axe vertical pour la luminance, et on voit que tout en haut là il y a le blanc donc c'est le plus lumineux, juste en dessous il y a le jaune qui est très lumineux et en bas là on a le bleu et le rouge et le noir et tout ça."
+ ],
+ [
+  976,
+  "Donc là, on a bien la coordonnée verticale qui est en fait la perception de luminosité de la couleur. Et à côté, on a x, y, z, enfin on a x et z qui sont les deux autres coordonnées. Donc ça, c'est c'est bien joli, mais c'est toujours en 1931, ils ont sorti la même année RGBx y z."
+ ],
+ [
+  992,
+  "En 1931, ils avaient déjà pas d'ordinateur, encore moins de carte graphique pour faire des jolis diagrammes en 3D, donc ça, ça les arrangeait pas trop. Ils ont ils ont voulu du coup Ramener ça en 2D parce que en 2D on peut le dessiner sur des feuilles. Donc on va transformer un peu tout ça pour le ramener en deux dimensions."
+ ],
+ [
+  1010,
+  "On va du coup transformer les coordonnées x et y, enfin plutôt le z, on a perdu le z. On fait un genre de normalisation pour, voilà, on déforme un petit peu notre ensemble de couleurs. Il y a toujours les mêmes ensembles de couleurs, mais juste il a pas la même forme."
+ ],
+ [
+  1026,
+  "Ensuite, imaginons ce truc-là, c'est un bloc de pâte à modeler. On va venir appuyer dessus pour l'aplatir. Et ça nous donne ce truc-là, ce truc-là qui s'appelle diagramme de chromaticité XY. Toujours la même année, 1931. Et ça, c'est l'ensemble des couleurs visibles, mais à luminosité maximale."
+ ],
+ [
+  1044,
+  "C'est-à-dire, vous voyez, il n'y a pas de noir, il n'y a pas de couleurs sombres. C'est juste toutes les couleurs à luminosité maximale. Et ça, vous l'avez peut-être déjà vu parce que dans toutes les specs, les rapports de monitoring d'écrans et tout ça, on a ce genre de diagramme. Tout le monde, il y a des rapports de calibrage, évidemment."
+ ],
+ [
+  1061,
+  "Donc, ça, on le retrouve partout, et à juste titre, parce qu'on peut voir plein de choses dans ce diagramme. Par exemple, ici, on a sur le bord, sur la ligne blanche, on a toutes les ondes monochromatiques, donc les sinusoïdes. Donc, on a du bleu 400 nanomètres jusqu'au rouge 700 nanomètres, en passant par le vert, le jaune."
+ ],
+ [
+  1078,
+  "Et ensuite, si on prend deux points sur ce diagramme, donc par exemple deux ondes monochromatiques, on peut obtenir toutes celles qui sont au milieu là, par combinaison des deux couleurs qui sont aux extrémités. Là, si je combine ce bleu et ce vert en proportion variable, on peut obtenir tout ce qu'est au milieu."
+ ],
+ [
+  1096,
+  "Et du coup, ça veut dire que toutes les couleurs qui sont à l'intérieur du diagramme, on peut les obtenir en combinant deux couleurs monochromatiques. Et on voit notamment au milieu, là, il y a, je ne vais pas dire le blanc, il y a tous les blancs finalement, ils sont par là, et donc ça veut dire qu'on peut obtenir le blanc avec plein de combinaisons de couleurs."
+ ],
+ [
+  1112,
+  "Et il suffit de deux couleurs, du coup. Et en fait, les LED, les LED blanches, pas les RGB, mais les blanches blanches, eh bien, on peut les fabriquer avec du bleu qui est par là et du jaune qui est par là, et en fait, le blanc et le mignon. Donc c'est, je ne sais plus, soit d'une lumière jaune qui passe à travers un truc bleu ou l'inverse, mais voilà, il suffit du bleu et du jaune pour faire du blanc finalement."
+ ],
+ [
+  1133,
+  "Après ça, assez naturellement, enfin la suite logique, c'est que si on a trois couleurs sur ce diagramme, on peut obtenir toutes celles qui sont à l'intérieur du triangle avec une combinaison des trois couleurs sur les trois sommets. Et donc les trois couleurs qu'on voit ici, là, rouge, vert et bleu, et bien sont les trois couleurs utilisées dans les expériences de Wright et Guild."
+ ],
+ [
+  1153,
+  "Pour faire la notation RGB. Donc la notation RGB que je vais appeler maintenant espace de couleur. Un espace de couleur pour simplifier un peu, on va dire que c'est un ensemble de couleurs. Donc on va dire qu'il y a des couleurs qui sont dans l'espace de couleur, c'est celles qui sont dans le triangle là."
+ ],
+ [
+  1169,
+  "Et il y a d'autres couleurs qui sont pas dans l'espace de couleur. C'est tout simple. Et donc ici on voit pourquoi ils ont galéré à faire le vert qui est ici là, c'est parce que il n'est pas dans le triangle. Donc en fait, il n'y a aucune combinaison de rouge, vert, bleu là qui permet d'obtenir le vert qui est là. Et par contre, si on rajoute du rouge, et ben, on ramène la couleur dans le triangle, et là, ça marche."
+ ],
+ [
+  1187,
+  "Donc, c'est pour ça que, voilà, il y avait des couleurs rouges négatives, c'est que on a des couleurs qui sont pas dans l'espace de couleurs CIE RGB. Voilà. Donc là, on a compris un petit peu ce qui s'est passé avant. On voit à peu près sur l'écran. Ok."
+ ],
+ [
+  1203,
+  "On va avancer un petit peu dans le temps. Là, on était il y a longtemps, 1931. On avance dans les années 90 où Il y a eu beaucoup de développement informatique, etc. Il y a des écrans maintenant. Il y a des écrans chez les gens, les appareils personnels. On a des télé, on a des ordinateurs, on a plein d'écrans numériques, du coup."
+ ],
+ [
+  1220,
+  "Et là, il a fallu se mettre d'accord un minimum entre les constructeurs pour dire, enfin pour spécifier les couleurs des écrans, en fait, pour pas que une même image elle ait l'air complètement différente d'un appareil à l'autre. Donc cette spécification, eh ben, ça va être un nouvel espace de couleur."
+ ],
+ [
+  1235,
+  "En fait, on peut en définir autant qu'on veut des espaces de couleurs. On en a défini des nouveaux pour les appareils personnels dans les années 90, qui sont Rec 709 pour la vidéo, donc plus la télé du coup, et sRGB pour l'image, donc plus pour les ordinateurs."
+ ],
+ [
+  1250,
+  "Et donc ces espaces de couleurs, on les voit ici, c'est le petit triangle. Donc les deux, ils ont les mêmes couleurs primaires, c'est le même rouge, vert, bleu pour Rec 709 et sRGB. Ce qui distingue les deux, ça va être plus le gamma. Donc le gamma, c'est en gros le contraste finalement, parce que là."
+ ],
+ [
+  1268,
+  "Le recette 109 s'est fait pour la télé. La télé, c'est a priori dans une pièce plus sombre que l'ordinateur, qui est dans une pièce plus éclairée. Et du coup, la luminosité ambiante fait qu'il n'y a pas les mêmes besoins de contraste. Donc, ces deux espaces de couleurs ont les mêmes couleurs primaires, mais pas le même gamma, pas le même contraste."
+ ],
+ [
+  1285,
+  "Et du coup, ces espaces de couleurs, c'est encore aujourd'hui le standard. D'ailleurs, c'est pour standard RGB. Si aujourd'hui on précise pas de l'espace de couleurs dans lequel on parle, on suppose qu'on est dans un de ces deux-là. Pour la vidéo, recette 109. Pour l'image. sRGB."
+ ],
+ [
+  1300,
+  "Donc toutes les notations qu'on va voir, par exemple le RGB dont on parle aujourd'hui. D'ailleurs je l'ai ici. Le fameux RGB en CSS par exemple. Si je prends du vert pur là, hop, ce vert là, et ben c'est celui là. Donc on a une définition précise de du quel vert on parle."
+ ],
+ [
+  1317,
+  "Donc c'est finalement la grande majorité de nos images et tout ça, nos écrans, ils sont là dedans. Et on pourrait se dire, ben en fait ce triangle il est pas très grand parce que là donc ça c'est tout l'espace visible tout le diagramme et nos écrans bah finalement ils sont en majorité dans ce petit triangle et effectivement il est pas très grand là en en 2D donc en en surface plane le triangle il couvre 35% des couleurs visibles qu'on voit ici Et du coup, donc ça c'est une représentation en 2D."
+ ],
+ [
+  1343,
+  "Si on prend l'ensemble des couleurs en 3D, c'est encore moins. C'est 25, je crois, 25% des couleurs visibles. Donc c'est tout petit finalement. Mais en vrai, c'est bien suffisant pour la plupart des use cases sur votre word. Vous dites pas, tiens, il n'y a pas cette couleur."
+ ],
+ [
+  1358,
+  "Donc en vrai, c'est bien suffisant. Et du coup, je précise, on pose la question des fois pourquoi du coup ils ont pris des petits triangles. En fait, c'est les couleurs à l'époque et encore aujourd'hui, elles sont encodées souvent sur 8 bits, donc 256 valeurs. Pour chaque canal rouge, vert, bleu, et du coup, plus le triangle est grand, plus l'espace de couleur est grand, plus il y a de couleurs différentes à encoder dans le même quantité de valeurs possibles, et donc on perd en précision si on a un espace trop grand."
+ ],
+ [
+  1384,
+  "Donc ils ont, voilà, ils ont fait un juste milieu, un compromis pour avoir quelque chose où il y a suffisamment de couleurs et on a assez de précision. Donc là, on a déjà vu, voilà, une notation RGB. Donc c'est dans l'espace de couleur sRGB, donc le petit triangle qu'on a vu, on peut noter les couleurs, voilà, une combinaison de rouge, vert, bleu."
+ ],
+ [
+  1402,
+  "J'ai fait des petites représentations en 3D déjà parce que j'aime bien la 3D, c'est une raison suffisante. Et en fait, je trouve qu'on peut beaucoup mieux comprendre comment fonctionne la notation. Ici, par exemple, on peut voir, hop, on peut voir le rouge qui est là, le vert, le bleu, et on voit très bien que le magenta qui est ici c'est une combinaison de rouge et de bleu."
+ ],
+ [
+  1422,
+  "On comprend mieux comment ça fonctionne la notation. Donc le RGB, voilà, on connaît. Le problème du RGB, c'est que C'est pas facile à manipuler. Si j'ai une couleur en RGB, je la veux plus saturée. Bah, je sais pas quoi faire. Est-ce que j'ajoute du rouge, retire du bleu ? On sait pas trop."
+ ],
+ [
+  1437,
+  "Donc, c'est compliqué. Du coup, on a fait d'autres notations. Par exemple, il y a le HSL que vous connaissez peut-être. Le HSL pour Hue, Saturation, Lightness. Donc, Hue, c'est la teinte, c'est ce qu'on appelle vulgairement la couleur, finalement. Et ensuite, à gauche."
+ ],
+ [
+  1452,
+  "Alors, on pourrait se dire, la saturation, c'est de gauche à droite, et la luminosité de bas en haut, mais en fait si vous regardez la luminosité ici là, bah là elle a 50%. Si je vais là, elle passe à 100% et voilà on fait on parcourt deux segments enfin deux côtés du carré c'est un peu bizarre."
+ ],
+ [
+  1469,
+  "Donc c'est pas si intuitif en fait et c'est là où la petite représentation 3D va beaucoup nous aider à comprendre. Donc finalement le HSL on peut le représenter avec deux cônes empilés comme ça. On a le hue donc la teinte c'est l'angle autour là autour du cercle. Le saturation c'est la distance à partir du centre Enfin, plutôt le rayon, quoi."
+ ],
+ [
+  1488,
+  "Et la luminosité, c'est de bas en haut. Et là, on comprend beaucoup mieux comment ça marche. On voit que déjà, les couleurs les plus saturées, bah effectivement, elles sont au milieu, donc luminosité de cinquante %. On voit, on voit plein de choses. On voit que si j'augmente la luminosité, et ben je me rapproche du blanc."
+ ],
+ [
+  1504,
+  "Et en fait, là, ça a l'air moins saturé, alors que j'ai encore une saturation à cent %. Donc selon la luminosité, on n'a pas la même perception de saturation finalement. Et donc ça, ça m'est arrivé vraiment sur un design système. J'avais une couleur qui était, je sais pas, par là, là, 100 saturation 100%."
+ ],
+ [
+  1520,
+  "Et en fait, en baissant la luminosité, on l'amène par là, et donc elle a l'air plus saturée. Ça vient d'un état hover sur un bouton. En fait, il a l'air plus saturé alors qu'on touche pas la saturation, on change juste la luminosité. Et en fait, c'est trompeur parce que si ma couleur elle était là, et ben c'est l'inverse."
+ ],
+ [
+  1535,
+  "Je baisse la luminosité, en fait je baisse la saturation. Donc en fonction de où est la couleur, le comportement des des notations saturation luminosité il y avait c'est pas le même comportement en fait donc voilà d'où le d'où le titre représentation trois D que j'aime bien je vais vous montrer un dernier dernier notation de couleur il y en a plein d'autres mais juste dernière pour la route HSB donc hue saturation brightness alors ce qui est bien c'est qu'on traduirait la même chose que luminosité en français donc on va garder le b c'est à peu près pareil qu'HSL on a toujours la teinte ici et cette fois je trouve que c'est une version Plus intuitif du HSL parce que là cette fois on a bien la luminosité qui a 100% en haut là et Et la saturation du coup de bas"
+ ],
+ [
+  1580,
+  "en haut. Donc finalement, quand on voit ça en 3D, ça fait un seul cône. Là, la teinte autour, la saturation, la brightness, et donc finalement, c'est pour moi un peu plus intuitif que HSL. Et d'ailleurs, on voit en haut là, on voit la fameuse roue des couleurs."
+ ],
+ [
+  1596,
+  "Vous voyez, c'est ce qui est à brightness 100%. C'est la roue chromatique ici. Ok, donc là, on a vu plein de notations. On est toujours dans l'espace sRGB, donc c'est le même ensemble de couleurs, mais juste avec des notations différentes. Donc on a plein de notations pour le même ensemble de couleurs."
+ ],
+ [
+  1612,
+  "On a vu RGB. J'ai pas parlé du hexa, mais c'est exactement comme RGB, juste encodé en hexadécimal. HSL et HSB. Donc ça, là, on l'utilise encore aujourd'hui, ça marche très bien. Par contre, ça peut avoir des limites, notamment avec les écrans plus modernes."
+ ],
+ [
+  1629,
+  "Donc là, on avance encore un petit peu de l'année 2010. On a des nouveaux écrans. peut-être les premiers c'était Apple mais voilà maintenant il y a plein d'écrans qui sont plus performants c'est-à-dire qui peuvent afficher plus de couleurs que juste l'espace sRGB donc ils peuvent voilà afficher des couleurs qui sont en dehors de l'espace sRGB et du coup si nos couleurs elles sont notées dans l'espace sRGB donc avec du RGB HSL etc ben en fait on ne peut pas exploiter pleinement les écrans donc c'est un peu dommage donc on peut pas afficher des couleurs aussi saturées que ce qu'on pourrait donc il a fallu définir des nouveaux espaces de couleurs un peu plus larges avec plus de couleurs pour va exploiter ces nouveaux écrans."
+ ],
+ [
+  1665,
+  "Donc on a on a plein de nouveaux espaces de couleurs. Par exemple, il y a le P3 ici. P3. Alors c'est une famille d'espaces de couleurs. Il y en a plusieurs. Je ne sais plus trop le détail. Mais ils sont utilisés notamment pour les appareils Apple qui ont depuis longtemps. Voilà, ils peuvent afficher plus de couleurs que la sRGB. Et donc le P3, c'est un espace un peu plus large que la sRGB."
+ ],
+ [
+  1683,
+  "Surtout dans les tons rouges et surtout le vert là, qui sont plus saturés. Le bleu pas trop parce que déjà, enfin il est déjà au bord là. Mais voilà, P3 il est un peu plus grand. Il n'est pas non plus immense en proportion. Je vous disais, sRGB c'est à peu près 35% du diagramme là."
+ ],
+ [
+  1698,
+  "Le P3 c'est 45%. Donc c'est un peu plus large, mais on voit qu'il y a encore plein de marge ici. Et d'ailleurs, tant que je suis là, on peut noter que, je vous disais tout à l'heure, il n'y a aucun écran qui peut restituer l'ensemble des couleurs visibles. On peut voir qu'il n'y a aucun triangle qui couvre toute la toute la patate, quoi, tout l'aire."
+ ],
+ [
+  1715,
+  "Ou alors il faudrait des couleurs qui sont pas visibles. Enfin. Je sais pas trop, mais ça serait pas dans une technologie RGB quoi. Si on veut un truc qui resitue l'ensemble des couleurs visibles, ça serait pas du RGB. Mais il y a des triangles, je sais plus les noms, mais il y en a qui vont jusqu'à très loin par là. Donc voilà, plein de nouveaux espaces de couleurs."
+ ],
+ [
+  1733,
+  "Par contre, je vous ai dit que si on précise pas l'espace de couleur, on est en sRGB par défaut. Donc si on veut utiliser du P3, il va falloir changer nos notations. Donc déjà, il faut, enfin là, je présente en CSS par exemple, on peut utiliser une petite média query qui va nous permettre de détecter si l'écran Supporte le P3 parce que sinon on reste en sRGB."
+ ],
+ [
+  1751,
+  "Et si l'écran supporte le P3, on peut utiliser une nouvelle notation ici en CSS pour dire dans quel espace de couleur on se place. Donc là, on met du vert pur là dans l'espace Display P3. Et donc on peut utiliser, il y a plein, vous pouvez regarder dans le navigateur, il y a plein de plein d'espaces de couleurs disponibles pour pour faire des couleurs du coup plus saturées."
+ ],
+ [
+  1772,
+  "Et donc on comprend ce qui se passait ici finalement, c'est que mon logiciel de design Donc qui est filmé en l'occurrence, il était réglé en P3 du coup. C'était peut-être le cas par défaut parce qu'à l'époque, je ne savais pas ce que c'était le P3. Donc je pense que par défaut, il faisait du P3 et en CSS, vu que j'ai pas précisé, c'est du sRGB et donc c'est pas les mêmes verts."
+ ],
+ [
+  1793,
+  "Donc voilà, donc c'est important de comprendre, enfin de savoir quand on écrit des couleurs, dans quel espace de couleurs on se place, dans quel espace on travaille. Dans Figma, ça peut se paramétrer. Alors ils ont changé le menu depuis, mais voilà, on doit pouvoir régler. Est-ce qu'on se place en P3 ?"
+ ],
+ [
+  1808,
+  "Et du coup, il faut le savoir, il faut le dire au dev. Ou est-ce qu'on est en sRGB comme voilà, comme classiquement. Donc petit résumé pour utiliser le P3 ou c'est pareil pour un autre espace de couleurs. Bien configurer son logiciel pour utiliser l'espace P3."
+ ],
+ [
+  1823,
+  "On peut aussi inclure l'espace de couleurs dans les images. Donc sur Photoshop ou n'importe, on peut, quand on crée une image, on peut en fait embarquer dans l'image dire de quel espace de couleurs elle parle. Et du coup, en web par exemple, il y a rien à faire, on affiche l'image et le navigateur va détecter dans quel espace de couleurs elle est."
+ ],
+ [
+  1842,
+  "Et côté dev, et maintenant on l'a vu, il faut préciser l'espace P3 dans les codes couleurs. Et avec ça, on a corrigé un premier problème qu'on a vu au début. Il reste un deuxième problème qu'on a vu au début, c'est cette histoire de luminosité là."
+ ],
+ [
+  1857,
+  "Pourquoi est-ce que le bleu qui est ici, il a l'air plus sombre que le jaune ? Ça, on l'a vu un petit peu déjà. On a parlé de la luminosité, la luminosité, donc l'intensité de la lumière qui est différente de notre perception. Et effectivement, dans la bataille là, en fait, on a construit des notations pour lesquelles la luminosité, ce qu'on appelle la luminosité, c'est plus une quantité de couleurs, c'est une quantité de rouge, vert, bleu."
+ ],
+ [
+  1881,
+  "En HSB, là, vous pouvez regarder la luminosité ici. Si j'ai au moins un slider là qui a 100%, la luminosité elle est à 100%. Donc par exemple, le bleu ici à 100%, il a la même luminosité que le blanc ou le jaune."
+ ],
+ [
+  1896,
+  "Donc là, ça vient de la construction de nos notations. Quand on a fait nos espaces de couleurs en RGB, là, en fait, par construction, la luminosité c'est juste et si on a un des trois qui est à 100%. Et donc ça, on l'a vu au début, c'est différent de notre sensation visuelle de luminosité, donc le bleu et le rouge, ils ont l'air beaucoup plus sombres que le vert et le jaune qui sont au début."
+ ],
+ [
+  1917,
+  "Donc on a perdu tout ça dans la bataille. On n'a plus d'information de quelle est la perception, perception visuelle de luminosité. Donc petit problème, on a perdu une information dans tous nos espaces, enfin tous nos, oui, nos espaces de couleurs et nos notations."
+ ],
+ [
+  1932,
+  "Autre petit problème tant qu'on y est, si je reprends le diagramme xy, là-dedans on serait tenté de dire Si j'ai deux couleurs qui sont qui sont proches sur le diagramme, elles sont a priori pas très différentes. Et si j'ai des couleurs éloignées sur le diagramme, elles sont plus différentes."
+ ],
+ [
+  1949,
+  "En fait, c'est pas trop le cas parce qu'on peut voir, par exemple, le bleu qui est là, il est tout à côté du violet, donc c'est pas les mêmes couleurs. Et le vert qui est là, et c'est presque le même que le vert qui est ici. Donc en fait, il y a une dilatation, une contraction des couleurs. C'est pas du tout uniforme d'après notre perception."
+ ],
+ [
+  1964,
+  "Et donc dès qu'on va faire des calculs, on ne sait pas, on fait une moyenne de couleurs, et ben on est C'est pas dit qu'on ait une couleur qui est visiblement entre les deux. Et ça, c'est le cas sur le diagramme x-y, donc l'espace de couleur x-y-z, qui est le papa de tous les autres espaces de couleurs."
+ ],
+ [
+  1980,
+  "Donc en fait, on a ces problèmes-là dans tous les espaces de couleurs, ce qui est un petit peu dommage. Donc, donc ça va pas trop. Qu'est-ce qu'on fait quand ça va pas ? On va faire une liste au Père Noël. Est-ce qu'on ne pourrait pas faire un nouvel espace de couleur, une nouvelle notation, qui soit plus fidèle à la perception des humains ?"
+ ],
+ [
+  1998,
+  "Comme ça, on aura moins de surprises en les manipulant. Donc, on va faire une liste au Père Noël. On voudrait, s'il te plaît, Papa Noël, un nouvel espace de couleurs fidèle à la perception humaine des couleurs. On va mettre que ça sur la liste parce que c'est déjà pas mal. Ça va donner un petit peu de travail."
+ ],
+ [
+  2013,
+  "Effectivement, ça a mis du temps avant que. . . Alors, il y a plein de gens. Je ne sais pas comment ils ont fait. Des mathématiciens, ils ont fait des expériences. Il s'est passé beaucoup de choses pour essayer d'aboutir à un nouvel espace de couleurs. Et donc, c'est en 1976 que Est sorti cette nouvelle espace CIELab, donc Lab noté L, A, B avec des étoiles parce que sans étoiles c'était déjà pris."
+ ],
+ [
+  2035,
+  "Et donc c'est comme tout à l'heure, on a construit le x, y à partir du RGB. Là, on construit L, A, B à partir de x, y. On le voit ici. Voilà des fonctions assez compliquées. On a au passage un blanc de référence. On disait tout à l'heure, il n'y a pas un blanc, il y a une infinité de blancs."
+ ],
+ [
+  2050,
+  "Donc là, on en choisit un. Et voilà, on a une nouvelle notation L, A, B. Si on regarde ce qui se passe. Donc là c'est encore l'ensemble des couleurs visibles, tout comme tout à l'heure la le xyz. Là on a l'ensemble des couleurs visibles, mais dans une autre notation, un autre espace de couleurs qui s'appelle qui s'appelle Lab."
+ ],
+ [
+  2068,
+  "Donc ici on retrouve le L, lui c'est un peu comme tout à l'heure, la verticale on a la luminance, donc vraiment la perception luminosité. On retrouve le blanc, le jaune tout en haut qui sont très lumineux et le bleu rouge plus en bas. Par contre, contrairement à tout à l'heure, là c'est beaucoup plus uniforme."
+ ],
+ [
+  2084,
+  "On voit qu'il n'y a pas une couleur qui prend toute la place. Les transitions entre les couleurs elles sont plutôt fluides. Je ne sais pas si on voit d'ailleurs sur l'écran à peu près. Donc ça quand Correspond à notre liste aux Pères Noël, on a quelque chose qui a l'air plus plus harmonieux en fait, c'est moins compacté, c'est moins dilaté, etc."
+ ],
+ [
+  2100,
+  "Il y a juste un petit problème avec cet espace, c'est que c'est un peu comme le RGB, il est compliqué à manipuler. En fait, le L c'est l'illuminance, mais le A et B, c'est je ne sais jamais. Le A c'est une échelle entre vert et violet, le B c'est entre du bleu et du rouge."
+ ],
+ [
+  2115,
+  "C'est un truc compliqué. Donc c'est pareil, si on a une couleur et je la veux plus saturée, je ne sais pas trop quoi en faire. Donc Comme tout à l'heure, on va transformer, faire une nouvelle coordonnée, et pour ça, on va, on va transformer l'espace, les coordonnées cartésiennes ici, le repère orthogonal, on va transformer ça en repère cylindrique."
+ ],
+ [
+  2132,
+  "Donc juste voilà petite transformation, on troque le a, l, b contre un c et h. C pour chroma, donc c'est un peu l'équivalent de la saturation, et h pour la teinte qu'on a déjà vue. Donc sans toucher aux couleurs, sans rien déformer, juste par une transformation de coordonnées, on obtient une nouvelle notation LCH."
+ ],
+ [
+  2150,
+  "Donc L, luminance n'a pas bougé. Le C, donc c'est le rayon ici, qui permet d'une équivalent de la saturation, et le H, la teinte qui est ici. Donc là, cette fois, on a un peu comme le HSL tout à l'heure ou le HSB, on a quelque chose qui est facilement manipulable."
+ ],
+ [
+  2166,
+  "Si je veux une couleur plus saturée, j'augmente la chroma. Si je veux changer la teinte, j'ai le H, donc c'est quelque chose de plus facile à manipuler. Là, pour le coup, on va s'arrêter là. On va pas essayer de faire, comme tout à l'heure, des sous-espaces de couleurs, des triangles à l'intérieur. On va pas le mettre à plat parce que tout ça, ça déforme les couleurs."
+ ],
+ [
+  2184,
+  "Donc, on s'arrête là. On touche à rien. Ça ne veut pas dire qu'il n'y a pas de, enfin, on n'a pas perdu les espaces de tout à l'heure. En fait, les espaces qu'on a vus, le sRGB, le P3, ils sont à l'intérieur de cette forme, vu que ça, c'est l'ensemble des couleurs visibles. Le sRGB, tous les autres qui sont un sous-ensemble de cette forme."
+ ],
+ [
+  2201,
+  "Donc, par exemple, le sRGB qu'on a vu tout à l'heure, ben, ça ressemble à ça. Donc ça, c'est un petit bout de cette forme-là qui correspond à l'ensemble des couleurs sRGB. Alors oui, c'est, j'allais dire, c'est moche, non, c'est joli, je trouve. C'est pas facilement exploitable dans le sens où c'est pas une forme géométrique."
+ ],
+ [
+  2218,
+  "On peut pas vraiment faire des calculs dessus. Et c'est là qu'on voit vraiment la différence avec ce qu'on avait tout à l'heure. Les notations RGB, HSL, HSV. On voit que c'est des formes géométriques. On voit qu'on a fait entrer les couleurs aux chausse-pieds dans des formes qui nous arrangent bien géométriquement."
+ ],
+ [
+  2233,
+  "Mais c'est en faisant ça qu'on a tout déformer et qu'on a perdu des informations. Alors que à droite, certes, on a un truc qui nous arrange pas, mais au moins on n'a pas déformé les couleurs. Petite dernière petite touche de théorie avant de passer à quelques exemples."
+ ],
+ [
+  2249,
+  "En 2020, donc très récemment, il y a un monsieur qui s'appelle Bjorn Ottosson qui a dit : les gars, il y a des problèmes avec des espaces de couleurs. Il y a des bugs dans les espaces de couleurs. Bon, ça, on le savait depuis longtemps, mais lui, il a corrigé les bugs. Donc GG Bjorn. En fait, les bugs, c'est Notamment dans les tons bleus, des fois il y a du violet qui vient se mettre dans le bleu pour aucune raison."
+ ],
+ [
+  2268,
+  "En fait, il devrait pas y avoir de violet. Donc littéralement des bugs dans les notations. Et du coup, il a, il a construit des nouveaux espaces de couleurs. C'est toujours des expériences, des formules, des transformations mathématiques. On fait des choses, on voit ce qui se passe. Et donc il a créé des nouveaux espaces de couleurs qui s'appellent OKLab et OKLCH."
+ ],
+ [
+  2287,
+  "Et là c'est marrant, il a dit littéralement, je vais faire un espace Lab qui est OK. Ça va faire OKLab. Bon. Les noms sont peut-être un peu éclatés, mais en tout cas, il a corrigé effectivement les problèmes de couleur. Donc, merci bien. Et du coup, ça, c'est on peut dire l'état de l'art aujourd'hui des notations d'espace de couleur qui sont fidèles à notre perception, c'est OKLab et OKLCH."
+ ],
+ [
+  2309,
+  "Voilà, on a fini pour la théorie. On va voir quelques exemples d'utilisation. Par exemple, première utilisation, c'est les palettes de couleurs. Ici, j'ai une palette HSL, donc construite simplement en itérant sur des valeurs de HSL. Et finalement, on va on va retrouver les problèmes dont on a parlé un peu plus tôt, c'est-à-dire que si je prends une même luminance, luminosité pardon, luminosité 50%, et ben on a ici une couleur, la couleur bleue, qui est plus foncée que la couleur jaune."
+ ],
+ [
+  2337,
+  "Voilà, c'est les problèmes qu'on a vus plus tôt. Et du coup, on a vu que ça pose problème pour les contrastes, notamment on peut pas du tout utiliser la luminosité pour pour calculer un contraste par exemple. Et donc, des palettes comme ça, ça marche pas. Il va falloir Bidouiller un peu les couleurs pour obtenir quelque chose qui fonctionne, parce que si je fais ça directement, on a des couleurs qui sont pas du tout cohérentes, pas du tout, pas du tout visibles."
+ ],
+ [
+  2361,
+  "Si je fais une palette avec HCLCH par exemple, donc même chose, on itère sur sur LCH, et ben on a quelque chose de beaucoup plus cohérent. Je ne vais pas dire que c'est parfait parce que, je l'ai dit plusieurs fois, ça reste expérimental, ils ont essayé des choses, etc."
+ ],
+ [
+  2376,
+  "Donc voilà, ça reste des expériences, mais c'est beaucoup mieux quand même. Moi, par exemple, ce rouge le vois plus saturé que ce qu'il y a par là, donc il y a des petites incohérences, mais globalement, c'est pas mal. Et là, on peut Beaucoup plus facilement se baser sur la luminance pour calculer des contrastes, parce que voilà, vous voyez sur une même ligne, il y a à peu près toujours le même contraste."
+ ],
+ [
+  2399,
+  "Donc cette palette fonctionne beaucoup mieux. Et là, sans rien faire, je peux utiliser ces couleurs et ça va être beaucoup plus cohérent. Donc on a vu les palettes de couleurs. Un autre usage, pour moi très intéressant de ces nouvelles notations, de ces nouveaux espaces de couleurs, ça va être les gradients, parce que un gradient finalement, c'est quoi ?"
+ ],
+ [
+  2417,
+  "C'est juste une interpolation entre deux couleurs. Et pour interpoler, ben on va utiliser la notation des deux couleurs. Donc là, on a du bleu et du jaune en notation RGB. Donc là, c'est du sRGB pour le coup. Là, j'ai du bleu pur. Là, j'ai du jaune qui est un mélange de rouge et de vert."
+ ],
+ [
+  2433,
+  "Et donc au milieu, on interpole entre les coordonnées. Par exemple, si je prends ce qu'il y a au milieu là, ben c'est la moyenne des deux couleurs. C'est 0,5, 0,5, 0,5. Ça, c'est bizarre. Ça fait du gris du coup. C'est-à-dire qu'au milieu du bleu et du jaune, il y a du gris."
+ ],
+ [
+  2448,
+  "Donc ça, c'est C'est connu, s'appelle même la dead gray zone, donc c'est une zone grise morte, un truc un peu moche qu'on peut obtenir quand on fait des gradients en notation RGB. Mais du coup, le gradient il dépend complètement de la notation qu'on utilise pour les couleurs, parce que on interpole sur les coordonnées qu'on voit ici."
+ ],
+ [
+  2467,
+  "Donc si je prends les mêmes couleurs mais en HSL, le gradient est complètement différent, parce que en notation HSL, le bleu et le jaune ils sont tous les deux à saturation 100%, luminosité 50%. C'est juste la teinte qui change. Donc, en fait, pour faire un gradient ici, on va faire le tour de la roue chromatique, en passant par le cyan et le vert, et donc c'est complètement différent."
+ ],
+ [
+  2489,
+  "On voit du coup que ça ressemble à rien. C'est plutôt, voilà, il y a le trait pour le cyan là, on ne sait pas trop pourquoi. Le vert, il prend toute la place. Donc là, on retrouve ce dont je parlais tout à l'heure, la dilatation, contraction des couleurs. On voit l'effet que ça a quand on fait des gradients. C'est pas très joli."
+ ],
+ [
+  2504,
+  "Et donc, qu'est-ce qui se passe quand on fait la même chose avec les nouveaux espaces de couleurs ? Ici, j'ai Toujours le même bleu. Alors pour le coup, là on voit que c'est un peu moins joli les coordonnées, mais pour le coup le gradient est quand même beaucoup plus beaucoup plus harmonieux."
+ ],
+ [
+  2520,
+  "Donc on n'a plus de gris au milieu. Voilà, on a c'est beaucoup mieux. Et pareil, si je fais OK LCH, c'est un peu comme le HSL, mais sans les problèmes finalement. Alors ils n'ont pas la même, ouais, ils n'ont pas du tout les mêmes coordonnées en fait. Mais ça ressemble un peu. On fait le tour du cercle chromatique, mais c'est pas c'est pas dilaté c'est voilà c'est beaucoup plus beaucoup plus joli donc là on voit pour pour moi c'est quand même une vraie différence avec les notations d'avant pour les gradients ça marche vraiment pas mal alors c'est aussi le moment de la révélation tout à l'heure je vous parlais d'un petit bug dans les couleurs il y avait du violet qui se met dans le bleu et tout ça si vous regardez ici il y a du violet à côté du bleu là entre le bleu et le gris"
+ ],
+ [
+  2560,
+  "finalement là il y a du violet et c'est ça Bug dont je parlais, il y a aucune raison qu'il y ait du violet cet endroit. C'est juste un bug dans les notations. Et donc c'est ça que Bjorn Tothson a corrigé avec ses espaces auquel-là, auquel-ci-h là. Là, il y a plus de violet. Et donc vous pourrez essayer en fait un gradient entre le bleu et le blanc en CSS, en Figma ou ce que vous voulez."
+ ],
+ [
+  2579,
+  "Vous verrez qu'il y a du violet au milieu. Là, bonne et mauvaise nouvelle. La mauvaise, c'est que vous pourrez plus ne pas le voir. Désolé. Et la bonne, c'est que vous pourrez expliquer d'où ça vient. Enfin, il y a oui, c'est un bug dans l'espace de couleur sRGB, l'espace de couleur XYZ."
+ ],
+ [
+  2594,
+  "Voilà, donc l'gradient, vrai bon usage de ces nouvelles espaces de couleurs. Pour info, on peut très facilement le faire en CSS. En CSS, on peut dire dans quel espace on se place pour faire un gradient entre deux couleurs. C'est comme ça que j'ai fait cela."
+ ],
+ [
+  2610,
+  "Et du coup, ça se fait très facilement. Et sinon, pour des choses plus compliquées, pour faire des calculs de contraste et tout ça, il y a des librairies qui existent en JS, en d'autres langages aussi pour manipuler les couleurs. Donc voilà, on peut faire des choses assez intéressantes avec ça."
+ ],
+ [
+  2626,
+  "Petit résumé, on arrive à la fin. Donc tout ce qu'on a vu, c'est on a parlé de l'espace XYZ, donc c'est un peu le papa de tous les autres espaces de couleurs qui contient l'ensemble des couleurs visibles. À partir duquel on a dérivé des sous-espaces de couleurs en faisant des petits triangles à l'intérieur."
+ ],
+ [
+  2641,
+  "Là, donc il y a le sRGB qui est le standard. Si on précise pas, on parle de lui. On a des espaces plus grands pour les écrans plus modernes. Il y a le P3, il y en a encore d'autres. Il y a par exemple le Rec 2020 qui est un triangle beaucoup plus grand pour le cinéma. Il y a des triangles Adobe. Pro RGB, je ne sais plus pour la photo."
+ ],
+ [
+  2657,
+  "Voilà, il y a plein de nouveaux espaces de couleurs. On a vu que tous ces espaces ils souffrent des mêmes bugs, c'est-à-dire dilatation, contraction des couleurs, la luminosité qui n'est pas vraiment représentative de notre perception des couleurs. Donc on a ces nouveaux espaces de couleurs au calab, au calch qu'on peut utiliser."
+ ],
+ [
+  2673,
+  "Alors c'est pas des remplaçants aux autres, c'est juste des use cases différents. Mais quand on veut faire des calculs de couleurs, des gradients, etc., ils sont très intéressants à utiliser. Voilà, on arrive au bout. Je vous ai fait un petit QR code avec les liens, des liens utiles, des liens vers les librairies, des articles, etc."
+ ],
+ [
+  2690,
+  "Vous avez le lien des slides sur le repo GitHub. Il y a le lien des feedbacks aussi qui m'intéressent beaucoup. Si vous pouvez prendre dix secondes pour en laisser un, ça serait trop bien. Et sinon, on a peut-être un petit peu de temps pour les questions. Et sinon, je serai à côté. Voilà. Merci beaucoup."
+ ],
+ [
+  2716,
+  "On a cinq minutes. Oui. Alors, si on a un design qui est fait en P3 et qu'on veut l'afficher sur un écran sRGB, il y a plusieurs façons de faire."
+ ],
+ [
+  2738,
+  "Sur les navigateurs, par exemple, en fait, je pense qu'ils n'ont pas trop le choix d'écrêter les valeurs. En fait, tout ce qui dépasse de sRGB, ils vont juste le couper. Parce qu'en fait, c'est possible de. . . Il y a des opérations, ça s'appelle le tone mapping. C'est quand on a un espace trop grand, on veut le réduire dans un espace plus petit."
+ ],
+ [
+  2753,
+  "Mais je pense que les navigateurs peuvent pas faire ça parce que ces opérations, c'est pas linéaires, c'est-à-dire que des couleurs qui sont déjà dans la sRGB, elles vont être réduites. Et ça, on ne veut pas dans un navigateur. Donc, je pense qu'ils n'ont pas trop le choix, juste décrétés. Du coup, c'est pas très beau. C'est pour ça qu'il faut faire attention à justement à bien détecter est-ce que l'écran est capable d'afficher du P3 pour pour mettre du P3 que sur les écrans qui le supportent, parce que sinon, on risque d'avoir des couleurs déformées."
+ ],
+ [
+  2779,
+  "C'est même pas déformé, c'est écrêté. C'est ça marche pas quoi. Donc, faire attention à ça. Et sinon Ouais c'est ça. On peut voir en fait, on peut voir l'inverse aussi. Si t'as une, si t'as une coordonnée dans sRGB par exemple, non pardon, tu te passes sur un écran P3 et tu fais par exemple le vert pur de sRGB, et ben il a l'air désaturé par rapport à P3."
+ ],
+ [
+  2803,
+  "Et en fait si tu mets ça dans un écran sRGB, t'as un vert qui n'est pas pur, mais par rapport à l'vert du sRGB, donc en fait ça sera encore moins saturé. Tu peux avoir des des problèmes comme ça, donc c'est pour ça que c'est intéressant, enfin c'est c'est important de savoir donc quoi donc quelles couleurs tu travailles et quelles seront les couleurs supportées par l'écran."
+ ],
+ [
+  2820,
+  "Sinon il y a ça fait des problèmes quoi. Voilà, ça répond à la question ? Oui. Je ne sais pas trop comment c'est défini Pantone."
+ ],
+ [
+  2837,
+  "Ce qui est sûr, c'est que tu peux transposer à en fait les coordonnées x, y, z, c'est littéralement l'ensemble des couleurs visibles. Donc n'importe quelle couleur, tu peux avoir une coordonnée Pantone. Je saurais pas dire comment ils définissent une couleur Pantone, mais mais en tout cas alors ils nous semblent que c'est plus c'est peut-être plus large que les espaces sRGB qu'on l'a vu qu'il est assez restreint."
+ ],
+ [
+  2855,
+  "Donc je je ne sais pas trop voilà devoir une définition, une transposition en x, y, z ou un truc comme ça."
+ ],
+ [
+  2878,
+  "Question pour les designers, est-ce qu'il faut aujourd'hui du coup est-ce qu'il faut travailler en sRGB ou en P3 ? Je pense que ça dépend pas mal de c'est quoi le c'est quoi le produit parce qu'en fait on l'a vu il y a plein de produits où c'est pas nécessaire de faire du P3, on s'embête pas."
+ ],
+ [
+  2893,
+  "Donc le sRGB ça suffit bien. C'est peut-être pour des je sais pas des sites marketing où on veut un peu en mettre plein la vue. Là c'est intéressant d'avoir du P3 ou alors s'il y a non j'allais dire des images mais du coup c'est encodé dans l'image. Quand c'est nécessaire, on peut utiliser du P3, mais du coup, faut pas oublier d'avoir le fallback en sRGB quoi."
+ ],
+ [
+  2910,
+  "Donc, j'avoue, j'ai pas beaucoup travaillé avec des designers sur du P3 parce que moi, je fais des applis, j'allais dire pas fun, mais des back-office, on s'en fiche du P3 quoi. Donc, j'ai pas beaucoup travaillé avec des designers en P3, mais mais je pense que ça doit se faire. En CSS, on peut très facilement faire une palette sRGB et une palette P3 pour ceux qui le supportent."
+ ],
+ [
+  2929,
+  "Donc, on peut supporter les deux en même temps quoi. En design, du coup, je suis moins sûr. Peut-être juste tu prends tes couleurs en P3 et tu tu dis que c'est du sRGB. Je sais pas trop. Mais en tout cas c'est c'est c'est pas c'est pas le truc qu'il faut utiliser partout quoi. C'est pas nécessaire d'utiliser partout."
+ ],
+ [
+  2949,
+  "On peut faire ça ouais. En CC du moins on peut faire ça facilement. Comme ça si l'écran le supporte c'est ça ça utilise le P3 et sinon ça utilise le sRGB. Voilà. Peut-être on arrive au bout non ? Ouais. Je suis à côté si y a d'autres questions."
+ ]
+]

@@ -1,0 +1,670 @@
+[
+ [
+  11,
+  "En fait, je vais vous parler de. . . Je vais essayer de vous parler de Zig, un peu, qui est un langage qui est daté de 2018, donc quand même assez jeune maintenant pour un langage. Je ne sais pas qui c'est qui a déjà entendu parler du langage, qui a déjà joué un peu avec, un petit peu quand même. Ok."
+ ],
+ [
+  26,
+  "Et donc moi, en fait, c'est une sorte de retour d'expérience, de découverte du langage, parce qu'en fait, je ne sais pas pourquoi je suis tombé dessus. Honnêtement, je n'arrive pas à me souvenir. Mais il y a vraiment un truc qui m'a tapé dans l'œil et je me suis dit, il faut que je le. creuse un petit peu ce langage-là. Donc c'est dans cet aspect-là, en fait, c'est de ce point de vue-là que j'ai adopté pour faire cette présentation."
+ ],
+ [
+  48,
+  "Alors Zig, en fait, bien, en fait, ça se définit comme étant un langage de programmation de système, donc bas niveau, moderne et robuste. Ça, c'est la définition que vous retrouvez sur le site, et qui va proposer la méta-programmation via l'exécution de code à la compilation."
+ ],
+ [
+  63,
+  "D'accord. Donc on va se rendre compte qu'il y a des choses qu'on va pouvoir exécuter à la compilation. Et d'autres runtimes. Et ça, ça, ça va ouvrir un peu quelques chakras. Alors, la règle d'or, en fait, c'est qu'il n'y a pas de flux cachés. Donc, vous verrez que, par exemple, typiquement des exceptions, il y en a pas."
+ ],
+ [
+  78,
+  "Et moi, je dirais, en règle générale, tant mieux, parce que c'est compliqué les exceptions. En Rust, il y en a pas, et on s'en passe très bien. Dans Go, il y en a pas. Donc, dans Zig, il n'y a pas d'exceptions. Ça fait partie des flux de contrôle cachés. Il n'y a pas d'allocation mémoire cachée. Donc, ça, c'est ce qui l'oppose vraiment à Rust."
+ ],
+ [
+  96,
+  "L'allocation va être liée parce qu'on déclare nos objets, mais c'est la désallocation en fait. Ça, toute cette gestion qui est prise en charge par le compilateur Rust ou Zig lui est nécessaire d'être explicite. Pas de Preprocessor, donc on oublie les Preprocessor qui peuvent exister C."
+ ],
+ [
+  115,
+  "Et pas de Macros, donc on oublie aussi un petit peu les deuxième langages qui sont définis, notamment pour Rust où il y a deux langages qui se cohabitent, qui sont le langage des Macros et Et le langage Rust, ou le langage des Macros peut poser problème parce que quand on veut déboguer que la Macros est dépliée, ça peut devenir compliqué."
+ ],
+ [
+  132,
+  "D'accord, donc à utiliser avec beaucoup de modération. Et surtout, c'est un langage qui revient avec un outillage qui Traits avancé. Très avancé, c'est au même point où, point où même certains projets qui sont écrits en Rust vont utiliser, par exemple, une partie d'outillage de Zig pour faire la cross compilation."
+ ],
+ [
+  147,
+  "D'accord, donc ils ont vraiment un outillage très avancé. Alors, dans un premier temps, je vais vous proposer un survol du langage pour voir vraiment les concepts de base. D'accord. Donc là, ça va vraiment être une liste à la Prévert. Donc on va, on va dérouler doucement. Donc comme c'est un langage bas niveau, eh bien il y a tous les types natifs qu'on peut imaginer, notamment tout ce qui est entier, 8, 16 bits, etc."
+ ],
+ [
+  169,
+  "Signé, pas signé. Il n'y a pas une notion de caractère. Si vous faire des chaînes de caractères, c'est des tableaux de bytes de 8. Donc un petit peu leur présentation qu'on a dans Rust, dans Rust, il va y avoir un rollback string auto. Donc là, on se débrouille un peu. Il y a toutes floats et les sizes, etc."
+ ],
+ [
+  185,
+  "Comme Rust est défini comme étant un langage qui peut, grosso modo, être un remplaçant de C, bien il va y avoir une compatibilité au niveau BI, donc au niveau système, au niveau binaire, avec le C, où normalement on retrouve une transposition des types C dans le langage Z. D'accord ?"
+ ],
+ [
+  200,
+  "Donc le type short, u_short, etc. Bien, vous aurez l'équivalent C underscore pour bien faire la différence entre ce qui vient du monde C ce qui vient du monde Z. D'accord ? Donc il y a ça. Et ensuite, il y a d'autres types un peu plus exotiques. All null, non, c'est pas exotique."
+ ],
+ [
+  216,
+  "Void, mais c'est pas le void de C. Ce serait plutôt le uni do camel, c'est-à-dire que void c'est un type qui se réduit à un ensemble avec un seul élément, qui sont parenthèse ouvrante, parenthèse fermante, tiens, c'est bizarre. Vous avez des choses un peu plus rigolotes comme any opaque."
+ ],
+ [
+  232,
+  "Donc là, on commence à se douter. On sait qu'on faisait du void étoile, vous savez. Any opaque, il va y avoir des choses. C'est quelque chose qui opaque, qui représente quelque chose. Le no-return, ça c'est très marrant, c'est on peut très bien dire, ben ces blocs ne retournent à rien. Vous faites une boucle infinie et puis vous en sortez pas, no-return."
+ ],
+ [
+  248,
+  "Voilà le type, ça sera no-return. Et là on commence à arriver sur des choses un peu plus exotiques. Vous avez le type type, donc vous avez le type des types. On va voir après. Vous avez le type pour tous les types, any type, d'accord. Et vous avez le type pour toutes les erreurs, any error."
+ ],
+ [
+  268,
+  "Donc déjà, on commence à regarder les trois derniers, on commence à ticker un peu, et ça, c'est ce qui a attiré mon œil. En fait, je faisais quoi ce truc ? Pourquoi type type ? Et moi, je suis. Il y a deux ans, j'ai fait une présentation sur les langages à type dépendant, et je j'adore les langages à type dépendant."
+ ],
+ [
+  283,
+  "Et donc, quand on me parlait Dependent types type, ça commence à réveiller des choses. Par exemple, je me suis dit : Ouh, il y a les types dépendants. Non, il n'y a pas les types dépendants. Je vous dis tout de suite. Mais par contre, il y a des choses quand même assez intéressantes. Vous avez les tableaux, d'accord ? Là, donc, vous avez une chaîne de caractères. alors on remarque quand même de suite qu'il y a une chose c'est que dans le type en fait il y a la taille On maîtrise la taille du tableau à ce niveau-là."
+ ],
+ [
+  303,
+  "Donc, vous pouvez ne pas la donner dans la définition, dans le type. Mais en fait, c'est quelque chose qui peut être sensibilisé par le compilateur parce que c'est statique. Là, il voit qu'il y en a cinq d'éléments, d'accord ? Et il peut même vous dire si il est nul terminated ou pas, pour qu'il y ait une compatibilité, une compatibilité parfaite avec le C."
+ ],
+ [
+  318,
+  "Comme ça, au moins, pas envoyer un tableau qui est nul terminated. Et à partir de là, eh bien, le code C peut être devenir totalement cohérent. On peut lui dire, ben, c'est un étoile machin, et on peut aller, on peut, on peut récupérer les informations telles qu'elles. Il y a ce qu'ils appellent les slices. Donc, en fait, si on va prendre une tranche, et là, en fait, on retrouve quelque chose qui est constant, c'est-à-dire un tableau constant."
+ ],
+ [
+  338,
+  "Et en fait, un slice, ça va grosso modo se résumer à deux données : un pointeur et la taille. D'accord ? Ça, c'est très utilisé. Par contre, on notera que là, la taille n'est pas spécifiée. On peut ne pas spécifier la taille. Donc, on tombe dans un monde où la taille des tableaux n'est pas connue."
+ ],
+ [
+  355,
+  "Vous avez les tableaux dynamiques. Si vous avez les tableaux dynamiques, vous avez les arrays. Et donc là, c'est un peu plus classique, sauf que, et qui dit diamètre, vous allez vous allez vous traîner la notion d'allocation. Donc on va voir après. Et vous avez un type un peu plus particulier. Alors tout ce qui est en Macros quelque chose, c'est des building qui viennent avec le langage, d'accord ?"
+ ],
+ [
+  373,
+  "Ce sont vraiment des fonctions du langage et qui sont les vecteurs et donc qui permettent de faire en fait grosso modo des opérations par bloc, c'est-à-dire en utilisant la partie SIMD, d'accord ? Donc vous pouvez faire des multiplications, des divisions, etc., ou des opérations sur des vecteurs en direct."
+ ],
+ [
+  389,
+  "Et donc le support SIMD utilisé pour faire ça. Donc ça, on a les tableaux. Ensuite, on a tout ce qu'on appelle structure de contrôle. Donc, eh bien, il y a Olivier Nels, un grand classique. Il y a les for. Donc là, il y a le for items, donc il va être un itérateur."
+ ],
+ [
+  404,
+  "Et la syntaxe va être toujours la même. C'est du moment où il y a une valeur qui va émerger, typiquement dans for item. L'item, en fait, va être représenté entre deux pipes, et vous avez le bloc de base. Ensuite, il va pouvoir l'exploiter. Et ça sera toujours la même syntaxe, d'accord ?"
+ ],
+ [
+  419,
+  "Vous pouvez avoir l'alternatif. Vous avez l'item et son index dans l'élément que vous êtes en train sur lequel vous êtes en train d'itérer. Vous pouvez faire une itération sur deux tableaux en même temps. Par contre, contrainte, c'est que ces deux tableaux doivent avoir la même taille. C'est comme un zip, mais par contre, le zip, le compilateur doit connaître les tailles, il doit garantir les tailles."
+ ],
+ [
+  438,
+  "Ok, donc quand même petite contrainte. Vous avez le while, un grand classique, et vous avez une petite variante sur le while qui vous dit en fait qu'à chaque fin de boucle while, il y a des opérations à faire. Et c'est ce qui est dit. Deux points derrière, juste les deux points. Ça, ça vous évite de vous tordre la tête si vous avez des continuons, etc."
+ ],
+ [
+  456,
+  "Là, vous dites, quelle que soit la sortie, eh bien, quand je réitère, j'exécute ce code-là. Donc, je garantis. Et à partir de là, on peut avoir une meilleure lecture sur les invariants, etc., etc. Il y a des fonctions, évidemment. Donc, une fonction va être qualifiée avec le mot-clé fn, d'accord, comme en russe d'ailleurs."
+ ],
+ [
+  474,
+  "Il y a un nom, un ensemble de paramètres. Donc, eh bien, les paramètres doivent obligatoirement un type et un résultat aussi. Il n'y a pas Dependent types. Tout doit être typé. Tout est explicite, d'accord. On ne met pas un type, sinon ça passe pas. Les paramètres sont passés par valeur, d'accord, classique."
+ ],
+ [
+  490,
+  "C'est pas un langage, un passage par nom. C'est un passage par valeur. Bon, ça Haskell, par exemple. Les valeurs primitives sont copiées sur la pile. Et si les données sont des données composées, ça va dépendre. C'est le compilateur qui va décider. Si c'est un objet dont la taille est connue et qui n'est pas trop grosse, eh bien il va le mettre sur la pile."
+ ],
+ [
+  508,
+  "Sinon, eh bien il va mettre un pointeur. Il va le mettre quelque part. D'accord ? Il se débrouille. Le compilateur s'occupe de tout ça. Et il peut aussi faire de l'aliasing ou de la copie. Et ça, c'est lui qui décide. S'il voit que l'objet va être immuable, qu'il est petite taille, peut-être qu'il va faire de l'aliasing, etc."
+ ],
+ [
+  523,
+  "Bon, pour pouvoir accélérer, il y a des opérations, il y a toute une étape de compilation assez agressive là-dessus. Pour pouvoir avoir une bonne gestion mémoire et une gestion de la pile qui soit la plus efficace possible. Quant à la copie d'objet, vous avez ensuite un premier, un premier, un premier, un premier type qui sort, qui est le type optionnel."
+ ],
+ [
+  542,
+  "Alors, on opère d'une façon différente, c'est que on a le type et la caractéristique qui est devant, qui le fait optionnel. Donc, ça sera le point d'interrogation. Donc, c'est pas t point d'interrogation, c'est point d'interrogation t. D'accord. C'est un choix. Alors, j'ai pas creusé. Je sais pas si c'est lié au parseur ou pas."
+ ],
+ [
+  557,
+  "Mais on va voir qu'en fait, dès qu'il y a une altération sur le type, c'est toujours devant. Évidemment, l'optionnel, eh bien là, en fait, il est là pour régler le problème du nul. On n'a pas de valeur nulle par défaut. Si on veut avoir une valeur nulle, il faut que le type soit optionnel. Comme ça, ça règle le problème du million de dollars problème."
+ ],
+ [
+  572,
+  "Donc t étoile, c'est soit nul, soit une valeur qui habite le type t. Ok ? Par exemple, on peut écrire une fonction une constante qui s'appelle a, qui est ben un entier non signé trente deux bits, qui est donc un pour potentiellement un optionnel."
+ ],
+ [
+  587,
+  "Donc l'arme, comment on va faire en fait l'équivalent du unwrap ? Eh bien, pour récupérer la valeur, on va chercher a, et si c'est a est nul, eh bien on va exécuter ce qu'il y a derrière or else. Ok ? Et obligatoirement obligatoirement, ça sera obligatoirement le nul, l'or else. Donc c'est l'alternative."
+ ],
+ [
+  603,
+  "Si vous voulez être vraiment faire un wrap qui vous, qui vous, en fait grosso modo qui casse la machine, donc qui casse le programme, eh bien vous pouvez utiliser le mot le mot clé unreachable. Unreachable, ça veut dire que vous dites au compilateur ce code ne doit être jamais atteint, jamais. Donc si tu y arrives, tu paniques."
+ ],
+ [
+  619,
+  "D'accord ? Donc là, c'est si c'est nul, ça panique l'unreachable. Ellen Ritchiebel, il y a un sucre syntaxique qui est le a point point d'interrogation. C'est le unwrap qui est violent et si vous tombez sur nul, donc ça le point point d'interrogation, c'est la même chose que a or else None."
+ ],
+ [
+  634,
+  "Et ensuite, eh bien, avec du if, on peut extraire la valeur. Donc, en fait, on divisait toujours double pipe. Donc, si if a si moins n'est pas n'est pas nul, eh bien, la valeur va être liée à value. Je vais pouvoir l'exécuter dans le bloc de base qui est derrière. Ou sinon, je me trouve dans l'alternative nul."
+ ],
+ [
+  650,
+  "Ok ? Et voilà. Donc là, on a vu le type optionnel. Maintenant, on va entrer dans les structures. On peut se poser la question : c'est pourquoi le type optionnel n'est pas et vraiment dans le langage ? Alors, je vous avoue, j'ai pas regardé. C'est peut-être, c'est probablement et c'est sûrement pour des aspects d'optimisation au niveau du compilateur, je pense."
+ ],
+ [
+  666,
+  "Ensuite, on a des structurations dont les types énumérés, d'accord, qui vont être un ensemble restreint de valeurs nommées. Donc ça, on a l'habitude. Donc, typiquement, si on veut classifier un jeu de cartes avec des couleurs et d'enseignes, eh bien, on écrit deux types énumérés : rouge, noir, pique, trèfle. Et ensuite, eh bien, on peut écrire une fonction."
+ ],
+ [
+  681,
+  "Pour lequel on va procéder par un switch, une sorte de. Alors c'est un pattern de matching du pof parce qu'on est sur le type énuméré, mais on peut, on peut très bien dire bien si c'est Traits, c'est noir, etc. D'accord ? Donc ça c'est une habitude. Jusque là on est bon. Mais cette fonction en fait, si on regarde bien, on a le type énuméré, la fonction."
+ ],
+ [
+  697,
+  "Alors il y a une chose très importante. Je ne sais pas si vous avez vu comment y déclarer la couleur. C'est pas à la façon C, c'est pas enum de couleur de. Le nom n'est pas dans l'efficience type. Il est, c'est lié à une constante. Ça veut dire que enum piktreve c'est un type qui est associé à une constante qui va s'appeler enseigne."
+ ],
+ [
+  715,
+  "D'accord ? Là il y a un premier truc qui est un peu bizarre. On se dit mais enum en fait c'est quoi ? C'est une valeur ? C'est un type ? Qu'est-ce que c'est ? D'accord ? Souvenez-vous du type type. Ok ? On va on va y arriver. Et donc là en fait et bien cette couleur on peut très bien dire on va pouvoir faire une autre chose c'est qu'on va pouvoir la remonter dans l'enum d'enseigne Et donc du coup, cet énumérateur, il sert de deux choses."
+ ],
+ [
+  738,
+  "Il sert à faire deux choses. Il sert à déclarer la structure donc qui compose ce type-là, mais aussi le comportement. C'est-à-dire, on peut colocaliser le comportement dans la structure, notamment donc dans les numérateurs actuellement, d'accord ? Et donc ça, ça permet d'avoir une écriture un peu pointée."
+ ],
+ [
+  753,
+  "Donc on peut écrire soit enseign. couleur. pic, donc enseign peut être vu comme un namespace, ou alors on peut écrire la chose suivante, c'est enseign. pic. couleur, parce que comme couleur, un premier paramètre qui s'appelle enseign. Il y a un peu comme le self de Rust, et donc il y a une capacité à avoir une écriture en pointée."
+ ],
+ [
+  770,
+  "Mais ce n'est que du sucre syntaxique là aussi. C'est pour avoir un certain confort, une écriture qui soit un petit peu plus auxquelles on pense plus souvent. Et il y a une dernière chose, c'est qu'on est en train de définir enseigne par rapport à lui-même. En fait, on peut utiliser un building au niveau du langage qui est de dire en fait le type qu'on est en train de définir, en fait, il est lié à quelque chose qui s'appelle this."
+ ],
+ [
+  790,
+  "Et donc plutôt que de dire ma couleur, en fait, La fonction couleur manipule une couleur. Elle va dire, elle va manipuler une donnée qui est main de ce type énuméré. This, d'accord ? Et donc il y a un des styles de programmation assez souvent qu'ils arrivent quand vous regardez le code, c'est const self égal this."
+ ],
+ [
+  808,
+  "Et après on utilise self partout dans le type pour dire voilà j'ai mon self, c'est moi-même, d'accord ? Donc on prend bien conscience qu'on est en train de manipuler le type courant. Et après, c'est notre intérêt, c'est que vous changez en signe, vous changez le nom, le this, vous n'avez pas besoin de le changer. Par contre, après tous les appels, vous êtes obligé de vous les fader quand même. Il y a toujours ça."
+ ],
+ [
+  825,
+  "Il y a une dérivation sur les types énumérés. Vous avez les types énumérés qui sont du type erreur, d'accord. Donc il y a les énumérations qui sont spécifiques et pour lesquelles en fait les erreurs vont être en fait, on va pouvoir les déclarer comme un type énuméré, sauf que cette fois-ci on va utiliser un mot clé qui s'appelle erreur et permet de classifier un ensemble d'un ensemble d'informations ou un ensemble d'une énumération, mais dans le domaine des erreurs."
+ ],
+ [
+  851,
+  "Donc là je peux définir Un ensemble d'erreurs, nos dire et passe notre fin. Je l'associe à A. Je peux en venir à définir un deuxième, un B avec un out of memory, un passe notre fin, d'accord ? Cherchez pas, il n'y a pas de logique d'avoir mis tout ça en même moment. Et après, vous avez des opérateurs de combinaison."
+ ],
+ [
+  866,
+  "Vous pouvez faire des meures, je suis. Vous pouvez dire, mais c'est en fait, ça sera A ou B, c'est-à-dire que je vais pouvoir en fait, juste par ces opérations de où, dire, mais en fait, c'est, c'est comme si j'avais écrit erreur, out of memory, nos dire et passe notre fin, d'accord ? Et voilà."
+ ],
+ [
+  881,
+  "Et ça, ce sont les erreurs. pas de notion d'exception, uniquement des erreurs. Les erreurs, ce sont des types énumérés. Déjà, vous allez vous dire, rien de si soucieux, mais on va le voir après. Alors, comment on fait pour utiliser les erreurs dans les fonctions ? Eh bien, en fait, on va utiliser un élément d'altération qui est ici, qui l'opération pointe."
+ ],
+ [
+  900,
+  "Et qui permet en fait de dire ma fonction en fait elle va elle va œuvrer dans deux domaines le domaine des valeurs nominales qui sera R et le domaine des erreurs qui sera en l'occurrence A d'accord celui qui a été déclaré précédemment donc A et qu'est-ce que ça veut dire ben ça veut dire que je peux aussi spécifier de manière un peu plus fine le type d'erreur que je vais pouvoir remonter donc erreur de out of memory ou je peux très bien lui dire ben en fait tu synthétises parce que moi ben j'ai pas envie de te le dire et on peut mettre n erreur aussi si on veut OK Et la remontée d'erreur, elle est faite avec le mot clé return, c'est-à-dire qu'on renvoie une valeur nominale avec le mot clé return, et on renvoie une erreur avec le return."
+ ],
+ [
+  939,
+  "Il n'y a qu'un seul mot clé pour envoyer une valeur, c'est le return. Et suivant en fait la classification, si c'est dans le domaine des erreurs ou dans les valeurs, bien le comportement va être différent. Ok ? Rien de plus. Comment Traits une erreur ? Eh bien, quand vous faites une opération, l'opération potentiellement peut vous retourner une erreur ou une valeur nominale, eh bien, vous avez le catch."
+ ],
+ [
+  958,
+  "Et donc là, mais derrière, vous mettez le comportement cas d'erreur. Si vous avez besoin de l'erreur, et bien vous dites, j'attrape l'erreur, je vais la, je vais la lier à la variable e, et je vais pouvoir l'exploiter dans mon comportement cas d'erreur, classique. Si j'ai besoin de la faire remonter, et bien je vais faire une opération, je vais la cacher et je la, et je la retourne."
+ ],
+ [
+  976,
+  "C'est-à-dire, je prends conscience qu'il y a bien une erreur, mais par contre, je peux pas la traiter maintenant, je la retourne. Et dans ceux-là où il y a pas de flux explicite, là, il est totalement implicite, d'accord. C'est comme si on avait une exception. On serait obligé à chaque fois de faire un catch et un throw. Donc là, on dit, je prends conscience qu'il y a une erreur, je le fais pas."
+ ],
+ [
+  993,
+  "Alors comme c'est assez pénible d'écrire toujours catch deux, de return deux, il y a un mot clé qui est venu, qui sert de sucre syntaxique, s'appelle try, d'accord ? Et le try, en fait, il ressemble un petit peu au panneau d'information des résultats. Et donc un petit exemple concret. Hop, je relance mon timer. Un exemple concret, typiquement."
+ ],
+ [
+  1008,
+  "Alors là, vous allez me dire, t'es pas, t'es pas, t'es pas conforme à la norme I trois E. Je m'en fiche. Je vais définir un matéreur qui est un divide by zero. Et en fait, eh bien, je peux définir une fonction divide qui prend un a un b, qui va envoyer soit un matéreur, soit un f64."
+ ],
+ [
+  1023,
+  "Si mon b égal à zéro, j'envoie divide by zero. Aussi, non, j'envoie la division. Alors pourquoi par i3e ? Parce qu'i3e, en fait, j'ai regardé hier, ça envoie inf, c'est infini. En fait, ils ont fait un choix. C'est, je savais pas, j'ai appris un truc. Et alors, comment on fait des erreurs et comment on fait un diagnostic ?"
+ ],
+ [
+  1040,
+  "Parce que des fois, quand on a une erreur, on a besoin d'avoir un peu plus de contexte. Et là, qu'un type énuméré, il y en a pas. D'accord, d'un type énuméré, il n'y a pas de valeur associée. Donc, il y a plusieurs approches. Une première approche que je dirais moins qui est pas très canonique, qui serait de dire, en fait, on va refaire un résultat, sauf qu'on perd la puissance du trial."
+ ],
+ [
+  1060,
+  "Voilà, ça c'est dommage. Donc, le le bang R, c'est un résultat de R ou de RE plutôt. Ou alors, eh bien, comme on est dans du C, on crée une structure qui s'appelle diagnostic et on envoie le pointeur. Et grosso modo, en fait, c'est une valeur en sortie. Et donc vous avez votre valeur et votre diagnostic qui est un paramètre passé en out, donc du coup, dans votre fonction."
+ ],
+ [
+  1081,
+  "Et donc là, on voit bien que C revient parce que le type d'erreur qui est une numérisée, on sent bien le errno qui est derrière, qui transpire d'une certaine façon. On va passer sur des choses un peu plus. Pourquoi j'ai plus mon Attendez, il y a un truc qui ne va pas."
+ ],
+ [
+  1096,
+  "Ah, parce que je ne voyais plus ma barre de progression. Ensuite, et bien, on retrouve les structures qui sont, qui sont donc les types produits. Si on prend tout ce qui est ADT, ce type produit qui hérite vraiment du langage C, d'accord. Donc, pour définir un point, mais je veux dire une structure, où je définis x y dans i trente deux, et je associe une constante qui s'appelle point, d'accord."
+ ],
+ [
+  1117,
+  "Rien de méchant. Et ensuite, et bien, on peut écrire une fonction init qui prend i trente deux i trente deux, qui retourne un point. Et pour le créer, bien, je vais faire un étendu de points et entre accolades, eh bien, je vais mentionner les valeurs pour chaque attribut, sachant que la syntaxe, c'est toujours un point avec l'attribut devant."
+ ],
+ [
+  1132,
+  "Alors, c'est très décrié, mais en fait, on s'y fait. Comme le type, en fait, on sait que c'est un point. Le compilateur, en fait, t'as pas besoin de vous donner point devant l'accolade. Vous pouvez mettre simplement un point. Alors, vous dites, débrouille-toi. Et puis, bon, là, il y a pas d'équivoque. Il peut le faire."
+ ],
+ [
+  1147,
+  "Donc là, ça permet d'alléger les choses. Comme on l'avait dit tout à l'heure sur les unions, la fonction on peut la colocaliser dans la structure. Là aussi, en fait, c'est toujours la même. On peut procéder toujours de la même façon. Tout ce qui va marcher pour les énumérés va marcher pour les structures et les unions. Donc ça veut dire qu'on peut remonter le comportement dans le point."
+ ],
+ [
+  1163,
+  "Mais comme je suis en train de définir un point et que c'est la structure courante, je renvoie un Zig. Tout va bien. Et on pourrait même devant le constructeur, mais je crois qu'il y a un slide où on peut avoir le Zig qui est mis devant à la place du point accolé, on peut mettre Zig directement."
+ ],
+ [
+  1179,
+  "Alors, il y a un truc qui Traits intéressant, c'est qu'il y a beaucoup de langages sur lesquels, en fait, notion de fichier, mais il s'assoit royalement dessus. Alors moi, j'en connais un qui s'appelle OCaml, où un fichier est obligatoirement un module. Eh bien, en Zig, un fichier, c'est une structure. Et là, on se dit que toute la logique du sys, en fait, prend prend son importance parce que comme le nom du fichier, on le connaît pas, puisque c'est quelque chose qui est exogène, qui est externe."
+ ],
+ [
+  1200,
+  "Eh bien, le z ça va te permettre d'ancrer notre définition sur le type courant. Et donc, le type du point tel qui a été défini à travers ma structure. Si je la mets en place sur mon fichier, je peux écrire x y de y trente-deux. Et ça, ça peut paraître bizarre parce que des fois, quand on lit le fichier, on est en train de lire une structure, d'accord ?"
+ ],
+ [
+  1218,
+  "Donc, il y a vraiment une logique jusqu'au bout. Ici, tout est lié à une notion Dependent types dans le langage. Donc là, vous avez vraiment un fichier, c'est une structure. Et donc, je peux écrire la même chose en disant j'ai mon init et mon Zig en fait là il vient s'encreer sur la définition courante et vous avez vos fichiers vous avez l'impression que tout est à plat mais la façon dont vous allez l'importer parce que quand vous allez faire un import vous allez faire const de point égal de mon import et hop on retrouve les mêmes propriétés d'accord et évidemment je peux même venir mettre Zig aussi ça j'en parlais tout à l'heure mais on peut s'amuser à faire ça on le fait pas trop parce que ça rajoute du bruit etc c'est pas très utile Et ensuite, bien, il y a les unions qui arrivent."
+ ],
+ [
+  1259,
+  "Je ne sais pas si vous vous rappelez les unions C, c'était chouette. Eh bien, c'est le type somme, donc le type somme qui hérite du langage C. Alors somme, apprendra les pinsettes. Donc, on peut écrire un petit union. Donc là aussi, on retrouve le mot clé union. Toujours pareil, on procède de la même façon à l'association de variables."
+ ],
+ [
+  1275,
+  "Et eh bien, là, je vais définir une union qui est un number qui peut être soit un integer, soit un float. Donc, en fait, je ne fais qu'une sorte de vérification. If un signed à soixante-quatre ou un f soixante-quatre. Bien. C'est soit un integer, soit un float. Par contre, quand on manipule ça tel quel, en fait, quand on le ressent, c'est pas si c'est un integer ou un float."
+ ],
+ [
+  1294,
+  "Il y a rien qui va nous permettre de le savoir, d'accord ? C'est à vous de le savoir. C'est tordu. Commencez, en fait. Et donc, en fait, la manipulation va être soit sécurisée la compilation. Donc, typiquement, je reprends mon union. J'écris ce code qui dit, je définis n comme un number qui est un integer, d'accord ?"
+ ],
+ [
+  1312,
+  "Donc là, je suis obligé de mettre number. Parce que je n'ai pas donné le type, ou alors j'aurais dû mettre const n2. Number et j'aurais pu oublier le number devant la collate. D'accord ? C'est un choix. Et là, je vais dire, j'appelle n. Float égal 0.0. Là, vous dites, ça va, c'est normal, c'est pas logique, il y a un truc qui ne va pas bien se passer."
+ ],
+ [
+  1327,
+  "Donc là, si on fait ça, eh bien, pendant la compilation, le compilateur va dire en fait, tu essayes d'accéder à float, mais actuellement, le champ qui est actif, l'union qui est active, c'est une integer. T'as pas le droit. Donc ça, c'est à la compilation. Pourquoi ? Parce qu'en fait, il a suffisamment d'informations pour s'en rendre compte."
+ ],
+ [
+  1343,
+  "Par contre, si vous le faites de manière un peu plus cachée, c'est à dire plus diffus, ça va être fait au moment de l'exécution. C'est à dire, pareil, on procède de la même façon. On entre number, je définis mon entier. Là, j'ai une fonction qui s'appelle, qui va chercher la partie entière. Donc, si j'ai un number, je vais chercher une integer."
+ ],
+ [
+  1359,
+  "Donc là, on voit de suite que si j'ai un float, ça va, ça va nous casser, ça va nous, ça va nous claquer à la figure. Et donc là, cette fois-ci, comme le compilateur n'est pas capable de dire en fait, il n'y a rien qui me garantit que ton number c'est un float, j'accepte. Par contre, à l'exécution, c'est pas nickel à bord. D'accord."
+ ],
+ [
+  1374,
+  "Alors, ce qui est bien avec Zig, c'est que panique à bord, mais une stack et il vous dit exactement où est-ce qu'il a claqué pour quelle raison. Donc, il n'y a pas besoin de sortir gdb parce que vous avez un core dump. Analyseur de code, non. Vous avez une stack et qui vous dit exactement comme il vous dit c'est là que ça s'est passé. Ça c'est super confortable."
+ ],
+ [
+  1391,
+  "Alors, pour pour pour pouvoir pour pouvoir régler ce problème des unions c'est pur et dur. Et bien en fait, on va on va intégrer ils ils intègrent la notion de d'union étiquetée. Alors, on va dire qu'elle est plutôt inspirée l'angage fonctionnel avec les constructeurs, d'accord, les types somme, et donc l'étiquetage peut être implicite, explicite, mais par contre, quelque soit l'étiquetage, eh bien, on va pouvoir avoir un filtrage de motifs."
+ ],
+ [
+  1413,
+  "Alors, il serait pas aussi puissant que ce qu'on peut avoir dans Ocaml ou dans ce cas-là, etc., ou même dans Java, mais on peut faire la reconnaissance de motifs. Alors, qu'est-ce que c'est que l'étiquetage implicite ? Eh bien, en fait, il n'y a pas grand-chose qui va différencier notre enum de tout à l'heure."
+ ],
+ [
+  1428,
+  "de notre union de tout à l'heure, ça on va simplement lui dire c'est une union énumérable, on a un énum donc il va falloir on va pouvoir être capable de l'énumérer. Donc ça veut dire quoi l'énumérer ? Ça veut dire que par exemple donc là je crée deux smart constructors pour faire des zéros, donc là je vais un zero integer et donc un float integer."
+ ],
+ [
+  1447,
+  "Donc ça ça change pas tout à l'heure. Par contre il y a notion d'enumération. Cette numération, actuellement on la voit pas trop, on va la voir après. Elle peut être explicite, c'est-à-dire que je peux définir un label qui est entier flottant Et ensuite dire en fait eh bien mon union s'inscrit sur un numérateur qui est le label."
+ ],
+ [
+  1463,
+  "Pourquoi on fait ça ? Parce que comme ça on est capable de manipuler la nature de l'union de la valeur qu'elle va porter, d'accord ? Et donc mon zéro deux tout à l'heure, je peux dire je te passe un label. Et suivant le label, la nature du label, eh bien je crée un entier ou un flottant, tout simplement."
+ ],
+ [
+  1479,
+  "L'exemple n'est peut-être pas très parlant, mais par contre dans tous les cas, du moment que j'ai mon union, eh bien je peux faire une fonction d'incrément qui va donc procéder par switch et là si j'ai un entier eh bien je reconstruis un nouvel entier sur lequel eh bien je vais additionner mon n9 plus un d'accord donc là je fais du pattern matching alors il est pas profond c'est vraiment reconnaît la la nature L'objet au plus haut niveau."
+ ],
+ [
+  1501,
+  "On ne va pas rentrer en profondeur. Il n'y a pas de rentrée en profondeur. Si vous voulez rentrer à deux niveaux, il faut le faire vous-même, d'accord. Donc, il n'y a pas ces principes d'optimisation de pattern matching qu'on pourrait retrouver dans les langages, qui sont assez compliqués parce que c'est quand même il y a une notion de matrice derrière."
+ ],
+ [
+  1518,
+  "Et donc, du coup, et bien, je peux écrire la fonction incrément avec entier et float. Et donc, là, on est capable de séparer. Donc, on est capable d'embrasser toutes les valeurs comme de manière traditionnelle avec des ADT et les types somme, d'accord. Et voilà. Et donc ce pattern matching marche, que ça soit étiqueté de manière implicite ou explicite."
+ ],
+ [
+  1536,
+  "De toute façon, le label que vous allez extraire doit correspondre obligatoirement au nom. Il doit y avoir une correspondance 1-1. Ça, je l'ai pas oublié, obligatoirement dit. Mais vous devez avoir une correspondance 1-1 entre ce qui est ici et ici, d'accord ? Obligatoirement. C'est simplement, on ne fait que l'extraire pour pouvoir le manipuler."
+ ],
+ [
+  1555,
+  "Et évidemment, la fonction incrément, eh bien, comme pour les autres, on peut la colocalisé donc en fait le type il décrit la nature de la donnée et il sert de namespace aussi d'accord et évidemment on peut mettre des des des is partout comme comme pour tout le reste alors le cas des types récursifs qui sait qui essaie de faire un type récursif en Rust bon passe par les pointeurs ça marche pas en fait sinon c'est normal on connaît pas la taille Là, en fait, si vous définissiez donc le type des naturels avec zéro et succ de naturel, en fait, le"
+ ],
+ [
+  1595,
+  "compilateur va dire, il dépend de lui-même et je peux pas, je sais pas. En fait, la raison c'est qu'il n'est pas capable de définir, identifier la taille de cet objet. Donc c'est interdit. Et donc la conclusion c'est, il faut passer par les pointeurs."
+ ],
+ [
+  1610,
+  "Comment, comment, comment russe, soit compiler des refs ou des box. C'est un pointeur caché. Box il y a pile et puis le truc est sur le tas. Il faut passer par les pointeurs. Bon, je sais que les pointeurs, les gens n'aiment pas ça en fait en général, mais bon, qu'est-ce que c'est qu'un pointeur ?"
+ ],
+ [
+  1625,
+  "Je vais rien inventer. C'est un étoile T, donc définition Dependent types étoile T, comme on sait, pareil. Par contre, peut jamais être nul, sauf si T est optionnel. D'accord ? Ça c'est une règle d'or. Nul, c'est uniquement pour ce qui est optionnel. Ça c'est déjà pas mal. La syntaxe est habituelle."
+ ],
+ [
+  1641,
+  "Le un person pour récupérer l'adresse et le point étoile pour déréférencer. D'accord, c'est pas une flèche, c'est un point étoile. C'est un choix. C'est logique avec le point point d'interrogation, on a le point étoile. Donc il y a une forme de logique dans la dans la façon de structurer ces choses-là."
+ ],
+ [
+  1657,
+  "Par contre, le point étoile peut parfois être optionnel. Et ça, c'est un petit confort qui est pas mal, notamment quand vous avez un pointeur et vous voulez accéder, par exemple, à une fonction ou un champ. Au lieu de faire mon pointeur point point étoile de ma fonction point étoile de de mon champ point point étoile point mon champ."
+ ],
+ [
+  1674,
+  "Le pointeur va vous faire une élision et le compilateur le sait de suite. Il le fait pour vous, d'accord. C'est le seul caractère implicite que j'ai trouvé dans le langage. C'est le seul. Alors ça, c'est intéressant parce que vous allez voir, des fois, quand on écrit du code, eh bien, en fait, ce code, il peut être pensé pour des choses qui sont pointeurs ou pas pointeurs."
+ ],
+ [
+  1694,
+  "On dit, mais si on type tout, comment on le sait ? On va voir après. Pas de pointeur arithmétique direct, d'accord. On ne peut pas faire plus 10, même si c'est contigu, on ne peut pas. Alors, on peut, mais il faut faire des coercions dans tous les coins pour les dire. Je te le transforme, je te fais une addition, je te retransforme, d'accord ?"
+ ],
+ [
+  1710,
+  "Donc c'est pas très, c'est pas souhaité. Mais vous pouvez le faire quand même. Donc typiquement, eh bien, si je définis ma variable x, donc là il y a un nouveau mot-clé qui apparaît, c'est var, donc modifiable, qui est x qui vaut 2, 3, 4. Je vais récupérer mon pointeur en cherchant l'adresse de x, et puis je vais modifier la valeur de x en allant chercher son pointeur point point dot, et je vais modifier en mettant 5, 6, 7, 8, d'accord ?"
+ ],
+ [
+  1732,
+  "Par contre, si fait pointeur plus égal 1, niet, ça c'est du pointeur arithmétique, pas comme ça, pas en direct. C'est interdit. Compteur, vous l'interdise d'office. Donc grand classique, et il y a rien d'autre à dire sur les pointeurs. Alors la gestion mémoire maintenant, parce que je vous ai dit que tout était tout était explicite."
+ ],
+ [
+  1750,
+  "Donc comment on gère la mémoire dans Zik ? Ah ben en fait déjà on va se poser la question, c'est pile ou tapis, d'accord ? C'est toujours la même chose. Tout ce qu'on met sur la pile, c'est de taille connue et la durée de vie va être liée au bloc de base. Si je fais un bloc de base, je crée quand je sors, ça va être oublié, donc ça va sauter avec la pile."
+ ],
+ [
+  1768,
+  "Grand classique. Donc sa portée, la destruction, elle sera faite lors d'un sorti de bloc de base. En termes de performance, l'allocation est efficace, mais par contre, il y a des problèmes de taille. C'est-à-dire si c'est trop gros, la pile peut exploser, donc il y a une gestion. Mais là aussi, le compilateur vous aide. Et évidemment, il y a une contrainte, c'est que la taille doit être connue à la compilation."
+ ],
+ [
+  1786,
+  "Sinon, on ne peut pas le mettre sur la pile. Mais ça, on l'a aussi dans Rust, on l'a partout. D'accord, c'est pas nouveau, on le connaît. Donc comment ça se passe ? Eh bien, je vais définir ma, je définis mon type point. Je vais, je crée une fonction en pub, notamment. C'est pour dire c'est public. Si c'est une librairie, elle sera vue."
+ ],
+ [
+  1802,
+  "Ça c'est anecdotique, mais il faut le savoir. Donc je définis p1 et ensuite à l'intérieur je définis un deuxième bloc de base dans lequel je définis p2 et donc à la sortie de ce bloc de base, bien p2 passe en fin de portée, il est libéré automatiquement, d'accord, grand classique. Et quand je sors la fonction, p1 est libéré en sortie de bloc."
+ ],
+ [
+  1818,
+  "Là jusque là, c'est un grand classique. Gestion de pile, rien de méchant. Ça peut être méchant quand même des fois, parce qu'en fait, si vous faites p et vous renvoyez l'adresse de p2, Vous êtes parti dans les choux, parce que l'objet était détruit. Votre pointeur, ben, l'adresse du pointeur, et puis il pointe, je ne sais trop."
+ ],
+ [
+  1836,
+  "Donc, ça, c'est un truc à faire attention. Et le compilateur vous dira pas. Il vous le dira, mais différemment. Et de l'autre côté, il y a le temps. Il va falloir gérer à la main. Taille dynamique ou durée de vie indépendante de la pile ou du bloc de base. C'est-à-dire qu'on va le créer, mais ça va, ça va échapper au bloc de base."
+ ],
+ [
+  1852,
+  "Donc, il faut le mettre quelque part sur la, sur le temps. Et la philosophie de Zig, c'est il y a pas d'allocateur global caché contrairement C ou faites malloc l'allocateur en fait il est implicite dans Zig il est pas implicite il est explicite vous allez pouvoir choisir votre allocateur et ça c'est super important et donc comme si vous choisissez votre allocateur il va falloir aussi le passer par paramètre là on commence à sortir la charge mentale entre les diagnostics les allocateurs etc mais à tout ça qui passe dans les appels fonctionnels d'accord donc ça peut être ça peut être lourd d'où le design qui peut être des fois compliqué à savoir l'allocation où est-ce que je l'embarque comment je le lis etc donc ça c'est quand même ça peut être peut être compliqué évidemment qui dit"
+ ],
+ [
+  1893,
+  "allocation et bien dit libération explicite il va falloir faire nos frees d'accord donc là on retrouve vraiment le monde C c'est là aussi que ça se met en position de plutôt d'être plus proche de C que de Rust il ne gère pas la mémoire pour vous il n'y a pas de gestion de mémoire au niveau des types c'est à vous de le faire c'est un choix et donc évidemment ben enfin va nous rappeler les fameuses fuites mémoire On va se prendre dans la tête."
+ ],
+ [
+  1917,
+  "Alors je vous ai dit une question sur le tas. Ben oui, mais lequel en fait ? Comme je vous l'ai dit, c'est explicite. Parce qu'en fait des tas, il y a le debug allocator, il y a le safe allocator, il y a le arena allocator, il y a le page allocator, et vous pouvez même écrire le vôtre."
+ ],
+ [
+  1934,
+  "Si vous êtes, si vous avez vraiment du courage, vous pouvez écrire votre propre allocateur. Mais par contre, ces allocateurs ont des propriétés toutes différentes. Le page allocator, il va venir Sur les pages mémoire directement au niveau système, donc un peu plus lent. Le arena allocator, lui, est utilisé typiquement pour un site web où vous faites, vous avez votre arena allocator, vous recevez une requête, vous faites des calculs et en sortie de requête, il libère tout ce qui a été alloué entre l'entrée et la sortie automatiquement, d'accord ?"
+ ],
+ [
+  1960,
+  "Le debug allocator, on l'utilise beaucoup pour les tests. On va voir pourquoi. Et le safe allocator, il a des propriétés aussi qui sont associées aussi au même debug allocator. On va on va voir aussi. Donc ça veut dire que vous pouvez mettre aussi des bretelles. Pour pouvoir dérouler votre code, évidemment, eh bien avoir un petit surcoût sur l'exécution, d'accord."
+ ],
+ [
+  1977,
+  "Donc là, c'est toujours pareil. C'est si vous faites du Canary Testing ou du Debug Testing, d'un côté, vous pouvez avoir une version en safe ou en safe allocator, mais vous avez quand même un ensemble de vous avez ceinture et bretelles avec votre allocateur."
+ ],
+ [
+  1992,
+  "Alors, comment on va faire allocation sur un ta ? On va choisir un ta. Alors, ben on va faire une fonction main. Je ne sais pas si le code passe là, en fait, si j'ai le droit de faire un debug allocator dans le main. Donc, je vais chercher la librairie std. Donc, j'ai pas fait l'import de std, mais c'est un grand classique."
+ ],
+ [
+  2008,
+  "Je vais chercher donc dans std la partie ip et je lui demande de me créer un debug allocator, d'accord ? Donc là, en fait, ça c'est passage de paramètres. Et ensuite, on le construit. Donc, on récupère une instance de structure. Et ensuite, c'est un allocateur."
+ ],
+ [
+  2023,
+  "Sur ce ip, et bien, on va dire, donne-moi l'allocateur associé. Ensuite, et bien, je vais pouvoir créer un tableau et je vais demander à mon allocateur, bien, tu vas m'alloyer 10 10 bytes non signés, s'il te plaît. Donc ça, c'est Dependent types. Normalement, ça devrait être Dependent types crochet 10 U8, si je ne me trompe pas, puisqu'il y a toutes les informations."
+ ],
+ [
+  2042,
+  "Donc, il est normalement censé pouvoir inférer le type avec la bonne taille. Et donc là, vous avez joué avec l'allocateur. Mais alors, comment garantit la libération ? Comment on va faire la libération ? Alors, il y a plusieurs façons. Soit vous l'appeliez de manière explicite dans votre code."
+ ],
+ [
+  2058,
+  "Soit vous voulez garantir la libération, par exemple en sortie de bloc, comme pour une pile. D'accord. Et ça, pour ça, en fait, eh bien, il y a une opération qui s'appelle defer, qui vient, qui qu'on retrouve dans Go notamment, qui veut dire cette opération, elle sera exécutée au moment où à sortir du bloc de base."
+ ],
+ [
+  2076,
+  "D'accord. Comme un finally, un try finally en Java, etc. On defer, c'est dire, ben quand tu sortiras de ce bloc de base, tu me feras un hip. Deinit. D'accord. Eh bien, en fait, cette technique-là, on va l'utiliser. Cette technique-là, en fait, on va l'utiliser pour instrumenter le code pour dire, eh bien, je vais pouvoir."
+ ],
+ [
+  2092,
+  "Quand je vais faire mon allocation de huit en sortie de bloc, tu me feras locateur point free, d'accord ? Et quand vous avez plusieurs défers comme ça qui sont en suspens. Spécifiés dans un bloc de base, en fait, les défins vont être exécutés dans le sens inverse de leur spécification."
+ ],
+ [
+  2107,
+  "Donc, ça veut dire que là, quand je vais sortir du bloc de base, je vais d'abord faire le free de ré et ensuite le deinit. D'accord ? On découle dans le sens inverse. C'est comme une opération quand on la termine, un close, on va d'abord, on termine d'abord ce qui a été fait en dernier et ensuite on va du dernier au premier."
+ ],
+ [
+  2124,
+  "D'accord ? Donc là, bien, vous avez pu dire au code. Et ça, c'est une tournure de style très classique dans Dans Zig, vous avez toujours assez souvent jaloux et je fais un diffère, d'accord. Alors pourquoi je vais l'allouer ? Parce qu'en fait, peut-être ça va repartir d'une structure et qu'il va être copié, etc."
+ ],
+ [
+  2139,
+  "En fait, voilà. Mais et donc, si j'oublie ce diffère, qu'est-ce qui se passe ? Parce que là, si j'oublie le diffère, eh bien, il y a ce qu'on appelle des fuites mémoire, d'accord. Eh bien, en fait, si vous utilisez des heap comme SafeAllocator ou DebugAllocator, au moment de la sortie de bloc Donc au moment de la fin, il vous dit en fait vous avez un mémoélic et il va vous dire ben en fait votre consteré trilocator de alloc du huit ben ça c'est pas ça a pas été libéré."
+ ],
+ [
+  2166,
+  "Donc en fait en plus il est gentil, vous sort une stack trace, il vous dit exactement dans quel fichier ou exactement il dit ça ça a jamais été libéré. D'accord ? Par contre c'est pas fait la compilation, c'est fait runtime. Donc ça veut dire que dans les tests assez souvent, eh bien c'est pour ça qu'on utilise des buggerateurs dans le test pour pouvoir identifier ce genre de cas notamment."
+ ],
+ [
+  2188,
+  "Ensuite, eh bien, il y a des principes d'utilisation de mémoire qui servent aussi d'attaques, comme le use-after-free. Alors, le use-after-free, en fait, c'est vous allez être capable de dire, eh bien, je vais pouvoir allouer un pointeur, donc une structure, j'ai son pointeur."
+ ],
+ [
+  2206,
+  "Je vais pouvoir dire à mon allocateur, tu détruis le pointeur. Donc là, la destruction, c'est pas sur un d'effet, d'accord ? Donc ça veut dire qu'on fait un destroy de suite. Et par derrière, en fait, je peux très bien écrire. Je vais chercher la valeur et je vais mettre six, six, six. D'accord ?"
+ ],
+ [
+  2221,
+  "Ni voyant aucune aucune liaison avec le elfest. Mais là, en fait, au niveau du code, il y a rien qui me l'interdit. Je peux l'écrire. Et sans c, vous pouvez l'écrire. Et là, en fait, c'est ce qu'on appelle le use after free. Ben le compilateur, pareil avec le debug allocator, le use after free."
+ ],
+ [
+  2237,
+  "Quand vous allez exécuter, il va dire en fait, il y a un segmentation fault. Il vous dit à ce moment-là, le score underscore point étoile, il y a un problème. T'as T'avais pas à le faire, t'avais pas à l'utiliser, d'accord ? Mais pareil, c'est runtime, c'est pas la compilation. Donc là, il y a plusieurs solutions idiomaticques."
+ ],
+ [
+  2252,
+  "La première, c'est de dire, ben en fait, on force diffère, on met le diffère, comme ça on est sûr que ça va être libéré en sortie de bloc, et donc je peux modifier jusqu'à ma sortie de bloc, c'est pour ça. Ou alors, on passe à l'optionnel, c'est-à-dire qu'on va typé un pointeur optionnel, mais par contre, ça rajoute une supplémentaire, c'est des types nuls, il faut faire T C le nul, etc."
+ ],
+ [
+  2270,
+  "D'accord ? Donc ça rajoute de la charge mentale. Vous avez le stack buffer overflow, d'accord. Le stack buffer overflow, typiquement, mais j'ai une fonction qui prend un tableau constant et je vais faire la même copie. La même copie, on sait, il vérifie rien pour vous."
+ ],
+ [
+  2285,
+  "C'est open bar, d'accord. Eh bien, là, c'est pareil en Zig, c'est open bar, sauf que si j'essaye d'écrire une chaîne de caractères qui est plus longue, elle va normalement, eh bien, venir écrire les informations sur la pile. Donc, on va écrire sur la pile et ça, ça peut être dérangeant parce que la fonction de retour, en fait."
+ ],
+ [
+  2301,
+  "Et bien, elle peut être écrasée, c'est le principe. Et donc là, l'exécution va être interrompue. Pareil, si vous utilisez le debug, le debug allocateur, et vous dit en fait, là, en fait, donc déjà, il va vous dire les tailles ne sont pas les mêmes. Je panique."
+ ],
+ [
+  2316,
+  "Et surtout, c'est qu'en fait, comment il identifie ça ? C'est qu'il y a ce qu'ils appellent, ce qu'on utilise, le stack canari. Je ne sais pas si vous connaissez notion de stack canari. C'est-à-dire que avant l'adresse de départ, diminutio bordel, il va y avoir 39, 50, oui c'est ça, 11 minutes."
+ ],
+ [
+  2334,
+  "Il va vous mettre des choses dans la pile pour être sûr que en fait, bien, cette information n'est pas altérée. Donc ça, vous je vous laisse regarder tout ce qui est SLR, Depeenix, etc. C'est des techniques qui sont pas propres à Zig. La partie Stack Canary par contre on la retrouve. Maintenant, on va faire de la métaprogrammation. Ça va être la partie un petit peu plus compliquée."
+ ],
+ [
+  2349,
+  "Alors, la métaprogrammation en fait, elle repose sur deux choses, c'est qu'il y a bien deux aspects d'un, il y a deux aspects d'une exécution, une exécution pendant la compilation et pendant la runtime. Et on va voir que ça c'est intéressant. Le code exécuté la compilation, c'est le système strict des types, dans lequel on va pouvoir manipuler les types et aussi faire du duck typing avec any type."
+ ],
+ [
+  2369,
+  "On va dire au compilateur : moi, je sais pas, débrouille-toi. Ça ressemble un peu au template de C++. C'est débrouille-toi, mais en fait, quand il va l'instancier, il fait : ça compile, ça compile pas. Et de l'autre côté, vous avez le code qui exécute la runtime, qui va être strict, donc pas de duck typing, pas Dependent types, d'accord ? Comme ça, on retrouve ce qu'on avait dans le C."
+ ],
+ [
+  2386,
+  "Alors, types comme valeurs, c'est-à-dire on va pouvoir manipuler les types comme valeurs. C'est-à-dire que si on est citoyen de première classe. À la compilation uniquement. Attention à la compilation. Donc, son évaluation sera faite uniquement à la compilation via un mot-clé qui s'appelle `comptime`. Devant les paramètres, vous allez mettre `comptime`. Ça veut dire que le paramètre que vous attendez, il doit être donné au moment de la compilation."
+ ],
+ [
+  2403,
+  "Il doit être connu. On va pouvoir écrire donc des fonctions génératrices Dependent types. Et donc, par exemple, si on prend notre naturel, eh bien, en fait, ce que je vous ai pas dit, c'est que là, en fait, c'est un type. Je l'ai pas mis, mais en fait, ce qu'il faut lire, c'est que `nat` c'est un type."
+ ],
+ [
+  2420,
+  "Ok, et donc là on retrouve nos naturels de tout à l'heure, mais aussi on a des types qui sont évalués à la compilation, c'est-à-dire que je peux écrire une fonction qui s'appelle integer qui va prendre pendant la compilation un booléen qui va dire est-ce que c'est signé ou pas, et qui va renvoyer un type, et suivant sa valeur, eh bien je vais renvoyer un u64 ou un f64."
+ ],
+ [
+  2440,
+  "D'accord, donc ça veut dire que là vous commencez à me dire je peux influer sur les types pendant la compilation avec des paramètres. Ça c'est ce qu'on retrouve dans les langages à type dépendant typiquement. Mais là, c'est sur des calculs de fonctions. C'est la grande différence actifs dépendants, etc. Ce n'est que du calcul. C'est pas au niveau du type shaker, c'est au niveau de la runtime pendant la compilation."
+ ],
+ [
+  2458,
+  "C'est la grosse différence, d'accord ? Et évidemment, si on est capable de manipuler des valeurs, vu que le type est une valeur, eh bien, on a les types universels ou types paramétriques. Donc, ça veut dire que je peux prendre optionnel, qui prend un type T."
+ ],
+ [
+  2475,
+  "Qui va retourner un type et en fait qui va dire eh bien c'est une union où j'ai some ou none et je peux écrire mon pur yupi. Mais tout ça c'est à la compilation, d'accord ? Donc il va vous générer le type à la compilation, ok ?"
+ ],
+ [
+  2490,
+  "Et donc optionnel, qu'est-ce que c'est ? C'est un hkt en fait. C'est un truc qui prend un type et qui produit un autre type, d'accord ? C'est une fonction qui est dans les types et dans les types. Oh ! Tout à l'heure on était des valeurs dans les types, des types dans les types, ça ressemble quand même beaucoup aux types dépendants, mais ça n'en est pas."
+ ],
+ [
+  2505,
+  "Vous pouvez définir évidemment des valeurs comme u32 qui est un type qui va être fn pour dire c'est un type fonctionnel qui prend deux u32 je renvoie un deuxième. Je dis bon ben tant qu'à faire je vais faire les optionnels avec mon quelque soit a qui est un type je vais prendre un a je renvoie un point d'intérêt sur a comme tout à l'heure et je vais l'écrire fn de comptage de a Dependent types de point d'intérêt."
+ ],
+ [
+  2523,
+  "Ce n'est pas un langage à type dépendant. Il vous dit a je sais pas ce que c'est pendant mon calcul je n'ai pas de a d'accord. Donc pour ça en fait eh bien on reste sur les fonctions de calcul. Sauf qu'il y a une nuance très importante. Dans le cas optionnel, c'est juste un type. Dans le cas-là, optionnel, c'est un type vers type."
+ ],
+ [
+  2541,
+  "Petite nuance. Alors, quand on a fait des types existentiels, on veut des types abstraits. Un type abstrait, qu'est-ce que c'est ? Ben, c'est les types existentiels. Je suis désolé, mais ça, on va pas y couper. Et donc, il y a une règle qui dit que les types existentiels peuvent être exprimés avec les types universels, d'accord ?"
+ ],
+ [
+  2561,
+  "Et donc, il y a un encodage. qui a une forme de continuation qui est derrière et dès quelque soit donc des types universels et qui est la forme suivante existe t de t i de x ça s'écrit de la même façon que quelque soit y pour le retour j'ai une fonction de continuation qui me permet de capturer le type et la nature de la valeur donc t de x qui est en y et le tour en y d'accord donc ça c'est si vous prenez et est-ce qu'on peut le faire en Rust eh ben on va essayer donc je vais définir une fonction existe qui prend un t qui prend un fen Dependent types type donc j'ai un constructeur Dependent types Qui renvoie un type au final, et on va dire c'est une structure dans laquelle j'ai une fonction qui fait pack."
+ ],
+ [
+  2597,
+  "Donc pack en fait, si vous avez l'habitude des types excentriels, pack ça prend un type et une valeur et ça les cache. Ok. Ensuite, on va pouvoir faire une deuxième structure à l'intérieur. Donc là, on est en train d'enpiler des structures dans tous les coins. Et le compilateur est content. Les structures pour ça c'est du compile time. Alors j'ai pas mis compile time parce que j'ai pas cette place, mais j'aurais dû mettre compile time."
+ ],
+ [
+  2615,
+  "D'accord. Et là, je vais dire, ben en fait, j'ai une fonction unpack qui va dire j'obtends un type y qui est mon type retour. Et j'ai un any type et le any type va capturer normalement quel que soit x c'est de x y. Dope typing, ok. Et je vais pouvoir dire, ben compte de x value."
+ ],
+ [
+  2631,
+  "Et ça, le compilateur dira ok, je prends. Est-ce que je peux utiliser un petit passage à la pratique, très bien. Eh bien, je vais définir mon optionnel de tout à l'heure, sauf que je vais paraphraser le point d'interrogation. Je dirai optionnel de x, c'est point d'interrogation x. Ok, donc j'ai un constructeur Dependent types. Cinq minutes, ok."
+ ],
+ [
+  2647,
+  "J'ai Je peux écrire mon run qui prend un x et mon optionnel de value, donc on retrouve notre continuation, d'accord ? On est en train de voir la continuation. On suit ce qu'il fait derrière. Et ensuite, je vais pouvoir faire un existentiel d'optionnel et je vais packer un int32 dans nul parce que j'ai le droit, c'est un optionnel, d'accord ?"
+ ],
+ [
+  2664,
+  "Donc je packe un int32 optionnel et je dis que c'est nul. Donc là, j'ai fait mon pack et je peux ensuite faire existentiel un pack de void run et ça, ça marche. On se dit waouh. On peut faire des existentiels, sauf qu'il y a du compile time partout, et ça, ça marche qu'à la compilation."
+ ],
+ [
+  2682,
+  "Vous pouvez pas faire d'existentiels pendant le runtime. Donc pas type abstrait comme on pourrait l'imaginer. Passons à la suivante. Donc on garde sa mémoire, donc conception logicielle. Comment on fait la conception logicielle ? Mais on en a exige parce qu'on a vu tous ces tous ces tous ces petits morceaux. Eh bien, vous avez d'abord ce qu'on appelle la programmation orientée objet classique, en tout cas dans un langage fonctionnel sans module."
+ ],
+ [
+  2701,
+  "Vous définissez vos structures de données et leur comportement. D'accord, c'est un grand classique. Là, on a repris l'exemple, ils vont peut faire le move, etc. Vous avez donc l'implication d'un point, et puis c'est le point qui va nous permettre de faire le move."
+ ],
+ [
+  2718,
+  "Ou je peux faire zéro point move pour avoir une notation pointée, pour avoir quelque chose d'un petit peu plus souple et élégant. Je ne sais pas si c'est souple, mais c'est plus élégant. C'est d'autres syntaxes. Ok. Et donc ça, c'est une notation. On peut faire plein de choses. Mais quand même, les abstractions, c'est compliqué. Et évidemment, on peut avoir le filtrage de motifs sur les unions."
+ ],
+ [
+  2735,
+  "Donc ça, c'est ce qu'on a vu depuis le début. Mais sinon, on peut faire une prévention quand même par abstraction. Alors, comment on fait prévention par abstraction ? Ben, vous allez vous dire, ben en fait, vous faites vos tables virtuelles à la main. Pourquoi tout est explicit ? C'est plus plus, vous le faites pour vous avec le compilateur, mais là, en fait, vous dites que vous le faites vous-même."
+ ],
+ [
+  2751,
+  "Do it yourself. Faites-le vous-même. Comment on fait ? Eh bien, on va dire, par exemple, pour les figures, carré, point, ni ni. On va définir d'abord une implémentation qui a une toile opaque, d'accord ? J'ai un pointeur sur quelque chose, je sais pas ce que c'est. Je définis un pointeur sur une fonction surface sur lequel il y a un premier paramètre qui va être un opaque, donc on sent que c'est la valeur qu'on va injecter et ça va être un 64."
+ ],
+ [
+  2774,
+  "Ensuite. Eh bien, je vais faire la fonction d'indirection surface sur ma figure, qui va prendre le Zig et le Zig. Qu'est-ce qu'il embarque ? Le impl et le surface, parce qu'il embarque tout. Et donc, eh bien, je vais pouvoir exprimer en disant self de Interfaces, self de v_implementation. D'accord ? Je ne fais que l'indirection."
+ ],
+ [
+  2790,
+  "Inlineing, ça marche pas très bien là. C'est compliqué. Alors, je ne sais pas si on peut faire de la proculation inlineing. Et du coup, après, bien, je peux écrire une fonction from. Et tout ça, ça se passe à la compilation. C'est un compile time. Qui va dire comment on fait la tambouille entre la structure que je vais recevoir et mon table."
+ ],
+ [
+  2809,
+  "Je vous le montre pas parce qu'il y en a un pour des heures. Et ensuite, on va faire une proposition de mise en œuvre. Je vais faire un cercle, d'accord. Je définis sa structure et sa surface, tout tombe très bien. Et ensuite, juste avec le petit dessin que je vous ai montré, eh bien, je peux faire une figure point form de. Je vais chercher l'adresse de cercle de rayon et poum."
+ ],
+ [
+  2825,
+  "J'ai fait mon abstraction parce qu'en fait, je manipule des figures et je cache la représentation interne, d'accord. Est-ce qu'on peut faire des modules à lochamel ? C'est toutes les questions que je me suis posées sur le design. En fait, comment on fait du design avec ce bidule ? Est-ce qu'on peut faire par une définition stricteur pour le stack ?"
+ ],
+ [
+  2841,
+  "Je suis bon, bon, essaye. Alors on y va, on est des pointeurs partout. Sauf que comme j'ai pas Dependent types abstrait, c'est compliqué. Je suis obligé de faire tout apparaître. Donc j'ai un T, etc. C'est un T de A. Bon, on n'est pas là. C'est stack. Il y a le create, push, pop. On voit les allocateurs qui commencent à apparaître, qui percolent, très bien."
+ ],
+ [
+  2857,
+  "Je fais une implémentation sur les listes. Donc là, juste le create, je fais mon stack list de A, très bien. Et puis Comme on a la compilation, on va pouvoir écrire des choses qui génèrent de la C directement. C'est-à-dire que je peux écrire un truc qui s'appelle impl using, donc exactement c'est le import with ou import for de Rust, où d'un côté j'ai le type attendu, de l'autre côté j'ai l'implémentation."
+ ],
+ [
+  2879,
+  "Je vais définir j'ai quelque chose d'indéfini. J'écris ces trois lignes de code, grosso modo, qui me crée une structure en mémoire, field, etc. Grosso modo, ça me permet de créer des choses en mémoire qui vont correspondre à des structures que le compilateur pourra vérifier par derrière. Et donc vous créez là vous êtes en train de créer des structures en direct, d'accord ?"
+ ],
+ [
+  2897,
+  "Vous faites vraiment de la métaprogrammation et au lieu de manipuler la STL, vous lui, vous lui donnez les structures, vous lui donnez les éléments. Et donc là, ce que vous avez fait, bien, on a mis une petite pincée de métacompilation au milieu pour pouvoir en fait dire, eh bien maintenant en pratique, je crée mon impl using sur ma stack list de 832 de stack list de 832 qui se retrouve à ce niveau-là, d'accord ?"
+ ],
+ [
+  2918,
+  "Alors, ça marche. Est-ce que c'est pertinent en fait ? Que ce que c'est une bonne idée ? Ben en fait non, parce que l'imploding, il fait apparaître l'implémentation liste et on voudrait la cacher. Et comme on a vu que ben l'extraction type existentielle mitacomp time c'est mort, on peut pas."
+ ],
+ [
+  2935,
+  "Donc ben les modules on les oublie ou alors il y a pas de il y a pas d'implémentation tordue. On pourrait faire les monads par exemple. Typiquement, j'ai essayé de les faire, mais comme c'est des fonctions et des pointeurs partout, c'est à casser la tête quand même. Et donc là, ben on va passer plutôt sur les tableaux. Proversion fonctionnelle, pas de fonction anonyme, ouais."
+ ],
+ [
+  2951,
+  "Pas de fermeture. Par contre, il y a l'ordre supérieur. Zig C, c'est dommage. Il y a l'importation qui est intuitive. Il faut savoir que l'importation excès est immédiate. Vous importez, vous pouvez l'utiliser. L'exportation est immédiate aussi. Et l'outillage, en fait, eh bien, il y a une seule commande sans dépendance qui est Zig, un CLI qui va embarquer un compilateur C++, qui vous fait une traduction de C vers Zig de manière gratuite, qui fait la cross-compilation native ou du vers du wasm, d'accord ?"
+ ],
+ [
+  2978,
+  "Qui est utilisé notamment par les gens de Rust. Qui est basé sur la récupération du linker, donc il n'y a pas de LD ni de LLD, et une récupération et un rembassage de la libc qui est embarqué tout ça dans Zig. Le système de build, vous avez un système de build qui est écrit en Zig, et donc vous avez tout en Zig, et c'est du Zig partout."
+ ],
+ [
+  2996,
+  "Un épilogue, bien Zig se positionne comme une alternative C. Interopérabilité trivial avec C, pas de fuites cachées, maîtrise totale de la mémoire et du matériel, la puissance en fait entre compteur et processeur, et surtout un outillage qui est hyper moderne. Il y a quelques sites officiels."
+ ],
+ [
+  3011,
+  "Ça c'est moi. Et si vous avez un avis à donner sur cette configuration, notamment amélioration pas, je prends. Merci beaucoup."
+ ]
+]

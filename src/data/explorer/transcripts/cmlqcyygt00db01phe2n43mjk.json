@@ -1,0 +1,694 @@
+[
+ [
+  9,
+  "On va parler de la face cachée des équipes de développement. Il y a, dans notre travail quotidien, il y a des contraintes invisibles, des facteurs invisibles, et cette conférence est là pour les mettre en avant ou faire prendre conscience. Je ne vais pas vous parler de solutions."
+ ],
+ [
+  24,
+  "Je vous donne des perspectives. On n'a pas le temps. Ça fera l'objet d'un talk ou d'un workshop plus tard. Mais on va parler plutôt de vous montrer un peu des facettes cachées de votre quotidien et de dire qu'en fait, on s'est adapté à des choses qu'on devrait peut-être plus."
+ ],
+ [
+  39,
+  "Je m'appelle Joffrey Gravois. Je travaille dans une société qui s'appelle Inside. Que dire ? Je fais beaucoup de choses, trop de choses. Il faudrait peut-être que j'arrête. Il faudrait que je cible un petit peu. Je fais tout. Voilà, je fais du tout. Et il y a mon fil d'actu ici."
+ ],
+ [
+  54,
+  "Je suis quelqu'un. Pour ceux qui me connaissent, j'ai pas beaucoup d'énergie, beaucoup de dynamique. D'ailleurs, mon manager sait bien qu'il faut qu'il me canalise, et il a du mal. Et moi, je sais pas. J'ai observé depuis deux, trois ans. Je trouvais qu'il y avait une dynamique qui était un petit peu descendante dans les entreprises, qui qui avait un petit peu changé."
+ ],
+ [
+  72,
+  "Alors je me suis dit, est-ce que c'est que la Covid ? Est-ce que c'est moi qui fais mon constat tout seul ? Et j'ai commencé à investiguer un petit peu. Je ne sais pas si vous avez le même ressenti. Ouais. Et je suis tombé par hasard sur ce pas ce papier donc Gallup, qui est une société qui en gros fait des petites analyses autour du management, de ce qui se passe au niveau RH, etc."
+ ],
+ [
+  95,
+  "etc. au niveau du monde. D'accord. Soit vaut ce que ça vaut, mais ça reste un point de repère assez intéressant. Premier constat, c'est que en moyenne, dans le monde, d'accord, dans une entreprise de 100 personnes dans le monde en moyenne, on a 20 personnes, 20% des profils qui se disent engaged, c'est-à-dire moteur, force de proposition, ce que vous voulez comme dénomination."
+ ],
+ [
+  119,
+  "Après, on a le non-engaged, c'est-à-dire que classique, on fait son travail, classique, et après les disengaged. 20%, je trouve ça cool. C'est quand même bien, ça fait beaucoup. Et je me suis dit qu'est-ce qui se passe en Europe ? Allons voir ce qui se passe en Europe. Alors très motivé, vingt pages plus tard, je tombe ici."
+ ],
+ [
+  135,
+  "Je tombe à douze %. Je me suis dit qu'est-ce qui se passe ? C'est peut-être une mauvaise année. On s'en sort pas très bien. Mais si vous regardez un petit peu la ligne en bas, globalement, on est plutôt en train de descendre d'un % à chaque fois sur la partie engaged."
+ ],
+ [
+  150,
+  "Donc là, au lieu d'avoir vingt personnes dans une entreprise de cent leaders, Motrice, comme vous voulez, on en a plus que douze. Et je me suis dit, tiens, la France, ça va être intéressant, la France. Ouais."
+ ],
+ [
+  165,
+  "Donc ça, c'est la version 2025, parce que le tableau, ils l'ont pas fait. Donc là, j'étais motivé. Là, on est à la page 12. J'étais chaud. Alors, pendant dix minutes, j'ai voulu insister, me dire, c'est à gauche. Bon. Après, quand j'ai compris qu'il fallait que je regarde en haut à droite, au bout de cinq minutes, je me suis dit que je regardais au mauvais endroit."
+ ],
+ [
+  183,
+  "La France est ici relégable en L2. Avec environ 8 % de personnes engagées dites motrices dans les entreprises. Je prends la statistique de 2026. On n'est pas mieux. On est encore à 8 %. Donc on est à la fin du classement au niveau européen."
+ ],
+ [
+  201,
+  "Et donc le constat de ce point de repère, il faut toujours critiquer les points de repère. J'essaie de vous donner des bonnes références, mais il faut toujours avoir un peu de recul. On a globalement trois fois moins de profils leaders, moteurs, ce que vous voulez comme terme, que par rapport à nos concurrents."
+ ],
+ [
+  216,
+  "Dans le monde. Alors évidemment, il y a des données qui changent. En Amérique, tu te fais virer du jour au lendemain, donc ça peut expliquer pourquoi il y a plus de leaders, de personnes motrices. Mais globalement, c'est l'idée en termes d'avancement, de productivité, de performance."
+ ],
+ [
+  231,
+  "Et je me suis dit, je vais pas arrêter là, et je vais aller investiguer un petit peu. Et là, je vous partage quatre grandes observations que j'ai pu avoir. La première, pour moi, c'est une perte de proximité avec le management. Et c'est cette personne qui m'a fait découvrir cela, qui est malheureusement décédé l'année dernière, Jean-François Aubryste."
+ ],
+ [
+  248,
+  "Il a connu les années florissantes des années 70, et il expliquait la chose suivante : dans une entreprise dans les années 70, telle que lui, il les concevait, le manager allait sur le terrain, il allait voir l'ouvrier, lui tapotait sur l'épaule, il lui disait la chose suivante : qu'as-tu besoin pour mieux travailler ?"
+ ],
+ [
+  267,
+  "Vous imaginez cette situation 2026 ? Tu codes. Et là, t'as ton manager qui arrive derrière toi. Premier réflexe, Altotab. Pour ceux qui connaissent pas Altotab, vous allez voir, ça sauve des vies."
+ ],
+ [
+  282,
+  "Ensuite, il vous tapote l'épaule. Je te permets pas. Et après, il vous dit, de quoi as-tu besoin pour mieux travailler ? Et là, vous savez pas quoi répondre, parce que déjà, on a perdu l'habitude aussi d'exprimer nos besoins. Et ça, c'est bien dommage."
+ ],
+ [
+  297,
+  "C'est bien dommage qu'on ait perdu cette capacité dans les entreprises, parce que selon une étude, sans rentrer dans le détail, dans les postures du transformational leadership, qui est une compétence liée à ce qu'on appelle l'accelerate, il y a une posture qui s'appelle le leadership de soutien. Être à l'écoute, comprendre les besoins des équipes, essayer de répondre à leurs besoins, et aussi de manière individuelle, est une posture du leadership transformationnel."
+ ],
+ [
+  322,
+  "Avant, on appelait ça game by walk. Aujourd'hui, on appelle ça Devex. Tech X, etc. Petite référence à Fanny. Et en plus, il a été prouvé dans une étude de la psychologie du travail que cette posture de leadership, de transformational leadership, le leadership transactionnel, c'est tu fais, je te donne une carotte, le classique, ce qu'on voit tous les jours."
+ ],
+ [
+  344,
+  "D'accord ? En fait, ça marche plus. Aujourd'hui, il faut plus, il faut le côté transformation. Je t'accompagne et je te soutiens. Et en fait, il a été montré que cette posture augmentait l'engagement des professionnels dans les entreprises. Il augmentait également, c'est parce qu'on les valorisait, et donc également, on améliorait l'épanouissement au niveau professionnel, en temps vers ça."
+ ],
+ [
+  367,
+  "Et il y en a qui vont me dire, ouais, c'est bien sympa, Geoffrey, mais ça vaut zéro. Et le ROI, ah, le ROI. Bah, le ROI, bah, il a été prouvé dans une étude fondée, qui existe depuis dix ans, une étude plutôt pertinente, qui s'appelle Accelerate. Aujourd'hui, c'est masqué sur le nom Dora Matrix, malheureusement."
+ ],
+ [
+  382,
+  "Je trouve que Les métriques, c'est juste des indicateurs. Ça, c'est pas ce qui va te faire créer de l'engagement dans une entreprise. Ceux qui ont entendu parler de KPI qui sont moteurs, faut lever la main. Là, j'en connais pas. Et derrière, en fait, ce qui explique cette étude, c'est que sur ce schéma très très simpliste, le transformational leadership a inévitablement un impact sur la performance en livraison continue, sur votre performance à livrer du logiciel qualitatif et de manière assez rapide en fonction des besoins et du time to market."
+ ],
+ [
+  410,
+  "Et ça, ça a un impact aussi. sur la performance de votre organisation, à savoir meilleure rentabilité, productivité et réduire les times to market. Et quelque part entre nous, en toute confiance, on est d'accord que ça fait juste bon sens d'avoir quelqu'un à notre cute et qui nous soutient et qui essaie de répondre à nos besoins du quotidien."
+ ],
+ [
+  431,
+  "Mon second constat, ma seconde observation, va être sur le contexte de travail et la fameuse charge mentale, charge cognitive, aviez-vous puriste. Il faut prendre conscience de la chose suivante. Il y a un PhD, un chercheur qui a travaillé sur une étude et qui a prouvé la chose suivante : le milieu du Software Development dans lequel on baigne est facteur et sujet à des risques et à du stress bien plus impactants pour notre santé qu'on ne le pense."
+ ],
+ [
+  462,
+  "Pourquoi ? Pourquoi ? Parce qu'on est dans des environnements dynamiques. L'environnement dynamique, ça veut dire quoi ? Ça veut dire que C'est dur d'avoir une base stable sur laquelle s'appuyer. Regardez avec l'avènement de l'IA, tu mets un truc en place, tu repars sur autre chose. Bouleversement, c'est game changer, etc., etc."
+ ],
+ [
+  478,
+  "Avec l'IA, on le vit au quotidien ce côté dynamique. Dans des milieux comme dans l'hospitalier, si je peux prendre, on va dire le métier de sage-femme ou d'être soignant est moins percuté par ces évolutions. Il y a plus de stabilité, d'accord. Donc la notion de dynamique, elle est là et on le vit au quotidien."
+ ],
+ [
+  496,
+  "Évidemment, on a des deadlines assez serrés, d'accord, vite, Lieu, tout est urgent, ça vous parle certainement. Des charges de travail qui peuvent être très élevées, des interdépendances entre équipes, parce qu'on attend que Jean-Michel fasse un truc avec Corinne qui met à jour, etc."
+ ],
+ [
+  511,
+  "Et enfin, le côté incertain. Le côté incertain, si je dois le vulgariser, c'est que c'est des choses abstraites l'informatique. Un maçon, lorsqu'il fait son mur, il sait où on est, ça se voit, c'est physique, et puis le touche, c'est palpable. Nous, dans notre métier, ton mur gira, ben il avance sa peine."
+ ],
+ [
+  526,
+  "T'as fait, bon, t'as avancé un ticket, mais Ça t'a apporté quoi en fin de journée ? En fait, t'as rien de concret. Et ça, c'est compliqué pour le cerveau humain. Des réalisations, on en a pas tant que ça au quotidien dans notre métier. Des vrais succès, des vraies réalisations."
+ ],
+ [
+  541,
+  "Et en fait, on arrive un petit peu dans ce système de la grenouille. Alors, il y a deux manières de faire exploser une grenouille dans de l'eau chaude. Si ça vous intéresse. La première manière, tu mets une eau à 100 degrés, 90 degrés, tu la mets dedans, mais elle va avoir un réflexe de survie, elle va sauter et s'en aller."
+ ],
+ [
+  557,
+  "Sinon, t'as une deuxième technique. Tu mets une eau à 20 degrés, puis tu la mets dedans. Tu mets une eau à 30 degrés, à 40, à 50, 60, 70, 80, 90, et potentiellement, elle aura trouvé les capacités d'adaptation pour rester dans cette eau, qui, au détriment de sa santé."
+ ],
+ [
+  579,
+  "On appelle ça l'adaptation. Et le problème, c'est qu'à un moment, quand tu lèves le nez, tu te retrouves un peu comme ce rhinocéros. En équilibre sur un fil. Quand t'as du recul, quand on te donne du recul, quand t'as un manager ou quelqu'un, un coach, ce que tu veux, un collègue."
+ ],
+ [
+  597,
+  "Qui t'aides à prendre du recul et te dire ah ouais finalement j'en prends trop ben là on parle de suradaptation et ça je vois ça au quotidien les personnes on a une capacité en tant qu'être humain de de se suradapter et à un moment qu'est-ce qu'il arrive burnout dans les suradaptations on a aussi le management d'où la perte de proximité le management ça vous parle des managements des managers qui ont peut-être deux trois réunions parallèles vous avez essayé de D'ouvrir son calendrier, ouvrez le calendrier, accédez au planning de votre manager, essayez de lui caler un point demain, peut-être pas demain, mauvaise idée, mais lundi, juste une demi-heure."
+ ],
+ [
+  635,
+  "Je pense qu'à mon avis vous allez arriver au 20 août pour pouvoir caler un truc parce qu'en plus c'est là ses vacances. Et en fait, ça c'est un problème aussi pour ces personnes. C'est une charge mentale. Pourquoi ? Parce que quand ils sont en réunion, s'il y a deux réunions parallèles, d'accord, trois réunions parallèles, eux ils sont censés être dedans et aider à faire avancer le projet."
+ ],
+ [
+  654,
+  "On est d'accord ? Et quand une réunion, c'est bien fait, on avance d'un cran dans chaque projet. Mais s'il y a trois réunions parallèles, le manager qui pilote se retrouve en retard sur l'avancement des trois projets. En gros, il y a un système qui avance beaucoup plus vite que le manager lui-même."
+ ],
+ [
+  671,
+  "Et ça, ça doit être également une charge mentale. De même que pour la charge mentale du lead dev ou des devs. J'ai pris lead dev, mais ça s'applique à tout le monde. La maintenance, la veille, la sécurité, du refactoring, faut faire monter en compétences les juniors. Oublie pas de faire de la documentation. Bon, tu finis à quelle heure ?"
+ ],
+ [
+  687,
+  "Bon, à 20 heures. Ah oui, effectivement. Et avec l'IA, est-ce qu'on vraiment l'IA facilite, fait diminuer la charge mentale ? C'est que ça vane, c'est que ça vane. Et je suis trop con."
+ ],
+ [
+  706,
+  "Bref, et avec l'IA, des fois, ça se démultiplie au mauvais endroit. C'est un amplificateur l'IA. Ça amplifie les bonnes choses, mais ça amplifie aussi les mauvaises choses. Et ça, il faut faire attention. Voici un exemple de charge mentale très bête liée à la maintenance de code."
+ ],
+ [
+  721,
+  "Qui fait vraiment de la maintenance de code parmi vous ? Respect, respect, c'est hyper important. La maintenance de code, qui est un facteur de performance dans une étude, si vous le faites pas, il y a un impact sur votre équipe en charge mentale. Je m'explique."
+ ],
+ [
+  736,
+  "Felian Hermans, super autrice de ce livre, The Programmer's Brain. Je recommande la lecture de ce livre. C'est une mine d'or. Un moment, il a marqué que globalement, en moyenne, une équipe de développement passe 60% de son temps à comprendre du code plutôt qu'à en écrire."
+ ],
+ [
+  754,
+  "D'accord. Quand vous dites que je bascule en mode code, si on fait la répartition du temps de compréhension du code et du temps d'écriture, on est plutôt à 60% et 40% en écrire. D'accord. J'ai certains experts qui m'ont dit que c'était un peu élevé, que ça datait. Ils sont plutôt à 50, autour de 40% - 50% de compréhension du code."
+ ],
+ [
+  773,
+  "On prend comme repère 50 %, d'accord ? Ça donne quoi sur un planning ? C'est très vulgarisé à titre pédagogique. Donc en gros, ça voudrait dire que le matin, je travaille sur 50 % de compréhension du code et l'après-midi sur 50 % d'écriture de code."
+ ],
+ [
+  789,
+  "Et ce qui produit de la valeur, évidemment, c'est l'écriture de code, pas la lecture. Mais que se passe-t-il si on nous empêche, à cause des deadlines, à cause de plein de facteurs, de ne pas faire de la maintenance de code ? Ben ton code, il devient dur à lire, de plus en plus. Pas du jour au lendemain, mais la fameuse entropie, cette notion d'entropie du code, elle va augmenter."
+ ],
+ [
+  808,
+  "Et qu'est-ce qui va se passer inévitablement ? C'est que ta compréhension, ton temps de compréhension de code, va augmenter elle aussi. Sauf que les journées, elles ne font que vingt-quatre heures, et huit heures en termes d'ouvrés. Donc ça forcément un impact sur quoi ? Soit sur votre temps perso, soit sur les délais à livrer le projet, pression, etc., J'aime bien cuisiner et un jour j'avais écrit cette recette à l'arrache, voilà."
+ ],
+ [
+  840,
+  "Mais moi ça m'allait très bien. Alors des trucs de geek, blender, des fautes d'orthographe, qu'est-ce que j'ai mis, recette de papa ours. Mes enfants m'appellent papa ours, ça fait plaisir. Je suis de mauvaise humeur le matin sans café et acheter des pâtes, voilà. Un truc totalement illisible. Et j'ai partagé ça à ma compagne et je lui dis, ben, essaie de nous faire du pesto."
+ ],
+ [
+  857,
+  "Et elle, évidemment, elle m'a dit, ben, je peux rien faire moi avec ça. Je comprends pas. Réécrit ça sous un template. Refais-moi quelque chose qui est partageable maintient ta recette. Bah du coup m'a proposé un template qui est beaucoup plus structuré, beaucoup plus lisible et qui permet à beaucoup plus de personnes de se l'approprier."
+ ],
+ [
+  875,
+  "La maintenance du code, c'est la même idée. Au lieu de prendre quinze minutes à comprendre ce que je voulais, là tu mets cinq minutes. Qui sait qui préfère la recette de droite ? Il y en a plus qui préfèrent la gauche ? Ah vous êtes chaud ! Ah ouais."
+ ],
+ [
+  892,
+  "Et donc en fait, si je reviens au niveau Software Craftsmanship, donc Yuan Tiryon, que j'aime beaucoup ce qu'il fait, il a partagé les fameux codes smells que vous retrouvez en clean code ou ailleurs ou même dans les livres de Martin Fowler. Ben en fait, les codes smells que vous pouvez retrouver dans votre sonar cube aussi, c'est d'autant de charge mentale de votre équipe qui alourdit la compréhension du code."
+ ],
+ [
+  915,
+  "Troisième constat. Ah, ça, c'est un de mes préférés. Ils sont tous mes préférés. Mais la mémoire de travail qui est impactée par la dette. Est-ce que ça vous parle, ce genre de situation ? C'était quoi déjà ? Ah, j'ai oublié. Et vous devez rechercher l'info."
+ ],
+ [
+  931,
+  "Ça vous parle ? Essayez de prendre conscience combien de fois ça vous arrive dans la journée, parce que c'est devenu une habitude pour nous tous et nous toutes. Découvrons les trois règles de la mémoire que vous connaissez par cœur, vous maintenant."
+ ],
+ [
+  947,
+  "Un. La mémoire est faillible. Règle deux. La mémoire est faillible. Règle trois. C'est quoi déjà ? Ah oui, la mémoire est faillible. Mesdames et messieurs, comment s'appelle l'autrice qu'on a vue tout à l'heure qui a écrit le livre The Programmer's The Programmer's Brain ?"
+ ],
+ [
+  968,
+  "Qui s'en souvient ? Pas beaucoup. Pour qui c'était une nouvelle information ? Une nouvelle. Ah, ah, ça fait plaisir. Regardez ce qui s'est probablement passé. Quand on vous donne une nouvelle information, vous l'observez, ça va entrer dans la sensory memory, d'accord ?"
+ ],
+ [
+  985,
+  "C'est ça, oui, ça, sensory memory. Et derrière, cette mémoire a dur trois secondes max. Si vous considérez qu'il y a un intérêt pour vous, en fait, ça va entrer dans votre working memory, la mémoire de travail, la mémoire court terme, la STM, short term memory."
+ ],
+ [
+  1000,
+  "Et derrière. Si vraiment l'information répétée, répétée, répétée, ben en fait on va passer dans le long terme memory, donc en fait la mémoire long terme. Vous allez la stocker en dur, d'accord ? Donc il y a des voilà. Et derrière, à la fin, l'issue de tout ça va donner la performance."
+ ],
+ [
+  1016,
+  "Voilà ce qui se passe aujourd'hui sur sur l'information. Felienne Hermans, probablement votre cerveau, ben au niveau du working memory, ça s'est arrêté là. Pourquoi ? Parce qu'elle a deux faiblesses cette mémoire. Donc quand vous lisez du code Que vous observez quelque chose de nouveau, en gros, ça rentre dans cette working memory."
+ ],
+ [
+  1035,
+  "Elle a une faiblesse : ça dure entre 15 et 30 secondes. Cette mémoire court terme dure entre 15 et 30 secondes, pas plus. D'accord ? Il y a des exceptions comme partout, mais globalement, c'est 30 secondes. C'est pour ça que vous l'avez oubliée. Et deuxièmement, elle peut pas comprendre prendre plus de sept éléments nouveaux."
+ ],
+ [
+  1053,
+  "D'accord ? Notre mémoire court terme est vraiment est vraiment en petits chunks. Donc, si vous avez sept nouvelles informations, si vous en retirez une huitième, vous l'oubliez. Prenez une structure d'objet. Vous ouvrez votre code et vous tombez sur une structure d'objet."
+ ],
+ [
+  1068,
+  "Il y a quinze paramètres. Vous commencez à lire le premier, le deuxième, le troisième, quatrième, cinquième, et probablement en lisant le septième, huitième et neuvième, vous avez oublié les deux premiers. Vous êtes obligé de scroller pour vous rappeler de ce qu'il y a. En général, si l'objet fait quinze paramètres, on n'a pas assez le code."
+ ],
+ [
+  1085,
+  "D'où la notion d'abstraction. De tous les principes de craft, du SRP, etc., pour aller un peu découper et rendre ça plus facile à lire. Donc, si je reprends, je lis en code Java. Là, je tombe sur des trucs un peu nouveaux. Int temp temp. Qu'est-ce que c'est ? For tiré loop."
+ ],
+ [
+  1100,
+  "Ok. Over array. Ok. Et j'ai la longue mémoire qui va me rappeler tous les trucs assez classiques, boucle for qu'on voit en école, etc. Mais la mémoire courte terme, dans le livre de Felienne, dit la chose suivante : c'est que notre cerveau, notre mémoire courte terme, elle aime stocker les variables, les chiffres."
+ ],
+ [
+  1117,
+  "Etc. Etc. Donc on prend un exemple. J'ouvre ma structure d'objet et là je tombe sur un truc qui est pas maintenu. Je fais exprès, c'est pas pédagogique. Var1, var2, name, temp, d, et fin. Ok, mélange d'anglais et français et 42 parce que évidemment la référence geek, sinon ça va pas."
+ ],
+ [
+  1133,
+  "Bon, la lettre d, je vais passer une minute à comprendre que finalement dans le dans le code, je fais du rétro-ingénierie, que c'est star date. Eh bien, je renomme en star date. Le renaming c'est fait pour ça. De la même manière, fin, en fait, je vais l'harmoniser."
+ ],
+ [
+  1148,
+  "C'est un date et name, c'était first name. Mais qu'est-ce qui se passe ? C'est que ça, ça disparaît parce que ça va aller dans la mémoire long terme, plus court terme. Le refacto, le renaming, tout ce que vous faites au quotidien qui peut alléger le code, c'est aussi pour votre mémoire et votre sécurité mentale."
+ ],
+ [
+  1172,
+  "Quatrième dernier constat. Ah, j'adore. Les interruptions étant de réalisation de votre tâche. Ouais, toi, je me surprends tout seul. En fait, je m'auto-suffire, c'est mani. Tu me mets tout seul avec mes slides, je m'éclate quoi. Ouais, j'avais oublié."
+ ],
+ [
+  1188,
+  "Question. Selon vous, combien de fois en une heure prenez une situation ? Vous êtes entre 10 heures et 11 heures. Combien de fois en une heure pensez-vous être interrompu au travail lorsque vous commencez à vous concentrer sur une tâche ? Tu commences à attaquer une tâche en une heure. Combien vous estimez d'être interrompu ?"
+ ],
+ [
+  1203,
+  "Qui pense entre 0 et 5 fois à main levée ? Pouvez lever la main côté Overflow, mais voilà, c'est juste pour jouer le game. Combien estime entre 10 et 15 fois ? Non, 5 et 10 fois. Pardon, 5 et 10 fois. Ok, 10 et 15. Là, ils commencent à avoir plus de demandes."
+ ],
+ [
+  1219,
+  "15 et 20, plus de 20. Waouh ! Alors, attention, attention à l'étude qui est derrière. Elle est, elle est pas hyper pertinente, mais ça reste un point de repère. Juste un point de repère."
+ ],
+ [
+  1234,
+  "En moyenne, on a un temps rompu 15 fois par heure, soit une fois toutes les quatre minutes. C'est-à-dire que ta concentration, dès que tu te mets dans une tâche, elle est violée par une interruption et tu dois refaire un effort de Continuous Integration. Et on s'en aperçoit plus. Je prends un exemple."
+ ],
+ [
+  1251,
+  "J'arrive, je suis en open space, je commence à me poser et je commence à me lancer sur mes tâches. Là, arrivent les copains qui disent : \"Hey, salut, ça va ? Dernier match de foot ? Qu'est-ce qu'on a fait le week-end ? Viens boire un café ? \" Bon, tu coupes le truc. Alors, il y a une limite entre interaction et interruption, d'accord ?"
+ ],
+ [
+  1267,
+  "Mais ça fait partie quand même des interruptions sur ma concentration. Moi, c'est ça, c'est mon, c'est ma concentration mentale qui est importante. Surtout que je suis vite distrait, donc c'est hyper important. Donc il y a première ça, donc ça fait trois interruptions. Ensuite premier mail, premier urgence, premier Teams."
+ ],
+ [
+  1282,
+  "Ah ma tâche est fortement compromise parce que j'arrive pas à me concentrer dessus. Ensuite les portes qui clac, je suis à côté d'une vitre, les gens qui crient, etc. etc. Bref les dix quinze interruptions, juste ça arrive très très vite sur la sur la coupure et la concentration, d'accord ?"
+ ],
+ [
+  1301,
+  "Et ça ça va avoir un problème donc Déjà, ça va un problème sur notre santé. J'ai retrouvé cette cette étude de de Ouest France. Voilà, on augmente avec ça l'humeur négative, ça augmente le stress psychologique, etc., etc."
+ ],
+ [
+  1316,
+  "Donc, réduire le bruit dans les open space ou sous d'autres formats est relativement important pour la santé. Et pire que ça, c'est en termes de performance. Votre temps de réalisation de tâches va être réduit à 15 à 20 % en plus derrière."
+ ],
+ [
+  1331,
+  "On va faire un petit un petit tableau. Prenez une tâche de 60 minutes, un petit truc à faire. En gros, si vous êtes interrompu au quotidienement, ça vous rajoute au moins, allez, entre huit à quinze minutes de plus pour réaliser et terminer la tâche. Est-ce que ça vous parle de démarrer une réunion et la personne, pendant les 10-15 premières minutes, est en train de terminer une tâche et ne s'intéresse pas du tout à la réunion ?"
+ ],
+ [
+  1356,
+  "C'est probablement une personne qui est souvent interrompue et qui n'a pas pu terminer sa tâche ou qui n'est pas intéressée par la réunion, certes, ça arrive aussi. Sur une tâche qui doit prendre une demi-journée, estimer une demi-journée, vous vous prenez une heure de plus dans les dents. Sur une tâche d'une journée, deux heures. Sur une tâche d'une semaine, donc on arrive sur un projet un peu plus important, on va prendre dix heures de plus."
+ ],
+ [
+  1376,
+  "Et pour un projet d'un mois, on mobilise une équipe de dix personnes, on a un super projet, ça va prendre un mois. Tout chef de projet sait qu'il faut surquantifier, rajouter dix, quinze pour cent. Il fait bien parce que tu te prends une semaine ouverte de plus, juste à cause des interruptions, et pas les absences, les imprévus, etc."
+ ],
+ [
+  1392,
+  "Une semaine. Et ça, ça commence à coûter cher, parce que, on va dire, la moyenne d'un interne, selon l'Insee, c'est 45 euros de l'heure dans notre domaine. 45 euros de l'heure, multiplié par sept heures dans une journée, multiplié par cinq pour dix personnes, on n'est pas loin de 30 cas de perdus juste à cause des interruptions."
+ ],
+ [
+  1415,
+  "Et ça, ça impacte vos budgets. Et ça impacte votre santé, et votre urine et votre fatigue. Et évidemment, ça décale. Tout votre planning, parce qu'évidemment, c'est un impact aussi potentiellement, et très souvent, comme on est des gens très sympas, on finit un peu plus tard."
+ ],
+ [
+  1432,
+  "Et c'est bien dommage, parce qu'on pourrait retrouver des choses. Wayne F. Gallagher a montré dans son livre qui s'appelle Rapt qu'il y avait un lien entre le bonheur et avoir une attention maintenue, une bonne attention dans son travail."
+ ],
+ [
+  1448,
+  "Si je reprends une journée type aussi de mon cas. C'est vrai que c'est malmené parce que voilà, j'arrive le matin, j'arrive sur mon super outil de gestion des tâches et derrière je me prends une urgence. Déjà, ça part mal. J'arrive à travailler et sur cette urgence, derrière j'arrive à avancer une autre tâche."
+ ],
+ [
+  1466,
+  "Malheureusement, il me reste encore ça, j'ai pas tout fini. Et pourquoi je vous parle de ça ? Parce que il y a un petit problème suite à ça, je déboche, mais ça je vais le ramener avec moi dans ma tête. Alors c'est pas moi sur la photo. Ça, vous allez le ramener dans votre tête."
+ ],
+ [
+  1482,
+  "Est-ce que ça vous parle ? Parce que ça, ça dépend des personnes. Est-ce qu'il y en a qui sont un peu comme moi, 18 heures, tu pars courir et là, t'as les idées qui arrivent. Est-ce qu'il y en a qui sont plutôt vers 23 heures ? T'es où au moment où tu te couches ? Ceux de trois heures du matin, ça, c'est dur la phase de trois heures du matin. Et il y en a du six heures du matin."
+ ],
+ [
+  1498,
+  "Ça m'arrive un peu. Ah, six heures du matin. Ouais. Et en fait, ça, c'est un phénomène qui s'appelle the Zegarnik effect, l'effet Zegarnik. Qui est cette propension de l'être humain à notre cerveau de ne retenir que les tâches non terminées, que les tâches terminées ?"
+ ],
+ [
+  1519,
+  "Et pour ceux qui voulaient la version française, qui subit un peu l'effet Zégarnick de ça, le voilà. Et ça, c'est un effet très pervers sur notre quotidien. Pourquoi ? Parce que au quotidien, si tu maintiens ça, cet effet Zégarnick, si tu n'en prends pas conscience, si tu peux pas mettre en place ce qu'il faut, ça a un impact sur les relations."
+ ],
+ [
+  1538,
+  "La confiance est lente à établir, mais elle est très facile à se briser. Et le problème de l'effet Zegarnek, c'est qu'au quotidien, au quotidien, au quotidien, en fait, ça crée des conflits et ça peut faire casser la confiance d'une équipe. Ça vous parle ? Ce genre de situation frustrante du quotidien, plutôt perso, une tâche ménagère non terminée, il y en a un des deux qui va péter un câble."
+ ],
+ [
+  1562,
+  "C'est sûr. Effet Zegarnek. Un mur non terminé. Ça, c'est chez moi. Non terminé. Je repasse, c'est moi qui repasse. Ça, l'échelle donne. Coucou. Puzzle non terminé."
+ ],
+ [
+  1579,
+  "Qu'est-ce qu'on a d'autre ? Ça aussi, ça c'est bon. Les loadings qui durent quarante-cinq minutes. Bon, j'exagère, mais voilà. C'est ça l'effet Egernik. Et on peut en en vivre ensemble. C'est genre une. On a une orga qui veut faire avancer son son sonnitek et un speaker qui fait pas avancer son talk."
+ ],
+ [
+  1599,
+  "Ça va ? Ça te plaît ? Ouais. Tu découvres des choses ? Ouais. Et ouais. Ça va Vincent ? Tu sens monter le truc, tu vois ? Effet Zékanik. Ouais. Voilà. C'est ça l'idée. Bon voilà."
+ ],
+ [
+  1616,
+  "Je vous ai partagé ça. Alors, là, sur cette slide, elle est un peu nouvelle. Non, on l'a vu tout à l'heure, mais il y a ça en plus. Alors ça, c'est issu d'un. Ça, c'est un truc Instagram. Donc c'est dégueu. Ça, il y a aucune. On va dire fiabilité. Mais en fait, j'ai trouvé le papier hier. Il a été prouvé que cet effet Zégarnik, il est nourri par quoi ?"
+ ],
+ [
+  1636,
+  "C'est pas un mécanisme tout à fait naturel du cerveau, c'est qu'en fait on rabache sans s'en rendre compte. Et en fait on nourrit ça. Quelque part dans votre fond intérieur, il y a un truc qui rabache dans votre tête, d'accord ? Et le fait de rabacher nourrit cet effet Zégarnik et cet effet de stress."
+ ],
+ [
+  1652,
+  "Et le fait, par exemple, de noter, vous y pensez, vous prenez votre téléphone, quoi. Quoi que ce soit, il y a des fois, moi je me trimballe avec des calepins pour noter l'idée et dire putain, je décharge. Et très souvent j'ai mon téléphone aussi. C'est super important. Ça c'est un petit tip pour vous protéger de cet effet Zégranik. T'as un truc en tête, bah ok, tu le notes et c'est capitalisé et votre cerveau est rassuré parce que l'information qui vous mettait en urgence, elle est écrite et elle est stockée."
+ ],
+ [
+  1675,
+  "Ça c'est super important. Donc je reviens sur mon boulot. Il y a des trucs qui ont été mis en place pour protéger justement de la charge mentale, d'avoir trop de tâches comme ça en cours qui nous travaillent sur le cerveau. Ça vous parle ?"
+ ],
+ [
+  1690,
+  "On met des limites, d'accord ? Max deux, par exemple. On appelle ça les working progress, working process limits. Évidemment, faut les mettre un peu partout, d'accord ? Sinon, c'est pas cool. Et donc, c'est vraiment tout le process de production où on met des limites."
+ ],
+ [
+  1706,
+  "Mais il y a un petit problème : ces limites, elles sont très fragiles. Très très fragile. Qu'est-ce qui, selon vous, est plus fort que ces working process limits, que votre équipe, que les adhères, que les décisions de vos managers ? Qu'est-ce qui est plus fort que tout ?"
+ ],
+ [
+  1722,
+  "C'est pas Superman, c'est pas Batman, c'est deadline. Merci madame. J'ai bossé celle-là, ça fait dix fois. Merci beaucoup. Et ça, votre deadline, elle va briser votre definition of done tout."
+ ],
+ [
+  1738,
+  "Et là-dessus, on peut absolument Pas faire grand-chose. Rappelez-vous, au tout début, on disait que notre contexte de travail est soumis à des deadlines très courtes, et en fait, vous voyez beaucoup d'impact lié à ça. Donc, tout ce qu'on met en place, c'est quand même dommage. Et c'est là où je comprends pas que ce livre soit pas plus popularisé de Dominica Desgrandis."
+ ],
+ [
+  1755,
+  "C'est une perle ce truc, Make Work Visible. Si vous l'améliorez, votre gestion de management de travail, les cinq voleurs de temps d'une équipe qui désorganise une équipe, et je le vois à chaque fois que je fais un audit. Tâches non planifiées qui arrivent, les urgences, tout est urgent."
+ ],
+ [
+  1770,
+  "Ben en fait, ça désorganise toute votre équipe. Les conflits de priorités, ça c'est bon, c'est ainsi. Non, ça c'est plus prioritaire, faut y aller. Donc en fait, t'étais concentré, ton cerveau était branché pendant une semaine sur une feature et une application, et là on te fout sur quasiment un nouveau langage et un nouveau code."
+ ],
+ [
+  1785,
+  "Allez, vas-y, let's go. Les dépendances inconnues, bon, on fait comme un peu. Les tâches négligées et surtout le too much working progress, trop de tâches alignées, effets égarniques, etc., etc. Alors que faire ? Et toujours un impact sur vos plannings, ça, ça change pas."
+ ],
+ [
+  1802,
+  "Alors que faire ? Dominica des grandes dix dit la chose suivante : il faut qu'on apprenne, il faut qu'on apprenne à dire plus souvent non pour avoir moins de tâches en cours. Alors, là, je pense que Mathieu va rire parce que je suis le premier à ne pas savoir dire non."
+ ],
+ [
+  1821,
+  "Voilà, voilà, je suis voilà le cordonnier mal chaussé, ça, c'est clair et net. J'essaie, je vous promets que j'essaie, mais c'est dur parce que voilà, c'est mon caractère. Heureusement que t'es là, Mathieu, merci beaucoup. Et il faut apprendre à dire non plus souvent. Et je vois des entreprises qui commencent à le faire, surtout avec l'avènement de la Dev Experience, on a entendu parler ou commencé à baigner là-dedans, où on essaie de protéger aussi la charge cognitive des équipes de développement."
+ ],
+ [
+  1844,
+  "Et on apprend petit à petit. Je vois des DSI qui prennent des décisions de commencer à mettre des rapports de force avec au métier. Le flux métier descendant constant, ça ne marche plus aujourd'hui. Et ça crée tous les effets que je vous ai montré précédemment. Ça ne marche plus."
+ ],
+ [
+  1859,
+  "Et c'est pour ça qu'il y a du désengagement. C'est pour ça que les gens, il y a du turnover. Est-ce que c'est rare que quelqu'un quitte une boîte pour dire j'ai une meilleure opportunité ? Ça arrive, mais très souvent c'est plutôt la boîte qui est quittée. Alors comment faire ?"
+ ],
+ [
+  1874,
+  "Quelles perspectives pour les entreprises ? Premièrement, il faut être conscient, consciente que la satisfaction au travail et le bien-être au travail Alors, c'est pas mettre un babyfoot, d'accord. C'est d'avoir des conditions de travail correctes. Vous savez que la racine latine du du de travail, ça veut dire pénibilité."
+ ],
+ [
+  1892,
+  "Donc à la base, ça veut dire pénibilité. Donc si derrière on fait pas ce qu'il faut, ben c'est un peu lourd. Ce sont deux facteurs de performance. C'est-à-dire que dans un catalogue de 34 leviers de performance, il y en a deux. C'est la satisfaction au travail et le well-being. Et c'est issu d'une étude qui est pertinente et qui a démontré qui avait des impacts sur la performance de delivery, de qualité."
+ ],
+ [
+  1913,
+  "Dans les équipes logicielles. Donc c'est pas issu de d'un insta ou de autre. C'est vraiment issu d'une étude qui est plutôt robuste et plutôt solide. Donc investir dessus, c'est de l'investissement, c'est pas un coup. Le deuxième truc, faut peut-être rappeler aussi le code du travail."
+ ],
+ [
+  1930,
+  "Le code du travail dit la chose suivante ou pardon, tout en bas. L'employeur prend les mesures nécessaires pour assurer la sécurité physique et mentale des personnes qui sont Travailleurs et travailleuses chez eux, tendre à l'amélioration des situations existantes."
+ ],
+ [
+  1947,
+  "Alors j'aime pas cette phrase, tendre. Tendre, tu peux faire un petit truc, on tend. Bon, c'est pas très impactant, je trouve. Donc je trouve que là-dessus on peut jouer sur les mots. Mais aujourd'hui, vos responsables, et ça je comprends pas qu'il y ait pas plus de procès que ça, qu'il y ait pas plus de, sont responsables de votre santé mentale."
+ ],
+ [
+  1964,
+  "Moi, un manager qui m'écrase, j'ai déjà eu dans le passé, je peux vous dire que c'est mal passé pour lui. Ça ne marche. On a, on a des droits. Ce que je vois aussi, c'est ça, le casque. Le casque, pour moi, je le traduis par la chose suivante."
+ ],
+ [
+  1981,
+  "Moi, j'ai besoin d'être en deep work, de me concentrer. Laissez-moi tranquille. J'ai eu le mauvais réflexe. J'ai du temps à le comprendre. Un collègue, ça s'appelle Antoine. Très souvent, quand il a des tâches de travail très compliquées, il met son casque. Et nous, hyper sympas, on venait le voir. Allez, viens, on va faire un baby."
+ ],
+ [
+  1996,
+  "Et en fait, on n'est pas pris en conscience qu'en fait, on le coupait dans sa concentration, alors qu'il avait un boulot très compliqué à faire. Et Et lui, très gentiment, il pouvait pas dire non, il savait pas dire non. Il disait ouais, on va faire un baby. Mais tu sentais que il était pas là. Sa tête était encore dans le boulot."
+ ],
+ [
+  2012,
+  "Et depuis qu'on a pris conscience de ça, ben en fait, dès que je le vois avec le casque, je regarde, bon, je vais pas l'embêter, je le laisse et je le laisse venir vers moi. Et ça, le casque, c'est ce signe, c'est dire j'ai besoin de me concentrer. Alors investissant sur des casques et fournissant des casques à tous nos salariés, est-ce que c'est la bonne solution ?"
+ ],
+ [
+  2029,
+  "Je ne crois pas. Mais c'est le message qu'il y a derrière. Et en fait, la vraie notion, c'est cette notion de deep work que Cal Newport présente dans ce livre. C'est très très intéressant, moi je trouve très instructif. C'est d'aller apprendre à sacraliser des temps de concentration pour protéger notre mémoire, notre concentration, notre charge cognitive, etc., etc."
+ ],
+ [
+  2051,
+  "Il y a quatre ans, j'ai travaillé dans une entreprise, je ne peux pas la citer, qui avait mis en place ce système. Ça, à l'époque, ça fonctionnait. L'équipe de Dev avaient décidé de mettre tous leurs meetings le matin et l'après-midi."
+ ],
+ [
+  2067,
+  "Ils étaient tous et toutes en deep work, c'est-à-dire que seul le lead dev avait le droit d'interagir avec l'équipe de développement. Un jour, c'était un mardi après-midi, je m'en souviens très bien, j'ai envoyé un petit message à Laetitia parce que j'étais DevOps et je lui dis, elle avait une information sur l'applicatif qui pouvait me dépanner."
+ ],
+ [
+  2086,
+  "Et elle m'a dit très gentiment, je suis désolée Geoffrey, on est en session de deep work, on les protège, tu me donneras l'information demain. Je te donnerai l'information demain matin. Je suis le lendemain matin lors du meeting. Le Scrum Master m'a dit, j'ai oublié de te dire la règle, mais il y a des deep work l'après-midi, il faut le respecter."
+ ],
+ [
+  2102,
+  "Donc c'était le Scrum Master qui était garant des sessions deep work de l'équipe de dev et ils fonctionnaient comme ça. Donc c'est assez intéressant. Moi personnellement, je suis plutôt créatif le matin, donc je irais plutôt faire du code moi le matin que l'après-midi."
+ ],
+ [
+  2119,
+  "C'est plutôt mon truc et je pense qu'après il faut trouver un trade-off. Je sais qu'il y a des entreprises, ils ont sacrifié une journée entière, donc c'est-à-dire le mercredi, elle est dédiée deep work. Et derrière, si tu les gens ont droit de dire non. On donne l'autorité en plus aux gens de dire, dites non. C'est votre session, elle est à vous."
+ ],
+ [
+  2136,
+  "Et je trouve ça super intéressant. Mais il faut le sacraliser, il faut le protéger parce que en termes de culture, c'est pas c'est pas ancré dans la culture française. On a l'habitude d'aller voir les gens, d'interrompre. C'est super important. Et les notions de deep work, il faut aussi les protéger."
+ ],
+ [
+  2151,
+  "Ça c'est pas c'est pas le plus simple. Donc, deep work. Ah. On va parler de cette personne qui a la force sympathique, qui a créé la notion de flow state. Alors cette personne, elle a créé un truc qui peut révolutionner le monde du travail."
+ ],
+ [
+  2167,
+  "Malheureusement, personne n'arrive à le citer. Pourtant, il a l'air super sympa. Mais j'ai bossé cette confe et on dit mi a li chiksen mi a li. Merci. Merci beaucoup. Hey overflow, on vous entend pas."
+ ],
+ [
+  2185,
+  "Merci. Vous savez qu'il y a des tutos YouTube. Il y a des gens qui ont créé des tutos YouTube pour aider cette personne très sympathique à ce qu'on prononce. Vous cherchez, alors vous allez passer cinq minutes à écrire son nom, certes, mais sur YouTube vous allez trouver des tutos de vingt secondes pour apprendre à le dire."
+ ],
+ [
+  2203,
+  "Je trouve ça incroyable. Bref. Et donc qu'est-ce qu'il a fait cette personne très sympathique ? Il a mis en place ceci, le flow state. Alors ce graphe, je ne sais pas ce que vous trouvez, il est pas hyper abordable. Alors je vais vous donner une autre définition. Le flow state, c'est lorsque vous plongez, c'est cette sensation où vous plongez dans une tâche, vous levez la tête et deux heures sont passées."
+ ],
+ [
+  2224,
+  "Ça vous parle cette sensation ? C'est ça le flow state, si je dois le résumer. Alors c'est pas une sieste, hein, les gars. Ouais, déjà, ouais, je connais flow state, ouais. Donc voilà, vous en perdez la notion du temps."
+ ],
+ [
+  2240,
+  "Et ça, c'est une sensation qui est hyper agréable et Voilà, donc c'est ça le flow state, c'est cette sensation. Donc en gros, maintenant avec ce schéma, on va essayer de déterminer à quoi ça sert. Alors, une tâche où la difficulté est très faible, d'accord ? Donc pour ceux qui sont de l'autre côté de la salle, ils voient pas ma main, mais en gros, en bas sur la ligne horizontale, tout en bas, il y a la difficulté."
+ ],
+ [
+  2262,
+  "Donc une tâche qui est facile. Si derrière, on la couple avec, on met quelqu'un qui est ultra compétent sur cette tâche facile, on va rentrer dans la phase d'ennui. Ça arrive, ça fait partie du métier. Mais Prendre conscience que si tu fais ça tous les jours, tous les jours, tous les jours, tu vas cultiver un ennui chez la personne."
+ ],
+ [
+  2279,
+  "Les gens qui s'ennuient très vite, donc on est plein, tous et toutes, et ça, ça en fait partie. À l'inverse, tu mets une tâche très compliquée. On sait tout le monde. La bonne US a 150 000 points, et derrière, tu mets par contre quelqu'un qui n'a pas forcément les skills, mais qui tombe sur le truc."
+ ],
+ [
+  2295,
+  "Forcément, elle va générer de l'anxiété, d'accord ? Et il y a un fondement derrière scientifique. Le mec, c'est un sociologue anthropologue, d'accord ? c'est pas c'est pas un article voici ok donc pourtant il avait la tête il avait la tête pour mais allez Jackson me harle yeah it's flow state bref je me fatigue et après voilà donc l'idéal c'est si on peut c'est de de voir un petit peu comment on peut entendre à équilibrer les tâches difficiles et les et les tâches et par rapport aux compétences et évidemment pour la montée en compétences faut aussi s'y prendre en termes de pairing derrière Pour pouvoir permettre aux gens de monter en compétence, mais c'est l'idée."
+ ],
+ [
+  2334,
+  "Voilà à quoi sert ce repère. Ça permet vraiment de dire est-ce qu'on arrive vraiment à des états de flow state et le flow state c'est vraiment cette combinaison, cette adéquation entre la compétence et la difficulté de la tâche. D'accord ? Est clair ?"
+ ],
+ [
+  2349,
+  "Est arrivée depuis 2022 la notion de DevOps. Donc le DevOps est tombé en 2022 et a mis en évidence cinq piliers. Les cinq piliers sont les suivantes : flow state qu'on a vu tout à l'heure, que je viens de montrer. Et on a également tout ce qui est cognitive load et feedback loops."
+ ],
+ [
+  2365,
+  "Alors, je vais revenir dessus. Le flow state c'est fait, on l'a vu ensemble. On va parler maintenant des boucles de feedback. Une simple question : essayez de vous dire en combien de temps vous arrivez à accéder rapidement à une information sur ce que vous avez produit."
+ ],
+ [
+  2381,
+  "Vous livrez sur un environnement de dev, est-ce que vous êtes averti en quelques clics grâce à un outil d'observabilité et du tracing, etc., que vous avez l'information en deux minutes qu'il y a quelque chose qui ne va pas au déploiement. Cette capacité d'avoir des feedbacks de qualité sur ce que vous produisez, que ça soit donc là on va parler tests, tests de performance, tests de mutation, etc."
+ ],
+ [
+  2405,
+  "Et après ça peut aller plus loin, commentaires clients, ça peut être aussi ce que vous livrez en prod. Les feedbacks, bref, la partie feedback loops, la capacité à l'entreprise à vous fournir des retours rapides sur ce qui est produit et de qualité évidemment, c'est important, d'accord. Une couverture de code 80% sonar sans la vérifier la pertinence des tests unitaires, ça vaut rien évidemment, d'accord."
+ ],
+ [
+  2424,
+  "Et derrière Donc, lui, le fast feedback, c'est ce qui va amplifier et démultiplier la qualité. Et l'apprentissage. J'ai fait une formation sur les biais cognitifs, qui était super intéressant. Ça s'appelle la fresque du facteur humain, et je suis devenu fresqueur."
+ ],
+ [
+  2441,
+  "Et je trouve ça génial. Le biais de négativité, ça dit quoi ? C'est que notre cerveau est câblé pour apprendre plus vite lorsqu'on fait des erreurs. Donc, l'ivraie en profite, fait des erreurs, apprenez vite. Non, c'est pas vrai. Mais non, non, on en parlait ce matin, mais n'est-ce pas, Jules ?"
+ ],
+ [
+  2457,
+  "Mais en fait, on doit faire des erreurs. On doit avoir des batteries de tests. On doit expérimenter. Un change quand vous faites un change, n'importe quelle ligne de code vous rajouter, même cinq caractères, potentiellement c'est un bug. Il faut avoir des feedbacks de qualité pour apprendre sur ce qui s'est passé."
+ ],
+ [
+  2474,
+  "Notre cerveau est câblé comme ça. Et enfin la charge cognitive. Alors on nous dit charge mentale, charge cognitive. Moi je l'explique comme ça. T'as ton cerveau est vide. On te rajoute une tâche. On te rajoute Deux tâches, on te rajoute trois tâches. Au bout d'un moment, il faut faire pop. Il faut un peu vider."
+ ],
+ [
+  2489,
+  "Pour moi, j'aime bien l'illustrer comme ça. Et derrière, c'est important parce qu'écrire du logiciel, on l'a vu précédemment dans notre contexte de travail, c'est très compliqué et on ne doit pas rendre cette tâche plus compliquée. Et le DevOps est là pour faciliter les équipes des développeurs."
+ ],
+ [
+  2504,
+  "Malheureusement, je trouve que aujourd'hui, et j'en reparlais avec Fanny Cloque hier avant-hier, il faut créer la notion. Elle a parlé de Tech X, qui est en gros, en fait, c'est toute la l'expérience tech qu'il faudrait mentionner en fait voire même métiers si on arrive à les inclure ça commence à faire un gros chantier mais DSI DSIX ouais c'est chaud quoi je sais pas quoi mais voilà l'expérience là pour l'instant c'est côté développeur mais je pense pour moi c'est juste le début de quelque chose qui peut devenir beaucoup plus grand et donc il y avait un poc qui a été fait par dans des entreprises sur l'approche DevOps d'accord et clairement ils ont eu des impacts au niveau développement Où les équipes apprenaient plus vite, donc étaient un peu"
+ ],
+ [
+  2544,
+  "plus productives, parce que par exemple, tu découvres une nouvelle librairie, t'arrives à inclure du. Là, récemment, il y a quelqu'un qui a réussi à intégrer du Tanstack dans une entreprise en faisant, en ayant du temps dédié. Il a montré Tanstack à des devs et ils sont en train d'adopter Tanstack."
+ ],
+ [
+  2560,
+  "Donc, innovation. Pourquoi ? Parce que quelqu'un a eu du temps de qualité pour apprendre lors de son quotidien de travail, au lieu d'être écrasé par un système de features, il a trouvé du temps. Et du vrai temps pour faire ça, etc. Donc meilleure qualité de code, baisse de la dette technique un petit peu, d'accord."
+ ],
+ [
+  2576,
+  "Et surtout, ben un peu plus d'innovation dans les entreprises et rétention des salariés. On améliore leurs conditions de travail. Pourquoi ils partiraient ? Je répète, c'est rare qu'on parte pour de nouvelles opportunités. Ça arrive, mais on part plus parce qu'on quitte une entreprise, ça ne nous plaît plus. C'est ce que je vois."
+ ],
+ [
+  2591,
+  "Et enfin, si vous voulez faire du DevOps 2.0, frictionless qui est sorti donc en novembre 2025 des mêmes auteurs. Donc c'est une étude Des mêmes auteurs que comment s'appelle la Dev Experience, merci. Derrière, en mettant ça, ils ont mis en évidence sept points de friction."
+ ],
+ [
+  2609,
+  "Le onboarding. Est-ce que vous trouvez facilement des informations grâce à votre documentation ? Est-ce que la documentation est incomplète ? Si tu changes d'équipe, est-ce que tu as tous les accès du premier coup ? Ou alors tu es ralenti. On essaie de mettre en évidence tous les ralentisseurs des équipes de dev. La base de code."
+ ],
+ [
+  2624,
+  "Est-ce que tu intègres facilement du nouveau code dans ta base ? Est-ce que les abstractions sont suffisamment faites ? On repart de la maintenance de code un petit peu. L'intégration, qui est plutôt l'intégration dans le système du code que vous faites. Alors je ne parle pas de CI/CD, mais tests, tests intégration, etc."
+ ],
+ [
+  2639,
+  "La partie process. Est-ce que le process pour partir en prod est fluide, liquide ou pas du tout ? Les revues de code. Récemment, j'ai une entreprise, je ne peux pas citer, qui perdait deux heures, pas dans deux jours, parce qu'en fait, ils n'arrivaient pas à s'attribuer un reviewer."
+ ],
+ [
+  2659,
+  "Non mais véridique, véridique. Ils n'arrivaient pas. Donc en fait, au lieu que la la revue de code se fasse en une heure, elle prenait plusieurs jours. Et ils en ont pris conscience avec ce genre de d'approche. La partie développement et la partie déploiement. Ok. Donc là-dessus, il y a plein de trucs."
+ ],
+ [
+  2674,
+  "Et je vous fais un petit exercice de comment j'aborde le truc. Maintenant, je fais des formulaires hyper chiadés. Maintenant, j'arrive à avoir des trucs hyper poussés. Travailler avec la psychométrie, donc c'est plutôt propre. Mais je vous fais ce petit exercice. C'était mon mon comme ça que je démarrais le frictionless. Et je vous demande de participer."
+ ],
+ [
+  2690,
+  "Parmi les sept points de friction qu'on a vu tout à l'heure, lequel vous ralentit le plus au quotidien ? Essayez de trouver une situation. Parmi soit la partie onboarding, rentrer dans une nouvelle équipe, documentation. Est-ce que c'est votre base de code qui est un peu rouillé ? Est-ce que c'est l'intégration du code dans tout le système ?"
+ ],
+ [
+  2705,
+  "Est-ce que c'est les processus pour aller en prod ? Bon, on s'arrête là. Non, c'est pas vrai. La revue de code, le développement ou le déploiement de code. Prenez cinq secondes pour trouver une situation où vous dites ça, ça me ralentit au quotidien. En général, on en a tous au moins une."
+ ],
+ [
+  2721,
+  "Overflow aussi. Je vous surveille. Ensuite, deuxième question par rapport à cette situation que vous avez mentionnée. Quels sont les faits observables par rapport à ce point de friction ? Je m'explique. Essayez de dire dans votre tête qu'est-ce qui est observable lié à ça."
+ ],
+ [
+  2738,
+  "Si je prends les meetings et les réunions, OK ? Meeting, réunion. Moi, très souvent, j'en ai trop. Très souvent, j'avais deux réunions parallèles. Maintenant, j'en ai trois. Super. Il n'y a pas d'information pour moi. Ça, c'est le truc qui me. . . Ça me. . ."
+ ],
+ [
+  2753,
+  "Voilà. Pas d'ordre du jour. Pourquoi je suis là ? À quoi ça sert ? Et enfin, animation peu dynamique, pas d'action dégagée en fin de meeting. Donc en gros, j'ai perdu une demi-heure voire une heure. Ok ? Point de friction, je le remonte. Deuxièmement, histoire d'avoir du poids, il faut associer des chiffres, des métriques très souvent."
+ ],
+ [
+  2771,
+  "Donc prenez votre situation et la question c'est quel chiffre, action, mesure pouvez associer à ce que vous venez de, aux actions que vous venez de mettre en évidence. Donc si je reprends mes réunions, le nombre de réunions Sur une semaine, c'est un quota. Je peux dire, là, j'ai n réunions avec n personnes différentes."
+ ],
+ [
+  2788,
+  "Le nombre de réunions parallèles, le nombre d'informations de sujets qui me concernent, etc., Les chiffres parlent, ils mentent pas. Bon, on peut tricher de ce mais, globalement, ils mentent pas. Mais derrière, c'est la seule manière aujourd'hui que j'ai trouvé pour actionner des choses, faire bouger les lignes."
+ ],
+ [
+  2807,
+  "Et pareil, quand je dis j'ai tel problème, on me demande, ouais, mais donne-moi, donne-moi des, donne-moi des arguments, donne-moi des trucs. Ça en fait partie, d'accord ? Qu'est-ce qui vous fait de la rétention ? Quelles actions observables liées à ces points de ralentissement, d'accord ? À ces points de ralentissement, et ensuite, quels chiffres vous pouvez associer ça et vous présenter ça ?"
+ ],
+ [
+  2825,
+  "Et derrière, ça permet aussi de calculer un ROI parce que si vous perdez une demi-heure et que vous coûtez 45 euros de l'heure et que ça se répète pendant pendant des années et des années, ça devient de l'argent. Et c'est ça le levier. Voyez le truc ?"
+ ],
+ [
+  2842,
+  "Donc, on a parlé de plein de choses. Mon but, c'était de faire un constat, de vous présenter, de faire prendre conscience de choses que vous verrez dès lundi. Normalement, en général, ça fait poper des choses. Et il y a plein de perspectives aujourd'hui. Donc, ça, c'est le côté un petit peu, ah, c'est cool. Maintenant, il faut le faire. Des fois, je vois des approches d'Evex qui ne sont pas si d'Evex que ça."
+ ],
+ [
+  2858,
+  "Donc, il faut quand même apporter des choses. Et je crois que le moteur de tout, c'est redonner du sens au travail, créer de l'engagement. Je crois très fortement toujours au manager qui viendra nous voir et qui nous dira. De quoi as-tu besoin pour mieux travailler de cette proximité ?"
+ ],
+ [
+  2874,
+  "On fera toujours alto tab, ça, ça changera pas. D'accord ? Il nous touchera. En fait, tu le fais pas. Par contre, lorsqu'il nous dira de quoi tu as besoin, j'espère qu'avec cette conférence, vous aurez les éléments pour pouvoir lui exprimer. Merci beaucoup."
+ ],
+ [
+  2896,
+  "S'il vous plaît, avant d'aller manger, même Overflow, s'il vous plaît, essayez de faire des feedbacks pour Sony Tech sur cette conférence. Et même pour moi, je me régale toujours. Est-ce qu'on a, on a deux minutes pour des questions ?"
+ ],
+ [
+  2914,
+  "Ils ont tous fin. Oui. Alors, quel est ton prénom ? Guillaume. Donc j'ai Guillaume qui est en face de moi pour Offerflow, qui dit, ben."
+ ],
+ [
+  2931,
+  "Toi, Geoffrey, tu prends des notes et pour te libérer l'esprit. Et là, il vient de me montrer un paquet de post-it qui se cumulent parce qu'il n'a pas le temps de les traiter. Effectivement, j'ai ce problème. Je t'avoue qu'aujourd'hui, j'ai réussi. Je suis pas un gourmand de lire, mais j'ai réussi à me créer des outils où globalement, j'arrive à avoir ma mon propre bloc bloc-notes."
+ ],
+ [
+  2950,
+  "Donc, quand c'est sur mon PC, j'ai un petit npm en local et derrière, je mets mes notes et ça me remet tout en forme. Donc, en fait, au fur et à mesure, je sauvegarde ça en plus en JSON ou en Markdown. Je recharge si je veux mes notes. Donc ça c'est assez facile de se créer un outil comme ça. Après j'ai beaucoup de notes sur mon téléphone, ça c'est l'enfer, c'est que voilà."
+ ],
+ [
+  2967,
+  "Et de temps en temps j'ai une charge mentale en me disant il faut vraiment que je recentralise les infos parce que je suis sûr que là-dedans il y a des trucs tu sais même plus ce que t'avais noté, et t'es obligé de le mettre à la poubelle. Et en même temps tu dis mais peut-être que ça reviendra, mais en fait ça revient pas parce que ta working memory sur le moment elle a dit c'est trop cool, mais ta mémoire long terme refuse de l'accepter."
+ ],
+ [
+  2984,
+  "Donc pour moi il y a pas de secret, c'est aussi malheureusement si lâche déjà, alors pour moi ça veut dire que déjà C'est pas une critique. C'est que dans ton quotidien, il y a un truc qui te provoque de la charge mentale au quotidien, qui t'oblige à avoir ça. Et peut-être que c'est la source qu'il faut travailler."
+ ],
+ [
+  3002,
+  "Tu sais dire non ? Non ? Non ? Ouais. Oui. Ouais."
+ ],
+ [
+  3035,
+  "Quel est ton prénom ? Enora. Donc Enora qui dev donc c'est pour Overflow et Dev Junior donc explique, ben essaie de mettre le 10 poque pour elle pour elle, mais que en équipe ça marche pas ou que c'est ou t'es perturbé quand même ?"
+ ],
+ [
+  3055,
+  "Ouais. Alors si c'est le code, si c'est le code, ça veut dire qu'aujourd'hui quand tu ouvres le code Est-ce qu'il est fait en clean archi ou en archi hexagonal, donc tu retrouves directement où sont les éléments ? Est-ce que la logique métier est bien retranscrite dedans, qui fait que le code est en lui-même la documentation ?"
+ ],
+ [
+  3073,
+  "C'est ça les pistes en fait. Et ta réponse c'est quoi par rapport à ça ? Est-ce qu'un PO s'il ouvre le code, il sait de quoi on parle globalement ? Est-ce que la logique métier est bien retranscrite pour toi ? Je pense qu'en fait il faut faire du refacto."
+ ],
+ [
+  3088,
+  "C'est ce que je t'aurais dit. Parce que si tu rentres dans ton tiroir, si t'as une dépendance par rapport aux personnes, alors après donne-toi du temps. Donc là je prends un cas extrême, mais prends-toi du temps aussi. Tu démarres, c'est normal que t'aies des sollicitations, mais bon après ça viendra."
+ ],
+ [
+  3104,
+  "Ça fait combien de temps que tu t'as démarré ? Un an. Laisse-toi le temps. Laisse-toi le temps aussi. Il faut être. Je trouve qu'on est trop sévère aussi avec nous-mêmes. T'as la capacité de suradaptation fait qu'on est de plus en plus sévère avec nous. Il faut lâcher un peu quoi. Mais on peut en reparler après."
+ ],
+ [
+  3120,
+  "Donc à midi, si vous voulez parler, avec grand plaisir, je suis très accessible. Merci beaucoup encore de votre écoute."
+ ]
+]

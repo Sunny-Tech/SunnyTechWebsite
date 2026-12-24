@@ -1,0 +1,50 @@
+---
+import type { Theme } from '../../../explorer/types'
+import LayoutWithTitle from '../../../layouts/LayoutWithTitle.astro'
+import ExplorerNav from '../../../components/explorer/ExplorerNav.astro'
+import TalkCard from '../../../components/explorer/TalkCard.astro'
+import ThemeList from '../../../components/explorer/ThemeList.astro'
+import Grid from '../../../components/ui-elements/Grid.astro'
+import { getTalks, themes } from '../../../explorer/data'
+
+export const getStaticPaths = () => themes.map((theme) => ({ params: { id: theme.id }, props: { theme } }))
+
+interface Props {
+    theme: Theme
+}
+
+const { theme } = Astro.props
+const talks = (await getTalks()).filter(({ id }) => theme.talkIds.includes(id))
+const sharedTalks = (other: Theme) => other.talkIds.filter((id) => theme.talkIds.includes(id)).length
+const neighbours = themes
+    .filter((other) => other.id !== theme.id && sharedTalks(other))
+    .sort((a, b) => sharedTalks(b) - sharedTalks(a))
+    .slice(0, 6)
+---
+
+<LayoutWithTitle
+    htmlTitle={`${theme.name} – Explorer les talks 2026`}
+    title={theme.name}
+    description={theme.description}
+    metaDescription={theme.description}>
+    <ExplorerNav />
+    <Grid space="var(--s0)" min="20rem">
+        {talks.map((talk) => <TalkCard talk={talk} />)}
+    </Grid>
+    {
+        neighbours.length > 0 && (
+            <section>
+                <h2>Thèmes voisins</h2>
+                <ThemeList themes={neighbours} />
+            </section>
+        )
+    }
+</LayoutWithTitle>
+
+<style>
+    section {
+        display: grid;
+        gap: var(--s0);
+        margin-top: var(--s2);
+    }
+</style>

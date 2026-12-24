@@ -1,0 +1,642 @@
+[
+ [
+  10,
+  "Alors, je vais vous présenter ce petit sujet. RINA, repenser l'internet du futur. RINA, c'est l'acronyme de Recursive Internet Network Architecture, donc architecture interréseau récursive."
+ ],
+ [
+  25,
+  "Il y a beaucoup de choses à comprendre là-dedans. Qu'est-ce que ça veut dire une architecture récursive ? Qu'est-ce que c'est que ça veut dire interréseau ? Je vais vous expliquer tout ça. D'abord, je me présente. Je m'appelle Théo. Je suis en dernière année d'école d'ingénieur en apprentissage à Polytech Montpellier, juste ici, à deux pas d'ici, et je fais du DevOps en apprentissage."
+ ],
+ [
+  47,
+  "Donc ça fait trois ans que je suis la moitié du temps en entreprise à faire du Proxmox, de l'OpenStack, du Kubernetes en cours en entreprise. Et moi, ce que je veux faire plus tard, c'est du réseau. Si le job il n'existe pas, c'est pas grave, on va l'inventer, mais on va se débrouiller."
+ ],
+ [
+  64,
+  "Et Quand on fait du DevOps, on est souvent, on trouve souvent des problèmes de réseau bizarres. Et moi, je suis très curieux. Alors, j'ai cherché à comprendre et j'ai rien compris. J'ai absolument rien compris parce que quand vous cherchez à comprendre, ça ressemble à ça."
+ ],
+ [
+  81,
+  "Ça, c'est ma réaction quand j'ai cherché à comprendre la stack Internet. Et juste, il y a plein de RFC. Ça fait très récemment qu'on a dépassé le cap des dix mille RFC. Et pour vous dire, une RFC, donc, ça définit un protocole, un set de règles."
+ ],
+ [
+  97,
+  "pour échanger des données dans un réseau et elles font parfois deux pages, parfois dix pages, mais parfois j'en ai vu le plus souvent de trente, soixante-dix pages et parfois il y en a de cent vingt, deux cents pages et il y en a dix mille et ça fait un peu beaucoup à appréhender pour comprendre le réseau quoi donc ça m'a pas trop plu c'était pas très convaincant pour moi comme comme réponse pour apprendre comprendre le réseau j'étais un peu déçu et en plus Quand on fait du devops, on aime bien la sécurité, je l'espère."
+ ],
+ [
+  130,
+  "Et la sécurité sur Internet, ils rajoutent des RFC par dessus, en fait. Donc, si je vous dis, il y a des couches, il y a couches quatre, TCP, UDP, QUIC, qui est basé sur UDP, c'est un peu compliqué à comprendre."
+ ],
+ [
+  145,
+  "Par dessus, il y a TLS, DNS, il y a DNS sec. Ils font tous un peu la même chose. Plus, il y a des protocoles de sécurité ou des extensions de RFC. C'est super dur à appréhender. Vous en avez qui font du routage, qui se ressemblent tous."
+ ],
+ [
+  162,
+  "Vous en avez qui sont couches deux, qui permettent de s'échanger des données aussi. Donc il y a des protocoles qui permettent de s'échanger des données bout en bout et d'autres localement. Allez où la logique là-dedans ? L'échange de données, c'est pourquoi ? Est-ce que il y a des protocoles pour le faire localement, des protocoles pour le faire bout en bout ?"
+ ],
+ [
+  179,
+  "Moi, j'ai rien compris. Et ça m'a pas plu. J'étais vachement déçu en fait. Je me suis dit mais ça peut pas être si compliqué en fait. C'est les mots qui sont sortis de ma bouche. Ça peut pas être si compliqué."
+ ],
+ [
+  194,
+  "Et j'ai creusé, j'ai creusé, j'ai creusé et j'ai fini par trouver quelques petites choses qui étaient un peu plus satisfaisantes, dont RINA. Et il y a un livre qui est d'ailleurs juste là que j'ai ramené."
+ ],
+ [
+  211,
+  "Il y a un livre, il y a des standards, il y a des papiers de recherche, et j'ai pas creusé quand j'ai trouvé. J'ai pas creusé parce que j'avais pas le temps, j'avais les cours, j'avais les projets. Il a fallu attendre que je fasse un stage l'été dernier, que je fasse un stage l'été dernier dans une super boîte qui fait des réseaux tolérants aux délais."
+ ],
+ [
+  233,
+  "Si vous étiez autour juste avant dans la salle Olivier, eh ben ils en parlaient, c'est exactement la même chose, c'est pas. Pas le même nom, mais autre chose, c'est la même chose. Ils ont sorti un super papier. Le titre, il fait deux lignes, donc je vais pas vous le dire, mais c'est basiquement faire des DTN avec une architecture récursive comme RINA."
+ ],
+ [
+  252,
+  "Et là, je me suis dit bon, ça serait peut-être le moment de de lire ce truc RINA, de de trouver le bouquin et de et d'en faire bon usage. Et ben, c'est ce que j'ai fait, et j'étais pas déçu parce que à notre à notre question de tout à l'heure, mais ça peut pas être si compliqué de faire du réseau."
+ ],
+ [
+  269,
+  "Et RINA, c'est c'est la crème quoi, c'est c'est la solution, c'est le remède. Et et ça c'est ça c'est moi quand j'étais en train de lire le bouquin, j'étais j'étais vraiment comme ça, c'était comme c'était comme le remède de grand-mère en fait, si vous voulez."
+ ],
+ [
+  285,
+  "Et donc on va on va s'y attaquer comme ça. Alors ce qui va se passer, c'est qu'on va commencer par une petite histoire de l'internet, parce que vous admettrez que c'est assez important de savoir d'où on vient pour savoir Où on va."
+ ],
+ [
+  301,
+  "Et et sur ces belles paroles, ensuite on va on va on va tout cramer. Bon, pas exactement. Je je vous rassure, j'ai pas mettre le feu à jolies décorations. On va pas non plus casser Internet. Je ne suis pas capable de de d'un tel exploit."
+ ],
+ [
+  317,
+  "Mais on va refaire les choses propre et voir comment RINA RINA fait les choses de de zéro proprement. Donc c'est parti. On va commencer par la petite histoire. Alors moi ça m'a fait un peu l'effet de De quand on prend la pilule rouge et qu'on apprend la vérité sur la matrice, de lire l'histoire sur Internet."
+ ],
+ [
+  337,
+  "Je ne sais pas si ça va vous faire le même effet parce que je vais vous le faire un peu grossièrement à la louche, mais disons que si vous voulez en apprendre plus, il y a des articles sur Wikipédia que vous pourrez trouver sur l'histoire dans Internet et c'est assez fascinant."
+ ],
+ [
+  353,
+  "On va commencer par le début des temps quand le monde a été inventé, c'est-à-dire les années 70. Donc à cette époque, je vais vous prendre l'exemple de deux gros réseaux qui existaient à l'époque : le réseau téléphone où on échangeait de la voix et les réseaux d'ordinateurs qui DNS."
+ ],
+ [
+  372,
+  "Donc à gauche, je vous ai mis les PTT, ça veut dire poste, téléphone et télégraphe. C'était des monopoles à l'époque en Europe. Donc c'était des organismes de l'État qui étaient des monopoles sur le marché qui avaient le droit de dire : bah toi, tu vas acheter mon équipement."
+ ],
+ [
+  387,
+  "Tu veux, tu veux, tu veux un réseau via téléphone, bah tu vas, tu vas me donner l'argent à moi et c'est moi qui vais te fournir le, le matériel quoi. C'est eux qui écrivaient leurs propres lois en gros. Et de l'autre côté, vous aviez les, les hippies, les gens qui ont fait Mai soixante-huit, les, les Johns qui, qui, qui étaient des développeurs de systèmes d'exploitation et qui se sont dit, bah c'est bien d'avoir toutes ces machines, mais ça serait cool de pouvoir les, les brancher ensemble et de, de de pouvoir les interconnecter, de faire un réseau."
+ ],
+ [
+  420,
+  "Alors par exemple à Hawaï vous aviez ARPANET, tout ça c'est des architectures qui datent des années 70. ARPANET à Hawaï, MPLS en Grande-Bretagne, Cyclad en France, ARPANET aux États-Unis, vous en aviez plein d'autres, la liste est très longue."
+ ],
+ [
+  436,
+  "Aujourd'hui on en a plus qu'une, RINA. Mais j'y viens, j'y viens. Et si vous voulez, les deux avaient des idées techniques Très différente. Voyez là c'est une image, une photo des années 70."
+ ],
+ [
+  452,
+  "Elle n'est pas fétialia du coup. On voit quelqu'un qui, un opérateur téléphonique qui branche les câbles pour connecter le circuit téléphonique pour brancher deux téléphones qui sont à deux endroits différents, de manière à ce que ils puissent réserver le circuit pour transmettre de la voix."
+ ],
+ [
+  470,
+  "Et à côté vous aviez les développeurs d'OS qui, bah, ils se disent, ben moi j'ai un buffer mémoire. J'en fais un paquet, je le prends, je l'envoie sur le réseau. C'est pas du tout techniquement au niveau technique le même fonctionnement."
+ ],
+ [
+  485,
+  "Donc non seulement ils ont des idées très différentes, mais le pire dans tout ça c'est que les monopoles ils voient ces petits chercheurs comme de la concurrence. Parce que c'est pour ça que j'ai mis le monsieur de Monopoly avec la liasse de billets dans la main, c'est que ça c'est de la concurrence et quand on est un monopole on n'aime pas trop perdre son monopole."
+ ],
+ [
+  505,
+  "Et par exemple Cyclades Le réseau français a fermé en 1978. C'est un réseau de recherche, mais il a été fermé au profit du Minitel. Bon, j'espère que ça vous a plu, Minitel. Moi, je n'ai pas profité. J'espère que ça valait le coup par rapport à l'internet."
+ ],
+ [
+  520,
+  "Les gens qui ont eu la chance de l'utiliser, mais maintenant, on a Internet qui est le fiston de ARPANET, parce qu'aux États-Unis, il n'y avait pas de monopole. Il y avait AT&T, mais c'était pas un monopole niveau téléphone."
+ ],
+ [
+  536,
+  "Donc ils se sont pas faits, ils se sont pas faits massacrer. Alors à l'époque, les réseaux d'ordinateurs, ils étaient sous forme de couches. Vous allez me dire, mais encore aujourd'hui, oui, en 50 ans ça n'a pas changé. On utilise toujours le système de couches."
+ ],
+ [
+  552,
+  "Pourquoi ils ont fait ça ? Parce que c'était comme ça qui était fait les OS à l'époque. L'état de l'art du développement de systèmes d'exploitation à l'époque, c'était de le faire en couches fonctionnelles. Donc chaque fonction est exécutée qu'une fois. On monte dans les couches et C'était ça l'état de l'art en développement d'OS à l'époque."
+ ],
+ [
+  569,
+  "Donc ils sont partis de ce qu'ils connaissaient évidemment. Il y avait rien. Mais maintenant, aujourd'hui, on a encore ça. Alors il y a une période après qui s'appelle les Protocol Wars. L'article Wikipedia est très bien, est très long, et est très bien."
+ ],
+ [
+  584,
+  "Il s'agissait de standardiser les meilleurs protocoles. Pourquoi ? Pour communiquer à l'international. Donc c'est à dire que ben c'est très bien. On a On a des protocoles pour s'échanger des données avec des ordinateurs, mais maintenant les PTT ici sont mieux aussi, IBM aussi, et on est à l'international, donc il faudrait qu'on utilise les mêmes protocoles."
+ ],
+ [
+  605,
+  "Sauf qu'il y a rien qui va dans cette phrase. C'est que standardiser, ça veut dire fixer. C'est c'est c'est pour que ça reste quoi. Alors que les meilleurs protocoles, bah c'est évolue. Par exemple, il y a une époque, on n'avait pas de téléphone mobile qui bougeait dans tous les sens."
+ ],
+ [
+  622,
+  "Et autant vous dire que si on fixe un truc dans les années 70, bah il faut s'attendre à ce que ça change quoi. À un moment, les technologies, elles évoluent, les besoins, ils évoluent. Et quand on s'hardisse, ben c'est ça claque un peu. Donc le problème, il arrive."
+ ],
+ [
+  639,
+  "Qu'est-ce qu'on fait pour standardiser les meilleurs protocoles ? Ils ont fait un groupe qui s'appelle qui s'appelait OSI, et tout le monde s'y est mis presque. Les PTT, IBM, les chercheurs. Et donc je vous ai dit, ils ont tous des idées différentes niveau technique."
+ ],
+ [
+  657,
+  "Ils sont concurrents, donc ils veulent pousser leurs propres solutions. Et vous mettez tous ces gens dans la même salle et vous leur dites de choisir la meilleure solution et que tout le monde, tous les autres l'utilisent. C'est pratiquement ce qui s'est passé. Vous voyez le problème là, un peu arriver."
+ ],
+ [
+  672,
+  "Ben c'est que ça devait être un peu plus violent que les réunions que moi j'ai eues au travail. Et ARPANET à côté, ils restent à l'écart puisqu'ils sont financés par le département de la défense américaine et AT&T en Amérique."
+ ],
+ [
+  689,
+  "Le PTT local, c'est pas un monopole. Donc ils sont plutôt tranquilles. Bam, bam, Ozzy implose à cause des tensions, évidemment. Bon voilà, je vous ai fait une histoire très grossière de ce qui s'est passé et ce qui se passe basiquement."
+ ],
+ [
+  707,
+  "Il reste ARPANET. Donc en gros, péter et péter sont sur un bateau. Péte ton balot. Qu'est-ce qui reste ? TCP/IP. Exactement. Donc c'est pour ça qu'aujourd'hui on est sur TCP/IP. Elle était, fallait le faire, c'est là."
+ ],
+ [
+  723,
+  "Mais ça répond pas trop à la question. Pourquoi y a plein de protocoles partout aujourd'hui ? Eh bien si, un peu. Donc j'ai dit, déjà on a commencé comme ça. On s'est basé sur les, enfin pas moi particulièrement, mais ils se sont basés sur les principes des OS des années 70."
+ ],
+ [
+  743,
+  "Ils ont construit par dessus, on a construit par dessus. Deuxième raison. Standardiser l'existence, ça veut dire fixer les choses. Donc fixer ce fait et construire par dessus, pas trop d'évolution possible. Troisième raison, le web a fait qu'il y a eu énormément, enfin une grosse explosion de l'accès à Internet et le développement d'entreprises dont la raison d'être était de fournir de l'accès à Internet aux gens."
+ ],
+ [
+  771,
+  "Et donc, basiquement, Internet c'est devenu une vraie prod avec. Pas que des chercheurs, mais des gens qui l'utilisent et qui ont besoin que ça marche. Et autant vous dire que les chercheurs en informatique, si ça marche pas la nuit, c'est pas grave, parce que eux, voilà, c'est leur réseau."
+ ],
+ [
+  788,
+  "Mais s'il y a quelqu'un qui est en train de bosser dans une entreprise, le fournisseur d'internet il lui dit : \"Bon, non, ça marche pas\", ça va pas du tout. Donc Internet c'est devenu la prod. Est-ce qu'il y a des gens qui gèrent de la prod ici ? Oui, il y en a un peu."
+ ],
+ [
+  803,
+  "Et ben. Faut pas trop, faut pas trop y toucher à la prod, quoi. Donc si vous faites tourner les protocoles en prod, vous voulez pas qu'ils changent trop. Et migrer, c'est pas facile. Et moi, j'aime bien l'analogie de dire que c'est comme le Cobol. On est obligé de vivre avec et on peut pas trop y toucher, mais il faut que ça marche."
+ ],
+ [
+  821,
+  "Donc Internet, c'est un peu comme une banque niveau niveau migration. Ils sont encore sur le Cobol. Et puis quatrième raison, la loi de Moore. Parce que, alors, si vous connaissez pas la loi de Moore, c'est la loi qui qui dit que tous les deux ans les TCP deviennent deux fois plus puissants quelque chose comme ça."
+ ],
+ [
+  840,
+  "Donc le hardware il devient puissant de manière exponentielle. Selon moi, elle est morte. C'est mon avis. Mais allez, c'est qu'on se reverse, c'est déjà super. Mais mais basiquement, quand quand l'accès à Internet il a explosé, il fallait bah il y avait des problèmes de routage il y avait des paris qui étaient lancés pour dire ah bah là l'internet il va se péter la gueule parce que les tables de routage elles sont trop grosses on on n'arrive pas à les parcourir assez vite on n'arrive pas à envoyer les paquets assez vite donc soit on refait l'architecture de zéro on la fait au propre soit on investit dans du hardware et c'est c'est puisque internet c'est la prod ben il faut que ça marche demain et"
+ ],
+ [
+  881,
+  "aujourd'hui et hier et donc ben on investit dans du hardware Et les fournisseurs, ils ont même maintenant les protocoles TCP/IP, ils sont implémentés niveau hardware. Vous avez du hardware qui va router les paquets. Donc la loi de Moore, elle a un peu Un peu pallier au manque d'innovation et voilà des petits fixes, logiciels suffisent, on rajoute un petit protocole IPv6 ARPANET, ça suffit pour faire fonctionner l'internet."
+ ],
+ [
+  912,
+  "Sauf que moi, je pense que la loi de Moore, elle est sur la fin. Bon, c'était la petite histoire. Maintenant, on va tout cramer. On va pas, on va pas, on va pas tout cramer, ça en fait pas. Je fais un petit checkpoint d'abord pour pour faire la petite transition."
+ ],
+ [
+  928,
+  "Il y a du bon, il y a du mauvais dans ce qu'on a vu la petite histoire. Le mauvais c'est qu'il y a plein de protocoles, c'est dur à appréhender, c'est une usine à gaz à maintenir. La sécurité aussi, s'il y a, je vous ai dit ils font des extensions de RFC pour préciser des protocoles cryptographiques à utiliser."
+ ],
+ [
+  948,
+  "S'il y a un algo cryptographique qui est plus secure, il faut mettre à jour les RFC. En plus, vous en avez une pour DNS, une pour BGP, une pour TLS. Elles sont toutes écrites par des gens différents. C'est la galère."
+ ],
+ [
+  965,
+  "Vous avez des protocoles qui sont fixés, alors que le monde y change. Par exemple, maintenant on a QUIC. Sauf que QUIC, il est basé sur UDP parce que on peut pas changer l'architecture. Alors que c'est un peu difficile à appréhender quand on voit ça. On se dit pourquoi QUIC sur UDP alors que c'est dans la même couche que UDP."
+ ],
+ [
+  983,
+  "Je croyais que c'était un empilement de fonctions qui s'exécute les unes après les autres, mais en fait non. Et puis IPv6, si vous connaissez, ça a plus de trente ans, il me semble, et il y a plus de 500 RFC qui ont été écrites, puisqu'ils doivent réécrire la moitié des protocoles."
+ ],
+ [
+  999,
+  "Et ben, c'est toujours pas, ça a toujours pas remplacé IPv4 en trente ans, en un tiers de siècle. Donc je pense que c'est pas trop la voie, la voie à prendre. Mais il y a du bon. Il y a du bon. Il y a des protocoles qui sont extensibles dans tout ça."
+ ],
+ [
+  1016,
+  "Eh oui, ça existe. BGP par exemple, il est dans sa version 4 depuis 20 ans, depuis janvier de cette année. Et donc il n'a pas changé de version depuis 20 ans parce que c'est un protocole qui est extensible. Bon, il faut quand même écrire des RFC pour le configurer, mais on voit qu'il y a eu une évolution positive là-dedans."
+ ],
+ [
+  1040,
+  "Il y a aussi certaines architectures de réseau qui sont bien. Je pense au téléphone où vous avez gardé votre numéro ces vingt dernières années si vous étiez en vie. Moi je l'étais. Et pourtant on est passé de la 2G à la 3G, à la 4G, à la 5G, bientôt à la 6G."
+ ],
+ [
+  1059,
+  "On n'a rien vu venir. On n'a rien vu, alors qu'on a gardé notre numéro. Alors que IPv6, IPv4, ben si on veut le changer, ben il faut, il faut tout changer. Donc c'est un peu la galère, mais le téléphone, ben on voit qu'il y a du bon."
+ ],
+ [
+  1075,
+  "Donc, alors on peut se poser la question : c'est quoi une bonne architecture ? Comment on fait la différence entre le bien et le mal dans tout ça ? Comment on fait la dichotomie du bien et du mal dans les réseaux informatiques ? Ce que je vais faire pour répondre à cette question, dont la réponse sera sur RINA, j'ai spoilé."
+ ],
+ [
+  1096,
+  "Pour répondre à cette question, je vais vous présenter des principes d'architecture. Ça tombe bien, c'est un taul que d'architecture et sécurité sur la track. Et après, je vais vous présenter un problème et on va le résoudre ensemble. Donc, premier principe d'architecture : maximiser les invariances et minimiser les discontinuités."
+ ],
+ [
+  1115,
+  "Ça parait un peu comme un sort comme ça. Oui, oui. Et ben, tout simplement, je vais vous prendre un exemple concret pour vous expliquer ce que ça veut dire. Vous êtes en train de coder. Et vous codez, vous avez deux fonctions."
+ ],
+ [
+  1130,
+  "Elles font des trucs un peu différents, mais ça se ressemble. Qu'est-ce que vous allez faire naturellement ? Vous allez tout mettre dans une fonction et faire une option pour choisir entre les deux mécanismes. Donc, on peut appeler ça la séparation du mécanisme et de la politique d'application du mécanisme."
+ ],
+ [
+  1147,
+  "Donc, en gros, avoir une option en input de la fonction qui détermine comment va se comporter le mécanisme. Et ça, ça s'appelle regrouper les invariances du mécanisme. On a plusieurs fonctions, on regroupe ce qu'il y a en commun et on minimise les différences."
+ ],
+ [
+  1165,
+  "On la minimise à une option dans la fonction. Donc c'est un peu ça le principe d'archi. On peut le faire sur une fonction dans du code, on peut le faire aussi sur une architecture. On y vient. Je vous pose le problème : transport de données. On veut s'échanger des données."
+ ],
+ [
+  1180,
+  "Alors, on va regarder l'existant un peu. l'existant, il y a des protocoles qui permettent de s'échanger des données. Si on oublie les couches un peu, il y a Ethernet, Wi-Fi, TCP, UDP."
+ ],
+ [
+  1196,
+  "Je vous en avais montré d'autres plus tôt, mais tout ça, en gros, ça va être s'échanger des données. Ethernet et Wi-Fi, c'est localement. TCP et UDP, c'est de bout en bout. C'est ce qui en est dit. Et Wi-Fi, c'est un protocole plutôt fiable, puisqu'il doit tourner sur des liens radio qui ont des interférences, etc."
+ ],
+ [
+  1216,
+  "Et Ethernet, c'est moins fiable, puisque c'est sur des câbles, donc c'est OK. TCP, c'est 100% fiable. UDP, il fait rien. Il est pas fiable du tout. La RFC fait deux pages. TCP elle fait pas deux pages."
+ ],
+ [
+  1233,
+  "Et donc à quoi ça ressemble un peu ? Ben on a des protocoles plus plus fiables, enfin 100% ou zéro à la couche quatre avec TCP, UDP et qui sont sont bout en bout global. Et voilà, data links sont moins fiables, ils sont locaux."
+ ],
+ [
+  1250,
+  "Alors qu'est-ce que c'est en fait ? C'est le global local. C'est l'adresse, c'est la portée de l'adresse qui est portée par le protocole. Donc l'adresse MAC, c'est les machines qui sont autour, les machines à côté. Et IP, c'est hiérarchique et ça permet d'avoir des réseaux plus grands."
+ ],
+ [
+  1267,
+  "Et ce système de fiabilité, c'est défini dans les RFC, c'est les mécanismes de comment le code doit se comporter pour faire des hacks et des retransmissions, vérifier les duplicats, etc."
+ ],
+ [
+  1282,
+  "Vous allez me demander, mais le fait est que la couche 4, elle porte pas d'adresse en fait, elle est dans la couche 3. Anecdote, ça date de 1978, donc un peu moins de dix ans après le début ARPANET, où Cisco, qui existait déjà à l'époque visiblement, a décidé qu'il fallait faire, enfin c'est pas qu'on a décidé, mais il fallait faire des applications temps réel, donc pour la voix, la vidéo, etc."
+ ],
+ [
+  1312,
+  "Et ben TCP, c'était pas bien pour ça puisque ça vous ça s'assure que tous les paquets ils ont été reçus alors que quand vous faites un appel vous n'avez pas besoin de vous s'assurer que le bout de une seconde de voix qui a été envoyé il y a cinq secondes il soit reçu c'est pas grave on veut du temps réel donc qu'est-ce qu'ils ont fait ils ont dit bah il faut l'adresse on va faire une couche avec l'adresse et la couche du dessus vous choisissez TCP ou UDP alors que ça aurait pu être une option de TCP en fait basiquement On aurait pu dire, ben, je configue mon TCP pour que il checke pas qui doit renvoyer les les données quoi."
+ ],
+ [
+  1348,
+  "Ou alors, ou alors il envoie plein de ACK et comme ça, on est sûr que l'autre il renvoie pas les trucs quoi. Bon, il y a plusieurs manières de faire, mais ça aurait pu être une option de TCP en fait, de pas checker, d'être zéro ou cent %."
+ ],
+ [
+  1363,
+  "Et même, on peut on peut faire mieux. On peut dire que ben les data links avec Ethernet et Wi-Fi avec ce gradient de De fiabilité, on peut aussi dire que c'est la même option de fiabilité zéro, cent ou entre les deux."
+ ],
+ [
+  1378,
+  "Non, c'est l'autre sens. Qu'est-ce qu'on va faire ? On va basiquement regrouper les invariances, regrouper les mécanismes dans le même mécanisme de transport. Et puisque l'autre aussi, c'est du transport, j'ai appelé les couches de la même manière, pas mal."
+ ],
+ [
+  1393,
+  "Et les deux portent une adresse et les deux portent cette option de fiabilité. L'adresse aussi est une option, comme ça on peut choisir MAC ou IP. En gros, voilà ce qui se passe. C'est exactement ce que je viens de dire. Et c'est configurable."
+ ],
+ [
+  1408,
+  "Et en plus, on a une API générique. C'est la même API puisque c'est la même fonction avec des options. C'est les mêmes options, même fonction. Donc l'API, elle est générique. Et ce qu'on peut faire, c'est qu'au besoin, ben, on peut même en mettre plus entre les deux."
+ ],
+ [
+  1424,
+  "En fait, pourquoi je me limiterai à deux couches ? Ou même, je peux en mettre qu'une. Si je lance une VM sur ma machine, ben le câble, le câble Ethernet en fait c'est un faux câble, c'est la RAM de la machine, donc je sais que c'est que c'est fiable, donc je peux mettre un protocole qui fait pas de check de fiabilité et j'en mets qu'un."
+ ],
+ [
+  1442,
+  "Ça j'ai physique, transport, application. Donc on peut, voilà, c'est plus c'est plus flexible, c'est configurable. On peut aussi se dire si on est un provider que Que si j'ai un réseau plus grand, je peux augmenter la scope des adresses."
+ ],
+ [
+  1458,
+  "Plus j'enpile, plus mes adresses sont capables d'aller plus loin, d'être hiérarchiques, des choses comme ça, comme IP. Et je peux augmenter la fiabilité. Comme ça, en réseau local, j'ai pas forcément besoin de fiabilité. Si c'est du câble, bon. En gros, c'est sympa, c'est flexible et à l'air du cloud, on aime bien quand c'est flexible."
+ ],
+ [
+  1476,
+  "Et on a fait un peu un protocole pour les gouverner tous. Si vous allez la ref. Under the dark binds them, Seigneur des Anneaux. Petit récap, on a fait ça, RINA ça fait ça, et voilà, on a séparé le mécanisme des options, on a regroupé les mécanismes, on a une API unique et générique."
+ ],
+ [
+  1499,
+  "On va se poser un deuxième problème parce que c'est bien qu'on ait qu'on puisse échanger de la donnée, c'est cool. Mais c'est quoi un réseau en fait ? C'est c'est quoi un réseau ? Ben on va répondre à la question. Je vous présente deux principes d'architecture en plus. Le premier, c'est un que j'aime beaucoup : concevoir de manière ambitieuse et implémenter ce qu'on a conçu au besoin."
+ ],
+ [
+  1521,
+  "Donc vous prenez une équipe d'ingénieurs, ils ont un problème, ils définissent le problème. Un problème bien défini est un problème à moitié résolu. Ils définissent bien le problème et après ils implémentent ce qu'ils ont besoin parce que ça prend pas beaucoup de temps de concevoir par rapport au temps de code."
+ ],
+ [
+  1541,
+  "Ça prend plusieurs ingénieurs un paquet d'heures, mais quand après il faut agrandir un système qui a pas été conçu pour être plus grand. Autant vous dire que ça prend beaucoup plus de temps qu'avoir bien conçu de manière bien ambitieuse toutes les interfaces au début."
+ ],
+ [
+  1558,
+  "Donc ça, c'est un truc que j'aime bien. On va surtout utiliser le troisième principe d'architecture. On va écouter le problème. On va bien le définir. On va suivre le fil du problème plutôt que le fil des solutions existantes, parce que voyez le système de couches là existant, c'est pas parce que ça fait 50 ans que ça existe que c'est la meilleure manière de faire."
+ ],
+ [
+  1581,
+  "On part toujours, enfin, part souvent de ce principe parce qu'on se rend pas compte, on a pas suivi le fil du problème du début, comme nous on l'a fait, et donc on va suivre ce principe et on va se poser la question : c'est quoi le réseau ?"
+ ],
+ [
+  1597,
+  "Non, mauvais sens encore. C'est quoi le réseau ? Dans les années 70, donc c'était des développeurs d'OS, je vous ai dit, les chercheurs en réseau, et un des gros trucs dans un OS, bon, il y a la gestion mémoire, il y a le scheduling, et il y a L'IPC, la communication inter-processus, et en fait, c'est ça le réseau."
+ ],
+ [
+  1617,
+  "On veut communiquer entre applications, c'est juste qu'elles sont sur des machines différentes, mais on veut communiquer entre applications. Donc un réseau, ça fournit de l'IPC. Plus particulièrement, c'est des programmes qui sont sur les machines qui fournissent de l'IPC. Donc c'est une application distribuée qui va travailler ensemble pour fournir de l'IPC."
+ ],
+ [
+  1635,
+  "C'est ça un réseau, c'est le principe actuel d'ailleurs. Les protocoles, ils définissent des logiciels, donc c'est et des bases de données de routage. Donc effectivement, c'est une application distribuée qui fournit de l'IPC à d'autres applications au dessus."
+ ],
+ [
+  1650,
+  "On va partir de ce principe et bah il y a d'autres problèmes quand on fait du réseau. Il faut savoir dans quelle machine est l'application que je cherche. Comment je vais à cette machine ? Comment je fais si par exemple mon téléphone il change de réseau ?"
+ ],
+ [
+  1665,
+  "Je suis en mouvement, mon téléphone est en mouvement. Je change de réseau, comment ça se passe ? Ou même le serveur change de réseau, si c'est sur un drone ou quoi ? Qu'est-ce qui se passe si je veux de la fiabilité ? Je veux brancher plusieurs câbles qui passent par des fournisseurs différents ou des endroits différents."
+ ],
+ [
+  1681,
+  "Donc il y a des problématiques en plus. Ça reste de l'IPC, mais il y a des problématiques en plus. Explorons le problème du début. Si j'ai une machine, c'est facile. Soit l'appli elle est sur la machine, soit elle n'existe pas. Bon, je demande à l'IPC local, il me dit : « Bah la machine, elle est là. » Super."
+ ],
+ [
+  1699,
+  "Si j'ai deux machines, c'est pas beaucoup plus compliqué. J'ai un câble entre les deux, et soit c'est chez moi, soit c'est chez toi. Donc je demande à l'IPC, il va voir, ah c'est c'est chez moi, non, bon c'est chez toi, super, c'est facile. Il y a même pas besoin d'adresse. Donc dans ce cas-là, notre config là qu'on a vu tout à l'heure, on mettrait même pas d'adresse en fait."
+ ],
+ [
+  1717,
+  "On a que deux machines, y a pas besoin. Je je check quoi. Si j'ai trois machines, donc là j'introduis deux problèmes en même temps. J'ai trois machines. Et j'en ai deux qui sont branchés par deux câbles pour la redondance, la résilience, la rapidité, tout ce que vous voulez."
+ ],
+ [
+  1734,
+  "Et ben, on est obligé de nommer trois choses ici. On est obligé de nommer les bouts des câbles localement et les noms des process d'IPC, les noms des applis d'IPC. Pourquoi ? Parce que j'ai besoin de savoir où est l'appli. Pour ça, j'ai besoin de construire deux bases de données."
+ ],
+ [
+  1752,
+  "J'en ai une qui associe l'application À quelle application d'IPC elle est accessible ? Donc quelle machine elle est accessible ? La première, ça c'est une table qui est partagée par toutes les machines, donc c'est une BDD distribuée dans tout le réseau."
+ ],
+ [
+  1767,
+  "Et la deuxième table, elle est locale à ma machine et elle me dit, ben là je suis branché à telle machine. Ce A, c'est branché, enfin mon interface physique A, elle est branchée à la machine qui a l'application d'IPC ta ta ta. Et si je veux trouver l'application, ben là c'est facile."
+ ],
+ [
+  1784,
+  "Je regarde les deux tables et je fais l'association. Hop, c'est sur IP C deux. IP C deux, c'est accessible via A ou B. Je choisis le meilleur des deux, donc le plus rapide, ou le ou le ou même les deux si je veux faire du multicast ou de les ou ou du load balancing."
+ ],
+ [
+  1802,
+  "Ce serait une politique de routage. Ce serait une configuration du mécanisme de routage. Et donc voilà, super. D'ailleurs, en passant, connecter une machine à deux liens ou plus, liens redondants, ça s'appelle du multi-homing."
+ ],
+ [
+  1817,
+  "Donc bon, j'ai sorti unicast, multicast, multi-homing, j'ai fait toute la total. Et si je veux rajouter une deuxième instance de mon application sur une autre machine, comment je fais ? Ben c'est tout aussi simple. Donc ça peut être pour de la redondance ou parce que c'est une application distribuée, c'est tout aussi simple."
+ ],
+ [
+  1836,
+  "Juste job. Update la table qui associe les process d'IPC aux applications et pareillement, ben là quand je cherche l'application, si je fais du multicast, je veux l'envoyer aux deux instances, ben je regarde, alors c'est accessible par IPC1, IPC3, OK, j'envoie aux deux par mes interfaces."
+ ],
+ [
+  1855,
+  "Si je fais de l'unicast, je choisis la plus rapide des interfaces et voilà, le problème est réglé. Petit checkpoint. Un réseau, bon, c'est une application distribuée qui fournit de l'IPC. RINA fait ça et et on a nommé trois choses et on a deux bases de données et on fait l'association pour trouver où sont les applis et par quelle interface physique on envoie le paquet."
+ ],
+ [
+  1882,
+  "Problème plus complexe, c'est illisible. Alors j'ai fait ça. C'est un peu plus lisible. Ici on a des connexions indirectes. Donc, si je suis sur IPsec 1 et que je veux trouver l'application qui est sur IPsec 6, je veux lui envoyer un truc."
+ ],
+ [
+  1900,
+  "Bah, j'ai pas juste un câble, j'ai un réseau au milieu. Mais on va voir que ça se comporte comme un gros câble en fait, un réseau jusque là. Mes adresses, elles sont pas très bien adaptées parce que ma table de routage elle est un peu énorme."
+ ],
+ [
+  1915,
+  "Si je veux, enfin, ça c'est la table locale. Et elle est, elle scale pas très bien, quoi. Il y a un super moyen de de fixer ça. Si vous regardez le réseau de plus près, vous vous rendez compte que c'est un arbre hiérarchique."
+ ],
+ [
+  1934,
+  "C'est pas très clair comme ça, mais regardez, paf, j'ai changé les les adresses. Et maintenant, vous avez la gauche et la droite. Et en fait, c'est un arbre, c'est un réseau en forme d'arbre. Donc, si je vais aller à droite et je suis à gauche, ben je sais qu'il faut que je passe. par là et si je suis à gauche et je veux aller à droite je sais qu'il faut passer par là donc c'est bien c'est un bon design de réseau c'est voilà un bon design de réseau de faire en sorte que la forme des adresses et la forme du réseau soient en accord dans l'un ou l'autre sens d'ailleurs là c'est super facile ma table est de toute petite puisque j'ai utilisé la forme des adresses et la forme du réseau pour agréger donc si je suis sur G trois maintenant la table locale"
+ ],
+ [
+  1976,
+  "à G trois Elle va me dire, bah si tu veux passer par toutes les applications dont l'IPC commence par D, ah bah tu vas passer par A ou B puisque c'est le plus rapide, c'est plus rapide que passer par G4, donc enfin par D ou C, donc tu vas passer par A ou B."
+ ],
+ [
+  1992,
+  "Super, on a résolu le problème. Cas encore plus réaliste, qui ressemble à ça, où il y a moi, un fournisseur d'accès Internet, un fournisseur d'accès réseau. Et l'intranet de l'application que j'essaie de, enfin les machines publiques de l'application que j'essaie d'atteindre."
+ ],
+ [
+  2015,
+  "Donc, ce qui se passe là, c'est que le fournisseur il agit un peu comme une autoroute où ça va être un réseau super rapide. Et il y a un petit truc bizarre au milieu que j'ai mis en pointillé, c'est que cette autoroute, la plupart des machines elles sont privées."
+ ],
+ [
+  2032,
+  "Les fournisseurs d'accès internet, ils veulent pas que vous voyiez tous leurs datacenters de machines et de câbles 100 gigabits super rapides. Donc ils n'ont pas d'adresses que vous pouvez voir. Ce qui se passe, c'est que moi je le vois comme directement connecté."
+ ],
+ [
+  2048,
+  "Les relais du fournisseur, ils m'apparaissent directement connecté. Quand je veux router sur le réseau, ben passe par G1, D1, D2, voilà super. Moi ça m'apparaît directement connecté. Sauf qu'en réalité, il y a tout un réseau en dessous."
+ ],
+ [
+  2063,
+  "C'est une connexion logique. Donc le réseau qui est en dessous, ça c'est la couche en dessous, avec voilà le réseau super rapide du fournisseur, l'intranet privé de l'entreprise, c'est des réseaux privés qui peuvent qui voient pas les adresses de l'autre."
+ ],
+ [
+  2079,
+  "Je remonte. Ça ressemble à un câble en fait. Un réseau c'est comme un gros câble. Un câble c'est une connexion physique, c'est l'interface physique. Voilà, j'envoie. Un réseau, c'est aussi, j'en vois, l'interface physique à une machine qui qui ensuite va va descendre dans la couche au dessous et mais ça reste comme un câble physique en fait."
+ ],
+ [
+  2101,
+  "Ce qu'on remarque, c'est que chaque réseau privé, chaque sous réseau privé a des adresses qui sont adaptées à la forme de son réseau. Ça c'est bien pratique et ça scale et tout. On a vu, c'est rapide pour pour faire la recherche dans le réseau."
+ ],
+ [
+  2116,
+  "Donc le réseau du dessus, il a ses propres adresses qui sont adaptées et chaque réseau en dessous aussi. Ce qu'on a construit, ça ressemble à ça. Et ben chaque réseau, chaque réseau est un réseau privé avec sa propre ses propres adresses."
+ ],
+ [
+  2133,
+  "Sauf que celui du dessus, il est Moins privé puisqu'il est partagé avec d'autres gens, mais ça reste un réseau privé dans le sens où il a son propre espace d'adressage et avec des adresses adaptées. Et comme on a vu quand on a construit quand on a construit nos couches là empilables de transport, comme on a vu, ils partagent la même API, ils sont configurables."
+ ],
+ [
+  2157,
+  "On peut configurer de la sécurité puisqu'on a dit que le réseau c'est une application distribuée qui fournit de l'IPC. Donc je peux configurer de l'authent, de l'authent, c'est-à-dire du contrôle d'accès, de l'authentification. Pas n'importe qui peut peut rejoindre mon réseau selon la manière dont je le configure."
+ ],
+ [
+  2173,
+  "Si c'est avec des certificats ou si c'est un peu libre, comme comme comme un réseau partagé public, ça serait plus ou moins libre. Voilà, c'est c'est les administrateurs qui décident. On pourrait aussi rajouter de la sécurité puisque c'est c'est de l'IPC au niveau des applications qui veulent se parler entre elles."
+ ],
+ [
+  2192,
+  "Sur un OS, quand vous ouvrez une socket Unix, il va vérifier que vous avez droit à parler à la socket. Là, c'est pareil. On peut dire : Ah, tu veux parler à telle appli ? Tu me demandes. Moi, je suis le système d'IPC. Tu me demandes. Tu veux parler à telle autre appli ? Bah, t'as pas le droit ou t'as le droit."
+ ],
+ [
+  2207,
+  "Voilà. Si je vous montre un peu les sous réseaux, bon, ça ressemble à ça. On a des connexions qui semblent directement connectées, mais en fait, qui passent physiquement. Quand j'atteins une note du fournisseur, il descend. Il passe sur le process d'IPC du dessous et il remonte après jusqu'à jusqu'aux machines de l'entreprise."
+ ],
+ [
+  2231,
+  "Juste ici, tout ce qu'on a vu, le multi-homing, le multicast, le unicast, ça fonctionne pareil avec les tables là. Le load balancing aussi. Donc le load balancing, ça serait une politique de routage qui dit ben je veux atteindre toutes les toutes les machines qui ont AP."
+ ],
+ [
+  2251,
+  "Et si on passe à la suite, un peu plus réaliste, le fournisseur, il aurait probablement des sous réseaux adaptés à la localité, donc un réseau local qui serait moins fiable, avec des adresses plus petites, moins d'adresses, ou même pas d'adresses, comme on a vu."
+ ],
+ [
+  2271,
+  "Puis dans les villes, sur la région, il y aurait des niveaux de fiabilité différents et d'autres paramètres qu'on n'a pas vus. C'est un peu plus complexe que ça. Donc, ça peut être configuré en fonction de l'échelle, l'adresse, la forme du réseau."
+ ],
+ [
+  2286,
+  "C'est super pour les fournisseurs. Et voilà ce qu'on a vu un peu. Voilà ce qu'on a rajouté. Un réseau, c'est toujours une appli d'IPC, configurable, privée, sécurisée. Et on a vu que un réseau, c'est un peu comme un câble, en fait."
+ ],
+ [
+  2301,
+  "Un sous-réseau, c'est comme un câble, puisqu'ils ont la même API. On a construit une API générique. On peut dire que le point d'attache. C'est un peu le réseau du dessous, et donc c'est récursif. C'est pour ça que ça s'appelle RINA. Enfin, on y vient."
+ ],
+ [
+  2317,
+  "Et on a vu aussi que la forme du réseau, la forme de l'adresse, c'est bien de les mettre en commun. Donc, par rapport à ce qu'on a construit plus tôt, on a notre pays générique, et voilà le. Quand on descend dans les réseaux, les layers, ça devient les réseaux en fait."
+ ],
+ [
+  2333,
+  "On passe notre point d'attache physique, notre interface. Ça devient le nom du process d'IPC du tout. Vous allez me dire, ça ressemble pas du tout à Internet cette histoire. Peut-être vous avez déjà déployé des applications."
+ ],
+ [
+  2348,
+  "Oui, mais vous vous dites, comment ça marche avec IP et les ports et les adresses MAC, tout ça ? Eh bien, ce qui se passe, c'est que sur Internet, vous n'avez qu'un seul nom. Vous avez juste IP et IP y nomme l'interface."
+ ],
+ [
+  2365,
+  "Ils nomment l'interface physique le point d'attache. Donc, vous n'avez pas de machine en fait. Vous avez que des interfaces. Si vous faites ip addr pour la couleur a sur votre Linux, vous verrez plusieurs interfaces : Wi-Fi, Ethernet, etc."
+ ],
+ [
+  2382,
+  "Et vous verrez une IP par interface. Et il n'y a pas de table qui associe des apps aux IP, enfin aux noms de machines. Il y a DNS qui associe les noms d'applications au nom d'IP, donc c'est une macro pour des interfaces en fait DNS, et donc vous pouvez pas faire tout ce qui est marqué là."
+ ],
+ [
+  2404,
+  "Vous me croyez peut-être pas. Par exemple, le load balancing. Ben, le load balancing aujourd'hui sur Internet, vous êtes obligé d'avoir un système dédié, donc une machine devant. Exemple, la machine violette, ça pourrait être un load balancer. Vous avez une machine dédiée qui sert à ça, qui est accessible par une interface."
+ ],
+ [
+  2424,
+  "Et et ben, c'est c'est parodendant. Donc, il faut faire du failover. Donc, vous avez une machine qui attend, qui fait rien à côté. Alors que nous, on a vu qu'il suffit juste d'avoir un nom pour les process d'IPC. Donc en gros, l'architecture de nommage sur Internet elle est incomplète et les tables de routage, elles ont pâtissé énormément."
+ ],
+ [
+  2445,
+  "Si vous essayez de faire une table de routage avec ça, par exemple pour le premier, le premier OS, vous essayez en bleu, vous essayez de faire une table de routage pour atteindre tous les autres, ça va juste être une liste des IP dans le réseau."
+ ],
+ [
+  2460,
+  "Et puisque il n'y a pas de la forme de l'adresse n'est pas forcément ici c'est un réseau plutôt plat la forme de l'adresse n'est pas forcément adaptée au au problème les adresses MAC c'est pareil elles sont déjà elles sont énormes elles font 48 bits et elles nomment aussi l'interface donc IP et MAC nomment tous les deux la même chose c'est un peu redondant et voilà c'est tout ce que j'ai à vous dire on finit là-dessus RINA identifie les invariances du réseau."
+ ],
+ [
+  2490,
+  "C'est la conclusion finale. Si vous voulez le livre, il est plus imprimé, il est là. C'est pas la seule copie du monde. J'ai l'autorisation de l'auteur pour vous donner le PDF. Donc vous pouvez m'envoyer un mail. Vous me demandez, là vous venez. J'ai pas osé le mettre sur les slides puisque ce sera public sur l'internet mondial connecté."
+ ],
+ [
+  2510,
+  "Mais si vous voulez en apprendre davantage sur les réseaux en général et sur RINA, voilà le livre. Est-ce que vous avez des questions ?"
+ ],
+ [
+  2535,
+  "Une question là-bas ? Ouais. Tu veux parler un peu plus fort. Comment je fais si ?"
+ ],
+ [
+  2566,
+  "Alors comment on fait si on doit rajouter des machines ? Tac. Alors je remonte jusqu'où c'était. Ça marche plus."
+ ],
+ [
+  2581,
+  "Voilà, par exemple là. Alors c'est c'est comme IP hiérarchique aussi. C'est un peu le même problème. Là j'ai un réseau hiérarchique. La forme des adresses aussi elle est hiérarchique. Si je veux rajouter une machine là, je rajoute une branche. Enfin je rajoute une sous-branche à l'arbre."
+ ],
+ [
+  2597,
+  "Donc bon, ici j'ai les adresses elles sont un peu pourries. C'est juste une lettre et un nombre. Mais typiquement tu tu pourrais ajouter D4 et donc Ici, là, là, c'est pas agréable G2 et G4 parce que on est dans le même côté de l'arbre."
+ ],
+ [
+  2616,
+  "Donc, si je rajoute une machine là, ça va rajouter une ligne. Bon, ça scale pas forcément très bien localement, mais on suppose qu'il y a moins de machines dans cette branche. Et je peux aussi rajouter une branche. Ce serait pas gauche-droite, ce serait autre chose. Branche 1, branche 2, branche 3."
+ ],
+ [
+  2632,
+  "Et auquel cas, je devrais rajouter une ligne branche 3 avec toute l'agrégation de la branche. Voilà, ça serait comme ça qu'on ferait. D'autres questions peut-être. Hop, une question là. Pardon."
+ ],
+ [
+  2687,
+  "La question c'est est-ce qu'il y a des des gens dans l'industrie qui poussent ça ? La réponse c'est non. Mais je vais jusqu'au bout."
+ ],
+ [
+  2702,
+  "Il y a des implémentations de recherche, de projets de recherche. Le livre, il date de 2008, donc la nuit des temps. Excusez-moi, je rigole. Le livre est, il est un peu vieux, mais il y a eu beaucoup de projets, notamment européens, financés par l'Europe, là-dessus."
+ ],
+ [
+  2718,
+  "Donc, il y a cette boucle de d'implémentation théorie, implémentation théorie. J'ai montré que c'est plus flexible pour pour par exemple les providers. Je n'ai pas Conscience de provider qu'il utilise. J'ai vu des entreprises qui étaient en train de coder des stacks récemment, RINA, mais j'ai pas conscience de cloud provider qu'il utilise."
+ ],
+ [
+  2739,
+  "Mais par contre, je pense que ça leur plairait. Donc, je pense que c'est c'est c'est pour ça que je dis que c'est le futur. Exactement, voilà. Et de rien. Et d'autres questions peut-être."
+ ],
+ [
+  2755,
+  "Ou sinon vous aurez le droit d'aller chez le goûter. Non, vous n'aurez pas le droit de manger le goûter. Il n'y a eu aucune question. Alors, pourquoi est-ce que dans RINA, j'ai pas besoin de système dédié pour le load balancing ?"
+ ],
+ [
+  2773,
+  "Si je ah bah là c'est pas mal. Non, oui, voilà. Si je suis sur ce réseau, ah bah non c'est pas un réseau RINA. Si je suis là dessus, je veux l'autobalancé là, les deux applis là, je veux que ça aille sur les deux."
+ ],
+ [
+  2795,
+  "Je suis G2, tout à gauche en bleu. Comment je fais l'autobalancé là dessus ? G2, il a une table qui lui dit app, c'est sur D2 et D3. Après, localement, il a une table qui lui dit D2 et D3, ils sont à droite, tu accèdes par tes interfaces A et B."
+ ],
+ [
+  2814,
+  "Il va juste envoyer sur A ou sur B ou sur les deux, et c'est le réseau. Au bout, il y a une politique de routage qui va dire : ah bah quand j'atteins une intersection qui fait la différence entre là j'ai un câble qui va vers D3, un câble qui va vers D2, c'est là que le load balancing va se passer, c'est là que le paquet va être va être soit passé d'un côté, soit de l'autre, soit démultiplié."
+ ],
+ [
+  2836,
+  "Si on veut faire ça sur Internet, c'est pas possible. Il faudrait connaître toutes les interfaces de toutes les machines. Ou plutôt avoir un nom pour les machines, ce qui est le cas dans RINA, mais pas sur Internet. Et donc, ce qui se passe sur Internet, c'est que tu connaîtrais le nom d'un load balancer, le nom unique, l'interface unique, une seule IP, une seule IP pour le load balancer qui serait D1, et c'est lui qui est dédié, qui va faire ce travail."
+ ],
+ [
+  2861,
+  "Et donc, il faudrait un système de failover, alors que sur RINA, c'est le routage qui va te rediriger ton paquet s'il y a un problème. Il reste deux minutes. Si vous avez une question qui vous brûle, brûle la langue."
+ ],
+ [
+  2878,
+  "Il y a une question qui brûle. Alors on me dit, mais du coup c'est l'application qui fait le balancing ? Non, elle va juste l'envoyer sur l'interface, sur l'interface physique."
+ ],
+ [
+  2897,
+  "Elle va, en fait, elle va dire au réseau, je veux que tu fasses du. multicast, de la multicast ou de la multicast configurée, c'est une configuration du réseau en fait. Et c'est le réseau qui va faire la logique de routage."
+ ],
+ [
+  2913,
+  "En fait, c'est dans la logique de routage, grâce au fait qu'on ait ce nom supplémentaire que l'internet n'a pas le nom des machines IP, le nom des process IP. C'est vraiment structurel, architectural. Sauf qu'Internet c'est la prod, donc on peut pas trop y toucher."
+ ],
+ [
+  2932,
+  "Mais on arrive à faire des fixes sur Internet. On a du load balancing avec des systèmes dédiés. Voilà, c'est un peu moins bien, mais voilà. Une autre question."
+ ],
+ [
+  2962,
+  "Est-ce que c'est implémenté sur un réseau WAN ? J'avais vu des trucs. Déjà, il y a des simulations. Oui, il y a des softs de simulation. J'avais vu des déploiements de recherche."
+ ],
+ [
+  2977,
+  "Et la deuxième question, c'était à quoi ça ressemble une adresse pour 10 millions, une topologie, un format d'adresse pour 10 milliards de machines. Je suis pas assez ingénieur réseau pour répondre quelque chose d'autre qu'un truc hiérarchique."
+ ],
+ [
+  2992,
+  "Le livre parle beaucoup des adresses, mais les hiérarchies c'est très c'est très agréable et ça ça va très vite pour faire des recherches dedans. Donc moi je dirais que ça ressemblerait à une hiérarchie comme l'internet aujourd'hui."
+ ],
+ [
+  3009,
+  "Ça peut être numérique, ça peut être, ouais, ça pourrait être proche de l'adresse IPv6, ça pourrait être même IPv6."
+ ],
+ [
+  3026,
+  "Et et voilà, je crois qu'on a atteint le temps parfait. Merci."
+ ]
+]

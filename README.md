@@ -10,6 +10,21 @@
 
 Data are coming from [OpenPlanner.fr](https://openplanner.fr)
 
+## Talk explorer
+
+`/explorer` and the session pages use generated data committed in `src/data/explorer/`. The site build only reads it, so it
+needs neither YouTube nor an LLM.
+
+To regenerate it, install `yt-dlp`, fill the `LLM_*` variables in `.env` (any OpenAI-compatible endpoint that supports JSON
+schemas), then run in order:
+
+1. `npm run explorer:transcripts` downloads the French captions of the replays.
+2. `npm run explorer:analyze` writes `talks.json`: summaries, key points and moments. A moment is kept only if its quote is in
+   the transcript. Talks already in the file are skipped, because the file holds manual corrections; pass session ids to redo them.
+3. `npm run explorer:factcheck` compares the sheets with the transcripts and lists doubtful claims in
+   `.explorer-cache/factcheck.json`, to review by hand.
+4. `npm run explorer:themes` and `npm run explorer:links` overwrite `themes.json` and `links.json`, manual corrections included.
+
 ## Contributing
 
 ```sh

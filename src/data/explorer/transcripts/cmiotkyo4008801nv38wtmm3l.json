@@ -1,0 +1,642 @@
+[
+ [
+  11,
+  "Bonjour à toutes et tous. Merci beaucoup d'être venus à cette présentation. Aujourd'hui, je vais vous raconter une histoire. Stéphane disait hier que le propre de l'être humain, c'est de raconter des histoires depuis l'aube de l'humanité. Et ben, ça tombe bien. Moi, c'est exactement ce que je vais vous raconter."
+ ],
+ [
+  27,
+  "C'est une histoire, une histoire de trois développeurs qui ont commencé à gratter un Bugs réseau et ça les a emmenés très, très, très, très loin dans les entrailles du kernel Linux. Je me présente, je m'appelle Florian Forestier, je suis consultant pour une société qui s'appelle Zenika, je suis basé à Clermont-Ferrand."
+ ],
+ [
+  45,
+  "Je donne également des cours à l'université Clermont Auvergne, donc à la partie école d'ingé d'informatique, donc qui est l'ISIMA. Et comme je m'ennuie sur mon temps perso, en supplément de ça, je fais partie d'une petite asso sur Clermont qui organise des mini-cycles de conférences. Vous pouvez me retrouver à peu près partout sur les réseaux sociaux, donc vous aurez les slides en ligne."
+ ],
+ [
+  62,
+  "N'hésitez pas si vous voulez me poser des questions, on continue à discuter, ça sera avec grand plaisir. Et notre histoire. Du coup, commence en novembre 2024. Ouais, c'est ça, novembre 2024. Au bureau avec mon avec mon ancienne équipe, puisque à l'époque j'étais sur le point de changer de boulot."
+ ],
+ [
+  81,
+  "J'étais sur le point de partir chez Zenika. Et on était voilà tranquillement posé. On était en train de faire. Moi, j'étais du coup démissionnaire, donc en train de faire des tâches qu'on adore tous faire : de la documentation, de la revue de code, finaliser le plus de merge request, etc. Possible avant de partir, histoire de Quand même laisser un truc à peu près propre pour les gens qui qui arriveront après moi."
+ ],
+ [
+  101,
+  "Et l'équipe, du coup, pour rapidement faire le topo, on était une équipe de trois développeurs. Au quotidien, on fait du Go et du Swift dans une espèce d'approche méthodologie philosophie DevOps. Entre quatre et six ans d'expérience, j'étais le plus expérimenté d'entre tous à l'époque."
+ ],
+ [
+  117,
+  "Tout ça pour vous dire que normalement, aller lire du Code C, du kernel Linux, d'un truc qui a quarante ans, c'est pas ce qu'on fait le matin en mangeant nos chocolatines. C'est pas dans notre c'est pas dans notre habitude c'est pas dans notre champ d'expertise habituel on n'est pas payé par la boîte pour faire ce genre de choses habituellement et soudain est arrivé un manager et ce manager est arrivé avec la phrase qu'on adore absolument tous et toutes entendre quand on fait de l'informatique et cette phrase c'est ça ne marche pas voilà donc il arrive il nous dit j'ai des savoirs qui viennent d'arriver donc des savoirs physiques des des lames du matos et le réseau dessus il marche pas Ok, eh ben c'est parfait."
+ ],
+ [
+  158,
+  "Merci beaucoup pour cette information. Cependant, nous on s'interroge un petit peu tout de même, puisque c'est pas notre manager qui vient nous voir, c'est le manager d'une autre équipe annexe. On va l'appeler, on va l'appeler Didier aujourd'hui. Voilà, il change de, il change de nom à chaque fois."
+ ],
+ [
+  174,
+  "Donc aujourd'hui ça sera Didier. Désolé s'il y a des Didier dans la salle. Donc c'est le manager de la PKI qui vient voir l'équipe de dev pour un problème réseau. Alors il faut savoir qu'avant je bossais chez un cloud provider, tout petit cloud provider Auvergne. Donc, on avait des équipes d'administrateurs système et d'administrateurs réseau."
+ ],
+ [
+  189,
+  "Donc, pourquoi venir voir des devs ? Tu as des gens vachement plus qualifiés que nous sur ces scopla de sur ces scopla de problèmes techniques, voilà. Il vient nous voir pour du hardware custom, alors que nous, notre taf, c'est d'être cloud provider. Donc, normalement, on fournit une plateforme à des clients. On est capable de la fournir aussi en interne."
+ ],
+ [
+  204,
+  "Donc, pourquoi est-ce que tu viens avec du matos physique custom ? Pourquoi t'as pas pris des machines virtuelles, en fait ? Et tu demandes à des devs, du coup, de résoudre ça. Donc c'est sympa, mais ce que tu dis n'a absolument aucun sens. Donc on veut bien t'aider, mais il va nous falloir un petit peu d'aide là, parce qu'intuitivement on l'a pas trop."
+ ],
+ [
+  222,
+  "Bon, en réalité, on creuse un petit peu avec lui et il y a du sens. En fait, la PKI a un besoin ultra spécifique d'un lab grandeur nature pour faire des trucs de PKI, donc aller générer des sorties, genre de choses. Et du coup, ils ont commandé du matériel. Alors il faut voir que quand ils ont commandé le matériel, ils ont pas fait semblant, c'est-à-dire qu'ils ont pris directement la full stack de tout dont ils allaient avoir besoin."
+ ],
+ [
+  242,
+  "Tester ces doutes. Donc là, ils l'ont appliqué à l'échelle d'achat de hardware. Ils ont déballé le matériel, ils se sont rendus compte du problème sur un serveur, puis deux, puis trois, puis quatre. Donc ils se sont dit : ah, il y a peut-être un petit truc qui ne va pas là. Donc ils ont été voir l'équipe réseau, l'équipe réseau qui n'a pas trouvé."
+ ],
+ [
+  258,
+  "On va comprendre pourquoi ils n'ont pas trouvé. Et du coup, on est un petit peu le dernier espoir. C'est-à-dire que si nous, on n'arrive pas à trouver un truc, on renvoie le matériel et on repère huit semaines à aller recommander du nouveau matériel, attendre que le remboursement arrive, et ainsi de suite. Bon, du coup, nous, on commence à investiguer et on récupère le matériel."
+ ],
+ [
+  276,
+  "Le matériel, on va en parler très rapidement. C'est des HP Proliant DL380 génération 10. Ils ont cinq six ans à l'époque où on les achète, donc c'est pas du matériel neuf, c'est du matériel reconditionné qui a été acheté à une entreprise en République Tchèque."
+ ],
+ [
+  292,
+  "Donc, on parlait tout à l'heure d'aller renvoyer le matériel en garantie. Bon courage pour réussir à faire jouer la garantie là-dessus. Et puis, c'est des machines qui sont pas très performantes. performantes parce qu'elles ont 700 gigas dRAM, elles ont 20 tera de disque, 48 cœurs en Intel donc avec le sreading donc ça fait 96 au total en prenant en compte les threads potentiels."
+ ],
+ [
+  310,
+  "Et nos cartes réseau c'est ces bidules là là, des HPE Qlogic 45000, c'est des cartes qui sortent 100 gigas secondes et il y en a deux par serveur. Donc même en refurbished on est quand même autour de 20 à 30 000 euros par unité et ils en ont acheté huit, histoire d'être sûr de bien avoir la capa."
+ ],
+ [
+  327,
+  "Donc c'est bien, on a des calportes. très cher et on a de quoi caler toutes les portes de tout le bureau mais ça va être un petit peu compliqué alors je dis que le réseau ne fonctionne pas en réalité si il y a quand même une carte qui fonctionne c'est la carte d'admin donc on a un gigasconde en RJ45 qui est là histoire de maintenir le truc en vie mais bon on avait payé pour 200 donc ça va pas être idéal et puis c'est pareil je ne sais pas trop si vous êtes au courant des réglementations côté cloud provider on a un truc qui s'appelle la secnumcloud la réglementation secnumcloud elle nous impose d'avoir des réseaux d'admin et d'utilisateurs complètement séparés."
+ ],
+ [
+  360,
+  "Si on commence à faire passer les flux de données sur le 1 Giga seconde d'admin, il y a des gens au contrôle qualité qui vont péter un câble. Donc il faut qu'on trouve une solution. Et la première chose qu'on commence à faire, c'est regarder le BIOS, juste histoire d'être sûr et certain que la carte existe réellement et qu'elle est bien détectée au niveau le plus bas matériel possible."
+ ],
+ [
+  378,
+  "Donc on démarre un serveur, on regarde le BIOS. Alors soit en passant, on prend un serveur de 2U de data center et on le pose en plein milieu, en plein milieu de l'open space dans un bureau. Donc les collègues ont été ravis d'entendre les ventilateurs qui démarrent à 100% de vitesse 25 fois par jour quand on redémarre le truc."
+ ],
+ [
+  394,
+  "Et on regarde le BIOS et on voit nos cartes réseau. Donc ça c'est quand même une bonne nouvelle. Ça veut dire que ce n'est pas une carte réseau de wish. Elle existe réellement. C'est pas juste deux ports optiques qui ont été qui ont été glués à l'arrière du serveur. Il y a un vrai truc derrière et on arrive bien à les voir."
+ ],
+ [
+  409,
+  "Et là du coup première erreur. On se dit bon bah tranquille. C'est juste un driver à trouver. Il va y avoir un truc un peu ésotérique. Voilà. Donc une petite recherche sur Google et puis c'est fini. On peut me demander à ChatGPT il devrait nous trouver un truc. Bon là le 20 minutes a duré à peu près quatre semaines et demie donc on était sur une bonne estimation de temps."
+ ],
+ [
+  429,
+  "La première chose qu'on fait du coup maintenant qu'on sait qu'on a bien des cartes réseau et qu'elles fonctionnent et qu'elles sont là, c'est qu'on va installer une des bien 12. Assez logiquement ça fonctionne pas. Les équipes de la PKI ont fait ça, les admins systèmes réseau ont fait ça aussi."
+ ],
+ [
+  444,
+  "Pas de raison pour que nous ça fonctionne. L'objectif du truc, c'était quand même d'aller faire un petit peu de diagnostic. Donc, la première chose qu'on fait sur notre machine, c'est qu'on lance cette petite commande lspci qui vous permet en fait de lister tout le matériel qui est branché à votre ordinateur."
+ ],
+ [
+  459,
+  "Et dans lspci, on voit bien nos cartes. Elles sont là, elles sont présentes. Donc, elles sont détectées. On n'est pas sur une espèce de vieux Bugs horrible quelque part entre le BIOS et le système d'exploitation. Le matériel remonte bien jusqu'au système d'exploitation. Donc, notre Bugs, il n'est pas là, il est ailleurs."
+ ],
+ [
+  475,
+  "Quand on fait un ip link, par contre, histoire de voir toutes les cartes réseau et puis leur affectation d'IP, etc., etc., la panne, il y a rien qui remonte. Donc, le matériel est là, par contre, visiblement, le système a pas capté que c'était une carte réseau, ou il a pas réussi à l'initialiser. On récupère du coup les erreurs avec Code Smells."
+ ],
+ [
+  491,
+  "Code Smells, c'est le journal de bord sur Linux. Tout ce qui se passe sur votre système, d'un point de vue matériel physique ou bas niveau, donc appel du kernel, etc., va être logué dans Code Smells. Donc, c'est vraiment hyper pratique quand vous avez ce genre de problème. Parce que Code Smells va vous donner une source d'information incroyable."
+ ],
+ [
+  508,
+  "Et on récupère les logs d'erreurs. Et dans les logs d'erreurs, on va avoir des petits trucs. Alors, on va bien voir qu'ils tentent d'initialiser notre Q Logic Fastlink. Donc, on le retrouve bien. C'est bon, la carte, elle est là. Elle a bien ce nom-là. Donc, c'était pas non plus un mauvais hommage côté BIOS. Visiblement, ça fait appel à un truc qui s'appelle Code."
+ ],
+ [
+  525,
+  "On ne sait pas encore ce que c'est, mais bon, on découvrira plus tard. Et là, par contre, ici, on a trois lignes qui nous plaisent pas. Failed getting number of images. Alors, on est en train de faire du réseau. Qu'est-ce qu'une image ? Bonne question. On verra plus tard. Fail to populate NVM in faux shadow, c'est pareil. Qu'est-ce que ça veut dire ? Bonne question."
+ ],
+ [
+  540,
+  "Et par contre, la dernière ligne, c'est là on la comprend bien. HW prepare failed, hardware prepare failed. Là, ça va, on l'a comprise. Donc visiblement, il s'est bien passé quelque chose. Le gros point positif, c'est que maintenant, on est quand même au courant de plusieurs choses. Nos cartes, elles sont bien reconnues par le système d'exploitation et par le kernel."
+ ],
+ [
+  556,
+  "On va revenir un tout petit peu après sur ce qu'est le kernel. Mais ça coupe après. Visiblement, QD et Code, c'est des drivers qui sont responsables De ces cartes réseau là. Qu'est-ce qu'ils sont censés faire précisément ? On ne sait pas encore. On va mettre ça dans notre inventaire de RPG et puis on y reviendra après. Et quand on parle un petit peu avec les gens du système et du réseau qui sont habitués à avoir ce genre de typologie de cartes, etc., ils nous apprennent qu'en fait, quand on fait un IP link ou un IPA sur ce genre de carte, on est censé voir apparaître quatre cartes qui font 25 Gb/s chacune."
+ ],
+ [
+  586,
+  "Et du coup, ça nous forme nos 100 Gb/s. Donc là, on a deux cartes. On est censé voir apparaître huit cartes réseau plus celle d'admin. On est censé avoir neuf cartes. Là, on voit que celle d'admin. Donc, ça marche pas. Et le driver plante à l'initialisation de la carte. Bon, jusque là, on se dit toujours c'est un problème de driver, ok, celui natif fourni dans des bia ne fonctionne pas, mais ça ne veut pas dire qu'il y en a pas un vrai qui existe."
+ ],
+ [
+  609,
+  "Donc on se dit qu'il doit exister un driver et on se met du coup à chercher un driver sur Internet pour nos cartes. On trouve des drivers chez HPE, ça tombe bien, c'est eux qui ont fabriqué le serveur, donc on se dit là on est quand même sur une plutôt bonne voie et on déchante assez vite puisqu'en fait on se rend compte que c'est juste des Patching de QED et Code."
+ ],
+ [
+  629,
+  "Donc, on a déjà nous présents dans le système, donc on peut bien les télécharger, mais bon, l'intérêt va être limité, que pour des vieilles versions du kernel Linux, donc de la version 5. quelque chose, on était déjà en 6.11 ou 6.12 à l'époque, donc on est déjà sur du vieux, des trucs qui ont plusieurs années, et uniquement pour du Red Hat Enterprise Linux et du SUSE."
+ ],
+ [
+  648,
+  "Et nous, on veut mettre du Debian dessus, parce que le but c'est de mettre un cluster Proxmox. Donc, ça n'a pas fonctionné. Et en supplément de ça, Red Hat Enterprise Linux, licence payante, SUSE, licence payante, moyennement en vie. Donc, ça va pas nous aider. Il faut trouver une autre solution."
+ ],
+ [
+  664,
+  "Alors, on a été un petit peu plus loin en termes de recherche sur Internet. On est arrivé à la page 24 de Google. Alors, je sais pas si ça vous est déjà arrivé. Déjà, quand vous arrivez page 3, c'est qu'il se passe quelque chose de pas normal dans votre recherche. La page 24. Donc vraiment, on a été jusqu'au bout. Et non, on n'a rien trouvé d'autre."
+ ],
+ [
+  680,
+  "Il y avait que des gens qui disaient : « Moi, ça marche parfaitement chez moi. » C'est super, mais ça marche pas chez moi. Donc, il y a un truc qui s'est passé entre. Ça reste quand même intéressant parce que pendant qu'on est en train de faire notre archéologie sur Google, on apprend qu'en fait nos HP C-Ulogic c'est que des rebranding."
+ ],
+ [
+  696,
+  "En fait, c'est pas HP qui fournit réellement ces cartes réseau là. À la base, c'est des Marvel C-Ulogic. Alors eux, il y a deux L. C'est pas ceux de. . . C'est voilà, c'est pas les Avengers, c'en est d'autres. Ça a l'air d'être moins fun ce qu'ils font quand même au quotidien. Et nos drivers du coup, c'est que pour du Red Hat Enterprise Linux et du SuSE, mais des vieilles versions, du Red Hat 7."
+ ],
+ [
+  716,
+  "Et du Suse 12. À l'époque, on était rédate huit ou neuf, je ne sais plus. Et du Suse 15. Donc, c'est vraiment des trucs qui ont plusieurs années. Et ce qu'on se dit, c'est que nos serveurs, ils ont que cinq, six ans d'âge. Donc, normalement, le support hardware quand même, ça vit assez longtemps sur ce genre de matériel."
+ ],
+ [
+  733,
+  "Donc, on se dit, en fait, c'est que les drivers fournis par défaut dans notre distrib Linux, dans notre kernel, ils sont censés marcher en natif. Sinon, il y aurait bien eu du support. Ah, je peux aurais bien sorti un petit patch, un truc du style, pour que ça fonctionne. Et là, pas du tout. Donc on se pose la question de, est-ce qu'en fait ça serait un Bugs de la distribution Debian ?"
+ ],
+ [
+  750,
+  "Est-ce que les gens qui font Debian, cette exploitation Debian, ils ont fait une erreur quand ils ont repackagé tous leurs packages, les drivers, etc., etc. Est-ce qu'ils ont fait une erreur ? Du coup, on va se mettre à installer plein de trucs pour la science. Je dois voir si ça marche. Donc on installe une Ubuntu 24.04 parce qu'on se dit bon, de toute façon c'est une Debian avec des paquets propriétaires chargés dedans, donc ça peut fonctionner."
+ ],
+ [
+  769,
+  "Bon non, ça marche pas. Une CentOS Stream parce qu'on se dit bon, Red Hat Enterprise Linux, c'est censé être supporté. Et CentOS Stream, c'est juste une réadaptation pour Linux, mais en version instable. Donc, ça peut fonctionner normalement dans la théorie. Bon, bah non, ça marche pas. Dans le doute, on ne sait jamais."
+ ],
+ [
+  784,
+  "On tente une Alpine Linux, parce que ça peut servir parfois. Voilà, bon, le système fait 200 mégaoctets une fois installé sur le disque, mais peut-être qu'il contient pile ce qu'il faut. Bon, non, ça fonctionne pas non plus. Et là, du coup, pour ne pas vous mentir, on a quand même un petit peu l'envie d'abandonner."
+ ],
+ [
+  799,
+  "C'est-à-dire qu'on a essayé de trouver un driver, on n'a rien trouvé. On a tenté plusieurs systèmes d'exploitation, on n'a pas trouvé. Alors dans notre folie, on a aussi tenté du Windows Server 2022, voilà. Alors là, ça fonctionnait, mais on avait plein d'autres Bugs parce que, bon, c'est Windows."
+ ],
+ [
+  814,
+  "Donc on s'est dit que c'était pas viable non plus. Mais on a tenté plein de trucs. Arrivé à ce stade-là, du coup, on savait que nos cartes, elles fonctionnaient, parce qu'avec Windows, ça marchait. Bon, c'était pas du tout ce qu'on voulait faire, mais ça y allait. Par contre, sous Linux, impossible de faire fonctionner d'une manière ou d'une autre."
+ ],
+ [
+  829,
+  "Et du coup, eh ben, on retourne dans nos sujets habituels. puisque ben comme je vous l'ai dit tout à l'heure notre équipe elle est pas censée faire ça au quotidien donc on avait encore des Features à sortir de la documentation à écrire des logiciels à patcher à mettre à jour dans notre infra tout genre de choses et du coup on va revoir Didier notre manager de la PKI et on lui dit bon bah désolé on n'a pas trouvé et il nous dit bon bah déjà merci d'avoir essayé et on va commencer à contacter le fournisseur Czech pour savoir si on peut lui renvoyer le matos et comment ça se déroulerait etc et dans le doute garder les serveurs Dans votre bureau, sur un coin de table, comme ça, si vous avez une idée, tentez un truc, voilà, parce qu'il y a souvent pour quinze jours, trois semaines, le temps de trouver un arrangement."
+ ],
+ [
+  869,
+  "Donc d'ici là, si vous trouvez un truc, bon bah c'est cool. Donc on conserve ce serveur là, et puis il y a d'autres personnes qui viennent et qui essayent, parce que forcément côté admin système réseau, ça les a un petit peu frustrés aussi de se faire avoir par des cartes réseau. Des gens ça fait vingt ans qu'ils font ça, donc là ça les tente un petit peu quand même."
+ ],
+ [
+  887,
+  "Donc ils reviennent avec des idées, ils essayent des trucs, ça fait le tour des bureaux aussi. Donc il y a des gens des quatre étages du des quatre étages des bâtiments où je bossais avant qui descendent des gens qui ont rien à voir avec le projet mais qui s'en moquent tu vois j'ai envie d'essayer ça vas-y tiens prends le serveur allume-le trente minutes voilà et puis un vendredi soir à dix-huit heures donc au moment où on a les meilleures idées bien évidemment un vendredi soir dix-huit heures quelle meilleure idée que d'aller faire un petit peu de taf en plus j'ai eu une illumination une idée complètement débile de se dire tiens si on prend cette vieille Ubuntu dix-huit qui est déprécié depuis cinq ans et demi, qui a rien demandé à personne, voilà, et qu'on l'installe, ça donne quoi ?"
+ ],
+ [
+  924,
+  "Et là, tout le monde me dit, c'est complètement idiot. On casse jamais la compatibilité ascendante dans Linux. Il y a trois ou quatre mois, il y a eu des améliorations pour améliorer la vitesse de lecture des lecteurs de bandes magnétiques dans Linux. Voilà. Il y a six mois, ils ont fait un patch pour améliorer la performance des lectures des disquettes 3,5 pouces."
+ ],
+ [
+  942,
+  "Voilà, il y a des gens dans cette salle qui n'ont jamais vu une disquette de leur vie. Donc avant que ce soit une icone pour enregistrer, c'était du matériel physique. Et du coup, on me dit, bah non, ça a pas marché. Enfin, il y a du matos qui a 35 ans qui est encore supporté, ta carte qui a cinq ans, y a pas de problème."
+ ],
+ [
+  957,
+  "Sauf qu'en fait, eh ben ça fonctionne. On installe notre Ubuntu 18, et là, ça y va tout droit. On installe le système, from scratch, un petit IPA ou un IP link, et on a toutes les cartes qui apparaissent. Donc là, j'en ai mis quatre, mais faut multiplier par deux. On a tout le monde, tout le monde est là."
+ ],
+ [
+  972,
+  "Je suis maudit. Hier, il est aussi tombé. Et là, je promets, je n'y suis pour rien. C'est manipulé. Là, il y a une corrélation bizarre. Je confirme. Désolé pour le flamant rose. Il a vraiment plus envie."
+ ],
+ [
+  990,
+  "Désolé, l'orga. Réinvitez-moi l'an prochain. Premier habituellement, je casse rien. C'est pas ma sp. Du coup, notre Ubuntu 18, tout droit. Ça se passe bien. Et là, du coup, on hésite entre la joie et l'envie de pleurer."
+ ],
+ [
+  1005,
+  "La joie, parce que déjà, ça fonctionne. Ça fait une semaine et demie qu'on est sur ce truc, que la moitié de la Terre s'est cassée les dents dessus chez nous. On est content d'avoir un truc qui fonctionne, d'enfin prouver que oui, c'est pas une légende. Il y a bien des cartes réseau qui existent et qui font quelque chose. Donc ça y est, ça fonctionne. Par contre, c'est sur un OS qui date de 2018 ou 2017, je sais plus."
+ ],
+ [
+  1023,
+  "Donc là, c'est pareil. Je pense à ma tête si je fais passer ça en comité de changement du contrôle qualité, lui dire non mais t'inquiète, on prend cette OS là pourtant, faut surtout pas le mettre à jour. Faut surtout pas mettre la moindre dépendance à jour parce qu'on sait pas ce qu'ils pètent. Donc dans le doute, garde tel quel. Je suis sûr que le contrôle qualité aurait été heureux de la situation."
+ ],
+ [
+  1039,
+  "Mais on se dit, on a fait n'importe quoi et ça a fonctionné, donc on va continuer à faire n'importe quoi. Allons-y. Donc ce qu'on va faire, c'est qu'on va prendre le kernel de notre Ubuntu. Donc le kernel, c'est, on va reparler juste après, mais c'est vraiment le cœur du système."
+ ],
+ [
+  1054,
+  "C'est ce qui permet d'aller faire vraiment tous les appels bas niveau, système, etc., etc. On va reparler un tout petit peu après, donc j'ai resté vague pour l'instant. On le récupère de notre Ubuntu 18 et on relance notre Debian 12 avec ce vieux kernel 4.18. Donc vraiment 4.15. Donc notre Debian 12 qui avait rien demandé à personne prend un kernel qui date d'il y a sept ans et on le redémarre dessus et ça fonctionne."
+ ],
+ [
+  1075,
+  "Et là du coup on se dit ça va être rigolo parce que on sent que le Bugs commence à venir d'un endroit où on a vraiment pas envie d'aller creuser, mais on va y aller. Et du coup juste pour être sûr on recompile un 4.15 depuis les sources. Donc on va sur le dépôt du Du kernel Linux, on prend le tag 4.15, le code source, on le compile nous-mêmes, on le démarre, et ça fonctionne aussi."
+ ],
+ [
+  1095,
+  "Et là, on se dit, ben c'est top. Le Bugs est quelque part dans le kernel. Maintenant, la grande question, c'est comment le trouver. Mon Ubuntu 18, c'est du kernel 4.15, sorti en 2018. Mon Debian 12, c'est du kernel 6.1, sorti en 2024. Il y a quelques années, dans le plus gros projet Open Source du monde, à aller regarder."
+ ],
+ [
+  1114,
+  "Donc, ça va être assez fun. J'en profite pour ouvrir une petite parenthèse. Quand même rapidement parce que là ça fait cinq six minutes que je vous parle du carnet Linux. Du coup on va s'arrêter quelques minutes sur qu'est-ce que c'est le carnet Linux à proprement parler. Le carnet c'est un gros morceau de code qui va gérer les fondements de notre système."
+ ],
+ [
+  1132,
+  "Il va gérer l'allocation mémoire, l'aiguillage des instructions du processeur. Donc comment le processeur doit se comporter, quelles sont les prochaines actions qu'il doit effectuer, le réseau très bas niveau et ainsi de suite. C'est du bas niveau, c'est du C, c'est un projet absolument énorme qui a quarante ans maintenant à peu près."
+ ],
+ [
+  1147,
+  "Et en fait quand on parle de distribution Linux, on parle d'un système d'exploitation qui utilise ce kernel. Faut savoir qu'il existe d'autres variantes de kernel que Linux qui existe. Linux a été créé par Linus Torvalds en 91."
+ ],
+ [
+  1162,
+  "Ça a été Open Source en 92. Et en fait, c'était le chaînon manquant à l'écosystème Open Source. Il y avait notamment la fondation GNU, donc avec Richard Stallman, qui depuis plusieurs années était en train de créer tous les petits utilitaires système qui allaient bien."
+ ],
+ [
+  1178,
+  "Pour se passer de ce que vendait IBM et de la partie core utils de Unix. Sauf qu'ils n'arrivaient pas à faire un noyau compatible qui fonctionne. Ils n'arrivaient pas à un truc qui marche. Et Linus, lui, il a fait ça à titre perso en petit projet. C'est rigolo, ça me fait marrer."
+ ],
+ [
+  1194,
+  "Et il a sorti ça. Et du coup, les gens qui bossaient depuis des années sur hurd l'ont harcelé pendant des mois en disant : \"Non mais si, vas-y ton truc Open Source le, s'il te plaît, ça serait sympa, Open Source le, Open Source le.\" Et au bout d'un moment, il a fini par craquer et il a fini par l'open sourceer, par l'ouvrir. Mais à la base, il n'avait pas spécialement envie d'en faire un projet aussi gros que ce que c'est devenu."
+ ],
+ [
+  1211,
+  "Ça l'a juste un petit peu dépassé parce que, en fait, tout le monde a trouvé ça génial. Et c'était le chenon manquant puisque les utilitaires on avait déjà. Par contre, le cœur du réacteur on l'avait pas encore. Et là maintenant, on peut avoir un écosystème complet qui fonctionne de manière libre et ouverte."
+ ],
+ [
+  1227,
+  "Donc on a plus de code propriétaire qu'on est obligé de se fader, de payer des licences, etc. En permanence. Sachez que Herd existe encore. Donc, si vous voulez, vous pouvez démarrer votre système d'exploitation, votre votre Debian. Il existe une distribution Debian-URD qui utilise ce noyau expérimental, ce kernel expérimental."
+ ],
+ [
+  1243,
+  "Ça existe encore. Le kernel, par contre, c'est pas un noyau salué tout seul. C'est-à-dire que le kernel, c'est vraiment des instructions bas niveau. Donc, si vous voulez vous servir de ça from scratch, vous allez un peu galérer quand même à faire le moindre truc utile. Donc, on y adjoins un ensemble de logiciels utilitaires de base : ls, cat, more, tail, grep, et ainsi de suite."
+ ],
+ [
+  1263,
+  "Ça, ces trucs-là, il en existe plusieurs. Notamment les GNU coreutils, c'est ceux qui sont le plus souvent utilisés : Debian, Red Hat Enterprise Linux, et ainsi de suite. Mais il y a aussi, bien évidemment, ceux de BSD, dans FreeBSD. Il y a ceux de BusyBox. Pour Alpine, OpenWRT, etc. Et là, si on prend notre kernel et nos petits logiciels utilitaires, on a vaguement un système d'exploitation."
+ ],
+ [
+  1283,
+  "On peut faire des trucs. On a une CLI, on peut faire des trucs assez simples. Ça reste quand même pas giga utilisable. Pour notre système d'exploitation complet, il va manquer plein de trucs. Des bibliothèques système, c'est-à-dire que là c'est sympa, on a des utilitaires de base. Par contre, on n'a pas de libc, donc les trucs qui tournent avec du C, bon bah c'est foutu, on peut pas s'en servir."
+ ],
+ [
+  1298,
+  "Il nous manque un gestionnaire de paquets. Installer des logiciels, faut tout faire à la mano, donc faut aller sefader les liens symboliques, etc. Ça va être un petit peu relou. Un gestionnaire de démons. On ne peut pas avoir des logiciels qui tournent en arrière-plan. Donc là, pour le coup, notre truc il est quand même assez limité. Et ainsi de suite. Du coup, le but des distributions, c'est d'aller nous faire un packaging qui va nous permettre d'avoir tout ça sur l'étagère, pas être obligé d'aller installer ça à la main à chaque fois."
+ ],
+ [
+  1321,
+  "Donc c'est justement là qu'interviennent les distributions, les Debian, les Ubuntu, les Alpine et ainsi de suite. C'est des personnes qui font en sorte à prendre tout un ensemble de packages, d'utilitaires de base et un kernel, et de vous faire un truc utilisable facilement. Sans avoir besoin d'aller passer quinze heures à démarrer votre PC."
+ ],
+ [
+  1337,
+  "Et si vous voulez faire ça, vous pouvez utiliser Arch. Voilà. C'est faux. C'est un très bon. C'est un très bon OS. Donc, quand on quand on dit qu'on utilise Debian, qu'on utilise Linux en vrai pour Debian, on utilise la distribution Debian qui utilise les utilitaires GNU avec la bibliothèque standard libcé, parce que pareil, il y a des gens qui ont fait d'autres alternatives, notamment Mozilla, avec le kernel Linux."
+ ],
+ [
+  1360,
+  "Donc, quand on dit Debian, en fait, c'est un abus. C'est un abus de langage. Et d'ailleurs, quand vous regarderez la doc, il vous dit bien de ne dites pas que Debian. Il faut dire on utilise Debian Linux Kernel. Et d'ailleurs, il existe une Debian GNU hurd si jamais vous voulez regarder. Voilà. J'ai terminé pour la petite parenthèse. Et du coup, on va pouvoir revenir sur notre histoire principale."
+ ],
+ [
+  1377,
+  "De OK, c'est cassé, mais à quel endroit c'est cassé ? Donc deux questions se posent. Quelle partie du kernel est en train de casser ? Parce que comme je vous le disais, c'est un morceau de code qui est monstrueux. On parle de milliards de lignes de code. Vraiment, c'est quelque chose. C'est pas possible d'aller juste Scroller dedans au petit bonheur, la chance est de tomber sur ce qu'on veut."
+ ],
+ [
+  1394,
+  "Et en quelle version le Breaking Change apparaît, tout simplement pour comprendre ce qui s'est passé et aller le corriger plus facilement. Bon, quelle partie du kernel casse ? Globalement, on va être quand même pas mal aidé. On avait nos petits logs des mesg là juste ici, et on voit bien que c'est Code et QD qui sont concernés."
+ ],
+ [
+  1411,
+  "Donc on se dit bon, le driver fautif, c'est QD qui est invoqué par Code. Donc on va aller regarder un petit peu là-dedans. Par contre, se pose une grande question. QD et Code, quoi c'est ? Eh ben, ce sont des drivers intégrés au noyau qui gèrent plein de cartes réseau."
+ ],
+ [
+  1427,
+  "Donc QD va contrôler directement le firmware, les interruptions système qui sont liées à la carte réseau et ainsi de suite. Code, lui, il s'occupe de la partie Ethernet, d'où le E Ethernet. Mais ils ont plein d'autres copains qu'on va pas voir aujourd'hui parce qu'ils nous intéressent pas. Mais il y en a plein d'autres."
+ ],
+ [
+  1442,
+  "QDR qui permet de faire l'infini bande, Code qui permet de gérer le SCSI, QDF qui permet de gérer du Code et ainsi de suite. Donc il y en a plein d'autres sous ensemble. mais nous en tout cas on sait que c'est QED et Code qui nous intéressent aujourd'hui. Bon, maintenant que cette première question a été répondue, la deuxième, quand est-ce qu'on a eu ce Bugs qui est apparu ?"
+ ],
+ [
+  1460,
+  "Et là, le but, c'est bien évidemment pas d'aller faire du namen shame, c'est de comprendre l'endroit exact où ça a cassé, pour comprendre l'intention du développeur ou de la développeuse au moment où il ou elle a introduit cette régression, parce que c'est pas quelque chose de volontaire d'aller supprimer de la compatibilité, en tout cas pas quand ce n'est pas annoncé comme là."
+ ],
+ [
+  1477,
+  "Donc c'est que la personne a voulu faire quelque chose, voulu apporter apporté une amélioration et sans s'en rendre compte elle a apporté une régression. Donc le but c'est d'aller de comprendre ce qu'elle a voulu faire parce que si on corrige le problème en apportant à notre tour une régression et que la personne qui le corrige apporte à son tour une régression on va jamais s'en sortir. Donc c'est d'éviter cette espèce de cercle vicieux de la régression infinie et de nous faciliter un petit peu le correctif."
+ ],
+ [
+  1498,
+  "Bon cette question là elle est un peu moins triviale parce que entre la 4.15 et la 6.1 il y a 26, 28 versions du kernel qui sont sorties entre temps sans compter les Bugs fixes et ainsi de suite. Donc on a quand même un petit peu de L'idée, c'est de se dire, on monte de LTS en LTS, et on voit où ça casse."
+ ],
+ [
+  1515,
+  "Une LTS, en fait, c'est tout simplement une version de Linux Kernel choisie de manière arbitraire par les mainteneurs pour être supportée pendant plusieurs années, pendant cinq ans, six ans, sept ans, et une non-LTS, elle est supportée juste pendant six mois. Et on regarde la LTS après la 4.15, c'est la 4.19."
+ ],
+ [
+  1530,
+  "Donc, on va sur le dépôt de code du noyau Linux, on prend la 4.19, on la compile, on tente de démarrer notre Debian 12 avec, et ça fonctionne pas. Point positif, on n'a pas eu à chercher longtemps. Point négatif, ça veut dire que ça fait quand même bien quatre ans et demi que le Bugs il est présent, donc on est les premiers à le trouver."
+ ],
+ [
+  1546,
+  "Ça pose d'autres questions derrière sur les gens qui mettent à jour leur parc, mais c'est une autre histoire. Notre Bugs est du coup quelque part entre la 4.15 et la 4.19. Bon bah du coup on va y aller par dichotomie. Au milieu c'est la 4.17, donc on prend la 4.17. Ça marche pas."
+ ],
+ [
+  1561,
+  "Donc à chaque fois une recompilation du kernel, 45 minutes, le serveur qui redémarre, les ventilateurs à 100 %, etc. On s'est fait plein d'amis dans les bureaux. Ok, c'est quelque part entre la 4.15 et la 4.17. Bon bah allez 4.16, histoire d'être sûr. Et là, en 4.16, ça fonctionne."
+ ],
+ [
+  1577,
+  "Donc, on est quelque part entre la 4.16 et la 4.17. Du coup, on n'a plus qu'à analyser ce qui s'est passé entre ces deux versions. Le gros avantage, c'est qu'avant, sur QEDQEDE, on avait plus de 900 commits qui avaient été poussés. Là, on en a moins de 80. Donc, aller regarder 80 commits, ça prend un petit peu de temps, mais c'est joieble."
+ ],
+ [
+  1594,
+  "Ça peut se, ça peut s'entendre. Et en fait, on va trouver assez vite. On a un commit, donc le 43.64.5CE. Qui rajoute une fonction qui s'appelle QD MCP NVINFOPOPULATE. Il y a un concours, je pense, chez les gens qui font le kernel Linux."
+ ],
+ [
+  1609,
+  "Vous allez voir, c'est une des fonctions parmi les plus courtes de celles qu'on va voir après. Ils ont vraiment, je pense, un concours sur le nombre de caractères des fonctions. Et cette fonction-là, elle nous intéresse parce que c'est cette méthode qu'on voit dans les logs. Alors, vous voyez peut-être pas très bien avec le voilà, mais ici, on a bien QD MCP NVINFOPOPULATE qui est là."
+ ],
+ [
+  1628,
+  "Donc, c'est pile cette fonction-là. On se dit, il y a peut-être un truc à voir là-dedans. Pour être sûr, on va recompiler. On va prendre ce commit précis sur notre dépôt GitHub et on va compiler avec ce commit précis. Et ça plante. On prend le commit parent, donc celui juste avant, ce commit là."
+ ],
+ [
+  1644,
+  "Et là, ça fonctionne. Donc c'est bon, on a bien trouvé l'endroit fautif. C'est ce commit là. Donc maintenant, on n'a plus que 450 lignes de Code aller analyser à peu près. Donc ça va plutôt bien se faire. On a bien réduit notre scope. Bon, ben maintenant, il est temps d'aller regarder un petit peu le code. On regarde un petit peu la fonction qui nous pose problème, donc cette QDMCPVMFOPopulate, et grâce au log, du coup, on trouve sa localisation."
+ ],
+ [
+  1668,
+  "Et vous avez en fait 90% de la fonction qui est dispo là. Donc c'est pas Code super long en fait au final. Globalement, ce qui se passe, c'est que elle appelle une autre fonction QDMCPBistNVMGetNumImages, je vous avais dit pour les noms de fonctions, qui nous retourne un return code, voilà."
+ ],
+ [
+  1685,
+  "Et ensuite, on a deux possibilités. Soit notre truc nous renvoie opération non supportée et du coup on échoue de manière gracieuse, on dit juste bon ben ce truc là est pas supporté, mais je continue normalement, je vais vers ma sortie normale et je continue comme si de rien n'était, plutôt bien."
+ ],
+ [
+  1700,
+  "Soit sinon j'ai reçu Code de retour ou je n'ai reçu aucun nom d'image. Alors du coup c'est là qu'on a compris en fait les images, c'est plusieurs versions du firmware qui sont stockées dans votre carte réseau pour faire des mises à jour sans risquer de briser votre carte à vie, donc c'est plutôt pas mal. Et si on n'a pas cette information là, là par contre on échoue en erreur."
+ ],
+ [
+  1717,
+  "Critique en disant fait geting number of images et c'est ce qu'on avait dans nos logs. Donc on se dit bon ben nous on est rentré dans ce cas là ici. Maintenant reste à comprendre pourquoi. Donc on va voir notre QD M C P list and then get number of images. Et là du coup la fonction encore plus courte."
+ ],
+ [
+  1732,
+  "Vous la avez en intégralité à l'écran. Donc c'est pareil en termes de debug ça se tient. Une petite dizaine de lignes c'est du c certes mais bon on peut quand même comprendre un petit peu en se creusant un peu la tête. On appelle une fonction QD M C P C M D qui elle s'occupe vraiment d'aller directement contacter la carte. d'aller faire des opérations techniques sur la carte sur la carte en elle-même et on a deux codes de retour donc on a notre RC donc notre return code si on a un return code qui remonte on le renvoie directement s'embête pas et sinon après on va regarder notre réponse ici un RSP on va le faire passer dans un masque on va faire une opération booléenne on va prendre Code de retour on va le transformer en un autre c'est une table de mapping très grosse au modo et si c'est pas ok si le code de retour de ce truc-là"
+ ],
+ [
+  1772,
+  "n'est pas ok on renvoie erreur invalide Bon, là par contre, on a aucune idée dans quel cas on est. Est-ce que c'est notre return code qui est pas bon, ou est-ce que c'est notre respect qui est pas bon ? Donc là, on va appliquer des des systèmes de journalisation et de vérification d'erreurs très poussés, le printpapate, voilà."
+ ],
+ [
+  1790,
+  "Donc ça, vous en savez peut-être aussi quand vous faites du web. Eh ben, on a fait tout pareil, mais dans le carnet Linux, c'est super bien passé. Alors, on a été un tout petit peu plus, en fait, on a fait papate 1 et papate 2 pour savoir précisément laquelle des deux boucles, voilà. Donc c'était papate 1 et papate 2. Et on trouve du coup que notre ligne fautive, c'est celle-ci."
+ ],
+ [
+  1810,
+  "Donc on est dans le cas où en fait notre masque n'est pas OK et on renvoie erreur invalide. On arrive à deviner que c'est en fait c'est à cet endroit-là. Et du coup maintenant il faut qu'on comprenne pourquoi. Donc notre notre serveur pourquoi il renvoie ce code d'erreur. Ce qu'on fait c'est que du coup on recompile encore une fois pour afficher ce fameux response qui passe dans notre masque booléen là pour comprendre un petit peu en fait ce qui est renvoyé par par la carte."
+ ],
+ [
+  1833,
+  "Et le code affiché c'est 0x0000000 Et en fait, en allant lire le fichier de référence, qui permet de savoir un petit peu ce qu'est censé envoyer notre notre serveur, en fait, ce code-là, ça correspond à une opération non supportée."
+ ],
+ [
+  1850,
+  "Voilà. Donc, en fait, on efface un Bugs typique quand on fait du refacto. La première fonction ici, on a le si c'est pas supporté, continue de manière gracieuse, s'il te plaît. Par contre, les gens ici, ils ont oublié de l'implémenter. Donc ici, on a une condition qui est en fait vide, qui ne sert à rien."
+ ],
+ [
+  1868,
+  "Cette condition-là, là, elle ne sert en fait à rien. Elle n'est jamais appelée. Elle n'est jamais vue. Donc en fait, ce qui se passe, c'est que ici, on a notre retour invalide. Donc lui, il échoue complètement. Alors c'est juste que notre hardware, en fait, il supporte pas l'opération."
+ ],
+ [
+  1883,
+  "Donc c'est juste que notre end supporte ici, ça devient un erreur invalide et du coup tout échoue. Donc personne ne renvoie ce EOP_NOT_SUP. Résultat, personne ne s'en sert. Donc notre code actif, qui est pareil, extrêmement compliqué à comprendre."
+ ],
+ [
+  1898,
+  "on a rajouté un if voilà ces deux petites lignes qui sont juste là en disant bah en fait si ton opération c'est pas supportée tu renvoies juste pas supportée s'il te plaît et du coup tu continues à exécuter ta carte là du coup maintenant bah tout le monde est content parce que cette fonction là appelle notre nvm_get_num_messages qui appelle que dmcp_cmd qui contacte le hardware le hardware lui renvoie c'est pas supporté lui renvoie c'est pas supporté lui il se rend compte que ah c'est pas supporté je dois renvoyer c'est pas supporté vous devez renvoyer que c'est quasiment invalide et du coup lui il est juste content il nous met un petit warning en disant fais gaffe c'est pas supporté mais Nous ça va, ça fonctionne bien."
+ ],
+ [
+  1929,
+  "On recompile, on en profite du coup, on se base sur la dernière version du kernel qui était dispo, donc la 6.12 avec notre fixe, et ça fonctionne. Donc c'est plutôt cool. On vient de sauver, on vient de sauver quasiment 20 000 balles de serveur. Non, 200 000 balles. On vient de sauver quasiment 200 000 balles de serveur. Donc c'est plutôt sympathique."
+ ],
+ [
+  1945,
+  "On est assez content. Et là on se dit bon, l'histoire pourrait s'arrêter là, mais on est quand même des gens sympas. On fait de l'open source, on aime bien le monde de l'open source. Donc on aimerait bien soumettre notre modification dans le kernel. Pour en faire profiter à tout le monde. Et là, on va découvrir un truc qui s'appelle le kernel lore."
+ ],
+ [
+  1960,
+  "Ça s'appelle vraiment comme ça. Et en fait, le kernel lore, c'est une manière un petit peu spécifique de gérer le projet du kernel Linux, tout simplement, puisque en fait, ils ont une une code base et un nombre de contributeurs trop gros pour pouvoir faire des pull requests."
+ ],
+ [
+  1980,
+  "Donc, ils se sont dit, il y a une solution qui marcherait vachement bien. Ça serait des mails. Donc Lorsque vous voulez faire une modification, vous allez envoyer votre modif, donc votre patch Git, dans une mailing list. Donc là, en l'occurrence, nous, la mailing list des gens qui s'occupent de faire du réseau, donc la mailing list NetDev."
+ ],
+ [
+  1996,
+  "Et du coup, tout est géré par mail. Donc en fait, on envoie notre change avec un descriptif complet, notre Git diff, voilà, et ce que c'est censé faire, etc., etc. En respectant à la lettre tout un ensemble de règles de soumission. Alors, vos mails doivent pas faire plus de 100 caractères de long sur une seule ligne, sinon après il faut faire un retour ligne. Du coup, vous faites un retour ligne, il faut faire deux retours lignes complets."
+ ],
+ [
+  2012,
+  "Enfin, c'est voilà, c'est tout un monde là aussi. Les réponses par mail servent de peer review et de relecture. Voilà. Donc, si on considère votre Code pas assez qualitatif, vous renvoyez un nouveau mail dans la même mailing list en mettant un crochet v2, crochet v3, crochet v4 et ainsi de suite jusqu'à ce que ce soit accepté."
+ ],
+ [
+  2029,
+  "Et à la fin, quand on considère que c'est tout bon, un mainteneur qui du coup fait partie du cercle très restreint des gens qui peuvent pousser sur le carnet Linux en lui-même prend le guide diff et l'applique. Donc vous, vous ne touchez jamais directement la code base de prod du carnet Linux. C'est toujours un mainteneur qui va s'en occuper."
+ ],
+ [
+  2044,
+  "Donc nous globalement notre mail il ressemble à ça. Alors ce qui est intéressant à voir c'est qu'on a quand même tout ça de descriptif de ce qu'on a fait et de pourquoi on l'a fait pour ça de changement dans le code. Donc vraiment ils sont ils sont très très exigeants là-dessus. Il faut vraiment montrer pas de blanche et expliquer ce qu'on est en train de faire."
+ ],
+ [
+  2061,
+  "On ne on n'arrive pas à pousser quelque chose dans le kernel de manière aussi simple que ça. Et du coup il y a un petit échange qui s'engage. Et comme le Bugs est assez trivial à corriger en fait au bout de quelques semaines, on a une personne de chez Red Hat qui s'appelle Paolo Abeni. remercie beaucoup qui prend notre correctif et qui l'envoie dans le kernel Linux et ça y est on arrive du coup dans la codebase en 6.13 et du coup depuis les versions 6.13 du kernel Linux plus personne n'a ce Bugs là sur la carte réseau puisque notre correctif a été imprimé petit truc rigolo étant donné que ce étant donné que cette chose là est un Bugs fix on va être back porté donc remis dans les anciennes versions du kernel qui sont encore supportées donc celles qui sont encore sous"
+ ],
+ [
+  2102,
+  "support Donc nous on est backporté jusqu'à la 5.4 qui est sortie en 2019, donc c'est quand même plutôt intéressant si vous avez une vieille machine qui fait tourner un Kernel 5.4 LTS. Si vous mettez à jour votre kernel 5.4 LTS, vous aurez le Bugs fix qui sera présent dans la mise à jour."
+ ],
+ [
+  2119,
+  "Bon, maintenant, la question, c'est qu'en 2026, on en a un petit peu parlé, même si je tente d'aller voir le moins de talk que possible qui parle d'IA, parce que j'en ai trop vu. Je me suis quand même posé la question de si on avait demandé à l'IA de nous faire un truc, qu'est-ce que ça aurait donné."
+ ],
+ [
+  2134,
+  "Alors, je vais parler que des IA qu'on peut installer sur notre poste. Pour la simple et bonne raison que j'ai tenté à l'époque avec ChatGPT, ça a été un carnage absolu. Il a été au-delà de la barrière de l'incompétence, très, très, très loin de réussir à nous faire quoi que ce soit. Donc, je me suis basé sur des sur des IA qui sont quand même capables d'aller lire le code source que vous avez sur le PC."
+ ],
+ [
+  2153,
+  "C'est quand même un peu plus honnête pour aller évaluer la presta d'un LLM. Donc, j'ai essayé avec Juni, qui est l'IA intégrée de JetBrains, et avec Claude, tout simplement parce que mon boulot paye des licences pour ces deux-là. Donc, voilà, j'avais ces deux-là sous le coude. Et du coup, je commence avec une avec une première question."
+ ],
+ [
+  2171,
+  "J'ai une erreur failed getting number of images sur ma mon initialisation de carte réseau. À quel endroit cette erreur est localisée ? Et là, globalement, les deux s'en sortent quand même plutôt bien. Il arrive à comprendre à quel endroit ça se ça se situe, donc ils nous sortent quand même quelque chose d'assez intéressant. Et du coup, ensuite, ma deuxième question, c'est OK, l'erreur, elle est localisée là-dedans."
+ ],
+ [
+  2190,
+  "Est-ce que tu peux me trouver un Bugs qui pourrait expliquer ce machin là ? Et là, ils vont quand même cogiter. Pas mal. Donc, je crois que Juni, ça lui a pris une bonne quinzaine de minutes. Claude, ça lui a pris une quinzaine de minutes aussi, et ça m'a cramé un bon paquet de tokens, accessoirement."
+ ],
+ [
+  2205,
+  "Mais ils y sont arrivés. Ils ont fait des changes. Ils ont proposé des trucs, dont notre patch à l'intérieur. Juni a quand même rajouté pas mal de trucs qui avaient rien à voir avec la, avec la smule. C'est-à-dire qu'il s'est dit, oh, j'ai le droit de modifier la code base. Let's go ! Donc, il a fait plein de trucs en dehors. Donc, faites attention quand même à ça, parce que Juni, ouais, il a, enfin, il s'est dit, la code base est mienne, donc je fais ce que je veux dedans."
+ ],
+ [
+  2224,
+  "Claude par contre a vraiment fait le patch minimal de ce que nous on avait fait, donc Claude pour le coup a plutôt bien fonctionné. Par contre, ce truc-là, je l'ai fait il y a quatre ou cinq mois, donc la dernière question aux viewers, c'était est-ce que tu as utilisé des ressources en ligne pour trouver à quel endroit ce truc-là est arrivé ?"
+ ],
+ [
+  2243,
+  "Et les deux m'ont répondu non. Alors Johnny a juste dit non, point. Voilà, donc j'ai pas pris de screenshot, c'est vraiment il m'a juste dit ça non. Et Claude un peu plus un peu plus incertain voilà sur sur ce qu'il avait fait après libre à vous de les croire ou pas c'est à dire que les modèles s'entraînent sur des données publiques et notre truc est public depuis un an et demi donc à tout moment en réalité si il a juste récupéré de sa base d'inferences de ce qu'il connaissait et du coup ça s'est bien passé pour lui donc libre à vous de les croire là pour le coup je peux pas aller spécialement plus loin il faut que je me redéveloppe il faut que j'entraîne mon propre modèle et j'ai pas le temps ni le matériel pour ça donc bon NoelLM arrive à trouver l'erreur et à la corriger."
+ ],
+ [
+  2280,
+  "À vous de les croire sur parole quand même quand ils vous disent n'avoir rien utilisé. Voilà, chacun fera son opinion. Juni apporte des changements indésirés quand même, comme je le disais tout à l'heure. Et ça reste quand même assez intéressant à voir, puisque nous au final ça nous a quand même pris un petit bout de temps."
+ ],
+ [
+  2296,
+  "Ça a pris quand même une bonne semaine d'investigation à proprement parler. Lui ça en est sorti quand même assez vite. Par contre c'est des modèles distants, donc si vous faites ça sur des codebases privés Assurez-vous que la politique de partage de données que vous avez signée avec la boîte en question confirme bien que vos données restent à vous."
+ ],
+ [
+  2313,
+  "Voilà. Et ce sont que des modèles distants. Donc on n'a pas testé avec des modèles locaux, des trucs qu'on pourrait faire tourner en inférence locale. Ça, on n'a pas essayé. Et les modèles sans accès Code, par contre, eux, ils se sont votés royalement. J'ai tenté ChatGPT, Gemini, ça a été une catastrophe absolue."
+ ],
+ [
+  2329,
+  "ChatGPT, pour info, il a même réussi à se planter sur le nom de la personne qui avait poussé le fix dans la kernel codebase. Parce que j'ai tenté du coup de trois trucs en disant non mais va chercher le patch je sais qu'il existe retrouve le etc et il a été foutu de trouver le bon lien dans la mailing list pendant qu'il s'est planté sur l'auteur donc pas de bol t'étais si près mais si loin au final ça m'a cramé à peu près sept de ma limite quotidienne sur Claude en un seul prompte donc voilà c'est pareil c'est c'est intéressant à voir et c'était avant que les tarifs augmentent et que les seuils soient baissés donc je pense que maintenant on est plus autour de quatorze quinze la requête donc ça peut taper un petit peu quand même pour conclure Il faut voir plusieurs choses."
+ ],
+ [
+  2367,
+  "La première, c'est qu'on a eu de la chance dans notre debug. En fait, c'est quelque chose que j'ai assez peu, que j'ai assez peu évoqué, mais le fait d'être parti sur une Ubuntu 18, c'était pas anodin. C'est tout simplement parce que c'était la dernière Ubuntu qui avait encore des dépôts pour pouvoir installer des paquets directement depuis Internet, actifs, sans avoir besoin d'aller chercher un miroir que des gens ont gardé en ligne, etc."
+ ],
+ [
+  2389,
+  "Donc c'était les derniers qui avaient des dépôts de paquets actifs. À trois mois près, c'était plus le cas. Donc à trois mois après, on a installé le Ubuntu 20, et du coup Ubuntu 20, on aurait aussi eu l'erreur, et du coup on serait dit bon bah non, tant pis, on n'a pas de solution. Donc on a vraiment eu de la chance là-dessus, de tomber sur la version du Ubuntu d'un OS quelconque qui nous permet de nous rendre compte qu'en fait le Bugs, c'est une régulation."
+ ],
+ [
+  2410,
+  "Qui avait introduite. À quelques mois près, ce talk n'aurait pas existé parce qu'on a sûrement abandonné. On serait pas revenu en arrière encore après des OS plus supportés parce qu'au bout d'un moment, la spéologie, la spéologie, c'est sympa, mais ça a quand même ses limites. Le deuxième point, c'est que Linux, c'est super cool, et le fait que ce soit Open Source, encore plus."
+ ],
+ [
+  2428,
+  "Alors là, oui, en effet, je vous ai présenté le fait qu'il y a un Bugs qui a traîné pendant quatre ans et demi. Cinq personnes s'en rendent compte. Sauf que ce qu'il faut bien voir, c'est que ce bug-là, on a été capable de l'investiguer, on a été capable de le comprendre, on a été capable de le corriger. de le proposer à la communauté et maintenant tout le monde en bénéficie."
+ ],
+ [
+  2443,
+  "Si on avait été sur un système fermé, là je suis obligé de prendre Microsoft en exemple parce que c'est les seuls qui ont un noyau fermé, donc c'est pas contre eux là pour le coup, désolé, c'est juste que c'est le seul exemple qui est qui est réellement valable. On aurait dû ouvrir un ticket. J'étais chez un cloud provider, mais un petit cloud provider, on faisait quelques millions d'euros de chiffre d'affaires par an, donc le contrat de maintenance aurait pas été énorme avec eux."
+ ],
+ [
+  2462,
+  "Donc Il se serait sûrement dit, c'est sympa, il y a ces mecs-là au bout de la France, perdus quelque part, un endroit qui s'appelle Clermont-Ferrand, qu'on ait de la poussée sur la carte, qui ont un Bugs. Ça a l'air d'être super chiant à résoudre. C'est les seuls à l'avoir, c'est les seuls qui s'en sont plaints. On va surtout bien les ignorer. On va les mettre en priorité P5.4, avoir un jour peut-être si on a le temps, quand on aura dépilé tout le backlog, et on n'aurait jamais de correctif."
+ ],
+ [
+  2484,
+  "Là, ça nous a pris un petit peu de temps. On était capable de le faire, on était capable de le proposer à la communauté. Et maintenant, les serveurs vont bien. D'ailleurs, on en profite. Aucun serveur n'a été blessé pendant le tournage de ce talk. Ils vont tous bien, ils sont tous raqués en data center, maintenant ça se passe très bien pour eux. L'autre point, c'est qu'en fait, aucun système n'est infaillible, même le meilleur de tous, l'oeuf Murphy, tout ça, tout ça."
+ ],
+ [
+  2504,
+  "Il y aura toujours des Bugs, aucun système n'est parfait. Il faut le prendre en compte, ne considérer jamais qu'un système que vous utilisez est fiable, qu'il est invulnérable ou qu'il n'aura pas un défaut ou un Bugs ultra tricky que seul vous aurez vu, même si c'est un truc utilisé par des milliards de personnes sur des dizaines de milliards de devices dans le monde, ça peut arriver."
+ ],
+ [
+  2523,
+  "Donc, ne vous fiez pas de manière aveugle à une quelque source, à une quelque communauté. Si vous avez quelque chose de bizarre, investiguez-le. Il y avait également eu un excellent talk là-dessus sur la faille xzutils qui avait été repérée par par quelqu'un qui faisait des tests de bench sur sur son installation et qui a remarqué que en fait la connexion SSH mettait 400 millisecondes de plus."
+ ],
+ [
+  2544,
+  "Et du coup, c'est bizarre. Donc c'est pareil. Si vous voulez poursuivre un petit peu là-dedans, aucun système n'est infiable. N'hésitez pas à aller voir ce talk-là. Et puis enfin. Si trois gobelins y sont arrivés au fond d'une petite PME à Clermont-Ferrand, vous en êtes capable aussi. Donc n'hésitez pas à contribuer au monde de l'open source."
+ ],
+ [
+  2561,
+  "Le monde de l'open source, même sur des gros projets comme le noyau Linux, c'est pas que des énormes contributions de plusieurs milliers de lignes. Les petites contributions comme les nôtres, elles sont anodines au final, elles sont pas grosses, mais c'est des petites contributions comme ça qui permettent à des projets de vivre et de perdurer dans le temps. Donc n'hésitez pas à participer au monde de l'open source."
+ ],
+ [
+  2577,
+  "Et c'est pareil, si c'est vos premiers pas là-dedans, ne vous inquiétez pas. Il y aura toujours des gens qui seront très contents de vous aider et de vous accompagner pour faire votre première pull request, faire votre premier contributing.md et ainsi de suite. Nous sur le canal Linux, on a dû se reprendre à deux fois pour envoyer le mail, puisque la première fois on avait lu les guidelines pour les mails, en fait on n'en avait pas compris certaines parties."
+ ],
+ [
+  2599,
+  "Et contrairement à la légende, personne n'est venu nous hurler dessus. Au contraire, on a eu quelqu'un très sympathique qui nous a envoyé un petit mail en disant votre truc est génial, par contre il faudrait juste Le renvoyer avec un format un petit peu différent, etc. parce que ça casse la moitié des outils qu'on utilise. Donc n'hésitez pas à participer à l'open source."
+ ],
+ [
+  2615,
+  "C'est un commun numérique. Ça fait partie des rares choses qu'on partage de manière libre et ouverte dans le monde. Donc participez-y. C'est important également pour nous, pour l'informatique et pour le futur de notre profession. Merci beaucoup à toutes et à tous. Si vous avez des questions, n'hésitez pas."
+ ],
+ [
+  2630,
+  "Vous avez le petit lien de feedback juste ici et mes autotalks là."
+ ],
+ [
+  2647,
+  "Parfait. Est-ce qu'il y a des questions ? Ouais. Ouais."
+ ],
+ [
+  2670,
+  "Ouais. Alors du coup, la question, c'est, en effet, on a eu de la chance lorsqu'on était en train de trouble shooter. De montée de version en montée de version sur le kernel, on est directement tombé sur la version qui était qui était cassée. Est-ce qu'on avait réfléchi à une stratégie un peu plus optimisée pour éviter les quarante-cinq minutes de compile ?"
+ ],
+ [
+  2686,
+  "Oui. Et là, pour le coup, c'est de ma faute si on l'a pas fait, puisque dans l'équipe on était trois. Donc ce que je vous présente là, c'est le résultat de trois personnes qui ont travaillé sur sur le truc, même si je ne suis qu'un seul conteur sur scène. Mais j'en profite du coup pour dire bonjour à Louis qui m'avait proposé une stratégie pour aller plus vite."
+ ],
+ [
+  2703,
+  "Où je lui avais dit non mais t'inquiète, ça mettra pas longtemps en fait et puis de toute façon on s'en fout, on est déjà vendredi soir donc t'embête pas à monter tous les outils etc. Donc c'est de ma faute. Il y aurait moyen de faire beaucoup plus optimisé, d'aller cacher des morceaux de code qu'on voulait pas recompiler, notamment en fait on aurait pu recompiler que QED Code plutôt que de recompiler tout le kernel pour avancer."
+ ],
+ [
+  2720,
+  "Là on y a vraiment été un mode bourrin. On aurait pu être beaucoup plus beaucoup plus chirurgical que ça au final dans notre dans notre investigation."
+ ],
+ [
+  2738,
+  "Alors du coup, taper directement sur le firmware de la carte, est-ce que... Ouais. Alors en fait, on était déjà sur la dernière version du firmware de la carte. Voilà. On avait regardé et on était sur la dernière version. En fait, c'est juste que le Get Images, ce truc-là, là, qui permet de regarder plusieurs versions du firmware en parallèle, c'est supporté que sur certains modèles de cartes qui ont en fait un espace tampon dans lequel tu peux avoir deux fireware côte à côte pour justement pouvoir en side loadé un ou l'autre en fonction et te permettre de faire du rollback."
+ ],
+ [
+  2767,
+  "Ces cartes-là, elles étaient un tout petit peu trop anciennes. C'était les révisions une, les révisions deux qui sont sorties six mois après, elles avaient la double mémoire. Ça, là, elle avait pas. Donc on était sur la dernière version et du coup, ça fait partie des choses qu'on avait qu'on avait vérifié. Il y avait une autre question par là-bas, ouais."
+ ],
+ [
+  2785,
+  "Alors, du coup, il y a la question des tests de non régression sur le kernel. Il y a des tests à un paquet d'endroits sur sur le kernel. Le problème majoritairement sur ce projet-là, c'est quand on va commencer à vouloir tester des choses qui sont liées à du hardware, à du physique."
+ ],
+ [
+  2802,
+  "Et là, en fait, on est exactement dans ce cas-là d'usage. Comme le kernel, c'est soit des contributeurs qui sont bénévoles sur leur temps libre. Alors c'est rare que ce soient des courts contributeurs, mais soit c'est des gens qui sont bénévoles sur leur temps libre. Soit c'est des personnes qui sont Payés par une entreprise pour faire ça, mais qui sont du coup dispatchés dans plusieurs entreprises à travers le monde, en fait, les gens ont rarement accès à un matériel suffisamment exhaustif pour pouvoir vérifier l'absence de régression sur plusieurs typologies de matériel."
+ ],
+ [
+  2830,
+  "Et en fait, là, le patch qui a été apporté, ça a dû fonctionner sur 99,99% du matériel qui fonctionnait. Manque de bol, nous on est tombés sur les 0,01% qu'ils ont pas pu tester parce qu'ils n'avaient pas le matos suffisant. Donc, il y en a à plein d'endroits, mais Tout ce qui est vraiment lié au hardware, il y a quand même encore des trous dans la raquette parce qu'ils sont pas tout le matos en fait pour pour pouvoir tester."
+ ],
+ [
+  2851,
+  "Est-ce qu'il y a d'autres questions ? Ouais. Alors, est-ce qu'il y a moyen de moquer des trucs ?"
+ ],
+ [
+  2866,
+  "Est-ce qu'il y a moyen de moquer des trucs ? Oui, on pourrait moquer des trucs pour le coup. Ça, c'est pas fait à grande échelle. Pour l'instant, je crois qu'il y a quand même deux trois endroits où c'est testé, mais oui, on pourrait mocker et regarder en fait faire des espèces de tables de mapping et de se dire quand je reçois tel codeur qui vient du hardware ce matin, voir son comportement à la sortie, etc."
+ ],
+ [
+  2882,
+  "On pourrait sûrement faire du mocking. Il y a sûrement par contre un coup de mise en place qui est super élevé sur un projet comme celui-là parce que t'as une codebase qui est tellement énorme que tu es obligé vraiment d'aller cherry pick certains endroits spécifiques pour aller commencer à faire ça des endroits vraiment spécifiques. Donc, mais oui, dans l'idée, ça pourrait potentiellement s'envisager."
+ ],
+ [
+  2904,
+  "Ouais. Alors de A à Z, c'est un truc qui s'est étalé sur à peu près quatre semaines, mais pas à temps plein. C'est-à-dire qu'on a eu un jour et demi ou deux jours d'investigation vraiment quand on a pris le savoir pour la première fois, qu'on l'a démarré."
+ ],
+ [
+  2919,
+  "Ensuite, on a eu une bonne pause d'une semaine et demie, deux semaines, le temps que l'idée de l'Ubuntu 18 arrive et qu'on l'attente. Et après, il a fallu, je dirais à peu près deux jours pour finir d'investiguer. Sur le fonctionnement, pourquoi ça a cassé, le code source, etc."
+ ],
+ [
+  2937,
+  "Et encore deux trois jours pour réussir à faire un patch correct qui puisse être accepté côté kernel. Donc tout cumulé, je pense, tout attaché, ça doit être quelque part entre sept et huit jours. Mais ça c'est surtout étalé dans le temps puisque on a vraiment eu des gros moments de pause en fait sur ce sur ce projet là."
+ ],
+ [
+  2953,
+  "Ouais. Ouais. Ouais ouais. Le temps que alors du coup la question c'est du coup vous avez lancé de la prod sur du kernel compilé main ouais ouais on a fait ça ouais parce que le en fait le alors c'était pas de la prod c'était un lab c'est devenu de la prod depuis avec une clean install etc ils ont pas fait un pack prod promis parce que je parle encore du coup aux gens de l'équipe donc je sais ce qui s'est passé ils n'ont pas fait un pack prod mais oui le lab a été démarré du coup sur des kernels pas de chemin parce qu'en fait ce labla du coup avait quasiment plus deux mois et demi de retard Parce que nous, ils sont venus nous voir vraiment quand ils avaient épuisé toutes les cartouches, parce qu'ils se sont dit, ils vont pas avoir de solution, ils n'ont pas les compétences pour faire du réseau banivo."
+ ],
+ [
+  2994,
+  "Sur le principe, ils ont raison. Donc, en fait, le lab avait déjà accumulé plus de deux mois de retard. Donc, quand on est arrivé avec un truc qui fonctionnait, ça a été, c'est la fête, on y va, on rentre dans le data center de suite. Donc, oui, le lab a démarré sur du carnet de patchyman. Je suis là juste après, donc hésitez pas, avec grand plaisir."
+ ],
+ [
+  3013,
+  "Merci beaucoup."
+ ]
+]

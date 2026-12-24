@@ -1,0 +1,694 @@
+[
+ [
+  11,
+  "On va parler de BuildKit aujourd'hui. On va essayer de d'apprendre des choses ensemble. Ça va être assez ludique puisque vous avez vu, on va faire sous forme de quiz. Un gros, je mets un gros disclaimer déjà. On a été vraiment inspiré dans le bon sens du terme par Aurélie Vache et Shérine qui font qui ont qui ont proposé ce format-là et du coup on s'en est inspiré."
+ ],
+ [
+  33,
+  "C'est un vrai tribut à ces à ces à ces deux Deux expertes et du coup, bon, on espère qu'on va faire entendre de faire aussi bien qu'elles. Bon, BuildKit, tout le monde j'espère connaît ou pas, c'est pas grave. On va monter en puissance."
+ ],
+ [
+  48,
+  "Tu peux avancer un peu, s'il te plaît, Monsieur Ren. Voilà. Voilà. Pour mettre tout le monde au niveau, on va poser une première question pour du beurre, celle-là. Voilà. Bon, j'imagine que tout le monde sait faire aujourd'hui Docker Buildx, Docker Push."
+ ],
+ [
+  64,
+  "Ouais. Ou en tout cas, l'a déjà fait dans notre vie. Tu peux avancer un tout petit peu. Mais par contre, la question derrière, c'est qu'est-ce qui se passe dessous, le moteur un peu de sous le capot ? Comment ça se passe ?"
+ ],
+ [
+  79,
+  "Et c'est là où on va commencer à poser des questions. Les notions de cash, tu peux avancer un tout petit peu, Fred. Notion de cash, la notion de sécurité, voilà, l'layer, voilà, comment on fait pour s'assurer qu'on a bien construit, avec ces problèmes de De life cycle attaque en ce moment, c'est un vrai sujet."
+ ],
+ [
+  98,
+  "Est-ce que je suis obligé de faire des Buildx sur ma machine ? Comment ça se passe en CI ? Comment voilà, il y a plein plein de choses qui découle de ça. Et finalement, Docker Buildx seul n'y répond pas forcément, ou en tout cas, il nous laisse il nous laisse un peu sur notre faim. Et c'est là où BuildKit et Buildx rentrent dans la danse."
+ ],
+ [
+  116,
+  "Donc si vous vous posez les mêmes questions que nous, eh bien vous pouvez rester. Sinon, vous pouvez rester aussi parce que peut-être qu'on vous apprendrait quelque chose. Alors, les règles du jeu. On a sept questions. On monte en puissance en termes de difficulté. C'est des questions en quiz, donc quatre questions, une seule bonne réponse."
+ ],
+ [
+  135,
+  "Tu peux avancer, c'est tout, mes friends. On du sur Play. Petite parenthèse, Play c'est open source, a été développé par la communauté Claude Native X Marseille. Donc si ça vous intéresse, si vous invite contribuer ou si vous voulez l'utiliser pour vous, n'hésitez pas. Il est open source sur GitHub."
+ ],
+ [
+  151,
+  "Voilà. Et à chaque fois qu'on a une question, on fait une petite démo technique pour approfondir le sujet, pour que ça soit, pour que tout le monde puisse apprendre. Voilà. Et bien sûr, la rapidité et la justesse pour le quiz."
+ ],
+ [
+  166,
+  "À la fin, le meilleur gagne. Surtout la justesse, c'est pour débarrasser. Partager tous ceux qui ont juste, c'est la rapidité qui. Et ceux qui ont la meilleure connexion, ont gagné. Voilà. Autre disclaimer, du coup Play, on le développe nous. Voilà."
+ ],
+ [
+  181,
+  "il peut qu'il y ait des petits ratés donc on s'excuse déjà d'avance pour ça on a déjà pas mal batale testé mais on en trouve encore donc il y a Louis qui a fait Alpha Tester à un meetup il y a quelque temps donc voilà c'est pas on peut il y aura un podium à la fin mais en vrai l'essentiel c'est participer c'est comme aux JO ok alors le plan en cette manche premièrement BuildKit c'est quoi pourquoi le cache de sile vous trahit à chaque fois surtout quand Vous venez de lancer un truc et vous dites, allez, plus que ce run de siège et puis je pars."
+ ],
+ [
+  210,
+  "Et puis ça prend 25 minutes et vous partez pas et vous loupez le train. Bon, ok. BuildKit ne sert pas qu'au multiarch. Oui, parce que Spoiler, ça sert à ça, mais pas que. Est-ce qu'on peut injecter d'autres sources dans un Buildx grâce à BuildKit ?"
+ ],
+ [
+  225,
+  "Est-ce qu'on peut passer des secrets sans que la terre entière les connaisse dans une image Docker ? Et comment on fait ça proprement ? Est-ce qu'on peut Avoir de la traçabilité de nos images Docker en termes de supply chain. Aujourd'hui, c'est des sujets supply chain attaque qui reviennent de plus en plus."
+ ],
+ [
+  241,
+  "Et est-ce que on est obligé de Buildx sur la machine où on a notre code source ? Où est-ce qu'il existe des choses plus optimisées ? On va essayer de répondre à tout ça au travers des quiz. L'idée, c'est que vous compreniez ce que fait BuildKit, pourquoi le cache de CI fonctionne pas, c'est quoi les termes gros mots SBOM et provenance, à quoi ça correspond."
+ ],
+ [
+  263,
+  "Comment est-ce qu'on fait début de multiplateforme, c'est-à-dire multi architecture CPU, c'est de ça dont on parle. Comment est-ce qu'on gère correctement les secrets et comment on peut sortir du laptop ou de la machine sur lequel le code source a été injecté, du bideur de CIA, par exemple. Est-ce qu'on peut faire ça ?"
+ ],
+ [
+  278,
+  "Donc l'idée, c'est sortez votre téléphone, re-scannez le QR code pour ceux qui l'ont pas fait. Il y a déjà vingt-quatre personnes, donc c'est pas mal. Maintenant que tout le monde, ceux qui sont qui ont besoin, hop, je me décale dans ces bancs, je peux devant, top."
+ ],
+ [
+  294,
+  "Ceux qui veulent s'inscrire et qui ne sont pas encore inscrits, levez la main, comme ça on attend. Zéro main levée, si il y en avait. Je vois des téléphones levés. C'est pas pratique de lever la main et le téléphone en même temps. J'avoue, je comprends."
+ ],
+ [
+  309,
+  "C'est ça. Merde, en ce cas non. Comme ça. Est-ce qu'on est bon pour tout le monde, tous ceux qui veulent participer ? Ouais, j'ai pas d'objection. Ça a l'air bon. Ça a l'air bon. On va démarrer la partie. Tac. Ouais, c'est bon. Entrez le code de la partie affichée. Soit, tout le monde est inscrit. Ça, c'est bon."
+ ],
+ [
+  324,
+  "Laisse-moi un peu filer. Je regarde. Donc question numéro un. Qui va s'afficher sur vos téléphones dans deux secondes, mais BuildKit est le moteur par défaut depuis Docker v23. Qu'est-ce que ça change ? On est parti. Démarrez la partie. Ça devrait commencer par ça. Oui. T'as pas fait de question exemple ?"
+ ],
+ [
+  339,
+  "Non. Ah non non, on est deux sites dans le dans la sauce. C'est quoi le meilleur plat régional ? À chaque fois, Bouillabaisse gagne pas. Je suis désolé. Alors, BuildKit est le moteur par défaut depuis v23. On voit pas les questions, Fred. Qu'est-ce que ça change ? Ben, je peux je peux remettre par défaut."
+ ],
+ [
+  354,
+  "C'est mieux comme ça. J'avais zoomé pour le QR code. Normalement, vous avez aussi les réponses sur téléphone. Il y a du temps. Ne vous stressez pas. On est au niveau facile."
+ ],
+ [
+  374,
+  "Alors, c'est un changement qui est passé relativement silencieusement, d'ailleurs, dans la version vingt-trois de Docker. Ouais, parce qu'en fait, on a parlé, on a vu une variable vaguement, mais tout le monde n'a pas pris en main. En fait, on avait tous pris l'habitude de l'activer par défaut avant le changement."
+ ],
+ [
+  392,
+  "Alors, il en reste trois qui n'ont pas répondu, c'est qu'ils ont perdu la connexion ou ils ont perdu froid. Non, c'est bon, ça arrive, À six secondes. Bon, on va arriver au bout du time out. Voilà. Alors, en termes de classement, Slender Moment est en tête, mais surtout, ce qui nous intéresse, c'est les pourcentages."
+ ],
+ [
+  413,
+  "Alors, il y a 67 % qui ont bien répondu, qui pensent, et effectivement, c'est la bonne réponse, que ce que ça change, c'est que les stages Qui n'ont pas de dépendance entre eux peuvent s'exécuter en parallèle. Autrement dit, qu'est-ce qu'ils ont introduit dans BuildKit la notion de DAG, dépendance acyclique graphe."
+ ],
+ [
+  432,
+  "C'est ça, complètement. C'est la capacité du coup au moteur à comprendre les dépendances entre les différents layers pour optimiser ce qui doit Buildx ou pas Buildx. Fred, je te laisse la main pour la la démo. Ouais. Donc réponse un, on va capitaliser dessus. Les stages indépendants peuvent s'exécuter en parallèle, donc c'est un graphe Qu'on appelle un DAG."
+ ],
+ [
+  451,
+  "C'est pas Docker qui a inventé ça. C'est plus juste une simple ligne de suite que c'était avant, pour le coup. On peut, par exemple, cibler un stage. Si vous faites du multi-stage Buildx dans votre Dockerfile, c'est assez connu, ça."
+ ],
+ [
+  466,
+  "Il y a pas mal de gens qui le font. Vous pouvez cibler qu'un seul stage sans que les autres doivent nécessairement s'exécuter, doivent être Buildx. C'était le cas avant DAG, avant Docker. Ouais, avant Docker. Avant. Oh là là, la petite."
+ ],
+ [
+  483,
+  "Le cache est aussi plus précis. C'est une des grosses optimisations aussi de BuildKit. Et donc, on a moins de rebuild surprises qui nous gâchent notre cache. Pas facile à dire, cache notre cache. Il y a une syntaxe qu'on voit très peu dans les Dockerfile, mais vous êtes censés activer ces fonctionnalités là grâce à une diez syntaxe et gare."
+ ],
+ [
+  504,
+  "Dockerfile, c'est H V deux au début. En fait, on ne voit pas, mais aujourd'hui, le Dockerfile, il est supposé être OCI, donc Open Container Initiative, mais par exemple, parce que propose BuildKit n'est pas forcément dans OCI. Donc, pour être sûr que on Buildx bien avec le bon Buildx et tout, c'est bien de mettre cette syntaxe."
+ ],
+ [
+  521,
+  "Et comme on est à peu près persuadé que vous n'allez pas nous croire sur parole, on a préparé des petites démos. Alors, par contre, vous inquiétez pas, ça durera pas des heures. Est-ce que vous y voyez ceux qui sont en haut ? Est-ce que vous arrivez à lire ? Oui, ou c'est un peu plus gros, ouais. Un peu plus gros, Fred. Ouais."
+ ],
+ [
+  537,
+  "Encore un peu. Encore un peu, encore. À un moment, ça va plus rentrer. Sinon, il y a des places devant, oui, effectivement. C'est bon ou pas ? On va être sans, sans, sans."
+ ],
+ [
+  553,
+  "Ok. On va partir d'un Dockerfile. Alors vous allez voir, la démo va pas durer longtemps parce que je tape très très vite au clavier. Vous allez être surpris. Donc voilà. Donc l'idée, c'est de comparer un Buildx legacy et un Buildx BuildKit lisible."
+ ],
+ [
+  568,
+  "C'est-à-dire comparer le moteur d'avant avec le nouveau moteur avec BuildKit sur un Mac en plus. Sur un Mac, ouais. Donc j'ai un Dockerfile, je l'écris très vite. Voilà. Il ressemble à ça. J'ai bien utilisé le syntaxe Dockerfile, machin, en donnant la syntaxe. C'est un truc tout bête."
+ ],
+ [
+  583,
+  "Je prends Alpine, je fais echo echo toto dans un fichier texte, et puis je fais une deuxième target qui utilise la première. C'est du multi-stage Buildx pour ceux qui savent vraiment de quoi on parle. C'est du classique, ça. Bon, on va faire ça, puis je vais le Buildx."
+ ],
+ [
+  599,
+  "façon legacy alors du coup maintenant c'est le moteur par défaut donc il faut le désactiver Docker BuildKit égal zéro c'est ça la façon de le désactiver et là vous êtes pas prêt s'il y en a qui veulent un café c'est maintenant pouvez-vous vous échauffer pour la prochaine question c'est en train de Buildx hein c'est pas j'ai pas perdu la connexion vous inquiétez pas on est sur un Mac aussi c'est normal que ça prenne du temps mais sur un Mac silicone monsieur service ah vous voyez qu'en fait bah il y a on est presque plus habitué en fait à assez lenteur de performance ah ça y est mais on reconnaît bien les outputs de Docker avant à l'ancienne bon vous allez voir ça change un petit peu quand on passe sur une version avant je vais regarder que j'ai bien Buildx qui est donc"
+ ],
+ [
+  642,
+  "l'outil qu'on utilise pour maintenir pullé en fait le kit enfin la partie cli en fait c'est un plugin de Docker un plugin cli un plugin du Docker cli je vais arriver à le dire que on peut installer mais qui est souvent installé si vous utilisez une distribution Docker Dit de ce nom."
+ ],
+ [
+  659,
+  "Et donc quand je fais Docker Buildx version, je vois que je suis en version v0.33. C'est quasi la dernière. Je peux faire une v0.34. 34 dispo. Ouais voilà. Et mais la mienne elle est bundle avec Obstack que j'utilise pour faire tourner Docker sur mon Mac. Donc je n'y touche pas."
+ ],
+ [
+  674,
+  "Donc j'ai bien Buildx. Enfin Buildx donc a priori ça veut dire Buildx Kit. Je peux lister des ce qu'on appelle des Buildx, d'accord ? Vous allez voir qu'on a beaucoup utilisé des Buildx. J'en ai différents. Celui par défaut, c'est Obstack, celui qui est livré avec le logiciel que j'utilise pour amener Docker sur mon PC, sur mon Mac."
+ ],
+ [
+  697,
+  "Mais je vais en créer un autre ici qui a été créé à la volée, qui s'appelle BuildKit Q1 pour Question 1, tout simplement. Et à chaque fois, je vais créer un Buildx dédié juste pour pas avoir de cache. Ça n'a pas d'autre intérêt que ça. Ça permet d'isoler nos démos comme ça, vous voyez qu'on n'utilise pas. Et puis d'être sûr que les perf, on vous ment pas."
+ ],
+ [
+  712,
+  "Que c'est pas juste parce que j'avais déjà le truc en cache que j'ai accéléré quand j'ai fait BuildKit. Donc là, il vient d'être créé à la volée. Et donc là, on va Buildx D. Ça va vachement plus vite quand même avec BuildKit. Voilà, c'est le même Dockerfile. Je vais pas changer de Dockerfile, soyons clairs."
+ ],
+ [
+  727,
+  "Et vous voyez là. C'est pas la même chose. Donc déjà, si vous avez par hasard une vieille version de Docker sur vos serveurs qui Buildx les images dans la CI, pensez à le grider et à installer BuildKit. Ça va tout changer. Donc on voit bien là qu'il a fait son taf de dag."
+ ],
+ [
+  743,
+  "Il a bien identifié, il a mis des choses en cache. Hop, question deux. Alors à retenir avant. Donc mettez bien le dièse syntaxe qui active des fonctionnalités au début. Lisez vos vos Buildx avec BuildKit de progress égal plain, ou alors ça se passe sur la ligne de commande aussi."
+ ],
+ [
+  762,
+  "Moins moins progress égal plain. C'est ça vous affiche. Alors je reviens vite fait sur la démo. Ça affiche ce genre de choses là. Alors que si vous mettez pas progress plain, il va replier les steps une fois que c'est terminé, il va rééditer la output du terminal et du coup vous perdez le détail."
+ ],
+ [
+  779,
+  "Et des fois quand ça faille c'est pas pratique. Donc le progress plain est pratique, c'est à retenir aussi. C'est pas vraiment une fonctionnalité BuildKit mais c'est plus sympa. On a aussi possibilité d'utiliser des ear docs. Vous savez c'est cat until eof ce genre de truc."
+ ],
+ [
+  794,
+  "Ah oui il y en a un voilà. Ce genre de syntaxe maintenant, c'est valide dans un Dockerfile uniquement si vous faites avec du BuildKit. Après, d'autres peuvent le supporter, mais c'est pas forcément le cas. Alors par contre, moi, je le supporte pas parce que à l'œil, ça me fait mal. Mais à part ça, c'est ok."
+ ],
+ [
+  810,
+  "Donc question deux. En style, mes dépendances sont téléchargées à chaque Buildx malgré le cache Docker. C'est ballot. Ça plaît. Manche suivante. Donc en CI, vos dépendances sont téléchargées à chaque Buildx, malgré le cache Docker."
+ ],
+ [
+  827,
+  "C'est ballot, que faire ? Comment on fait ? Est-ce qu'on utilise cache from ? Est-ce qu'on force avec nos caches pour être tranquille ? Est-ce que je dois séparer le cache des dépendances et le cache de mes layers ? Ou est-ce que je copie tout simplement tout le repository avant d'installer des dépendances ?"
+ ],
+ [
+  844,
+  "Ah bon clavier. Y compris le node module, comme ça, pas besoin de pas besoin de télécharger quoi que ce soit. C'est bon. C'est pas comme ça que ça marche. J'ai envie de rien expliquer. Ah ouais. Tu spoiler déjà les réponses."
+ ],
+ [
+  860,
+  "Hey. En tout cas, je vois pas des cries d'élèves, ça veut dire que Play marche. Ah ah ah ouais c'est peut-être ça aussi les gens sont énervés il y avait quoi ouais ouais alors ça on l'a eu pour les gens qui utilisent des navigateurs un peu énervés genre Brave et tout ça est-ce que c'est ça non non mais parce que ils sont privacés par défaut si tu changes d'appli ouais tu vois ils te tuent ton contexte en fait mais par contre avec Safari normalement ça le fait pas j'ai entendu"
+ ],
+ [
+  900,
+  "Après, ça dépend comment tu as configuré ton téléphone. Si tu as dit de vider le cache à chaque fois, c'est en local storage en fait la session. Ah, on aurait dû le préciser. On pensait pas que les gens étaient, étaient. Les gens, ils sont privés à Cyber Design maintenant. Je comprends, mais ouais, ouais."
+ ],
+ [
+  916,
+  "Donc, n'allez pas sur Facebook pendant notre talk. Qu'est-ce que vous faites sur votre LinkedIn là ? C'est pas le moment. Soyez concentrés. Pour ceux qui ont répondu, en tout cas, qui peuvent répondre, séparez le cache des deps. Monter à chaque Buildx du cache des layers qui est c'est quoi c'est une parenthèse oui j'ai du mal avec la police exporter en registrier après on va expliquer on va expliciter tout ça je reviens sur la slide hop donc du coup tu peux avancer voilà donc en fait en Docker on a deux niveaux de cache on a le cache au niveau des layers c'est-à-dire que chaque instruction Docker file Docker est capable de le cacher si tenter que l'image Buildx et les layers on les On les"
+ ],
+ [
+  956,
+  "exporte quelque part dans une registry ou dans des systèmes de cache, mais aussi il est possible de faire des caches au niveau de ce qui tourne au moment de l'instruction. Par exemple, si je fais un PHP, un composer installe, un npm installe, mon layer est caché avec les dépendances qui sont installées."
+ ],
+ [
+  974,
+  "Mais si jamais je rejoue mon installation, forcément le cache non module ou composer ou Python, peu importe notre truc, ça il a disparu. Avec BuildKit et Buildx, il est possible de pouvoir préciser que je souhaite aussi cacher ce qui s'est passé pendant cette opération pour pouvoir le réutiliser si jamais j'ai besoin de relancer cette layer."
+ ],
+ [
+  995,
+  "Est-ce que tu peux avancer un tout petit peu ? Boom, bam, boom, voilà. Donc en fait, l'instruction magique, c'est le fameux run mount type cache. Et en fait, on va dire à ce moment-là, quand tu vas faire le run dans ton dans ton layer, eh bien tu vas monter un volume de cache spécifique pour Un endroit donné, de manière à ce que tu puisses le réutiliser dans d'autres reines."
+ ],
+ [
+  1017,
+  "Un des problèmes aussi classiques qu'on peut rencontrer, du coup, pour compléter, c'est si vous faites le pire ennemi, c'est copier point dans USR app. Si vous copiez trop tôt quelque chose, vous avez changé juste un fichier de doc, mais pour Docker, ça invalide totalement le cache."
+ ],
+ [
+  1033,
+  "Le code a changé, donc je dois tout Buildx. Le layer derrière. Vous avez changé que votre doc pourtant. Et donc, il y a une des stratégies pour optimiser vos images. En termes de temps de Buildx et en cache, c'est-à-dire d'abord, je copie par exemple, je prends l'exemple npm parce que tout le monde a un peu touché."
+ ],
+ [
+  1050,
+  "C'est je copie d'abord le package.json et le package.lock. Je fais mon installation. Il se peut que mes dépendances elles bougent quand même assez peu dans le temps. Et seulement après que j'ai fait mon installation, j'irai copier mes fichiers sources, mon répertoire application qui contient les codes sources."
+ ],
+ [
+  1066,
+  "Comme ça, si je change que mon code source sans changer mon package.lock, tout est en cache pour Docker. On est bon. Vas-y, vas-y. Voilà, ça ressemble à ça. Tout à fait. Copier les log files, monter un cache de dépendances et que ce soit. Alors, la démo. Du coup, on a une démo de ça."
+ ],
+ [
+  1081,
+  "Tac. Et c'est évidemment la Q2. Alors, tac. On va toujours partir d'un Dockerfile simple, hein. Mais remarquez que à mon extruction run, j'ai rajouté une petite, une petite subtilité."
+ ],
+ [
+  1098,
+  "J'ai fait moi-même un mount. C'est un montage de type type. égal cache et ce répertoire sera monté dans var cache apk et derrière je vais faire un apk curl alors apk c'est le package manager de Alpine donc c'est pour ça mais ça veut dire que si l'instruction run télécharge du cache dans var cache apk c'est ce que fait apk dans un comportement normal et ben et si je rebute de ça mais le même volume sera remonté au même endroit ce qui fait qu'il retrouvera le package curl déjà téléchargé et il ne s'amusera pas le re-télécharger d'internet Vous faites pareil avec votre node module et ça fonctionne en fait."
+ ],
+ [
+  1134,
+  "C'est dans route point. Ça dépend un peu des distributions node, mais ça nous rende plus. Donc on l'a, on a bien séparé ça. Et si je Buildx avec Buildx, tac, ça Buildx, ok."
+ ],
+ [
+  1154,
+  "Alors ça prend du temps un peu. Il y a un petit warning, ne vous inquiétez pas, c'est normal. Et derrière. Je peux m'amuser à Buildx ça une deuxième fois, mais ce coup-ci, je fais en savoir du cash et qui va être réutilisé. Alors notez bien la commande."
+ ],
+ [
+  1170,
+  "On a un Buildx, on utilise ça, Progress Spain, et on a cache from type local, machin, et ça c'est machin. On a, on a même pu préciser un répertoire de cache qu'on veut passer en entrée."
+ ],
+ [
+  1185,
+  "Et évidemment, ça prend beaucoup moins de temps. C'est le même Dockerfile qu'on a Buildx deux fois. Et vérifions de quoi on parle. On a, les deux images font strictement la même taille, ont même le même ID puisque je n'ai rien changé à mon Dockerfile, donc Il y a le même ID, le même chèr deux cent cinquante six de ça, même digest pour être précis."
+ ],
+ [
+  1205,
+  "Et par contre, notre fameux répertoire tmp hkq de cache, bah il fait six virgule quatre még et c'est probablement six virgule quatre még que j'ai évité de récupérer au moment où j'ai fait le deuxième Buildx j'ai évité de re télécharger d'internet. On est bon ?"
+ ],
+ [
+  1220,
+  "Yes. Tchac tchac tchac donc. Donc du coup en fait notre cache en fait là c'est un bon exemple pour le paquet JSON que précisait Fred tout à l'heure donc voilà c'est ça qui est intéressant hein on copie uniquement ce dont on a besoin pour notre layer donc ça c'est pas BuildKit ou Buildx qui l'impose mais c'est vrai qu'on le revoit encore souvent dans les dans les Docker files donc c'est toujours sympa de le de le rappeler et là ben en l'occurrence slash rouge slash slash point npm c'est le cache de npm sur de sur une node et du coup ben même si demain mon paquet JSON change Effectivement, mon run va être rejoué, mais en tout cas, npm aura son cache dans le layer, et ce qui permettra quand même d'avoir un npm install beaucoup plus rapide."
+ ],
+ [
+  1262,
+  "Layer, ça c'est bon, on l'a tout dit. Hop, reviens juste. Voici, voici des sujets là. Ouais, le deuxième pâton, c'était ça. Voilà, c'était ça, c'est super important parce qu'on l'a dit à l'oral, mais on est passé un peu vite. Vous avez vu que pour la démo, on a utilisé un cache local, mais bon, cache local, ça a forcément ses limites puisque quand on est sur des Des runners de CI, ben forcément on le cache et pas l'otal."
+ ],
+ [
+  1285,
+  "Du coup, c'est possible en fait de cacher dans de la registry. La registry, c'est ni plus ni moins qu'une registry aussi high. Donc là où on stocke nos images Docker, on peut aussi stocker nos images de cache. Sauf que là, c'est des images de cache qui sont en mode max, c'est-à-dire que au lieu de stocker des images compressées, on va stocker tous les layers de manière à ce que le Buildx va pouvoir aller piocher les layers avec les caches dont il a besoin."
+ ],
+ [
+  1307,
+  "Pour être clair, ce layer Docker qui est stocké dans la registry, il comprend Dans notre cas, là, les, par exemple, tous les comment s'appelle les packages NPM qui ont été téléchargés, par exemple, pour éviter de les re-télécharger. C'est ça qu'il y a dans cette image aussi."
+ ],
+ [
+  1323,
+  "On parle pas du résultat final. Il y a d'autres backends, par exemple, sur GitHub Actions, il y a un backend GHA, donc on peut stocker le cache aussi de l'owner dans GitHub Cache, si jamais on n'a pas envie d'utiliser une registry. Ça marche. Pourquoi ? Pourquoi il y a ça ? Parce que si vous êtes sur une infra avec des runners partagés, comme un GitHub Action, GitHub Lab."
+ ],
+ [
+  1341,
+  "Ben ça tourne sur un runner A et puis après le deuxième run il tourne sur un runner B. En fait ils vont récupuler l'image avant pour se passer le cache, en fait se partager le cache entre chaque run. Ce qui fait que vous ne repartirez jamais d'un cache vierge."
+ ],
+ [
+  1357,
+  "Tac. Hop, bam, bam, bam. Donc réordonnez votre Dockerfile avant d'acheter plus de CPU. Donc d'abord le copie package.json et après copie des applications. C'était ça l'idée. Montez un cache Pour les gestionnaires de dépenses, c'est-à-dire pour npm, pour apk, pour apt, pour tous ces trucs-là, exportez le cache vers une registrie si vous faites du Buildx dans de la CI, et mesurez le gain pour être sûr."
+ ],
+ [
+  1380,
+  "C'est intéressant en sortie, par exemple, d'un run de CI, de noter les temps de Buildx et de vérifier leur dérive dans le temps. C'est un point super important, ce dernier point de célébration, parce qu'en fait, selon le cache qu'on génère, on peut retrouver un défaut en fait parce que si les layers qu'on exporte en cache deviennent plus gros que le que de repartir de zéro en fait on va passer plus de temps à pouler des images de cache plutôt qu'à finalement re-télécharger des paramètres la question c'est la bande passante est-ce que tu as la même bande passante vers la registrie que que vers npm donc ça voilà des fois non quoi il y a pas de silver bullet ça marche très bien dans plein de cas mais il faut toujours observer parce qu'à un moment donné on peut se retrouver sur des effets de bord qui ne marchent plus en"
+ ],
+ [
+  1421,
+  "fait ou on attend de pouler des des longues minutes alors que finalement un NPM install dure que quinze secondes. Hop hop hop hop hop hop hop. Heureusement qu'il y a la petite sécurité. Alors question suivante, la troisième question, c'est laquelle qu'on se pose ?"
+ ],
+ [
+  1437,
+  "Si vous ne faites pas du multi arch parce qu'on est tous sur Linux on est déjà bien, est-ce que ça nous sert quand même d'utiliser Buildx ? Non mais tu peux faire de la RM64 sur Linux. Non AMD."
+ ],
+ [
+  1456,
+  "Alors là, c'est là qu'on va voir qu'il y a de plus en plus de gens qui ont été déconnectés de la session et qui ne veulent pas répondre. Rien d'encore quand même. Il y a la moitié qui a l'air d'avoir une session, ok."
+ ],
+ [
+  1471,
+  "Ça arrive à peu près. À un moment, on peut skiper si besoin, si ça devient trop long. On s'arrête. Des réponses qui arrivent, donc des gens qui prennent le temps de réfléchir aussi, c'est pas mal. Là, on est on est un plateau, mais il reste douze secondes. Donc je pense qu'on va les patienter."
+ ],
+ [
+  1487,
+  "Ça fait neuf personnes. Ouais, c'est ça à peu près. Tu parles là, il y avait un nilo, nos gens qui étaient déconnectés, c'est ça ? Ouais. En fait, c'est en fonction de la genou. On fait du jeuneisme, donc vous êtes trop jeune, donc on vous a viré la session. C'est comme ça."
+ ],
+ [
+  1502,
+  "Et tous ceux qui sont âgés et qui ont viré la session là, ils sont. Donc on a un super taux de bonnes réponses. Donc effectivement, un Buildx. Bon là, on l'a un peu trahi le secret, mais c'est pas uniquement pour faire de la multi arch. Ça permet de faire, de gérer des Buildx, du cash, des secrets, des attestations, des sorties."
+ ],
+ [
+  1519,
+  "Donc Buildx, c'est un engine qui est super complet. Donc Ouais, il faut il faut persister à l'utiliser, même si on fait que de l'ARM ou de la MD cent quatre. Vas-y, on peut avancer un peu. Là, il y a rien d'être intéressant de les tout dire à l'oral. Tout dire à l'oral, on est bon. On n'a pas parlé de bake encore."
+ ],
+ [
+  1534,
+  "Et puis sur Noa, une démo. Oui, oui. Alors, on peut faire la démo de suite. On fait la démo direct. Alors, c'est quoi l'idée cette Q trois ? Tac. Je vais essayer de zoomer un peu. On va piloter des Buildx, des plateformes."
+ ],
+ [
+  1550,
+  "Donc partons, ça commence toujours pareil, partons d'un Dockerfile simple. Il était une fois. Celui-là, il est simple quand même. Sauf que j'envoie, alors là, je fais une petite subtilité, j'envoie une image qui sort l'architecture, donc ça répond soit i386, soit amd64, soit arm64, un truc comme ça, et ça l'envoie dans arch.txt."
+ ],
+ [
+  1568,
+  "Pourquoi je fais ça ? Parce que évidemment, je veux faire du multiarch derrière, c'est ça l'idée. Donc si je veux Buildx cette image Docker comme Une infrastructure qui se respecte en plusieurs architectures. Et pourquoi est-ce qu'on voudrait faire ça ? Parce qu'aujourd'hui, il y a plus en plus de clusters Kubernetes ou je sais pas quoi qui ont des runners ARM et des runners AMD, parce que les ARM, ils ont des super performances pour une consommation électrique très faible."
+ ],
+ [
+  1593,
+  "Ça a vraiment de l'intérêt de faire ça. Donc normalement, toute image Docker devrait être bdd au moins en deux architectures. Je dirais peut-être plus. Si vous regardez les produits phares du marché, vous remarquerez que c'est une vérité. Donc bah toujours pareil, j'ai un Buildx, mais notez bien que le Buildx là, alors selon lesquels on regarde, ici c'est celui-là, le Q3, lui il dit en termes d'architecture, je supporte ARM 64, ARM autre chose, le PPC 64LE et plus quatre que je t'affiche pas parce que ça serait trop long."
+ ],
+ [
+  1622,
+  "Donc il les supporte bien. Notez qu'on peut passer ce flag à Buildx, moins moins plateforme, Linux AMD 64, Linux ARM 64. Avant Buildx, BuildKit, vous deviez faire Deux images différentes qui ont des IDs différents et qui sont taguées en ARM64 et en AMD64."
+ ],
+ [
+  1641,
+  "C'est ce qu'on faisait. Aujourd'hui, ce n'est plus besoin. Vous pouvez avoir un seul artefact AI qui sont en fait, c'est un peu triché. C'est en fait deux artefacts AI qui sont encapteés par un seul meta un umbrella manifest un manifest équivalent et donc ils ont le même ID mais derrière c'est pas le même code En fait, l'ID finale est juste l'ombrela et du coup, il référence les différentes architectures qui ont des chats, des digestes particuliers."
+ ],
+ [
+  1673,
+  "Hop, vous voyez, ça va peut-être un peu vite, mais vous pouvez voir ici que toutes mes commandes ont été jouées deux fois, une fois en AMD 64, une fois en ARM 64, et ça a été parallélisé, qui est aussi une des promesses de BuildKit, c'est de dire, ok, tu veux deux architectures, première, je vais faire les deux en parallèle, il y a pas de dépendance entre les deux."
+ ],
+ [
+  1689,
+  "Derrière, je peux faire un inspect tools, ça donne beaucoup d'infos, mais quelque part, on doit voir, voilà. Que j'ai bien une qui en AMD 64 et une qui en ARM 64. Donc la promesse est bien là. Et on voit le format que l'OSI utilise. On ne va pas rentrer dans des détails là."
+ ],
+ [
+  1704,
+  "Si vous voulez ce genre de détail, allez voir le talk de Sherrin et de Aurélie sur la supply chain. C'est exactement de ça dont elles parlent. Elles le donnent pas ici. Elles le donnent à Rivière d'Elle la semaine prochaine, je crois. Et puis petite nouveauté qui a été vite fait montrer dans la slide, c'est que avec BuildKit Docker s'est mis à proposer un nouveau format qui s'appelle un bake file."
+ ],
+ [
+  1726,
+  "Et un bake file pour ceux qui font du Terraform, ça va leur plaire. C'est une espèce de make file, mais écrit en HCL. Donc, si vous avez déjà fait du Terraform, vous reconnaissez cette syntaxe. C'est la syntaxe HCL. Mais ça se lit bien. Regardez, qu'est-ce que je dis ? La même chose que dans ma commande Docker Buildx super longue de tout à l'heure."
+ ],
+ [
+  1742,
+  "Je dis, je veux Buildx deux targets, Buildx des tests. Je veux que tu me le fasses avec AMD64 et ARM64 en architecture. Pour la première et également pour la deuxième target."
+ ],
+ [
+  1757,
+  "Sauf que la deuxième target, je précise que là il faudra absolument pas de cache parce que c'est mes tests unitaires. Donc faire du cache sur des tests unitaires, ça a pas de sens. Donc je veux invalider le cache. C'est le format .yaml et vous pouvez mettre ça dans votre répertoire avec un Dockerfile, ça marche super bien. Et du coup derrière, qu'est-ce qu'on fait ?"
+ ],
+ [
+  1773,
+  "Alors bon, déjà je vous montre le Dockerfile. Donc pourquoi j'ai mes deux targets là ? Regardez pourquoi. Je pars de node, j'installe un paquet qui s'appelle Waiton et qui attend juste une URL et qui vérifie que l'URL est dispo. Et je vais faire un Waiton et dans mes tests unitaires, je vais faire un Waiton Google."
+ ],
+ [
+  1789,
+  "Bon, normalement ça devrait répondre, mais c'est pas, c'est du test quand même. C'est un sacré test unitaire, c'est prouver qu'Internet fonctionne. Un peu Jasper ou que Google fonctionne peut-être Internet après ici autant ça marche pas parce que Wi-Fi et donc comment comment je fais ça ben au lieu de passer une longue ligne de commande du coup je fais Docker Buildx bake et ça peut juste suffire en fait Docker Buildx bake là je rajoute un peu plus de trucs parce que je veux utiliser un Buildx j'ai créé à la volée tout ça et qui est pas mon Buildx par défaut et puis je veux le progress plan mais sinon Buildx bake donc ça me fait un premier run où ça va Buildx les deux targets forcément la première target elle est un peu longue surtout qu'ici le réseau est pas fou donc ça met un peu de temps Ça télécharge des trucs, nanan."
+ ],
+ [
+  1829,
+  "Pour deux architectures différentes, on revient à ce qu'on disait avant. Tac, tac, tac, tac. Allez, devrait finir par arriver à télécharger tous ces nodes modules."
+ ],
+ [
+  1844,
+  "Alors ça, c'est le syndrome de npm. Quand vous juste waiton et vous téléchargez la moitié d'internet, on est d'accord, c'est normal. Amenez jamais. C'est parce qu'elle a Doc avec, faut croire. Je sais pas."
+ ],
+ [
+  1859,
+  "Alors derrière, on doit passer à la deuxième target, si j'ai bien vu. Non, c'est toujours Base. C'est toujours Base. C'est toujours pas fini. Ah mais c'est la, c'est l'image Node qui est lourde."
+ ],
+ [
+  1875,
+  "Allez, c'est parti. On installe. On va y arriver. C'est ça de partir d'un Buildx vierge aussi quelle idée. Ah et ça y est, on a vu la page de Google, vous l'avez vu passer vite fait. On a vu le JavaScript et tout. Ça va un peu vite peut-être, mais c'est bon. Donc ça l'a fait une première fois et tout va bien."
+ ],
+ [
+  1892,
+  "Bon derrière, je vais le refaire un coup pour vérifier que qu'est-ce que j'attends, que ça Buildx super vite parce que tout est déjà en cache. Mais par contre, mon test unitaire soit Buildx et rejoué. Exactement. On est déjà à npm install. Voilà et voilà Google une deuxième fois donc."
+ ],
+ [
+  1909,
+  "fonctionne comme comme décrit dans le Dockerfile. C'est la première était en cache et la deuxième a été un cache totalement invalidé parce que les tests unitaires, c'est logique de faire ça. Il y a pas mal de projets open source qui utilisent Make justement pour automatiser la gestion de tests. Je pense notamment à pas mal de répertoires de la galaxie Docker, où pour éviter d'avoir des Dockerfile, imposer déjà d'avoir des tools en local."
+ ],
+ [
+  1932,
+  "En fait, c'est tout leur lint, leurs tests et tout, leur check de CI. Ils sont dans des Docker et chaque target en fait est un run avec nos caches et du coup quand tu récupères le repo toi t'as juste à voir bake test bake ci et comme tu montes des volumes ça modifie tes fichiers en local si tu veux faire un line fix donc c'est un outil qu'on voit pas forcément partout mais c'est intéressant de l'avoir en tête plutôt que d'avoir des gros Dockerfile que personne ne sait lire à part Claude."
+ ],
+ [
+  1959,
+  "Donc appliquer il sait quoi il parle quand je parle de Dockerfile ce matin on lui a fait le reproche sur son Dockerfile il est vexé. À retenir pour lundi, à mettre en place. Si vous voulez faire proprement une image de cœur, vous devez la fournir en multiplateforme parce qu'il y a peut-être des gens qui ont un Mac ARM 64, dont moi, qui vont vouloir lancer ce truc-là."
+ ],
+ [
+  1980,
+  "Et s'il n'y a pas ça, on a des performances pourries parce qu'on fait de l'émulation à la noix. Donc, s'il vous plaît, pensez à fournir des ARM 64. Et pour ça, il suffit de passer. En fait, c'est pas compliqué. Il suffit de passer. Moins moins plateforme. Linux AMD 64, Linux ARM 64. Et voilà. Vous le rajoutez dans votre CI et c'est parfait."
+ ],
+ [
+  1998,
+  "Quand passer à Bake ? Bah quand ça commence à devenir compliqué, que c'est pas juste Docker but point quoi. Quand on n'arrive plus à lire le Dockerfile. C'est une bonne réponse. Voilà. Et ça simplifie vraiment. C'est la promesse de Docker depuis le début. C'est un seul ou si sur la machine des développeurs Docker."
+ ],
+ [
+  2013,
+  "Ça revient dans la même promesse à l'origine. Question quatre. Des fois il y a des questions qui sont affichées, des fois non. Ouais. Donc tester une nouvelle image de base en CI sans toucher au From du Dockerfile, est-ce que c'est possible ? Ah celle-là ?"
+ ],
+ [
+  2028,
+  "Ah ça, on commence à rentrer dans le niveau expert. Manche suivante pour ceux qui ont encore la connexion. Alors d'après vous, c'est possible ou c'est pas possible ? Il y a pas juste oui/non. Désolé. Donc du coup, ben non. En fait, il faut modifier le Dockerfile pour modifier la base, Frédéric."
+ ],
+ [
+  2043,
+  "Ben ça, au moins, ça marche. On va dire. Apparemment, il y a une notion de contexte. Est-ce que ça existe ? Je sais pas. Peut-être qu'on peut le faire en modifiant bake file, puisqu'on en a parlé juste avant. Sinon, non, il faut reconstruire l'image en local pour pouvoir tricher."
+ ],
+ [
+  2061,
+  "Tu as la réponse au défi ? Hop, il y a plus que neuf personnes. Il y a plus que neuf personnes dans la connexion ? Pour de vrai ? Non. Non, il y a toujours Louis. C'est notre, Elf check, Louis."
+ ],
+ [
+  2077,
+  "ouais ça arrive ça arrive non mais la question est compliquée c'est là ouais ok elle est longue à lire il y a beaucoup de texte je non mais me rassure sur le sur play quoi Alors pour ceux qui ont déjà répondu et qui s'ennuient, les bonhommes en bas c'est censé être des lemings."
+ ],
+ [
+  2095,
+  "On les voit, ils sont tout petits. C'est censé, c'est évident. Ils sont un peu petits, quoi. Alors la bonne réponse, 93%. Donc effectivement, c'était compliqué, mais les gens ont bien pris le temps de répondre. Donc effectivement, c'est possible en fait de charger. C'est quelque chose qu'on ne voit pas forcément, mais il y a un paramètre contexte qui permet de dire, ben en fait non là, l'image de base from, ben tu vas pas utiliser celle qui est écrite dans le Dockerfile, mais tu vas utiliser celle que celle que j'utilise moi."
+ ],
+ [
+  2118,
+  "Et c'est assez intéressant parce que ça permet de faire pas mal de choses. On peut utiliser, ça permet de tester d'autres images sans avoir à modifier le Dockerfile. Je suis en Node vingt-deux, je veux tester que ça tourne en Node vingt-quatre sans être obligé de modifier les fichiers. Oui, pardon, désolé."
+ ],
+ [
+  2133,
+  "On peut utiliser, on peut faire pointer vers des repositories Git distants. Alors ça, c'est hyper sux, mais Fred va nous le montrer. Et après, on peut utiliser aussi des images Docker distantes. Voilà, donc c'est Franchement super intéressant. Il y a plein de use cases assez cool, mais je pense que la démo va vous montrer."
+ ],
+ [
+  2151,
+  "Ouais. Alors dans les détails. En fait, juste comme ça, tout le monde comprend ce que ça fait. Mais effectivement, les cas d'usage, on les perçoit pas forcément si vous n'avez pas une démo qui va vous expliquer ça. Donc, allons-y pour voir à quoi ça peut bien servir de faire ça. Pourquoi est-ce que je voudrais faire ça ? Ben, par exemple, je veux tester une mise à jour de la base image, donc de notre 22 à notre 24, sans que ce soit trop compliqué."
+ ],
+ [
+  2174,
+  "Donc, je vais Toujours faire un sample Dockerfile, donc là c'est pas du Node, c'est juste Alpine et la version n'est pas spécialement précisé. Et je vais faire un 4, etc Alpine release. C'est pas bien de pas préciser sa version d'ailleurs d'Alpine, c'est une mauvaise pratique. Mais en l'occurrence, moi je l'ai fait."
+ ],
+ [
+  2191,
+  "Et donc, admettons qu'il y ait une vulnérabilité OpenSSL ou TLS, je sais pas quoi, dans Alpine, comme il y en a plein en ce moment. Si je veux tester le patch vite fait pour être savoir quel est l'impact. Je peux faire peut-être ça à la main, donc la ligne de commande est un peu compliquée, mais vous inquiétez pas, ça fait rien de très compliqué."
+ ],
+ [
+  2211,
+  "Je vais créer deux images Docker différentes, où je vais dire dans une tu passes en contexte pour l'Alpine utilise Docker image Alpine 3.19, et pour le deuxième la deuxième image je vais la Buildx en disant passe-moi 3.20."
+ ],
+ [
+  2228,
+  "Et derrière, on va juste voir l'instruction run al4tc Alpine Release exécutée. On devrait voir s'afficher 319 et 320, si tout va bien. Donc ça veut dire qu'on aura créé deux images totalement différentes avec un OS différent, juste en passant ça, en partant du même Dockerfile."
+ ],
+ [
+  2246,
+  "Tac. Et donc run run cache. Et où est-ce qu'on voit ? Voilà, vérification. Donc si je fais un Docker run de ces images-là et que je refais le cat /etc/alpine-release, ben on note bien que voilà j'ai deux versions et en plus j'avais pas la précision jusqu'au numéro de Buildx."
+ ],
+ [
+  2270,
+  "Là on voit qu'il a pris les derniers numéros de Buildx. Bon ça on s'y attend à peu près quand il fait ça. Donc ça peut servir à ça, juste tester ben voilà la montée de version d'une application comme ça sans avoir à toucher les Dockerfile. Ça peut être Intégrer dans vos CI directement. Parce que là, dans l'exemple, évidemment, le Dockerfile dans l'en local, mais ça peut arriver dans l'écosystème."
+ ],
+ [
+  2286,
+  "On n'a pas accès au Dockerfile, mais qu'on veut tester quand même. C'est ça qui est hyper intéressant. Deuxième possibilité, je prends un deuxième Dockerfile. Là, j'ai un mount from égal script. Le script, c'est le nom d'un volume. Je vais le monter dans slash script, et dedans, je fais ls -l slash script pour vous montrer ce qu'il y a dedans, et j'exécute main.sh."
+ ],
+ [
+  2308,
+  "Ce qui est intéressant, c'est ce que je passe en contexte. Regardez bien, c'est une sale tête. C'est un gist GitHub. C'est moche, hein ? Ça, c'est la magie, hein ? C'est moche. En fait, ce gist, je dois pouvoir cliquer dessus. Si c'est mon navigateur est bien fait, ça devrait ouvrir."
+ ],
+ [
+  2323,
+  "Il existe vraiment. Et il y a en effet un script main.sh dedans qui dit echo script context. Ok. D'accord. Ce n'est ce n'est que ça. On peut imaginer que c'est un repo dans votre organisation qui fait des scripts, j'en sais rien, qui installe l'outil de supervision, par exemple, ou qui vérifie des choses dans l'image ou je sais pas quoi."
+ ],
+ [
+  2344,
+  "Et j'ai pas envie de répéter. Qui installe un trojanne ? Qui s'appelle un outil de supervision, pardon ? Qui installe le datadog. Et j'ai pas envie que ce truc-là, en fait, soit répété dans tous les Docker files et que le jour où on fait une montée de version, il faut passer sur tous les Docker files."
+ ],
+ [
+  2361,
+  "Et aller modifier, vérifier qu'ils ont bien fait la montée de version. Je dis, je préfère que ce soit en extérieur et qu'on le passe en bulle contexte. En fait, c'est centralisé à un endroit et je vais le passer en bulle contexte. C'est surtout en plus, ça évite d'avoir un copy ou un curl, voilà."
+ ],
+ [
+  2378,
+  "Et donc, si derrière je refais un Docker run et que je regarde ce qu'il y a dans data pour un texte, parce que je rappelle que le script c'est ce qu'ils faisaient, ils créaient un fichier data pour un texte avec marqué script contexte, ok. J'ai bien ça. Donc le script a bien été exécuté malgré qu'il était dans un gist GitHub. Et accessoirement, si je regarde dans script."
+ ],
+ [
+  2394,
+  "Le répertoire script n'existe pas dans l'image en fait. Il a juste été téléchargé, injecté dans le Docker contexte, poussé à BuildKit, exécuté, terminé. Il n'est pas sauvegardé dans la layer. Ok, merci. Accélérer."
+ ],
+ [
+  2411,
+  "On a encore trois questions et on n'a pas envie de se faire taper sur les doigts pour les teamkeepers. La démo c'est fait. On passe. Vous avez compris les cas d'usage. Il y en a un autre sur lequel je parle. Non, il est après. Question cinq."
+ ],
+ [
+  2426,
+  "Ça, c'est peut-être le plus important qui m'intéresse à vous montrer. C'est copier un PMRC avec un token, l'utiliser puis le supprimer à l'instruction suivante. Est-ce que tout le monde a toujours ? Est-ce que c'est safe ? Eh ben, on va voir. On va voir ce que vous en pensez."
+ ],
+ [
+  2441,
+  "Bon, on a un peu, je pense, spoil le truc, mais. Mais bien sûr, le RM après, ça les nettoie tout, Fred. Évidemment. Non, mais si je le mets dans Docker Ignore, il n'y a aucun risque. Mais non, y en a qui pensent que c'est pas safe parce que le token il reste dans nos layers de l'historique, en historique, ou ils disent que on peut le faire mais il faut absolument le passer via un arg au lieu de le passer dans un fichier parce que les args du coup c'est c'est éphémère."
+ ],
+ [
+  2469,
+  "Est-ce que je laisse encore du temps ou est-ce qu'on essaye d'accélérer ? On a ouais parce qu'il y a quand même un peu plus que treize joueurs, Fred. Non mais on attend, on attend. Les démos elles sont longues après. Oui, c'est sur les démos qu'il faut que c'est vrai."
+ ],
+ [
+  2491,
+  "Tac, allez, on a perdu du monde en tout cas. Ça c'est play, c'est pas grave. Tac, le but c'est pas forcément de gagner le quiz, c'est d'apprendre des trucs. Vous en doutez. Bon, la majorité des gens avait juste non, le token reste dans une couche intermédiaire de historique."
+ ],
+ [
+  2507,
+  "Eh ben, on va vérifier ça tout de suite une démo pour ça pour faire ça. Q5, hop. Donc, nananana, il y a un Dockerfile, il y a un ARG, mpen token qui va être passé au moment du Buildx."
+ ],
+ [
+  2524,
+  "Et puis, ben, j'installe mon fameux Python en utilisant token comme ça, je suis authentifié pour aller chercher. Et donc, généralement, qu'est-ce que faisaient les gens ? Ils passaient un Buildx d'ARG. npm token égal npm token la variable d'environnement ok tac tac tac on fait ça on Buildx notez que Docker maintenant depuis une version récente vous dit un warning vous dit non tu devrais pas faire ça bah en fait il y a une bonne raison on va pas faire ça Docker history moins notre trunk grep npm token hein oups mon token il existe ce token c'est voilà oups je suis sûr que chercher des images open source vous allez en trouver plein des npm tokens comme ça vous pouvez vous amuser le week-end si vous avez pas quoi faire alors sinon comment fait ça proprement On fait ça comme ça."
+ ],
+ [
+  2561,
+  "On fait monte moins type égal secret, id npmrc et on monte. Alors là, c'est en fichier, mais ça peut être en variable d'environnement aussi. On a les deux, je pense. Ah ouais, on doit, on a peut-être les deux. Donc on le passe en fichier et on monte le route npmrc qui contient le token dedans. Allez, tac, tac, tac."
+ ],
+ [
+  2576,
+  "Donc là, je fais un printf de mon token. Normalement, il s'affiche pas dans le shell. C'est juste pour la démo, on est d'accord. C'est pour bien l'identifier le token. Plus cinq npmrc, il sert à rien, c'est bon. Donc je l'affiche. Je passe ça en tant que secret sur la ligne de commande. Avec un mot moins secret, ID NPMRC, il n'y a."
+ ],
+ [
+  2594,
+  "On Buildx et on fait on fait les mêmes vérifications. Donc Docker history moins notre ligne grep NPM token. Pas de secret trouvé ce coup-ci. On a bien fait les choses. Ici non plus une variable d'environnement. Bah c'est le même genre, sauf que la syntaxe est légèrement différente."
+ ],
+ [
+  2609,
+  "Du coup là on dit Moon secret ID NPM underscore token qui est le nom de la variable d'environnement. On passe pareil le même ID sur la ligne de commande et on lui dit env Au lieu de donner un chemin de fichier, on lui dit env npm token. Tac, ça fait le même genre."
+ ],
+ [
+  2625,
+  "On n'a même pas besoin d'écrire de fichier local, c'est top. Ouais, ça évite un fichier intermédiaire. Et on n'a toujours pas de secret trouvé. Voilà. Donc c'est ça la façon propre, c'est d'utiliser secret dans des petites. Pas autrement. Hop, retenir. Du coup, c'est bon. C'est tab, tab. Vous avez compris."
+ ],
+ [
+  2641,
+  "Utiliser les secrets. Il y a un cas d'usage qui est, j'imagine, documenté juste après. Ça, c'est ce qu'on a vu. Ça marche aussi pour les SSH forwarding pour autoriser BuildKit à utiliser votre clé SSH pour la récupérer des données ou cloner des repos distants."
+ ],
+ [
+  2657,
+  "C'est super utile pour les récursives privées, genre. C'est exactement ça. Et comme ça, il n'y avait pas d'iling de clé à passer, truc. C'est c'est vraiment dans le moteur et. Hop là. Hop hop hop. Question six. Personne a eu le temps de voir. Elle était trop longue. Question six."
+ ],
+ [
+  2672,
+  "Alors, qu'est-ce qui se passe quand on fait du SBA M égal trou quand on Buildx ? Est-ce qu'on fait un scan de vulnérabilité ? Est-ce qu'on a une signature cryptographique qui remplace cosign ? Est-ce que nos labels OCI supplémentaires et c'est tout ?"
+ ],
+ [
+  2690,
+  "Ou est-ce qu'on a un inventaire des composants ? Et leurs traces de fabrication, leur fabrication. On vous laisse répondre ce que vous pensez."
+ ],
+ [
+  2708,
+  "Bon, les réponses sont un peu pavées de des crypto qui déflechent, mais c'est pas grave. Vous avez compris où on va en venir déjà."
+ ],
+ [
+  2726,
+  "Allez cinq secondes. Alors on reste toujours à treize au max. Je pense que c'est juste le nombre de personnes encore connectées. C'est parce qu'on n'a pas payé le. Effectivement, soixante neuf des gens ont l'inventaire des composants et la trace est vérifiable. C'est ce que vous avez dit en intro."
+ ],
+ [
+  2742,
+  "Est-ce bombe pour ceux qui savent pas ? Ça veut dire software bill of materials. Il nous reste cinq minutes. On va finir pile. Ça va être dans le rush, mais ça va bien. Donc, et la provenance, c'est qui a fait quoi à partir de quelle source, en gros. Vous allez voir, on va faire ça dans la démo."
+ ],
+ [
+  2757,
+  "C'est quoi l'intérêt ? Bah, c'est de pouvoir faire du forensique en termes de sécurité, c'est-à-dire d'être capable de dire : au fait, la CVE sur quoi Heartbleed, on est concerné ou pas ? Je sais pas, faut voir."
+ ],
+ [
+  2773,
+  "Fais-moi un mois, je réfléchis. Ouais, mais C'est une faille déroutée pour l'instant, elle est exploitable. On va pouvoir répondre beaucoup plus vite grâce à des outils qu'on va venir greffer en plus. Donc allons-y pour la Q six. Vous allez voir ça en live avec toujours une image Alpine ou quelque chose approchant."
+ ],
+ [
+  2788,
+  "Donc il nous faut un Buildx compatible avec Esbom en vrai, tous, voilà, quasiment tous à condition d'utiliser les bons drivers, quoi, on va dire. Et on va juste passer Esbom égal tru et provenance égal tru. Par contre Pour des raisons pratiques, j'appousse dans une registre remote qui est une registre temporaire."
+ ],
+ [
+  2805,
+  "Vous inquiétez pas de ça. C'est juste parce que ça permet d'interroger facilement. Ça permet d'interroger facilement. Donc ça bide, là, ça récupère. Donc ça part effectivement d'une Alpine et puis ça fait echo order API dans app point txt."
+ ],
+ [
+  2823,
+  "J'ai pas dû montrer le Dockerfile, je crois, me semble. On s'en fiche un peu. C'est parti. Notez qu'il dit generating a stub using BuildKit sift scanner qui est un produit annexe à Docker."
+ ],
+ [
+  2838,
+  "Maintenant, on va regarder ce qui se passe dedans. Et donc, on a un Buildx image tools qui nous permet d'inspecter une image avec toutes ses propriétés et ça vous pond un JSON qui rentrerait pas sur un arbre découpé en milliards de feuilles."
+ ],
+ [
+  2853,
+  "Donc On va un peu élaguer avec un format JSON provenance et c'est l'erreur en détail le metadata BuildKit metadata .vcs il y a que ça dans metadata vcs c'est que ça a été budé dans le répertoire qui s'appelle talk 2026 BuildKit powers on a pas mal démo Q6 depuis le repo GitHub machin overcrafted branding et ah on était au commit qui avait ce chat comme ID quoi Ok et j'ai une autre commande pour regarder le Sbom et alors là le Sbom c'est encore pire en termes de verbosité ça met un peu de temps à compiler le rapport mais ça nous fait un rapport"
+ ],
+ [
+  2893,
+  "disant dedans t'as installé base layout 36 apk tools 214 Buildx 136 donc bah s'il y a une faille sur ce package là vous le savez et vous avez des outils qui sont capables de scanner les images de cœur Arbor fait ça très bien et vous dit ben voilà t'as tant de CVE dans ton image à partir du Sbom Tac."
+ ],
+ [
+  2915,
+  "On est pas mal. Question six démo. Donc pour avoir tout ça, toutes ces infos, c'est de provenance égal trou, S bomb égal trou, c'est deux lignes à mettre. Vous en servirez peut-être pas tout de suite, mais dans six mois qu'on fera répondre à la question, peut-être vous serez content de l'avoir activé. À défaut, ça coûte pas cher."
+ ],
+ [
+  2931,
+  "Vous avez vu que le temps de bulle n'était pas spécialement rallongé. C'est le S bomb qui prend quelques secondes. Par contre, la sortie du S bomb, la compute, c'est un peu. Ne, Interactive quiz maintenant et soyez contents plus tard, c'est à peu près ça. Il y a plein d'outils open source qui permettent de scanner des S-box et vous shooter des alertes."
+ ],
+ [
+  2948,
+  "Il y a tout genre de dépendance trackers aussi qui suivent les versions de dépendances. Dernière question, concentrez-vous. Est-ce qu'on est obligé de Buildx sur notre machine ou est-ce qu'on peut utiliser des Buildx distants et qu'est-ce que ça change ?"
+ ],
+ [
+  2966,
+  "Propose qu'on coûte à 30 secondes pour les réponses. Une fois qu'on arrivait à treize, qui était le chiffre. Le premier qui arrive en premier. Juste histoire de pas retarder trop. Bon, va arriver bien."
+ ],
+ [
+  2981,
+  "Va arriver pile pile poil. Sept. En fait, on perd du monde au fur et à mesure. Faut quand même le temps de répondre. Ah et onze. Il reste deux potentiellement qui avaient une connexion. Oui non."
+ ],
+ [
+  2997,
+  "Je quitte douze. Ce que je passe suivante. C'est bon. Allez moi je suis vingt. Je sais pas où c'est. Révéler le résultat. Premier premier. Ah premier. Ouais. Ok. Merci. Révéler le résultat. Trente-trois pour cent. Ah là on est."
+ ],
+ [
+  3012,
+  "Bah non. Le from doit pointer vers une image compatible remote. Eh ben non. Eh non. Rien à faire. On a changé dans le Docker file. Alors osie pour la démo. Oui. Alors la démo elle est un peu plus Buildx. Je tac tac il faut que j'aille là je crois ici. Je dois avoir quelque part un cluster Kubernetes qui tourne parce que moi je fais que ça dans la vie."
+ ],
+ [
+  3031,
+  "Ah. Hop. Disconnect reconnect. Quand c'est comme ça. Bon vous me croyez sur parole au pire. J'ai un cluster Kubernetes et dans ce cluster Kubernetes j'ai installé un démon BuildKit. En fait BuildKit d. BuildKit d c'est un démon qui peut tourner dans un conteneur. Et je peux m'en servir comme ça."
+ ],
+ [
+  3046,
+  "Ah oui, mais si j'ai pas la connexion au cluster, on va être. . . Ouais, ça risque de foirer notre démo. Bon, c'est pas grave, VPN. C'est possiblement ça qui va changer la donne. Hop, vite fait. On va voir si j'arrive à faire un port forward."
+ ],
+ [
+  3061,
+  "Donc, je l'ai pas exposé sur Internet pour des raisons de sécurité. Donc, je vais faire un port forward. Il faut que je fasse un export avant. Hop, config. Cap Forward. Aujourd'hui, en fait, BuildKit propose de soit déployer dans des dans des pods de manière très simple, et c'est à nous de gérer un peu l'orchestration."
+ ],
+ [
+  3080,
+  "Mais ils ont même un orchestrateur Kubernetes BuildKit. Du coup, ça permet de complètement déléguer le l'auto-scaling, la charge et tout au niveau. Et ça, franchement, ça peut se comporter, vous voyez, comme le Gitlab Runners. C'est-à-dire que, en gros, vous allez lancer des Buildx Docker et il va s'occuper de lancer des démos BuildKit pour Buildx vos images."
+ ],
+ [
+  3099,
+  "Et du coup, on peut faire du sharding de cache et tout. C'est c'est vraiment puissant et et on le sort de nos runners de CI classiques. Donc, je crée un Buildx Docker remote. Alors jusque là, jusque là, on avait créé des des runners juste en faisant des des Buildx pardon, juste en faisant Docker Buildx runner create."
+ ],
+ [
+  3117,
+  "Et je passais aucun argument. Je donnais juste un nom. Là, c'est un peu plus compliqué. Il faut lui donner ses certificats et tout ça. C'est un poil plus compliqué, mais ça peut se faire une bonne fois pour toutes. Et après, vous êtes tranquille. Derrière, on a un spec, mon bootstrap. Qui devrait, voyez, vous avez eu passé une connexion. Il s'est connecté et si je remonte un poil, on doit avoir le statut de ce runner quelque part qui doit s'afficher."
+ ],
+ [
+  3138,
+  "Il est running. Non, c'est pas cela. Mais ah non, ils affichent peut-être à l'étape d'après. Donc ça, c'est les infos du runner. Budger, Budger, Buildx LS. Et voyez qui me dit. Ok, t'en as un remote. Alors il pas si remote que ça parce qu'en vrai c'est 127.0.0.1, mais ça c'est juste pour pas me faire hacker rien de plus."
+ ],
+ [
+  3154,
+  "Ça pourrait être une vraie IP publique ou une vraie IP dans l'infra. Il est connecté et donc je vais lancer un Buildx multi arch qui va se Buildx dans Kubernetes et pour en être sûr je vais préciser le BuildKit qui sera chez Fred."
+ ],
+ [
+  3169,
+  "On a terminé dans une seconde. On est bon. Ça Buildx. Tac tac tac tac tac. Ça push les layers et derrière on vérifie qu'il y a bien marqué que le Buildx bien chez Fred. C'est bien chez Fred dans son cluster Kubernetes."
+ ],
+ [
+  3186,
+  "La super commande de provenance. Et vous pouvez retrouver quel est le Buildx, voilà, qui a budé cette image. Donc je ne l'ai plus budé en local et j'ai rien changé du tout au Dockerfile. Dockerfile c'est toujours Alpine Eco Toto."
+ ],
+ [
+  3201,
+  "Très bien. On est peut-être exactement là-dessus. Affichez le classement. Hop. Le classement final. Ouais. Comme ça. Affichez classement final. Alors, qui va droit avoir à nos. Et il est pas affiché là en fait. Si. Si si. Non vas-y. Si si. Sept sur sept réponses correctes."
+ ],
+ [
+  3216,
+  "C'est slender. Qui est slender ? Bravo à toi. Tu veux pas cliquer, Fan ? Où ? Ah ben tu... Là, vas-y cliquer. Alors, je te montre. Vas-y. Ah ben, je sais pas faire sur ton Mac. Tu veux faire quoi ?"
+ ],
+ [
+  3231,
+  "Vous voulez afficher le classement ? Mais il était. Afficher le classement final, c'est cliquer. Tu peux pas faire plus. Ah ben, vas-y. Ah ben, ouais, J'espère que vous avez appris plein de trucs sur Docker et puis on laisse la place au suivant. Yes. Et sur BuildKit. Quoi de suivi ?"
+ ]
+]

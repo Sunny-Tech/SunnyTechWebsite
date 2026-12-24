@@ -1,0 +1,586 @@
+[
+ [
+  10,
+  "J'espère que vous allez bien. Moi, c'est Julien Sulpice. Je suis lead développeur sur le design système de Scaleway, donc Scaleway, cloud provider français souvent. Si jamais vous avez des besoins de cloud, aujourd'hui, je ne vais pas vous parler de design système ni de cloud. Je vais vous parler de GPU."
+ ],
+ [
+  26,
+  "Je suis accompagné de Bob. Bob, c'est un petit poisson qui nage sur mes slides. Bob, il est content actuellement parce que il est tout seul. Et Bob. un petit peu de mal en société, on va le voir plus tard, mais il a gentiment accepté de me servir de cobaye dans ce talk où je vais parler de GPU et API graphique."
+ ],
+ [
+  44,
+  "Pour préciser, pour qu'on soit tous à la même page, les GPU c'est les puces qui sont à l'intérieur des cartes graphiques. Carte graphique, il y a le ventilos et tout ça. Moi, je vais parler du GPU. Donc, des fois, on parle des deux pour dire la même chose. Voilà, moi, je vais parler de la puce du GPU et les API graphiques, c'est les API qu'on utilise dans le code pour interagir avec le GPU."
+ ],
+ [
+  63,
+  "Pour faire une des deux choses que les GPU savent faire, c'est-à-dire dessiner des choses à l'écran et faire des calculs. Et je vais commencer par la partie dessiner des choses à l'écran. Donc pour pour le pour commencer, je vais pas m'intéresser à une API graphique en particulier. Je vais juste vous expliquer le fonctionnement du GPU, comment ça se passe quand on veut afficher un truc à l'écran."
+ ],
+ [
+  83,
+  "Et on verra plus tard pour les différentes API. Et donc pour ça, je vais utiliser bien mon cobaye Bob. Donc Bob, pour faire un modèle un modèle 3D comme ça. On le fait en général dans un logiciel de 3D. Ici, on a Blender, vous connaissez sûrement, gratuit, open source."
+ ],
+ [
+  99,
+  "Pour faire ce modèle, on va en fait assembler, créer plein de petits points qu'on appelle vertex, des sommets, il y a plein de noms différents. Ces points-là, on va les relier entre eux pour faire des arêtes, et les arêtes, on les relie pour faire des faces. Et ça donne un modèle comme ça."
+ ],
+ [
+  115,
+  "Une fois qu'on a fait le modèle, on va l'exporter dans un fichier. Donc, il y a plein de formats de fichiers 3D différents. Par exemple ici je vous montre le format OBJ qui est un des plus simples. C'est juste un format, un fichier texte, qui contient au début on a la liste des points, le V pour vertex, plein de coordonnées de points."
+ ],
+ [
+  132,
+  "Et un peu plus loin on a des coordonnées de comment on relie les points pour faire des faces. Et donc ça c'est voilà l'information de comment on fait l'objet. Et du coup pour afficher cet objet dans un programme, un logiciel, on va lire ce fichier, ce fichier là, et on va reconstituer les points, on va reconstituer les faces, on va relier les points."
+ ],
+ [
+  151,
+  "À ce moment-là, les points qu'on voit ici, ils sont définis dans un système de coordonnées qu'on appelle le système de coordonnées local, qui est propre à l'objet. On le voit ici, donc s'il est centré sur l'objet. Donc les coordonnées des points, c'est propre à l'objet. Si on veut avoir une scène avec plein d'objets, il va falloir les transformer ces coordonnées-là pour afficher plein de modèles dans une seule scène."
+ ],
+ [
+  172,
+  "Donc on va appliquer tout un tas de transformations sur les coordonnées qu'on a lues dans notre fichier. Première chose, on va définir une scène. Une scène 3D qui aura elle-même son propre système de coordonnées qu'on peut appeler système de coordonnées global. Et donc, si on veut mettre par exemple trois poissons, et ben on va commencer par transformer les coordonnées locales, propres à chaque objet, on va les transposer dans le système de coordonnées global de la scène."
+ ],
+ [
+  196,
+  "Ça c'est la première transformation qu'on va faire. Ensuite, deuxième transformation, on va mettre une petite caméra dans la scène, et là on va se plonger dans l'œil de la caméra. Ok ? Donc on est toujours en trois dimensions dans notre scène. On fait une transformation des coordonnées pour changer le point de vue. Pour se mettre dans l'œil de la caméra."
+ ],
+ [
+  212,
+  "À ce moment-là, on est toujours en trois dimensions. Or, les API graphiques, enfin les GPU ont besoin de la coordonnée de chacun des points de chaque objet. Ils ont besoin de la coordonnée en 2D sur le canvas. Donc, si on se dit que le canvas où on veut dessiner c'est le rectangle, eh bien, il nous faut la coordonnée de chaque point en 2D sur le rectangle."
+ ],
+ [
+  231,
+  "En fait, on fait une projection de la 3D vers sur le plan de la caméra, en fait. Donc, ça fait plein de calculs. Quand je montre ici, on s'fiche un peu du détail, mais l'idée c'est que pour chaque point, il y a plein de calculs à faire, des petits calculs matriciels pour pour obtenir la position du point sur le canvas."
+ ],
+ [
+  248,
+  "Et donc, vous l'imaginez, sur des, il y a plein de modèles, il y a plein de points, ça fait beaucoup, beaucoup de petits calculs. C'est pour ça que les GPU sont faites. À ce moment-là, on a toujours des points sur un canvas, mais nous, on veut pas des points, on veut un modèle, on veut afficher un modèle 3D, donc c'est pas fini. À ce moment-là, on va relier les points pour faire des faces."
+ ],
+ [
+  265,
+  "Alors, on va faire que des triangles parce que les GPU savent pas faire autre chose que des triangles. Enfin, ils savent faire des points et des lignes, mais ça nous avance pas trop. Donc, pour faire un rectangle, on va coller deux triangles. Donc, on relie les points pour faire des triangles. Ensuite, on va pixeliser les triangles. Donc, on regarde chaque pixel du canvas et si il est dans le triangle ou pas."
+ ],
+ [
+  282,
+  "Ensuite, pour chaque pixel du triangle, on va calculer la couleur du pixel. Donc là, ça va dépendre du modèle, de la couleur du modèle, des lumières, etc., plein de paramètres. Et enfin, dernière étape, c'est si on a des objets qui sont les uns par-dessus les autres. peut-être il y en a qui sont semi-transparent donc il faut calculer la résultante La couleur finale de chaque pixel après application du blending, etc."
+ ],
+ [
+  304,
+  "Et donc là, on a parcouru très rapidement ce qu'on appelle la render pipeline. Donc c'est la pipeline de rendu. Du coup, c'est toutes les étapes qui sont faites sur le GPU pour dessiner quelque chose à l'écran. Donc là, encore une fois, je parle pas API graphique. C'est le fonctionnement des GPU. Dans toutes ces étapes, il y en a certaines que les GPU savent faire tout seuls parce que parce qu'ils n'ont besoin d'aucune information."
+ ],
+ [
+  324,
+  "Par exemple, hop, si je le retrouve, moi, un courtis. La pixelisation des triangles, ça les GPU le font très bien. C'est même hard, enfin c'est même par codé, c'est dans le hardware pour que ça soit très efficace. Donc ça, ils le font très bien. Le blending aussi, à la fin, ils le font tout seul."
+ ],
+ [
+  339,
+  "Voilà, ça marche bien. Et par contre, il y a d'autres choses que ils ne peuvent pas faire tout seuls. Ils ne peuvent pas deviner, par exemple, comment on positionne nos points sur le canvas. Les calculs de matrice là, les calculs de matrice, ils ne connaissent pas les matrices, donc ils ne peuvent pas le faire tout seuls. Donc pour ça, on va écrire des petits programmes."
+ ],
+ [
+  355,
+  "Ils s'appellent des shaders. Ici, on va écrire du code. pour dire au GPU voilà comment tu vas transformer chaque petit point de la géométrie pour faire les calculs matriciels qu'on a vu donc les shaders c'est un mot compliqué mais c'est tout simplement un petit programme qui va s'exécuter en parallèle sur le GPU donc parallèle c'est très très parallèle c'est des milliers de des milliers de cœurs sur les GPU et donc le vertex shader il va positionner le point on peut lui donner plein de paramètres on peut lui donner la position du modèle et c'est à peu près tout enfin tout ce qu'on veut en fait c'est C'est du JavaScript, on fait ce qu'on veut."
+ ],
+ [
+  388,
+  "Enfin JavaScript ou autre langage, mais on peut donner tous les paramètres qu'on veut. La deuxième chose que les GPU savent pas faire tout seul, c'est calculer la couleur des pixels ici. Donc là, pareil, ça dépend de plein de choses. Donc on va écrire un petit shader qui s'appelle fragment shader. Encore une fois, un petit programme qui va s'exécuter en parallèle sur le GPU pour chaque pixel."
+ ],
+ [
+  406,
+  "Donc chaque pixel qu'on voit, on va faire un petit programme qui calcule la couleur du pixel. Et encore une fois, je dois l'avoir ici. On va, on peut donner toutes les informations qu'on veut en fait dans ces shaders pour le fragment shader qui calcule les couleurs on peut lui donner des textures donc des images qu'on va venir plaquer sur le modèle on lui donne des la couleur la position des lumières etc tout ce qu'on veut et le vertex shader position du modèle de la caméra et ce genre de choses et voilà donc on a nos deux shaders vertex shader fragment shader donc ça c'est globalement comment on fait pour pour afficher des triangles à l'écran et les triangles forment un modèle ça encore une fois c'est Indépendant de toute la paie graphique."
+ ],
+ [
+  445,
+  "Maintenant, on va passer à la partie justement comment on fait ça dans le code. Moi, la paie graphique que j'ai utilisée pour afficher Bob en introduction, vous l'aurez deviné, c'est WebGL. Je vais parler un petit peu de WebGL parce que WebGPU est un peu le successeur de WebGL et je pense que c'est important de comprendre un minimum comment fonctionne WebGL, quelles sont ses limitations, comment ça marche, etc."
+ ],
+ [
+  466,
+  "Donc, croyez-moi, je vous ai pas menti sur le titre du taul, je vais arriver à WebGPU, mais je vais faire une bonne section sur comment fonctionne WebGL. Donc pour faire ce qu'on a vu juste avant en WebGL, ça ressemble un petit peu à ça, API. Donc c'est c'est verbeux déjà."
+ ],
+ [
+  481,
+  "Voilà, je ne sais pas ce que vous en pensez. Voilà, moi je suis développeur JavaScript, je suis du JavaScript moderne. Ça ressemble pas du JavaScript moderne. Moi personnellement, ça me fait penser à un langage bas niveau, pas orienté objet, où du coup, vu qu'on peut pas donner des objets, on va avoir plein d'arguments dans la fonction et plein d'appels de fonctions."
+ ],
+ [
+  498,
+  "Voilà. Bon premier inconvénient de WebGL, c'est API, elle n'a pas l'air très moderne. Un autre inconvénient, il est un peu plus caché celui-là. Si vous regardez bien, à aucun moment je lis le résultat des appels de fonctions, parce qu'en fait, ce qui se passe dans WebGL, c'est qu'il y a un état global, la WebGL, voilà, un état dans le contexte WebGL, et chaque appel de fonction, là, on va venir modifier l'état global."
+ ],
+ [
+  521,
+  "Du coup, il n'y a pas besoin de récupérer le résultat, puisque le résultat, il est dans l'état global. Et donc, à la fin, après avoir fait plein d'appels, là, on dit au GPU, vas-y, dessine des triangles en utilisant tout ce qu'on a fait avant. Et donc voilà, ça c'est une autre complexité finalement parce que il faut il faut se souvenir ou garder une trace de quel est l'état global."
+ ],
+ [
+  542,
+  "Et du coup, enfin vous savez, c'est un peu comme si on mute une variable globale, c'est un peu ce qu'on dit de ne pas faire en programmation parce que c'est difficile de traquer qui modifie quoi, quand, à quel endroit, etc. Donc c'est compliqué à gérer sur des gros programmes. C'est pour ça qu'on est bien content d'utiliser des librairies comme Strijs qui vont abstraire tout ça."
+ ],
+ [
+  558,
+  "On n'a pas du tout besoin de s'occuper de l'état global. Voilà, on dessine des objets. Alors que API WebGL native, on le voit ici, c'est beaucoup plus bas niveau et c'est c'est plus complexe à gérer. Donc on a on a déjà vu deux inconvénients de API WebGL. Bon, on continue quand même avec toutes ces appels API."
+ ],
+ [
+  574,
+  "Ce qu'on va faire dans un programme, ce qu'on fait dans tous les programmes un peu graphiques, on va découper ça en deux étapes. La première étape, c'est le setup, c'est ce qu'on va faire une seule fois au chargement du programme. Donc par exemple, charger les données du modèle, on règle la taille du canvas, voilà, on fait des des opérations de mise en place de notre scène."
+ ],
+ [
+  591,
+  "On va le faire une seule fois, et ensuite le loop. Alors c'est des fonctions qui sont pas dans la PI. C'est juste une façon de structurer. On les appelle comme on veut. Je les ai appelés setup et loop. Et loop, c'est quelque chose qu'on va faire à chaque frame. Donc, typiquement pour une animation, on va dessiner le modèle, et puis à chaque frame, on le fait bouger un peu, on redessine, on bouge, on redessine."
+ ],
+ [
+  610,
+  "Donc, c'est un truc qui boucle. Voilà. Voilà. Donc, setup, loop, ça ressemble à l'Arduino pour ceux qui connaissent. Et donc, globalement, on a vu ce qu'il faut pour dessiner notre ami Bob qui nage tranquillement dans la slaque."
+ ],
+ [
+  625,
+  "Quand soudain, Quand soudain, d'autres poissons se mêlent à la fête. Donc Bob s'en fout. Je vous l'ai dit, il a un petit peu de mal en société, mais on verra plus tard comment on peut l'aider. Là, la question qu'on va se poser, c'est : on a vu comment on affiche un modèle avec tous les appels WebGL."
+ ],
+ [
+  641,
+  "La prochaine question, c'est comment on affiche plein de modèles et comment on peut optimiser ça. Donc on a vu tous ces tous ces trucs là. Ça, c'est pour un seul modèle. Il y a beaucoup beaucoup d'appels juste pour dessiner un modèle. Ce qu'on va pouvoir faire, c'est Intuitivement, naïvement, c'est on va faire une fonction draw par exemple qui prend en argument tous les infos du modèle et qui va faire tous les appels pour dessiner le modèle."
+ ],
+ [
+  664,
+  "Et ensuite, ben on va appeler cette fonction autant de fois qu'on a de modèles. Ça parait un peu, un peu naïf comme je disais, un peu bourrin. Et en fait, ben on n'a pas trop le choix parce qu'encore une fois, avec cette histoire d'état global de WebGL, on peut pas genre mémoriser des choses et puis on lui dit tiens reprend ce que t'as déjà fait quoi."
+ ],
+ [
+  680,
+  "À chaque fois, on écrase l'état global et pour dessiner chaque modèle, chaque objet, Il faut écraser l'état global. Donc, on est obligé de refaire toutes ces appels de fonctions à chaque fois. Et du coup, là, il ne faut pas oublier que derrière chaque chaque appel, il y a beaucoup de beaucoup d'appels WebGL, là, les GL quelque chose."
+ ],
+ [
+  696,
+  "Et en fait, ce qui se passe, c'est que à chaque appel de cette API WebGL, ça va exécuter du code dans le navigateur. Donc là, j'ai mis C++ pour Chromium, par exemple. C'est du code à l'intérieur du navigateur qui va valider que ce qu'on lui demande, c'est correct. Si on WebGL."
+ ],
+ [
+  711,
+  "DrawElements, il va valider que Les arguments d'ou element sont corrects. Si on a des shaders, il va valider que les shaders sont corrects, bien compilés, etc. Et il les encode, il les prépare pour pour la suite, où seulement à la fin on va envoyer tout ça au GPU."
+ ],
+ [
+  726,
+  "Donc c'est pas chaque appel de WebGL qui va envoyer des trucs au GPU, parce que ça serait beaucoup trop coûteux. Là, c'est interaction entre le CPU et le GPU, donc c'est un peu lourd. Donc c'est assez optimisé. C'est seulement à la fin, quand on veut dessiner, on balance tout ça au GPU. Mais là, on voit que finalement, c'est le CPU qui travaille là, parce que API WebGL en JS, ça c'est le CPU."
+ ],
+ [
+  747,
+  "Jemis JS Red, on peut, c'est possible de déporter ça dans un Web Worker si jamais, pour soulager le main thread. En général, les gens s'embêtent pas, on laisse tout ça dans le main thread, le main thread qui fait tout dans une app web. Donc ça fait déjà ça alourdit le main thread. Et puis derrière, le navigateur, c'est du, c'est le CPU aussi, le C++ c'est du CPU."
+ ],
+ [
+  765,
+  "Donc sur des grosses scènes avec plein d'objets Quand on fait plein d'appels à API WebGL, finalement, c'est le CPU qui va finir par être le bottleneck. Et tout ça, ça se fait à chaque frame, parce que à chaque frame, on refait tous nos appels de API pour redessiner nos modèles."
+ ],
+ [
+  783,
+  "Et donc c'est marrant parce que quand on se plante dans WebGL, on n'a pas une erreur. Dans Chromium, c'est 256 erreurs. En fait, vu qu'il revalide à chaque fois à chaque frame, il reloge l'erreur. Il te dit erreur, erreur, erreur. Au bout d'un moment, il se dit, je pense qu'il a compris, il arrête. mais on voit vraiment ici qu'il fait tout ça à chaque frame donc on commence à se dire qu'il y a quand même un surcoût à WebGL on revalide à chaque frame la même chose finalement le shader il n'a pas changé donc c'est assez coûteux quoi et pour pour bien voir tout ça j'ai fait une petite démo ici donc j'ai pour l'instant 100 sphères qui tournent là au milieu j'ai mesuré le temps qu'il faut sur le GPU donc c'est vraiment pour dessiner les choses à l'écran sur le GPU et le temps CPU ça c'est le temps juste en JavaScript donc sur le main thread"
+ ],
+ [
+  824,
+  "le temps juste des appels WebGL, WebGL point quelque chose. Dès le début là, on voit que le JS time il est plus long que que le GPU. C'est à dire que, enfin, ça ça bouge un peu, mais si j'augmente le nombre de sphères, on va voir que très rapidement c'est plus long le temps passé sur le CPU que sur le GPU."
+ ],
+ [
+  840,
+  "Et si j'augmente encore, au bout d'un moment, ben on voit que c'est le CPU qui est complètement limitant, alors que là le GPU il est encore tranquille. Donc sur des grosses scènes avec plein d'objets, et ben c'est le CPU qui est limitant. Ce qui est quand même dommage, on pourrait se dire que Là, c'est une API graphique, bah c'est le GPU qui va travailler, quoi."
+ ],
+ [
+  855,
+  "Alors qu'en fait, sur des grosses scènes, c'est plus le CPU. Pour les gens qui ont fait un petit peu de WebGL, peut-être vous connaissez une manière d'optimiser ça. Là, ce qu'on voit ici, méthode que j'ai appelée naïve, c'est on imagine qu'on a plein d'objets, voilà, et on va faire ici quinze mille fois, quinze mille fois, on va dire, dessine la sphère, dessine la sphère, dessine la sphère."
+ ],
+ [
+  875,
+  "Il y a une autre méthode qui s'appelle les instances en WebGL, enfin en GPU, les instances. j'ai un peu spoilé le truc là j'ai regardé le temps js là le js time il en est à treize secondes et si je passe aux instances on tombe à un truc négligeable zéro virgule une demi seconde en fait les instances c'est on va dire plutôt que quinze mille fois dessine la sphère dessine la sphère dessine la sphère on va dire dessine la sphère quinze mille fois du coup forcément c'est beaucoup plus rapide il y a qu'un seul finalement enfin un seul lot d'appels à API plutôt que quinze mille et du coup qui en est dix mille quinze mille cinquante mille c'est la même chose on lui dit dessine l'atmosphère quinze mille fois donc c'est beaucoup plus rapide côté JS c'est quasiment instantané par contre évidemment ça marche que si c'est"
+ ],
+ [
+  916,
+  "plein de fois le même objet ça marche pas si on a plein d'objets différents donc voilà mais c'est quand même intéressant pour quand on a ce cas là donc on a déjà vu pas mal de choses sur comment on affiche plein d'objets Donc là, ici, j'ai plein de poissons. On pourrait utiliser des instances pour dessiner plein de poissons."
+ ],
+ [
+  931,
+  "C'est ce que j'ai fait peut-être. À cette étape, là, on va pouvoir commencer à s'occuper de Bob qui a un petit peu de mal visiblement. Donc je vous propose un petit tuto sociabilité pour Bob qui marche aussi avec les humains, suivez-moi. Ça va être facile. Il y a que trois étapes."
+ ],
+ [
+  947,
+  "Première étape : cohésion. Si tu vois un groupe d'individus, tu vas vers eux. Ok, c'est facile. Tu vises le centre et ça ira bien. Deuxième étape. L'alignement. Une fois qu'on est près des autres, le but c'est de se fondre dans la masse. Donc on regarde où ils vont et puis on fait pareil."
+ ],
+ [
+  962,
+  "On ne sait pas où ils vont, mais c'est pareil, on y va quand même. Dernière étape, séparation. C'est si on est trop près d'un autre individu, là il faut s'écarter parce qu'on veut bien être sociable, mais il y a des limites. Et c'est tout finalement. Ça c'est les trois étapes d'un algorithme qui s'appelle l'algorithme des boys, qui permet de simuler un comportement d'une nuée d'oiseaux ou une flotte de poissons, une bande de poissons, cherchez le mot."
+ ],
+ [
+  986,
+  "Voilà. Donc simuler ce genre de comportement, finalement, c'est pas très compliqué. On va parcourir les poissons, ceux qui sont pas trop loin, on regarde la moyenne de leur position, moyenne d'alignement, et on s'éloigne de ceux qui sont trop près. Voilà. Et finalement, bah ça suffit pour avoir un comportement comme les autres. Bravo Bob."
+ ],
+ [
+  1002,
+  "Donc ça marche bien. Peut-être les plus perspicaces auront noté que tous les poissons sont sociables, c'est-à-dire que on va parcourir tous les poissons et pour chaque poisson, on parcourt tous les autres poissons pour calculer une nouvelle position. Et ce à chaque frame du coup."
+ ],
+ [
+  1017,
+  "Donc ça c'est deux boucles for imbriquées, complexité n carré. Dans le jargon on appelle ça un algorithme nul. Voilà, donc je vais l'appeler l'algorithme nul dans la suite. Donc si j'augmente le nombre de poissons, là j'ai mesuré le temps qu'il faut pour calculer les positions, donc vraiment juste les calculer les positions des poissons, pas le rendu."
+ ],
+ [
+  1035,
+  "Et si j'augmente le nombre de poissons, on va voir que rapidement ça explose, c'est exponentiel. Dix neuf millisecondes, là c'est beaucoup trop long. Donc on a un petit problème. Nous on veut plein de poissons, donc on a un petit problème de scaling. Là on a deux solutions. On a un algorithme nul, première solution."
+ ],
+ [
+  1050,
+  "On optimise l'algorithme. Deuxième solution, on fait tourner l'algorithme nul sur du hardware plus puissant. Bon on est dev, on va choisir le hardware plus puissant évidemment. Parce qu'on peut noter que cet algorithme nul, il scales, enfin il est très facilement parallélisable."
+ ],
+ [
+  1066,
+  "On peut très facilement prendre chaque poisson de manière isolée et parcourir tous les autres poissons. Donc on peut pour calculer la position de chaque poisson de manière parallèle assez facilement. Donc, ben utilisons quelque chose qui fait du calcul parallèle pour calculer nos positions de poissons."
+ ],
+ [
+  1082,
+  "Et donc, on va faire ce qu'on appelle du GPU GPU pour General Purpose Computing on Graphics Processing Units. Ne demandez pas où il sait dans l'acronyme, je ne sais pas, il y a peut-être déjà assez de tronçons, mais c'est juste le nom qu'on appelle pour dire faire du calcul sur le GPU, qui n'était pas vraiment fait pour ça à la base."
+ ],
+ [
+  1098,
+  "GPU, il y a graphiques dedans quand même, donc C'est pour ça qu'on a un acronyme juste pour ça, pour dire on va faire du calcul qui est pas forcément des trucs graphiques. Donc nous, on va calculer la position des poissons sur le GPU. Comment on fait dans WebGL ? Je parle encore un petit peu de WebGL, mais WebGL arrive."
+ ],
+ [
+  1116,
+  "Dans WebGL, on a vu cette render pipeline, render pour rendu, on va afficher des choses. Et en fait, WebGL ne sait faire que ça. On peut pas faire autre chose dans WebGL. C'est fait pour dessiner des choses à l'écran. Donc si on veut faire autre chose qui n'est pas dessiner des triangles, il va falloir qu'on il va falloir ruser un peu il va falloir transformer notre render pipeline donc on va ruser imaginons on veut passer cette image en noir et blanc on veut voilà passer en nuances de gris ça on peut le faire c'est du graphisme c'est du traitement d'image classique on peut on va faire deux triangles les GPU savent pas faire des rectangles donc on colle deux triangles on pixelise les triangles etc ça on l'a vu on passe en paramètres du fragment shader on lui donne l'image on a vu qu'on peut donner des"
+ ],
+ [
+  1159,
+  "textures des couleur, etc. Donc on passe l'image entière au fragment shader. Le fragment shader pour chaque pixel, il va, il va choper la couleur du pixel qui correspond. Il la passe en noir et blanc. Et en sortie, on a une image en noir et blanc. Ok ? Ça c'est la render pipeline comme on a vu. C'est, c'est classique."
+ ],
+ [
+  1176,
+  "Maintenant, regarde, regarde ce qu'on fait. On lui passe une image. Une image, c'est quoi ? C'est un tableau de pixels. Enfin de couleurs finalement. Une couleur, c'est un vecteur à trois dimensions. Rouge, vert, bleu. Et là, vous voyez où je veux en venir peut-être ? Plutôt que dire que c'est un tableau de couleurs, on peut dire c'est un tableau de positions finalement."
+ ],
+ [
+  1194,
+  "Un vecteur à trois dimensions, au lieu que ça soit rouge, vert, bleu, une couleur, on va dire c'est x, y, z, une position de poisson. Et donc, on peut utiliser le fragment shader ici-là non pas pour calculer une couleur en noir et blanc, mais pour calculer une position de poisson en fonction de l'ensemble des positions à la frame précédente."
+ ],
+ [
+  1213,
+  "Et ensuite, on utilise le résultat qu'on va donner à manger, enfin la frame d'après. Enfin, on fait une boucle et on peut faire ça à chaque frame. Et ça marche. Ça ressemble un peu à du bidouillage quand même, et on le voit. Enfin, voilà, il faut un peu tordre la API WebGL."
+ ],
+ [
+  1228,
+  "Mais ça fonctionne si on mesure le temps vraiment de calcul des positions. Là, je l'ai fait en JavaScript et en WebGL à 1000 poissons. Là, on a Vulkan JS on est à 37 millisecondes et en WebGL on est à 2,6 millisecondes. Donc forcément, JavaScript c'est séquentiel, c'est exponentiel, alors que WebGL c'est en parallèle."
+ ],
+ [
+  1247,
+  "Ça augmente un peu, mais c'est beaucoup plus efficace. Et donc, qu'est-ce qu'on va faire si on a un algorithme qui est beaucoup plus efficace ? On va évidemment mettre beaucoup plus de poissons parce que pourquoi pas donc pareil j'ai mesuré le temps de alors le temps de calcul donc ça c'est le calcul des positions de poissons le temps de rendu donc c'est vraiment le rendu à l'écran et le temps CPU côté JSK et Nvidia parce que c'est des instances et donc on voit que on a cinq fois plus de poissons que tout à l'heure il y en a cinq mille tout à l'heure pour mille poissons on était à vingt quarante millisecondes beaucoup trop long et là bah il est assez tranquille six millisecondes de calcul pour cinq fois plus de poissons donc ça marche bien et notre Ami Bob, il est au milieu, il vit sa meilleure vie avec ses copains."
+ ],
+ [
+  1291,
+  "Donc ça, c'est toujours WebGL. C'est voilà la vieille API, et c'est d'ailleurs c'est toujours mon algorithme nul. Donc finalement, c'est quand même très puissant ce qu'on a, parce qu'on avait depuis longtemps. Donc vous avez sûrement déjà vu plein de sites nominés aux awards et tout, des animations de folie. Donc on peut déjà faire des choses assez folles."
+ ],
+ [
+  1307,
+  "Mais on a vu qu'il y a quand même plein d'inconvénients à API WebGL. Donc on a vu au tout début API verbeuse. pas très moderne la syntaxe pas très moderne cette histoire d'état global alors c'est plus côté mainteneur de librairie hein mais ça fait que c'est très difficile d'utiliser la page webgl directement avec cette histoire d'état global à gérer on a la surcharge surcharge cpu sur les grosses scènes on est limité par le cpu et pas le GPU ce qui est un peu dommage et cette histoire de pixeliser des triangles pour faire des calculs c'est un peu bizarre on se doute que c'est pas optimal donc on a quand même des problèmes avec webgl et en fait ces problèmes ils viennent ils viennent du fait que API WebGL bah elle est pas du tout toute jeune on va faire un petit historique rapide des"
+ ],
+ [
+  1349,
+  "API donc on a WebGL alors WebGL premier du nom sorti en 2011 et en fait WebGL c'est une adaptation littéralement c'est un portage d'une API qui s'appelle OpenGL ES version 2 qui est sorti en 2007 donc OpenGL c'est API graphique pour bureau faire des jeux vidéo ce genre de choses ES pour embedded system c'est une version light pour les Les appareils, enfin les consoles de jeux, des choses comme ça, des appareils portables."
+ ],
+ [
+  1376,
+  "Donc c'est déjà une version light. Et tout ça, c'est donc tiré de OpenGL version deux, qui est sorti en 2004. Donc on remonte encore dans le temps, pas mal. Et donc OpenGL version deux, tout ça, ça hérite de la API OpenGL version un, qui est sorti en 92, je crois, début des années 90."
+ ],
+ [
+  1393,
+  "Donc tout ce qu'on voit ici, c'est hérité du design d'une API graphique sortie dans les années 90. Donc ça remonte pas mal. Alors tout ça, il y a eu des mises à jour. On a eu OpenGL 3D mille huit, OpenGL ES 3D mille douze, et OpenGL deux, c'est la dernière version qui est sortie en deux mille dix sept, et il n'y en aura pas d'autres parce que au bout d'un moment ils se sont dit, on va arrêter les bêtises."
+ ],
+ [
+  1414,
+  "Enfin les bêtises. Ça marchait très bien, ça marchait quand même pendant longtemps. Mais ce qui s'est passé, c'est qu'en parallèle de toutes ces API graphiques, le hardware a beaucoup évolué, les cartes graphiques ont évolué. Il y a des nouvelles zones de mémoire, ils font des mémoires tampons, etc. Des choses au niveau hardware."
+ ],
+ [
+  1430,
+  "Et en fait, ces API ne peuvent pas l'exploiter parce que ça aurait demandé trop de changements dans la API. Enfin, il faudrait aurait fallu tout refaire. Donc, toutes ces API, ils vont prendre WebGL du coup, ne peuvent pas exploiter pleinement les cartes graphiques d'aujourd'hui parce qu'ils n'ont juste pas accès au primitif qui leur permet d'exploiter les mémoires, etc."
+ ],
+ [
+  1447,
+  "Donc, toutes ces API, on ne peut pas continuer à les maintenir, à les faire évoluer. C'est pour ça qu'ils se sont dit, on va arrêter ici. Et donc, le groupe Chronos qui a fait toutes ces API, on le voit, il y a un petit éter de famille dans les logos là, ils ont fait une nouvelle API qui s'appelle Vulkan, qui est sorti en 2016, et qui justement c'est une nouvelle génération d'appels graphiques qui est faite pour les nouvelles versions de cartes graphiques, donc accès aux mémoires, etc."
+ ],
+ [
+  1471,
+  "Et du coup, du coup, ça marche bien, c'est cross plateforme, ça marche sur plusieurs OS, donc tout va bien. Alors, s'il y avait qu'une seule API, ça serait trop simple, donc on a deux autres. Côté Microsoft, ils ont sorti DirectX 12 en 2014, donc juste avant, en fait, DirectX 12, c'est la même chose que Vulkan, donc nouvelle version nouvelle génération API graphique pour pour les appareils Microsoft les Xbox et compagnie et Apple a fait pareil donc ça c'est Metal API vous connaissez peut-être API graphique de Apple Pour les appareils Apple."
+ ],
+ [
+  1502,
+  "Du coup, on a trois API graphiques nouvelle génération, on peut dire, qui voilà, qui peuvent pleinement exploiter les nouvelles cartes graphiques. Et côté web, eh ben, ben, on s'est un peu arnaqué parce que on a toujours, on hérite des API OpenGL qui datent d'il y a longtemps. Donc, on aurait envie là, naturellement, de se dire, ben, s'il vous plaît, celles-là, on peut les avoir sur le web, ça serait cool, quand même."
+ ],
+ [
+  1522,
+  "Et donc, les concepteurs de navigateurs et de ces API, ils ont planché sur la question, en fait, dès 2017. Donc sortie de WebGL 2, ils se sont dit on va commencer à travailler sur une nouvelle API graphique et donc ils ont fait ce qui va devenir WebGPU."
+ ],
+ [
+  1537,
+  "Donc WebGPU c'est justement ils ont amené sur le web, ils ont fait une façade quoi, ils ont exposé les nouvelles API graphiques qu'on peut maintenant utiliser sur le web. C'est quand même relativement récent, 2021 c'était peut-être le premier working draft."
+ ],
+ [
+  1554,
+  "C'est sorti de l'état working draft il y a peut-être un an et un an et demi donc c'est assez récent encore. Comme on peut le voir sur Can I Use, qui nous dit globalement, no, you can't use. Voilà, donc les versions sont pas à jour, mais j'ai regardé tout à l'heure. En gros, c'est c'est pareil. L'idée, c'est que c'est utilisable sur tous les navigateurs, mais pas sur tous les OS."
+ ],
+ [
+  1572,
+  "Donc il y a des combinaisons navigateur-OS qui ne marchent pas, où c'est derrière un flag ou des choses comme ça. Donc voilà, on peut commencer à expérimenter, faire des choses avec, mais c'est pas utilisable pleinement en production. Donc ok, on y arrive maintenant enfin à cette fameuse API WebGPU."
+ ],
+ [
+  1587,
+  "Donc WebGPU, on l'a vu, c'est finalement une façade qui permet d'utiliser Metal, DirectX 12, Vulkan. Et la chose intéressante, c'est que du coup, on n'a qu'une seule API pour ces trois API. Si demain il y a une quatrième API qui arrive, ben dans WebGPU, normalement, il y aura rien à changer."
+ ],
+ [
+  1604,
+  "Ils vont juste, ils vont juste linker vers la nouvelle API. Donc en voyant des choses comme ça, on pourrait dire ça a un petit air de un nouveau standard pour les gouverner tous. Et ça fait n+1 standard. En fait, pas vraiment, parce que sur le web, rappelez-vous, on n'a pas accès à ces API Metal DirectX 12 et Vulkan, donc c'est pas une option en plus."
+ ],
+ [
+  1623,
+  "C'est juste, on n'avait pas le choix, on ne pouvait pas faire autrement. Donc c'est vraiment, voilà, une nouveauté. On a accès à ces trois nouvelles API, enfin ces API qui ne sont pas vraiment nouvelles du coup. Et donc avec WebGPU, on va pouvoir faire ce que permettent de faire ces trois API, c'est-à-dire, toujours pareil, dessiner des choses à l'écran et faire des calculs."
+ ],
+ [
+  1644,
+  "La partie dessiner des choses à l'écran, on l'a vu, c'est toujours pareil, c'est 3D pipeline. Donc ça, je vous ai dit, ça ne dépend pas de la API graphique. Donc on va pouvoir faire la même chose avec WebGPU, mais la même chose, plus efficacement, c'est un peu le but. Donc cette 3D pipeline, on a vu en WebGL, la API ça ressemblait à ça, c'était plein d'appels de fonctions, et en WebGPU pour faire à peu près la même chose, ça va ressembler plutôt à ça."
+ ],
+ [
+  1667,
+  "Donc c'est la syntaxe de WebGPU. On voit qu'on a juste un appel à la API là, donc une fonction create 3D pipeline. Des noms plutôt explicites là où avant c'était un peu incompréhensible à ce qu'on voit là. Ici on a des fonctions."
+ ],
+ [
+  1682,
+  "Alors les fonctions sont un peu plus haut niveau. Par contre ce qu'il y a dedans là c'est encore plus bas niveau. Il ne faut pas se dire que WebGPU va être plus simple, c'est un peu l'inverse. C'est le prix de la puissance. C'est plus puissant, c'est encore plus bas niveau. Donc là où dans WebGL par exemple l'antialiasing c'est un peu fait tout seul dans WebGPU il faut recoder l'antialiasing."
+ ],
+ [
+  1703,
+  "Ici là au milieu Il faut aligner des octets, enfin ou des, oui des octets par paquet de huit ou seize, en mettant des zéros pour combler les trous. Enfin c'est vraiment du, c'est du bas, bas niveau quoi. Donc donc voilà, faut pas dire que ça va être plus simple, c'est un peu l'inverse."
+ ],
+ [
+  1718,
+  "Mais au moins la syntaxe est pas mal. Là on a, voilà on a un gros objet parce que l'expérience montre que c'est plus facile de mettre un gros objet plutôt plein d'arguments. On peut avoir des objets, des tableaux, voilà on fait tout ce qu'on veut en JavaScript. C'est beaucoup plus, beaucoup plus commun."
+ ],
+ [
+  1736,
+  "Et donc ensuite notre programme il va ressembler comme tout à l'heure voilà donc on a notre setup et notre fonction loop le setup on va avoir un peu toujours pareil on a moins d'appels de fonctions là on a on voit ici la create render pipeline il y a moins d'appels de fonctions et on va passer plus de choses à chaque appel donc je vous fais pas le détail mais l'idée c'est c'est un peu toujours pareil moins d'appels et plus de données à l'intérieur parce que cette fois on peut passer des objets Et donc, vu qu'il y a moins d'appels à API WebGPU, la charge qu'on a vue tout à l'heure, la charge sur le CPU, elle va être beaucoup moins importante parce que il y a moins de choses à valider à chaque appel de API."
+ ],
+ [
+  1776,
+  "Et donc, rien que comme ça, par cette conception API, en fait, on va alléger le CPU. Et donc, on va pouvoir comparer, parce qu'il nous faut des chiffres. Ici, c'est WebGL, ce que je vous ai montré tout à l'heure, les 15 000 sphères qu'on dessine à 13 millisecondes."
+ ],
+ [
+  1791,
+  "donc ça c'est le truc naïf on fait des quinze mille fois dessiner l'atmosphère dessiner l'atmosphère treize millisecondes et si je fais la même chose WebGPU Méthode naïve toujours, on passe à deux, cinq mises. Donc on a divisé par bien quatre le temps de CPU là en JS pour faire exactement la même chose."
+ ],
+ [
+  1808,
+  "C'est la même rédond pipeline, les mêmes shaders, etc. C'est juste on a changé API. Donc c'est pas mal divisé par quatre le temps. C'est pas mal, mais c'est pas une révolution. Voilà, on n'y est pas encore. La révolution se cache ailleurs. Donc ici on a la méthode naïve. On a parlé tout à l'heure, on quinze mille fois dessine la sphère."
+ ],
+ [
+  1824,
+  "Il y a toujours les instances, évidemment, dans WebGL, dessiner la sphère 15 000 fois. On voit que le temps il est bien inférieur. La petite révolution, elle est dans la troisième option qui s'appelle le Render Bundle. Et là, vous ne voyez aucune différence parce que parce que c'est les mêmes objets."
+ ],
+ [
+  1839,
+  "L'idée des Render Bundles, c'est que ça va permettre d'afficher n'importe quelle quantité d'objets qui peuvent être différents, ils peuvent être tous différents, avec la performance des des instances, c'est-à-dire un coût CPU quasiment négligeable. Et donc ça, c'est une petite révolution parce que là où les instances C'est très bien, mais ça marche que si c'est plein de fois le même objet."
+ ],
+ [
+  1857,
+  "Là, on a accès à la même performance, c'est-à-dire un coût Cpu négligeable avec potentiellement 15 000 objets différents. Donc c'est là où ma démo, elle est un peu voilà, je savais pas faire 15 000 objets différents, donc je peux vous montrer une petite vidéo, vidéo faite par BabylonJS il y a longtemps d'ailleurs."
+ ],
+ [
+  1872,
+  "C'était un des premiers à faire des démos BabylonJS, un genre d'équivalent à ThreeJS. Et donc là, ils ont à gauche une scène avec pareil plein d'arbres, plein d'objets. dessinant en WebGL et à droite c'est la même en WebGL et donc à gauche c'est tout CAD à droite c'est fluide voilà donc en fait c'est ce que je viens de vous raconter j'attends que les chiffres arrivent en WebGL ils avaient 15 FPS 63 millisecondes sur le CPU donc c'est plein d'objets différents on fait voilà je voulais montrer un gros un fort coup sur le CPU et en WebGL ben aucun problème 0,2 millisecondes de CPU par frame parce que ben avec les render bundles on peut on a un coup CPU qui est négligeable Et ça, pour le coup, bah ça, c'est une petite"
+ ],
+ [
+  1914,
+  "révolution quand même, parce que ça redéfinit ce qu'on est capable d'afficher sur une page web, rien que ça quand même. Parce que là où avant, on avait une scène très complexe avec plein d'objets, on pouvait juste pas l'afficher, ou alors on pouvait pas l'animer. Peut-être on peut l'afficher en one shot, mais c'est pas assez fluide pour faire une animation, animation ou même bouger dans l'interface, c'est pareil."
+ ],
+ [
+  1932,
+  "Et là, avec WebGL, bah on peut afficher des scènes énormes avec plein d'objets différents. Alors, faut pas s'amuser à charger des milliers d'objets dans votre navigateur. Mais par contre, on peut imaginer des use cases où en local vous avez un, je sais pas, une scène, enfin, des fichiers 3D en local, vous pourrez les mettre, les drag and drop sur votre interface."
+ ],
+ [
+  1951,
+  "En WebGPU, on peut les afficher, alors qu'en WebGL, on pouvait juste pas. Donc petite révolution quand même les Render Bundle. Et je vais vous juste passer rapidement sur expliquer comment marche cette sorcellerie des Render Bundle. En fait, l'idée c'est un peu toujours pareil, c'est on va faire plus de choses dans le setup pour faire moins de choses à à chaque frame."
+ ],
+ [
+  1971,
+  "Du coup, il y aura moins de choses, moins de charges à chaque frame. Donc, les rendermannel, on va créer un rendermannel au setup. On en fait une seule fois, une fois pour toutes. Et en fait, dans le rendermannel, dans le setup, on va venir encoder tout ce qu'on voudra faire plus tard."
+ ],
+ [
+  1986,
+  "On va prévoir en avance de phase. Je vais vouloir utiliser cette pipeline, ce shader, ce buffer, etc. On met tout dans le rendermannel, qui va du coup 3D, préencoder tout ce qu'il faut. Et du coup, dans le loop, à chaque frame, il y a Plus rien à faire, on dit juste exécute le Windows Bundle qui a déjà tout tout compacté ce qu'il faut quoi."
+ ],
+ [
+  2007,
+  "Et donc forcément à chaque frame il y a quasiment plus rien à faire, très peu de charge CPU et c'est pour ça que peu importe le nombre d'objets, peu importe s'ils sont différents, on a on a une charge CPU qui est quasiment négligeable. Donc petite révolution côté côté affichage, côté dessin, afficher des choses graphiques à l'écran."
+ ],
+ [
+  2024,
+  "Maintenant on va s'occuper de la partie calcul, la partie GPU et ce ne serait pas une petite révolution là-dedans. Donc pour le GPU, donc les calculs, on a vu tout à l'heure WebGL, on a vu hacker la Raynor Pipeline, c'était un peu bizarre. On pixelise des triangles, on utilise le fragment shader pour faire nos calculs, etc."
+ ],
+ [
+  2043,
+  "Les API graphiques nouvelle génération, les Vulkan et compagnie, ils ont apporté un truc qui s'appelle le compute shader. Et là, ça a une meilleure tête quand même. On se dit que c'est plus optimisé. On a un shader, compute shader, à priori, il fait des calculs. Il prend en paramètre des données en entrée, il fait ce qu'il veut avec et il a des données en sortie."
+ ],
+ [
+  2060,
+  "C'est hyper vague, mais c'est fait exprès et que justement on peut faire littéralement ce qu'on veut avec. Donc par exemple, enfin ça c'est voilà API WebGPU pour les compute shaders. Donc déjà on a une compute pipeline. On peut voir aussi que c'est aussi un peu future-proof parce que tout à l'heure on avait une create render pipeline."
+ ],
+ [
+  2080,
+  "Là on a une compute pipeline. Demain s'il y a d'autres types de pipelines qui sortent, par exemple du ray tracing, c'est encore complètement différent. Il y a des Des intersections de rayons, etc. Peut-être y aura d'autres types de render, de pipeline. Eh bien, API est prévu pour pour pouvoir être étendu dans le futur."
+ ],
+ [
+  2097,
+  "Enfin, en fait, une bonne Conception API, quoi. Là où WebGL était un peu coincé parce que c'était compliqué. Donc ici on a encore une fois un appel de fonction compute pipeline avec notre petit compute shader à l'intérieur et je peux vous montrer un petit exemple de compute shader."
+ ],
+ [
+  2113,
+  "Donc compute shader ici dans le dans le langage WebGL qu'on prononce WebGL je crois, qui est du coup WebGL shading language. Alors petite particularité. WebGL, le langage de shaders de WebGL, c'est WebGL."
+ ],
+ [
+  2128,
+  "Ils ont repris le langage de shaders d'OpenGL. Ce que je vous l'ai dit, c'est WebGL, c'est littéralement un portage du OpenGL sur le web. Donc ils ne sont pas embêtés, ils ont repris le shader. WebGPU ne pouvait pas faire ça parce que c'est une façade sur trois API graphiques différentes. On a Metal, DirectX 12 et Vulkan, qui ont chacun leur langage de shaders."
+ ],
+ [
+  2146,
+  "Et donc ils ne pouvaient pas reprendre un langage existant. Donc ils ont dû recoder, enfin refaire leur langage de shaders. Après, bon, ça prend vite. c'est pas le langage en soi qui est compliqué c'est plus les concepts je dirais mais voilà donc c'est un langage à à apprendre ici j'ai un petit exemple de compute shader juste pour très simple pour l'exemple on a un tableau ici tableau input on a un tableau output donc on a des types etc et ici on a une fonction main qui prend en paramètre un id donc un identifiant d'invocation c'est en gros l'idée du thread sur le GPU pour savoir où on est enfin qui est qui est ce qui exécute ça Et du coup, on utilise cette ID pour faire ce qu'on veut"
+ ],
+ [
+  2186,
+  "avec nos tableaux. Donc là, par exemple, je prends un élément du tableau d'entrée, je multiplie par deux, je mets dans le tableau de sortie. C'est tout bidon, mais c'est juste un exemple pour vous montrer que finalement, en quelques lignes, là, on a écrit un algo de calcul parallèle qui double tous les nombres d'un tableau."
+ ],
+ [
+  2203,
+  "Voilà. Donc c'est là où faut distinguer un petit peu. C'est pas parce qu'il y a pas beaucoup de code que c'est simple. C'est un peu l'idée dans WebGPU. C'est pas très verbeux, mais c'est pas simple non plus. Mais voilà, finalement, on peut assez rapidement faire un algo de calcul parallèle."
+ ],
+ [
+  2218,
+  "Et donc, si je fais ça avec mes poissons, je vais calculer toujours pareil la nouvelle position des poissons avec WebGPU. Donc là, on a les trois moteurs, je dirais. On va retirer JavaScript parce que c'est beaucoup trop long. Et on voit, bonne nouvelle, c'est plus rapide que WebGL."
+ ],
+ [
+  2234,
+  "On s'y attendait. Alors là, on se dirait qu'on pourrait dire que c'est deux fois plus rapide que WebGL. J'ai une interprétation, mais c'est avis personnel. Peut-être que je me plante, mais je pense que la différence entre WebGL et WebGPU dépend assez fortement de la nature de l'algorithme, parce que dans le calcul, là, finalement, le surcoût de WebGL par rapport à WebGPU, c'est pixeliser les triangles et c'est exécuter les petits shaders."
+ ],
+ [
+  2260,
+  "Et en fait, je pense que si on a énormément de calculs, pas très coûteux, on aura plus le surcoût de pixeliser des triangles, des triangles plus grands à pixeliser, alors que si on a très peu de calculs très lourd. Finalement, il y a moins de triangles appiscalisés, donc ça va être moins de surcoût de WebGL."
+ ],
+ [
+  2277,
+  "Donc, je pense que selon la nature du programme, il y aura plus ou moins de surcoût de WebGL sur WebGL. Mais je pense que dans tous les cas, c'est plus rapide WebGL. C'était juste petit aparté pour dire que c'est pas juste simplement deux fois plus rapide. Voilà, donc je ferme la parenthèse. Et du coup, on a encore un hardware, une API qui est plus efficace qu'avant."
+ ],
+ [
+  2297,
+  "Donc, qu'est-ce qu'on va faire naturellement ? On va mettre plus de poissons. Donc là, on en a deux fois plus que tout à l'heure. On a un temps de calcul qui a à peine augmenté. Je crois que tout à l'heure on était à six millisecondes. Là, on est à sept huit. Le temps de rendu a sûrement augmenté parce que quand même on bourrine un peu là."
+ ],
+ [
+  2312,
+  "Il y a beaucoup de poissons. Et le temps CPU toujours négligeable parce que c'est des instances parce que c'est toujours les mêmes, mais on pourrait avoir quinze mille poissons différents. Dix mille poissons. Voilà. Donc finalement, ça marche plutôt bien. Pour rappel, c'est toujours l'algorithme nul. On n'a pas touché."
+ ],
+ [
+  2327,
+  "Donc, en fait, si on optimisait l'algorithme, on gagnerait du temps de calcul. Si on avait des modèles un peu plus petits, vu qu'ils sont tout petits, on voit rien, on gagnerait du temps de rendu. Donc là, je pense qu'on peut facilement atteindre des dizaines de milliers de poissons qui flotteraient comme ça dans la slide."
+ ],
+ [
+  2343,
+  "Donc voilà. Donc tout à l'heure, on voyait ça en WebGL, on disait ouais, c'est fou, on peut faire plein de trucs. En fait, imaginez ce qu'on va pouvoir faire avec WebGPU, qui est encore bien plus puissant. Donc Petit retour sur la compute pipeline."
+ ],
+ [
+  2358,
+  "Je vous ai dit données entrées, données sorties, c'est très vague parce qu'on peut faire plein de choses. Je vais vous montrer des petits exemples de ce qu'on peut faire. Données d'entrée en fait dans API WebGPU, donc en JavaScript, c'est des read buffers. Read buffers en JavaScript c'est littéralement un tableau d'octets, donc on peut pas faire plus bas niveau."
+ ],
+ [
+  2375,
+  "Et sur les tableaux d'octets, on fait des vues pour dire cette octet en fait c'est un tweet ou des choses comme ça. Donc là vraiment c'est le plus bas niveau qu'on peut faire. Et du coup on peut On peut mettre n'importe quelle donnée dans ces octets en fait. On peut dire que ce tableau d'octets, c'est une image, et du coup, on fait un traitement d'image dans un compute shader, de manière plus efficace que dans un vertex, dans un fragment shader."
+ ],
+ [
+  2398,
+  "Parce que fragment shader, on a, on va pixeliser des triangles, alors que là, il n'y a pas de triangle à pixeliser, c'est juste un tableau en entrée, un tableau en sortie, le compute shader qui est fait pour ça. Donc a priori, ça sera plus efficace. Donc traitement d'image, voilà, dans un compute shader, on peut dire sinon que notre tableau de d'entrée, d'ailleurs, on peut en mettre plein, plein de tableaux d'entrée, plein de tableaux de sortie."
+ ],
+ [
+  2418,
+  "On peut dire en fait, c'est des matrices, des tableaux de nombres, et du coup, on peut, on peut multiplier des matrices en parallèle dans le compute shader, et du coup, faire tout ce qui est lié au au calcul de matrices, la physique, simulation physique, des graphes, on peut encoder des graphes dans des matrices, l'IA avec les réseaux de neurones, etc."
+ ],
+ [
+  2434,
+  "un peu tout ce qu'on veut. Donc voilà pour le petit comparatif. Finalement, WebGPU a corrigé pas mal de problèmes qu'on avait vus tout à l'heure. On a une syntaxe qui est beaucoup plus moderne avec les objets. Il y a même des des promesses qui sont envoyées par certaines fonctions."
+ ],
+ [
+  2450,
+  "Les opérations sont encapsulées dans des passes, des render passes par exemple, plutôt que tout à l'heure en WebGL il y avait l'état global qui est difficile à maintenir. Là on va plus pouvoir encapsuler nos états. On a supprimé complètement la charge CPU grâce au 3D bundle et les calculs sont bien plus performants et intuitifs aussi grâce au compute shader."
+ ],
+ [
+  2469,
+  "Petit point pour terminer rapidement sur l'écosystème WebGL. Donc on a vu voilà WebGL cette façade derrière les trois API. En fait ces API là c'est des API graphiques Pour bureaux, on peut faire, ça se passe en dehors du web, on peut faire des jeux vidéo, des choses comme ça."
+ ],
+ [
+  2484,
+  "Et donc ceux qui ont construit WebGPU, en particulier les concepteurs de navigateurs, ils se sont dit, ça serait dommage que WebGPU s'asseoirait restreint au web, si en fait c'est une façade sur des API qu'on peut utiliser en dehors du web. Donc ils ont eu la bonne idée de extraire leur implémentation de WebGPU."
+ ],
+ [
+  2501,
+  "Donc Chrome, Chromium a extrait par exemple une librairie qui s'appelle Dawn, qui est l'implémentation WebGPU de Chrome en C++. Donc c'est utilisé dans l'navigateur, mais on peut aussi l'utiliser en dehors, dans n'importe quel programme en C++. Firefox, ça fait pareil avec sa librairie d'oulejpu, donc Firefox s'est fait en Rust."
+ ],
+ [
+  2519,
+  "Ils ont une librairie en Rust qu'on peut utiliser dans, bah dans n'importe quel programme Rust. Et Safari, Safari s'en fout un peu du cross-platform finalement parce que de toute façon c'est Apple, donc ça se trouve ils font juste passe-pla-ver-métal. Et voilà, ça va bien."
+ ],
+ [
+  2534,
+  "Mais bon, grâce à Chrome et Firefox, on a deux API, deux, enfin, librairies, données. et WebGL GPU qu'on peut utiliser du coup en dehors en dehors du web et donc par dessus tout ça il y a tout un écosystème qui s'est construit donc on a on va partir de API WebGL GPU en JavaScript qui est implémentée dans Chrome, Safari, Firefox via via Données et WebGL GPU il y a aussi des petits programmes qui est un petit programme qui est écrit en C plus plus qui s'appelle Node et du coup Node utilise le même librairie Données Donc on peut utiliser WebGPU dans Node et la même chose, petit programme qui est fait en Rust s'appelle Deno, donc on peut utiliser WebGPU dans Deno, donc côté serveur en dehors du web."
+ ],
+ [
+  2579,
+  "Et pareil, on peut utiliser donc l'événéry Dawn ou WebGL dans n'importe quelle application Rust ou C++. Et on va pouvoir ramener ces applications sur le web grâce à WebAssembly. Et la boucle est bouclée. Finalement, vous pouvez choisir un langage, C++, Rust."
+ ],
+ [
+  2596,
+  "TypeScript et bah ça tourne partout, ça tourne sur le web, sur toutes les plateformes grâce à toutes ces librairies-là. Donc voilà, gros écosystème. Il y a aussi les librairies qui sont en train de de migrer du coup vers vers WebGPU, vers WebGPU."
+ ],
+ [
+  2611,
+  "Donc c'est en cours, je vous disais, c'est pas encore complètement utilisable en production, mais ils sont en train, ils empruntent le chemin quoi, parce que c'est quand même un petit chantier. Donc toutes ces applications qui utilisaient historiquement WebGL, ben on peut penser qu'elles vont être soit plus performantes, soit avoir plein de nouvelles features."
+ ],
+ [
+  2626,
+  "Sachant que oui, j'ai oublié de le dire, mais une forme de progrès, c'est aussi de faire la même chose qu'avant, mais de manière plus performante, moins gourmande en énergie, etc. C'est aussi pas mal. Donc voilà, toutes les librairies. On a aussi côté IA, on a Hugging Face qui permet d'exécuter, enfin de faire l'inférence de modèles sur WebGPU, donc avec leur API ici en TypeScript."
+ ],
+ [
+  2647,
+  "On peut envoyer tout ça sur le cloud grâce à entre autres Cloudflare. On peut utiliser WebGPU dans les Cloudflare Workers. Alors, je me souviens plus. C'est peut-être une sur une feature de workers payantes. Je ne me souviens plus trop parce qu'il faut maintenir. Enfin, c'est peut-être un peu compliqué quand même de mettre des GPU sur des workers."
+ ],
+ [
+  2663,
+  "Mais voilà, ça marche. Et sinon, vous pouvez aussi utiliser, par exemple, un cloud souverain si vous voulez pas donner vous donner aux Américains. Vous pouvez louer des instances GPU. Voilà, ça fonctionne très bien. C'est pareil."
+ ],
+ [
+  2678,
+  "Voilà, on arrive au bout. Je vous ai fait un énorme QR code avec les liens. de des slides déjà des du coup vous avez le code des démos avec enfin tout ce que vous avez vu je remercie Bob pour sa participation qui a survécu à ce toll finalement merci aux orgas et bénévoles du Sunny Tech parce que c'est vraiment Conférence agréable, et merci à vous pour votre présence."
+ ],
+ [
+  2701,
+  "Et j'espère que ça vous aura plu. On a peut-être un petit peu de temps pour les questions, si vous voulez. Merci."
+ ],
+ [
+  2716,
+  "Cinq minutes pour les questions, sinon je serai quelque part dehors. S'il y a des questions, vous êtes loin. Ouais."
+ ],
+ [
+  2734,
+  "Oui. Alors la question, c'est leur rétrocompatibilité de WebGPU sur les cartes graphiques. Je crois qu'ils ont, ils ont sûrement un support de quelques versions de, par exemple, DirectX 12. Je crois que ça marche aussi sur DirectX 12. Et puis de toute façon, je dirais que c'est plus du côté des API Vulkan et Metal."
+ ],
+ [
+  2752,
+  "Je saurais pas trop dire précisément c'est quoi leur support, mais je pense c'est relativement récent. Et de toute façon, je suis en train de me dire que Il faut, il faut des choses assez récentes, notamment sur les navigateurs. Il faut que ça supporte WebGPU. Donc, je pense la CIP, c'est quand même des choses plutôt récentes."
+ ],
+ [
+  2767,
+  "Pour des choses plus anciennes, je saurais pas dire. Voilà, si on veut remonter à dix, quinze ans, je saurais pas dire s'il y a du support. Donc voilà, la CIP, c'est plutôt des choses récentes, quoi. Voilà."
+ ],
+ [
+  2783,
+  "D'autres questions ? Ah oui. Comment WebGPU choisit API qu'il utilise donc parmi les 3D coup Metal, DirectX 12 et Vulkan ?"
+ ],
+ [
+  2798,
+  "Je pense que ça joue juste sur l'OS ou le navigateur, enfin une combinaison des deux. Plutôt l'OS, je pense. Enfin sur Metal, sur Apple ils vont utiliser Metal. Sur je sais pas Linux, peut-être plutôt Vulkan. Donc tu vois c'est donc déjà c'est à la main de WebGPU. Je suis pas sûr qu'on ait la main là-dessus, mais je pense c'est plutôt de l'OS."
+ ],
+ [
+  2815,
+  "Ils doivent prendre le plus performant en fonction de l'OS. Je sais pas quel critère, mais mais voilà."
+ ],
+ [
+  2831,
+  "Merci à vous."
+ ]
+]

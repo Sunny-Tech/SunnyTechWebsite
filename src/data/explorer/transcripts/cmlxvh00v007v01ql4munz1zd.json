@@ -1,0 +1,674 @@
+[
+ [
+  10,
+  "Je m'appelle Philippe Charrière. Je suis. Alors vous pouvez me suivre sur les réseaux sociaux. Ah oui, on ne peut pas grandir plus. Je suis en pleine. Non, alors attends, si on va voir ce que ça va donner. Si je fais ça, ça ne va pas changer."
+ ],
+ [
+  28,
+  "Bon, c'est pas très grave de toute façon. Vous pouvez me suivre sur les réseaux sociaux essentiellement sur Bluesky. Alors peut-être que d'ici vous voyez pas, mais c'est @43. J'ai org et puis bluescale social ou sur LinkedIn."
+ ],
+ [
+  43,
+  "Je suis sur X mais il y allait pas. De toute façon, j'y vais plus. Je suis solution architect chez Docker, c'est-à-dire que j'aide à la fois en interne mes collègues non techniques sur des sujets techniques et leurs clients sur des sujets techniques pour les aider à enboarder. Vous avez le petit QR code que je remettrai à la fin aussi."
+ ],
+ [
+  61,
+  "Je remercie bien sûr l'équipe Sonytek et puis à toi de m'aider à faire l'ouverture du talk. C'est pas grave. Et donc, je vais parler de d'agents de code et de tout petits modèles de langage."
+ ],
+ [
+  78,
+  "Alors, qui utilise déjà des LLM de manière locale ? Ok. Qui ne sait pas ce que c'est qu'un LLM ? Vous avez le droit de le le voir. J'ai des slides de rappel de toute façon. Qui sait ce que c'est qu'un modèle d'embedding ? D'accord."
+ ],
+ [
+  93,
+  "Donc, il y en a qui savent pas. J'ai bien fait de fermer les slides de rappel. Qui sait ce que c'est que du function calling ? Ok. Cool. Bon, bon, on va voir maintenant si j'arrive au bout. Alors, petit disclaimer, c'est un, c'est la v001, c'est un work in progress parce que j'ai en fait tous les jours j'ai envie de rajouter des choses dans ce dans ce talk."
+ ],
+ [
+  113,
+  "J'ai une énorme dissonance cognitive en ce qui concerne l'IA. Alors pas que l'IA, mais en tout cas pour ce qui nous intéresse aujourd'hui, à partir de l'IA, je fais énormément d'anthropomorphisme. Donc quand je parle de Claude, c'est elle. Soyez pas surpris. S'il y en a qui ça gêne, j'arrive pas à faire autrement. Les émojis qui sont dans la présentation viennent de moi et pas de l'IA."
+ ],
+ [
+  132,
+  "Je mettais des émojis. J'étais la première personne à mettre des émojis dans les pipelines de GitLab quand j'ai bossé chez GitLab. Il y en a qui disent que c'est une légende, mais si vous demandez aujourd'hui à GitLab, s'il y a encore des anciens, ils vous diront que c'est vrai. Donc ça m'emmerde énormément que l'IA foute des émojis partout parce que c'était ma marque de fabrique."
+ ],
+ [
+  149,
+  "J'ai planté, je pense, le CFP de DevOps France une année. En étant le premier à mettre des émojis dedans. Je dédicace cette présentation à ceux qui aiment coder et qui le font pas que pour le boulot, mais aussi pour le plaisir."
+ ],
+ [
+  164,
+  "Est-ce qu'il y a des gens qui ne sont pas développeurs ou qui ne développent pas du tout ? Ok, tu fais quoi si c'est pas indiscret ? Un fra, ok, c'est bien aussi. C'est le truc où je me noie dedans, mais excuse-moi. Ok, très bien."
+ ],
+ [
+  179,
+  "Bon, je vous la dédie à tous les deux aussi, c'est pas de problème. mais ma perspective un peu développeur même si je suis plus un vrai développeur depuis très longtemps depuis que l'IA générative est arrivée et que surtout chez Docker on nous a ouvert l'accès à OpenAI, Claude, Gemini, peut-être d'autres je suis en plein déclin cognitif alors qu'est-ce que je veux dire par déclin cognitif alors j'oublie à chaque fois de mettre les URLs dans le slide mais si vous recherchez les si vous avez besoin des URLs vous venez me voir aujourd'hui ou enfin plutôt demain Et je vous donnerai les liens."
+ ],
+ [
+  214,
+  "Il y a une étude qui a été faite où on deux équipes. On leur donne un problème à résoudre. Il y a une équipe qui a droit à l'IA et il y a une équipe qui n'a pas droit à l'IA. Et au bout de dix minutes, l'équipe qui a droit à l'IA, on lui enlève l'IA. Et là, c'est PLS, ils n'arrivent pas à régler le problème. Il y a un petit blocage, quoi. Le cerveau ne marche plus."
+ ],
+ [
+  230,
+  "On s'aperçoit aussi que l'engagement cérébral est de plus en plus réduit. L'engagement cérébral, c'est la capacité que vous avez à régler un problème. par vous-même. En fait, vous vous concentrez pour régler un problème. Et donc, maintenant, globalement, on vous dit tiens, il faut régler tel problème, qu'il soit technique ou pas."
+ ],
+ [
+  250,
+  "Il y a un réflexe qui est au bout de trois minutes. Alors, je généralise, mais qui est au bout de trois minutes, si vous savez pas, si vous n'êtes pas un début de piste, vous allez utiliser l'IA pour aller plus loin. Et du coup, il y a un truc qui m'embête beaucoup."
+ ],
+ [
+  265,
+  "Alors moi, je suis j'ai 57 ans. Il y a des gens qui ont au moins cet cagent dans la salle. Tu les fais pas, toi non plus. Bravo, c'est bien. Pour les autres, enfin pour les plus jeunes, je suis désolé pour le monde, mais je parle un peu de génération sacrifiée."
+ ],
+ [
+  282,
+  "Il y a pas mal de jeunes qui arrivent sur le marché qui n'ont pas eu le temps de se faire leur propre réseau de neurones, mais le vrai, le biologique, et qui en fait n'ont pas mis en place ce principe de réflexion et commencent à démarrer directement avec l'IA pour résoudre tous les problèmes."
+ ],
+ [
+  297,
+  "Pareil, à chaque fois que je parle, tout ce dont je parle, c'est dans un contexte IT. Parce que je ne connais que ça. Donc finalement, quelque part, on est dans un mode d'impuissance à prise. On devient totalement dépendant de l'IA. Il peut y avoir des gens dans la salle qui ne sont pas d'accord avec moi."
+ ],
+ [
+  314,
+  "C'est pas un souci. J'exprime juste. Ça n'engage que moi. Et moi, ce déclin cognitif, je le vis, mais complètement là depuis depuis deux ans, je pense, même si ça a commencé un petit peu avant. Et découvre finalement par rapport à moi-même, mais à ce que je vois dans le boulot autour de moi, dans d'autres boîtes, chez des clients, que bon, on se dirige de plus en plus vers des risques."
+ ],
+ [
+  337,
+  "Donc, il y aurait le black-out, par exemple. Vous avez vu qu'il y a pas longtemps, on s'est retrouvé à plus pouvoir utiliser certains modèles de cloud parce que il y a un gars aux États-Unis qui a dit : il faut surtout pas que si on n'est pas américain, on puisse accéder à ces Local models."
+ ],
+ [
+  353,
+  "Bon, c'est peut-être une exception, mais si ça arrive une fois, ça peut peut-être arriver une autre fois. On a un problème aussi, c'est que je pense qu'on aura un problème énergétique. Il y a pas longtemps, il y a, je crois que c'est, alors si je me trompe, désolé, il y a un industriel chinois qui a investi en France pour montrer des montées des datacenters, datacenters pour de l'IA."
+ ],
+ [
+  371,
+  "Parce que nous, on a de l'électricité en France. Mais si nous, on est un petit pays, si les gens d'ailleurs viennent prendre de l'électricité chez nous, c'est que bah il y a peut-être un besoin. Et dis si un jour on a moins d'électricité ou que l'électricité est trop chère, bah un peu de problème à fournir des services d'IA."
+ ],
+ [
+  390,
+  "Et alors j'aime bien les scénarios catastrophes, donc on pourrait tomber dans ce que j'appelle l'hiver du code. C'est qu'on se retrouve à un moment donné Pas forcément de manière définitive, mais par période, avec pas d'IA. Donc, imaginez les équipes de dev en ce moment sans IA."
+ ],
+ [
+  407,
+  "Qu'est-ce qui se passe ? Dans les boîtes où vous bossez, où vos clients, il y a déjà beaucoup de devs qui utilisent l'IA pour coder. Ouais, ok. Et alors même sans IA, qui a été emmerdé quand GitHub était en rad ?"
+ ],
+ [
+  422,
+  "Ah, il y a quand même. On peut pas commiter, on peut pas synchroniser rien du tout. Donc Ça pourrait être le truc un peu problématique. On a une industrie, notre industrie de logiciels, elle devient de plus en plus dépendante de l'IA. Et en plus d'une IA qui est qui n'est pas normalement, je ne suis pas souverainiste, mais on dépend d'une IA qui est essentiellement américaine ou chinoise aussi pour certains cas."
+ ],
+ [
+  445,
+  "Donc, imaginons, c'est la fin du monde. Nous, les déf, qu'est-ce qu'on fait ? Un ? Ils ont putain, ils ne sont à rien. Pardon. La sieste. Ouais, c'est une bonne idée. Il faudrait peut-être qu'on résiste un petit peu. Alors, je parle de résistance individuelle."
+ ],
+ [
+  462,
+  "C'est mon petit combat personnel. Depuis, alors sur un autre pré, j'avais un schéma pour ça, mais mon mode de fonctionnement de mon cerveau a énormément changé depuis que je me suis mis à utiliser Claude Code avec un mode de token Open Bar."
+ ],
+ [
+  480,
+  "Donc, je ne suis plus capable de coder, par exemple, tout seul, sans IA. Ou alors le redémarrage est long, donc j'aimerais bien reprendre le contrôle de mon cerveau et faire, par exemple, un peu plus de lotec. Alors, à d'habitude, j'en ai toujours sur moi, mais ça, j'ai des carnets de partout et des stylos."
+ ],
+ [
+  499,
+  "J'adore les stylos, j'adore les carnets. Je me fais engueuler par ma femme parce que j'en achète partout, je les entame sur dix pages et puis j'en entame un deuxième. Mais j'essaie de revenir à un mode où toute réflexion d'abord est écrite et je le fais sur du papier. Je pourrais faire aussi un O I I D E S, donc j'ai mis un petit emoji qui se marre parce que ça j'y arriverai jamais."
+ ],
+ [
+  517,
+  "De toute façon, c'est trop tard, c'est juste pas possible. Et puis il y a un petit domaine qui m'intéresse énormément, c'est les modèles locaux, les LLM locaux, donc le sujet d'aujourd'hui bien sûr, qui pourraient peut-être moi m'aider, mais pas que moi finalement, les entreprises ou peut-être vous, à s'éloigner un petit peu de cette addiction qui est la."
+ ],
+ [
+  540,
+  "Parce que moi, plus je l'utilise et plus je termine un truc, plus j'ai envie de continuer, passer à un autre truc. Et je suis dans un mode où j'ai un syndrome de l'imposteur. Je l'ai toujours eu, mais là, cette fois-ci, il est dopé aux stéroïdes, et c'est épuisant psychologiquement parlant."
+ ],
+ [
+  555,
+  "Alors, c'est là où je vais faire les rappels pour ceux. Alors, désolé pour ceux qui connaissent, et puis pour ceux qui connaissent moins, ben, ça sera, ça sera toujours ça de prix. Donc, c'est quoi un LLM ? Alors, c'est très rapide. Je fais des généralités, mais donc LLM pour Large Tiny Language Models. Un LLM en fait c'est un réseau de neurones dont la mission est de prédire des mots d'une manière probabiliste."
+ ],
+ [
+  576,
+  "Donc si vous lui parlez d'un chat, il va continuer votre sa phrase. Et dans mon exemple, il y a plus de chances qu'il continue la phrase avec le tapis que le fauteuil, parce que je ne sais pas dans un contexte de conversation avec le LLM, j'aurais dit que par contre Minou n'a pas le droit de s'asseoir sur le fauteuil sinon il est puni."
+ ],
+ [
+  597,
+  "Donc le LLM à partir de ce contexte-là va dire, ben un tapis c'est peut-être plus plus probable. On se sert des LLM pour faire ce qu'on appelle des applications d'IA générative. Alors l'IA, ça existe depuis plus longtemps qu'il y a trois ans. Le fonctionnement d'une application d'IA générative est assez simple."
+ ],
+ [
+  614,
+  "Vous posez une question, c'est le prompt. Alors une question après peut avoir d'autres informations. Vous la balancez à votre application d'IA générative, qui va la appeler un serveur de LLM qui lui a une API."
+ ],
+ [
+  629,
+  "Le serveur va donner les informations LLM, le LLM va lui donner des réponses, qui va le retourner à votre application IA générative, qui va vous la mettre en forme et va vous afficher une réponse. Et après vous pouvez reposer une question et ainsi de suite. Et puis il va falloir vous générer en mémoire, vous gérer en mémoire toute l'histoire de la conversation pour que le modèle se rappelle de ce dont vous avez parlé dans la question précédente."
+ ],
+ [
+  652,
+  "Alors un modèle d'embedding, qu'est-ce que c'est ? Alors ça s'appelle pas LLM. J'ai dû rappeler un LLM. J'appelais ça LLM aussi, mais en fait, ce n'en est pas un. Mais c'est un modèle qui a une seule vocation, c'est de transformer du texte en vecteur, donc en suite de chiffres."
+ ],
+ [
+  668,
+  "Donc chaque portion de texte, alors là j'ai mis des mots, mais ça peut être une phrase, correspond. Vous la donnez au modèle d'embedding, il la transforme en vecteur, et après tous ces vecteurs-là, ce qui est intéressant, c'est le vecteur d'un Vibe coding, ça s'est fait pour garder, on va dire une signification, la signification sémantique de la phrase sous forme de chiffres."
+ ],
+ [
+  694,
+  "Après, j'en sais pas plus, je sais pas comment ça fonctionne, mais globalement, les chiffres qui sont là, le premier, ça veut dire chat, par exemple. L'avantage de ça, c'est que vous pouvez faire des calculs de distance entre vecteurs et trouver les mots qui sont ou les phrases qui sont les plus proches des autres."
+ ],
+ [
+  709,
+  "Donc, vous stockez tous vos morceaux de mots et puis après, vous pouvez faire de la détection de De mots proches. Quand on parle de recherche de similarité, donc rechercher les phrases ou les mots les plus proches, en fait, vous allez à une question posée par l'utilisateur, vous allez la vectoriser avec le même modèle d'embedding, et après vous allez aller chercher dans tous les vecteurs que vous avez stockés ce qui ressemble le plus à votre question."
+ ],
+ [
+  738,
+  "Donc là, dans le cas de, je parle de comment réparer un moteur. Et ben globalement, tout ce qui se rapproche de 1, ça va être entretien moteur, panne mécanique, et une recette de tartes au beurre, par exemple, ça va s'éloigner. Donc c'est comme ça que vous arrivez à retrouver dans votre base de vecteurs, votre base vectorielle, ce qui est le plus proche de la question."
+ ],
+ [
+  756,
+  "Ce qui permet de faire ce qu'on appelle le RAG, Retrieval Augmented Generation, c'est-à-dire que tout à l'heure on avait mon exemple d'application d'IA générative, ça fonctionne de la même façon, mais avant d'envoyer la question au modèle Vous allez faire une recherche de similarité dans une base vectorielle."
+ ],
+ [
+  773,
+  "Vous allez récupérer toutes les informations qui ressemblent à votre question. Donc, en fait, ça va rajouter du contexte. Je ne sais pas si, par exemple, vous avez une question : c'est comment on pourrait utiliser les structures en Go pour faire, je ne sais pas, une base de données."
+ ],
+ [
+  791,
+  "Il va aller chercher ça dans sa base de vecteurs, tout ce qui est proche de ça, et il va le rajouter à votre question. Et ça, le LLM sait arriver à utiliser. Les données additionnelles et votre question pour construire une réponse pertinente."
+ ],
+ [
+  807,
+  "Maintenant, c'est quoi le function calling ? Alors, un modèle de langage, il est là pour générer de l'information. Ça peut être du texte. Moi, j'utilise que les modèles qui génèrent du texte, mais ça peut être de, ça peut être de l'image, ça peut être du son."
+ ],
+ [
+  823,
+  "Il y a différents types d'informations. Certains modèles ont le support de ce qu'on appelle le function calling, c'est-à-dire que ça Permet au modèle de reconnaître que peut-être il faudrait appeler une fonction, exécuter un bout de code. Mais le modèle, il va juste répondre en disant, il faudrait exécuter ça."
+ ],
+ [
+  838,
+  "Mais c'est pas l'exécuter. Un modèle n'est pas capable d'exécuter quoi que ce soit. Donc en fait, vous donnez au modèle tout à l'heure en lui donnant des informations qui venaient du rag, mais sinon là, vous donnez au modèle un catalogue d'outils, une liste de fonctions par exemple, en décrivant à quoi sert la fonction, les paramètres qu'il faut lui passer, le type de retour qui est attendu."
+ ],
+ [
+  856,
+  "Qu'en fait, c'est dans une description d'information qui permet au modèle de dire ah ben tiens quand Philippe demande l'adresse de la meilleure pizza à Tokyo, meilleure pizzeria à Tokyo, il faut peut-être appeler la fonction search pizza avec en paramètre le nom de la ville par exemple."
+ ],
+ [
+  872,
+  "Et en fait, ce function calling, c'est la base de tout ce qu'on appelle les maintenant les agents de code finalement. C'est un agent sans function calling est peu intéressant. Donc Petit schéma aussi pour essayer de rappeler comment ça marche."
+ ],
+ [
+  888,
+  "Je sais pas pourquoi je regarde là, je l'ai sous les yeux. Donc, je demande à mon application IA générative, trouve-moi une pizzeria sympa à Tokyo. Tout à l'heure, je rajoutais des données qui venaient du rag, mais là en fait, je lui rajoute."
+ ],
+ [
+  905,
+  "Nis d'outils. Donc, chercher une pizza, créez-moi une recette de pizza, etc. Plus ma question. Je balance ça au serveur de modèle. Le LLM réfléchit."
+ ],
+ [
+  920,
+  "Il a la liste des outils plus la question. Il dit, je pense qu'il faut utiliser Pizza Search avec le paramètre Tokyo. En fait, ces modèles ont la capacité à non seulement comprendre la fonction de votre texte, la fonction qu'il faut appeler."
+ ],
+ [
+  935,
+  "Et extraire les paramètres, la valeur des paramètres à passer. Du coup, le serveur renvoie ça à votre application. Votre application va exécuter un outil qui peut être un appel d'API, par exemple, pour aller faire une recherche des pizzerias à Tokyo, et va refiler les informations."
+ ],
+ [
+  954,
+  "Alors, à Tokyo, il y a vraiment une pizzeria qui s'appelle Pizza Studio Tamaki, va la renvoyer au modèle. Donc, il y a déjà tout l'historique, qui lui va finir par vous construire une réponse. Alors qu' Alors j'ai fait un raccourci, mais normalement renvoie votre application qui va dire, ben écoute, il y a une super pizzeria à Tokyo qui s'appelle Pizza Studio Tamaki."
+ ],
+ [
+  973,
+  "Donc c'est avec ce type de principe qu'on crée des agents. Pour les agents de code, c'est le même principe, mais ça c'est fait en boucle et on a dedans ce qu'on appelle des outils built-in. Alors en fait, c'est on réutilise le système des du function calling."
+ ],
+ [
+  991,
+  "Donc on a Exactement le même schéma que quand je veux chercher ma pizza, sauf que là, mes outils built-in, ça va être read file, write file, bash, et après, ça va être le modèle est capable de détecter que tiens, si ouais, ma question c'était, je voudrais créer un serveur en Go, un serveur HTTP dans un dossier démo, et que tu le démarres."
+ ],
+ [
+  1016,
+  "Le serveur, il va comprendre que en fait, il faut faire un md démo déjà pour créer le directory. Enfin, le LLM va comprendre ça, va le renvoyer au serveur, qui va le renvoyer à votre application, qui va exécuter le tool. En fait, ce qui se passe, normalement, si je reviens sur l'histoire des pizzas, pizza search, il va falloir que je le décrive en disant, ça veut dire qu'il faut chercher une pizza, que le paramètre c'est le nom de la ville et il faut renvoyer le nom ou les noms de pizzerias."
+ ],
+ [
+  1044,
+  "Donc, en fait, il faut avoir toute une description pour que le LLM comprenne le catalogue des outils. Alors que dans le cas d'outils de type Outils système ou Bash, les LLM ont une telle masse de connaissances qu'il n'y a pas besoin de leur expliquer ce que c'est, savent déjà comment l'utiliser et ils savent exécuter les paramètres différemment."
+ ],
+ [
+  1065,
+  "Donc vous allez passer moins d'informations. Est-ce que vous pouvez demander aussi aux LLM, par exemple, puisque c'est des outils qui connaissent, curl par exemple, la plupart des LLM savent comment utiliser curl. Vous pouvez dire aux LLM, quand tu vas utiliser l'outil la première fois utilise le tiret tiret help de ton outil pour avoir les informations d'utilisation et le LLM va savoir utiliser ça comme des informations de contexte mais globalement se débrouiller tout seul pour l'utiliser parce qu'ils ont été la plupart entraînés énormément sur sur ce type d'information ce qui est important parce que ça veut dire que si vous n'êtes pas obligé d'écrire par exemple comment utiliser curl quand vous envoyez des informations LLM ben la"
+ ],
+ [
+  1106,
+  "la masse d'informations que vous envoyez diminuer et ça permet aux LLM de se concentrer plus facilement et de ne pas avoir sa mémoire pleine dès le départ. Maintenant, on parle de skill aussi. Qui ne sait pas ce que c'est qu'une skill en IA ?"
+ ],
+ [
+  1121,
+  "Ok, très bien. Alors, une skill, je crois que c'est avec Anthropic que c'est arrivé. C'est généralement un fichier Markdown qu'on met dans un dossier et qui a un certain formalisme et qui permet à Claude, Claude par exemple, de d'avoir des recettes pour faire quelque chose."
+ ],
+ [
+  1140,
+  "Donc en fait c'est un fichier Markdown qui embarque un mode d'emploi et qui explique comment se servir de ce mode d'emploi. Donc là j'avais quoi comme alors vous vous voyez pas mais globalement il y a une en-tête à toujours respecter qui est le nom de la skill, la description de à quoi elle sert."
+ ],
+ [
+  1155,
+  "Ça permet au LLM après de dire tiens il faudrait que je déclenche la skill qui sert à ça. Et après vous avez le mode d'emploi. Donc là mon ma skill c'est Je lui dis de créer une application web en Go avec en front du HTML et je lui donne les instructions."
+ ],
+ [
+  1172,
+  "Je lui dis le nom du projet sera dans un dossier dont le nom est argument zéro. Le LLM avec les skills, enfin grâce à l'agent, c'est extraire que l'argument zéro de votre texte pour trouver le nom du projet."
+ ],
+ [
+  1189,
+  "L'argument un, je lui dis, c'est la page de titre. Donc le LLM saura qu'il faut prendre le deuxième argument et ainsi de suite. Et à la fin, je dis ben. exécute les commandes pour générer l'application. Donc là, je vais lancer le LLM va, enfin non, l'agent, pardon, grâce à la compréhension du LLM va lancer un fichier Node.js qui va faire de la génération de code."
+ ],
+ [
+  1210,
+  "Donc en fait, c'est même pas le LLM qui va générer le code. Le LLM va juste se contenter d'exécuter un mode, de dérouler un mode d'emploi et l'exécuter. Et ça à la demande. Ça veut dire que c'est pas chargé dès le départ dans votre Application, c'est quand le votre agent va le charger au moment où il en a besoin."
+ ],
+ [
+  1226,
+  "Et c'est un simple fichier Markdown. Des fois, il y a même pas de comment on dit, il y a même pas de traitement dedans. C'est juste des choses à suivre ou des informations supplémentaires pour. Ça pourrait être, je sais pas, une skill recette de pizza."
+ ],
+ [
+  1247,
+  "Et vous avez différentes recettes de pizza. Et il vous sort en fonction de ce que vous avez donné comme ingrédient quelle est la recette de pizza que que vous aimez. Je parle souvent de pizza, c'est un truc que j'adore, je suis me fixe dessus et notamment sur les pizzas hawaïennes. Il y a des Italiens dans la salle."
+ ],
+ [
+  1262,
+  "Là je sais, ça fait mal à certains quoi, mais moi je je kiffe la pizza hawaïenne. Bon, revenons au modèle locaux. Bon alors c'était un je fais un tour de de chauffe sur ces rappels, mais c'est rapide, mais on peut malheureusement pas Ils ont pas voulu trois heures pour le talk, donc on peut pas."
+ ],
+ [
+  1282,
+  "Les modèles locaux, il y a plein de moyens pour les exécuter sur votre poste. Moi, j'utilise Docker Model Runner. Il y a d'autres outils. Il y a Ollama qui utilise Ollama. Ok, llamaCpp. Ok. Bon, alors Docker Model Runner, c'est un truc qui est fourni avec Docker Desktop et c'est un wrapper sur llamaCpp et sur vLLM aussi si vous voulez utiliser d'autres types de modèles."
+ ],
+ [
+  1306,
+  "Comme je bosse chez Docker, c'est normal que je fasse un peu de dogfooding. Et c'est, j'ai oublié ce que je voulais dire. Donc j'ai dit que c'était un rappeur sur la masse et P.P. C'est ah oui, voilà. Ça existe sous Windows, sous Mac et sous Linux."
+ ],
+ [
+  1321,
+  "Vous n'avez pas besoin de Docker Desktop pour l'exécuter. Il existe en version standalone. Et si vous allez faire un tour dans les Makefiles du projet, parce que c'est un projet open source, il y a un moyen de le builder et de l'utiliser même sous Windows et sous Mac sans Docker Desktop. Pour ceux qui n'ont pas le droit d'utiliser Docker Desktop sur la machine, par exemple, Stéphane, c'était pour toi exprès."
+ ],
+ [
+  1338,
+  "Mais c'est jouable. Après, ça sera très probablement de manière officielle, mais je ne sais pas quand. Mais ça marche déjà. J'ai testé pour vous. Faisons une petite démo. Ah mince, il faut que je sorte du mode. Je parle un peu. Il faut quand même que je parle un peu de Docker parce que c'est eux qui me permettent de venir."
+ ],
+ [
+  1358,
+  "Qui n'utilise pas Docker Desktop ? Ah, je m'attendais à plus de donc c'est bien, il y a des gens quand même qui l'utilisent. C'est parce que vous voulez pas ou c'est vous avez pas le droit ? Touche pas ça, ouais, mais sort."
+ ],
+ [
+  1374,
+  "Donc dans Docker Desktop, en fait, il y a un. Je vais agrandir un petit peu. Il y a un. On voit bien. Oui, ici on voit que la fenêtre est là. Il y a une rubrique modèle. Alors vous voyez que moi je teste pas mal de modèles. Vous pouvez aller récupérer des modèles sur le Docker Hub, mais sinon."
+ ],
+ [
+  1391,
+  "C'est des modèles au format GGUF et vous pouvez aller les récupérer chez Hugging Face. Bon, je vous montre c'est pratique. Il faut que j'agrandisse aussi un peu pop. Quand vous arrivez chez Hugging Face, ils fournissent plein de choses, des modèles, des datasets et tout ça."
+ ],
+ [
+  1407,
+  "Vous cliquez, vous cherchez un modèle, vous cliquez sur Modèles, vous dites je voudrais un format GGUF et après vous cherchez les noms de modèles que vous voulez. Moi, par exemple, je vais chercher un modèle sur la pizza hawaïenne."
+ ],
+ [
+  1423,
+  "Pizza. Il y en a pas beaucoup, mais il y en a un sur la pizza hawaïenne. Et après, si vous voulez l'installer dans Docker Model Runner, alors et vous pouvez le faire avec DoLama, vous cliquez, par exemple, sur Docker Model Runner et ça vous donne la commande pour l'installer."
+ ],
+ [
+  1440,
+  "Donc, je vais faire un copie. Je dois avoir un terminal qui tourne. Ça va être rapide parce que normalement, je l'ai déjà fait. Mais c'est pour vous montrer pour ceux qui ont besoin. Oui, il est déjà chargé. Donc pour ceux qui ont besoin d'aller chercher des modèles sur Hugging Face, c'est super facile."
+ ],
+ [
+  1456,
+  "Regardez quand même qui fait les modèles, etc. Parce qu'il y a des trucs on ne sait pas d'où ils sortent et on ne sait pas ce qui peut se passer donc avec les prompt injections, etc. La meilleure source de modèles sur Hugging Face, c'est Unsloth. Ils font des super trucs, c'est qualifié, c'est propre."
+ ],
+ [
+  1472,
+  "Chez Docuon, on bosse avec eux et ils font vraiment du super boulot avec de la super doc sur comment utiliser le modèle. Revenons à Docker Model Runner et la pizzeria. Hop, voilà. Donc j'ai mon modèle et je peux discuter avec déjà directement dans Docker Desktop."
+ ],
+ [
+  1491,
+  "Donc où is the inventor ? Ça se dit inventeur en anglais. Where is the inventor of ? Le créateur, c'est mieux. Créateur off de Hawaian pizza et il dit que c'est Sam Panopoulos, ce qui est vrai."
+ ],
+ [
+  1515,
+  "Alors ce Local models, c'est moi qui l'ai fait une tournée, donc je sais que c'est vrai. Donc j'ai cramé un bosquet pour apprendre un modèle, comment faire des pizzas hawaïennes et qui est l'inventeur de la pizza hawaïenne. Si vous demandez à d'autres modèles qui est l'inventeur de la pizza hawaïenne, globalement ils savent pas répondre. Après, si le modèle est gros, si il saura répondre."
+ ],
+ [
+  1531,
+  "Mais les petits modèles, non, il y en a peu. D'où la création de ce modèle. C'était aussi pour monter Docker Model Runner dans Docker Desktop que vous pouvez utiliser en mode commande. Et il y a une API qui expose une API compatible avec OpenAI, Anthropic et Ollama."
+ ],
+ [
+  1546,
+  "Donc si vous faites des trucs à Ollama, ça marchera aussi avec Docker Model Runner et vice versa. Un petit truc qui est quand même sympa quand vous avez Docker Desktop, et ça tu l'auras pas Olivier du coup, c'est la partie request en fait. Quand vous faites des requêtes au moteur, vous pouvez aller voir dans Docker Desktop."
+ ],
+ [
+  1563,
+  "Ce qui s'est passé, donc voir le contenu de votre requête et voir aussi la réponse. Et ça, c'est super utile des fois quand le modèle il vous répond pas. En fait, vous savez pas parce que vous l'avez pas géré dans votre application. C'est ma spécialité d'oublier de gérer correctement les erreurs, enfin de mal les gérer plutôt."
+ ],
+ [
+  1581,
+  "Et là, comme vous auriez eu une erreur mais sans le savoir et vous comprenez pas pourquoi, vous avez toutes les informations là-dessus. Donc c'est un super outil pour déboguer. On va revenir au slide maintenant que. J'ai fait ma pub. Hop."
+ ],
+ [
+  1597,
+  "Les modèles locaux, il y a des contraintes. Pour ceux qui utilisent du Claude AI, du Gemini ou autre, c'est vous, tout se passe quelque part sur des serveurs. Vous n'avez rien à faire de la mémoire ou de choses comme ça. Je ne sais pas si vous avez vu des fois ça vous met context packing et pendant un moment ça s'arrête."
+ ],
+ [
+  1614,
+  "En fait, il comprime tout ce que vous avez dit, il en fait un résumé, il le remet dans l'historique et c'est comme ça que vous perdez notamment un petit peu de De précision sur votre historique. Mais ça, quand vous exécutez un modèle local, vous l'avez pas de base en standard. Donc, c'est des choses auxquelles il faut penser."
+ ],
+ [
+  1632,
+  "Est-ce qu'il y en a qui utilisent LLM Fit pour savoir ce que vous pouvez utiliser ? Étais content de ce qu'il te dit ? Voilà, parce que moi, LLM Fit me dit que le QuanCoder 30b à 3b, je peux l'utiliser sans problème sur ma machine."
+ ],
+ [
+  1648,
+  "Enfin, sans problème. Il dit, c'est un peu tendu. J'ai un Mac Pro M2 Max avec 32 Go de RAM. Quand on me l'a filé, j'étais super content. C'est le rêve. Si je le lance, je suis obligé de forcer l'arrêt de la machine. Ça le bloque parce que me prend la pression mémoire."
+ ],
+ [
+  1664,
+  "Je suis limité à utiliser avec ce Mac-là des modèles autour de 4 milliards de paramètres ou 9 milliards de paramètres. Pour ceux qui ne connaissent pas, ces 9 milliards de paramètres, c'est un peu la quantité de données. Ça représente en fait sur Local models a été. À la fois entraîner et aussi sa capacité à comprendre les informations qu'on lui donne."
+ ],
+ [
+  1683,
+  "C'est je fais un énorme raccourci. Mais bon, un 4B fonctionne plutôt pas mal sur ma machine. J'ai essayé un truc. Vous pouvez prendre la CIAAI de Claude Code et en fait en changeant la variable d'environnement anthropique base URL, vous pouvez lui donner un endpoint vers Olama ou vers Docker Model Runner et puis lui dire ben utilise le modèle OneCode 4B."
+ ],
+ [
+  1707,
+  "C'est un super modèle de chez Manalo. Ils font des modèles qui sont excellents, qui sont petits, mais one code sur du code pour sa taille, franchement, il est plutôt sympa. Et j'ai donc j'ai fait ça, j'ai lancé Claude Code et je lui dis fais-moi un Hello World en Go. Voilà, cinq minutes et vingt et une secondes sur ma machine."
+ ],
+ [
+  1728,
+  "Donc là, je vous parlais du déclin cognitif. Il ne faut pas trois minutes pour faire ça, moi. Donc même avec mon cerveau qui ne s'est plus fonctionné. J'ai affiché en même temps la pression mémoire de ma machine. Alors vous vous voyez pas bien, mais sous Mac, alors la mémoire est unifiée, donc en fait il fout tout ce qu'il veut tant qu'il a de la place."
+ ],
+ [
+  1750,
+  "Et donc sous Mac, j'ai 32 Go de RAM. Et une fois que j'ai eu lancé Claude Code avec mon modèle, la mémoire utilisée était à plus de 31 Go, donc il restait quasiment plus rien. Donc la machine chauffait, se bloquait, frisait un petit peu."
+ ],
+ [
+  1766,
+  "C'était problématique. En fait, ça utilise énormément. Les modèles utilisent ce qu'on appelle la fenêtre de contexte, donc c'est la quantité de texte que le modèle est capable de comprendre et de traiter en même temps, c'est exprimé en tokens, et c'est ce qui fait la différence dans les possibilités de votre modèle et le fait qu'il fonctionne plus ou moins bien."
+ ],
+ [
+  1787,
+  "J'ai fait une petite expérience. J'ai mon propre agent de code. Je m'amuse à faire ça depuis des mois maintenant, qui est optimisé uniquement pour des ce que j'appelle les Tiny Language Models. Donc c'est des LLM mais tout petits. Parce que quand on vous parle de small Tiny Language Models, en fait c'est des LLM qui sont déjà trop gros pour fonctionner sur ma machine."
+ ],
+ [
+  1806,
+  "Donc j'ai trouvé le terme tiny, je trouvais que c'était sympa, c'est mignon aussi. Alors cet agent de code est vibe codé à mort à 99%, mais je passe beaucoup de temps à discuter avec l'autre pour essayer de faire un truc qui marche. Et j'arrive à des trucs sympas. Donc j'ai posé la même question à mon agent."
+ ],
+ [
+  1822,
+  "Fais-moi un Hello Word avec le même modèle. 6,5 secondes. C'est quand même mieux. Alors pourquoi il y a une telle différence ? Parce que les ingés de chez Claude ils sont quand même mille fois meilleurs que moi en dev. Je suis plus un vrai dev. Je le répète. Par contre je suis très bon pour faire des démos, mais pas pour mettre en prod."
+ ],
+ [
+  1840,
+  "En fait, alors est-ce que c'est sur le ? Ouais. Et la pression mémoire par contre elle était envers et c'était super bien. Qu'est-ce qui s'est passé ? C'est que La CLI de Claude Cohen a un ensemble Instruction system qu'elle envoie à chaque fois, en plus de celles que vous donnez, qui est grand comme ça."
+ ],
+ [
+  1858,
+  "Et le modèle, le petit modèle plus mes 32 gigas de RAM, ça tient pas. Et en plus, un petit modèle avec des instructions comme ça, il sait pas où donner de la tête. Normalement, il faut lui donner un truc comme ça, parce qu'il va pouvoir se concentrer. Si c'est trop grand, il pourra pas, et c'est la cata. Bon, ma première conclusion, c'est que moi, sortie du 4B ou à la limite du 9B, Le 9B, le problème c'est que si je lui pose trois questions, au bout d'un moment, il fatigue."
+ ],
+ [
+  1881,
+  "Donc je suis obligé de vider la mémoire. À la question est-ce qu'on peut faire du Vibe coding avec des petits modèles de langage, non. C'est, n'arrivez pas, c'est pas possible. Sinon ils disent ouais ça marche vachement moins bien. Ouais, c'est pas normal quoi."
+ ],
+ [
+  1896,
+  "Mais donc je le répète, c'est pas possible. Par contre, on peut en faire des petits helpers pour coder. Ou des, moi je me suis passé des années à utiliser comment s'appelle le site où tout le monde pose des questions Stack Overflow, merci, et Google pour trouver des exemples de code."
+ ],
+ [
+  1915,
+  "Et j'ai toujours fonctionné par l'exemple. Mais on pourrait imaginer utiliser des petits modèles pour faire la même chose en mode totalement offline. Après, il y a des recettes parce qu'il va falloir cette fenêtre de contexte. C'est vraiment le nerf de la guerre. Et en fait, plus ça est grosse, plus le modèle y galère et plus il va pas marcher en fait."
+ ],
+ [
+  1931,
+  "Ou vous raconter n'importe quoi. Donc, il faut trouver des recettes pour réduire cette taille de contexte pendant les conversations que vous avez avec le modèle. Quelles sont ces informations déjà qui sont envoyées ? Il y a les Instruction system, celles qu'il faut renvoyer à chaque fois au modèle en lui disant ce pourquoi il est fait."
+ ],
+ [
+  1947,
+  "Donc, tu es un expert de développement en Rust. Après, il y a le catalogue des outils. Vous savez, recherche de pizza, recette de pizza, ou plus sérieusement les fonctions bash, read, write, edit file, des choses comme ça. Après, il y a les informations supplémentaires."
+ ],
+ [
+  1963,
+  "Donc, ce qui vient du rag ou votre contexte à vous. Vous expliquez votre problématique. Je dois régler un problème qui est de faire la lecture de tous les fichiers Markdown qui sont dans mon dossier et que tu me les découpes en morceaux et que tu après tu me zip ça."
+ ],
+ [
+  1978,
+  "J'invente au fur et à mesure. Mais c'est le contexte de la question. Vous avez en plus en mémoire l'historique de la conversation et après votre question. Et tout ça, c'est rebalancer à chaque fois au modèle. Et si vous conservez l'histoire de conversation, la mémoire de contexte elle augmente, elle augmente, et votre modèle il rampe, il rampe, il rampe."
+ ],
+ [
+  1996,
+  "Ça fait qu'au bout de la troisième, quatrième question, en fonction de la mémoire que vous avez, même avec un GPU de fou, votre modèle va galérer. Comment on peut réduire ces informations ? Alors, c'est la logique que j'ai prise moi pour mon agent de Code agents moi, mais ça, c'est valable pour n'importe quel agent de code finalement, enfin ceux qui sont sur lesquels vous avez suffisamment la main."
+ ],
+ [
+  2019,
+  "Pour modifier les instructions. J'essaye d'avoir des Instruction system un peu plus courtes, et je les compense par des mini skills. Donc, ça sera les skills seront appelés juste quand j'en aurai besoin. Donc, je ne vais pas raconter tout ce qu'il faut faire pour avoir des compétences en Go dans les Instruction system."
+ ],
+ [
+  2037,
+  "Je vais le découper, je vais le mettre à part, et ce sera chargé au moment où on en a besoin. J'ai essayé de faire un système d'instructions dynamiques sur le même principe en utilisant du rag. Et pareil, c'est le j'ai un outil built-in Qui en fait rag search et le modèle quand il sait pas où chercher l'information qu'il la connaît pas va aller chercher là dedans."
+ ],
+ [
+  2056,
+  "J'ai mon catalogue d'outils mais c'est essentiellement des built-in tools donc j'ai que je sais plus je dois avoir cinq ou six outils de base et c'est tout. Plus un petit modèle a des outils moins il sait s'en servir en fait donc il faut pas lui faire une boîte à outils gigantesque il va il va galérer. Vous pouvez décider de lancer des skills manuellement."
+ ],
+ [
+  2072,
+  "donc d'enlever la partie détection automatique des skills mais vous savez que vous avez un besoin particulier vous le fournissez au modèle il y a ce qu'on appelle qui existait avant l'IA enfin avant l'IA génératif c'est le language server server protocole pardon ce qui est utilisé dans VS Code IntelliJ etc et ça permet en fait au modèle de l'utiliser Et de savoir, en fait, dans la syntaxe du code qui génère, qui a une erreur."
+ ],
+ [
+  2096,
+  "Donc, en fait, plutôt que de vous fournir l'erreur tout de suite, il va essayer de s'auto-corriger. Ça aide le modèle à boucler, à essayer de trouver notre solution jusqu'à ce que ça soit bien. Les informations supplémentaires, ça va être du rag aussi. Et par contre, ce que vous pouvez rajouter, c'est du context packing. Alors, en mode automatique, moi, j'aime pas parce que des fois, il me packe mon contexte juste au moment où j'aurais pas voulu qu'il perde d'informations."
+ ],
+ [
+  2119,
+  "Donc j'ai un mode non automatique et je pack à la mimine. Pareil pour l'historique de conversation, vous pouvez le packer ou vous pouvez décider que vous conservez que trois messages d'historique. Du coup, ça ça permet de on est large. Plus les quarante-cinq minutes qui viennent après, on est d'accord."
+ ],
+ [
+  2137,
+  "Et après il y a votre question utilisateur. Par contre, il y a une règle, c'est que en fait il faut utiliser qu'un seul modèle. Il y a des agents où Vous pouvez lancer différents modèles, mais le problème, c'est que ça va s'ajouter en mémoire les modèles. Donc, il vaut mieux utiliser un seul modèle. Sinon, votre mémoire au deuxième modèle avec trente deux G, ça suffit pas."
+ ],
+ [
+  2157,
+  "Utilisez un agent par problème, un agent spécialisé sur le DevEngo, un agent spécialisé sur du DevOps pour créer des issues dans GitHub et lancer de la CI. Un agent par langage, avec un petit modèle, ne faites pas un agent Tiny Language Models."
+ ],
+ [
+  2173,
+  "Alors Tout à l'heure, c'était Roan Code, par exemple. Il connaît déjà pas mal de langages, mais il a une vue très généraliste. Si vous voulez un agent spécialisé en le fournissant des données, concentrez-vous uniquement sur un seul agent. Moi, mon objectif en ce moment, c'est d'utiliser ça pour apprendre le reste."
+ ],
+ [
+  2190,
+  "Je vais faire des démos juste avant. Je vous montre ça, mais je ne fais pas tourner mes agents au local. Déjà, j'ai pas confiance en moi, donc encore moins dans les agents. Et j'ai déjà vu mes agents faire des conneries sur mon poste. Donc je le fais tourner dans une sandbox qui s'appelle SBX."
+ ],
+ [
+  2206,
+  "C'est un outil qu'on a fait chez Docker il y a pas longtemps. C'est juste parce que et dedans j'ai installé Code Server. Donc en fait mes démos sont via navigateur. Donc Code Server c'est un VS Code qui fonctionne dans le navigateur. C'est pour que vous compreniez pourquoi ça s'affiche dans le navigateur."
+ ],
+ [
+  2221,
+  "Vous n'êtes pas obligé d'utiliser SBX. Vous pouvez faire tourner vos agents dans dans des containers ou d'autres sandbox. Mais c'est mieux de faire tourner dans une sandbox, quelle que soit sa marque, qui utilise une VM, parce que dans un conteneur, si vous faites tourner un agent, vous faites tourner un agent avec Cloud AI, si vous lui donnez les bonnes informations, il va arriver à faire du container escape et aller sur votre machine et à faire des conneries."
+ ],
+ [
+  2243,
+  "Donc, il faut vraiment bien lui parler pour le faire, mais c'est possible. Donc c'est mieux d'avoir une VM parce que par contre, autant faire du container escape c'est facile, autant casser un hypervisor c'est un peu plus compliqué. Toi peut-être tu arriveras, mais pas moi."
+ ],
+ [
+  2258,
+  "Donc quelques exemples. On a quinze minutes, donc c'est parti. Je vais m'asseoir. Par contre, hop, 14 minutes, pardon. Déjà, alors il y a un truc. La première chose que j'ai faite, je vais essayer d'agrandir un petit peu."
+ ],
+ [
+  2274,
+  "Après, il faudra me faire confiance. Donc je suis là cette fois-ci. Alors moi, j'utilise mon agent à moi, mais c'est valable. Je le répète encore pour d'autres agents. C'est, je voulais faire ça. C'était pour comprendre plein de choses en fait. J'utilise un modèle qui est un CoEne 2b, donc 2 milliards de paramètres."
+ ],
+ [
+  2291,
+  "Donc je sais que ça tourne correctement sur ma machine, mais c'est pas le modèle le plus, comment dire, le plus fuité de l'équipe. Mais là, je l'utilise pour faire de la recherche documentaire. Donc en fait, j'ai un système qui utilise un autre modèle d'embedding qui doit être du Vibe coding Gemma, je crois."
+ ],
+ [
+  2312,
+  "Oui. Et en fait, qui a indexé Toute ma doc sur Go, en fait c'est du Go par l'exemple, qu'il l'a mis dans une base vectorielle qui a un simplifié JSON pour moi. Donc alors vous voyez là en fait c'est mes vecteurs."
+ ],
+ [
+  2329,
+  "Et l'agent va se servir de ça pour faire des recherches. Donc si je lance mon agent, je l'ai appelé PK pour Penknife, le RAG est en marche, c'est un Queen deux cinq b et je vais lui dire Je ne sais plus si comprend le français celui-là, on va voir."
+ ],
+ [
+  2350,
+  "Fais-moi un getting started sur les structures en Go. J'ai désactivé les tools, donc il ne saura pas sauvegarder ce qu'il a fait."
+ ],
+ [
+  2367,
+  "Là, c'est juste la recherche documentaire. Donc là, il passe en mode. Il a fait drag, il a trouvé les informations. Vous voyez, bon, il est assez rapide. Il a bientôt fini. Je vais essayer d'agrandir."
+ ],
+ [
+  2382,
+  "Donc voilà. Il m'a fait un tout un résumé sur l'utilisation des structures à partir de ses connaissances à lui plus ce qu'il y a dans le rag et j'ai une petite fonction qui est de faire un Save de la dernière génération, donc du coup, je vais pu me générer directement mon petit cours en Go sur les structures et je pourrais faire ça pour générer des exemples de code et faire du copier-coller."
+ ],
+ [
+  2405,
+  "Ça, c'est l'exemple vraiment simple. Mais si vous avez une machine qui est pas costaud, enfin qui est pas puissante, vous pouvez à minima utiliser ça. La partie Vibe coding, par contre, ça consomme très peu de ressources. Vous pouvez même, je pense, faire calculer les embeddings, les petits embeddings, même sur un Raspberry Pi, ça marchera."
+ ],
+ [
+  2420,
+  "Un modèle 2B sur un Pi, ça va être un peu compliqué. Et du zéro cinq à un cinq, ça marche plutôt pas mal. J'en ai un autre qui est pour lui. Je lui ai fait ce qu'on appelle des skills, dans lequel je lui dis, on faisait une croix sur parole, ça doit être petit pour ceux qui sont en haut, mais j'ai une skill qui permet de scalpel générer, pardon, une application, une web app en Go avec du HTMLX, et ça lance."
+ ],
+ [
+  2452,
+  "des scripts Node.js et là j'ai mes scripts Node.js qui sont déjà préparés donc il y a aucune intelligence je me sers du modèle juste pour qu'ils comprennent ce que je veux faire et qu'ils extraient les informations pour les transmettre au OLLM et après au moteur d'exécution donc on va le lancer je sais plus ce que j'avais comme prompt cette fois-ci j'utilise Gema 4e4b alors il y a marqué 4b mais c'est pas un 4 milliards de paramètres en fait c'est un 8 milliards de paramètres mais quand il fonctionne Il ne se sert que de 4 milliards de paramètres, ce qui fait qu'en fait il tourne à la vitesse d'un 4 milliards de paramètres, mais il a une base de données documentaire"
+ ],
+ [
+  2494,
+  "qui vaut celle d'un 8 b. Donc c'est assez intéressant. Ça continue à tourner vite, ça ne fout pas en l'air votre mémoire et ça marche bien. Et avant, j'aimais pas bien les modèles GMA, mais celui-là il est vraiment très bon. Il y a une version e2b, donc qui a un 4 b en fait, et il allume 2 milliards de paramètres à chaque fois."
+ ],
+ [
+  2509,
+  "Donc là, qu'est-ce que je voulais lui demander ? Je lui demande de créer une web app en Go dans le répertoire dans le répertoire démo-go directory avec un titre Hello from Go pour gérer des humains avec trois champs first name, last name, cagent."
+ ],
+ [
+  2532,
+  "Alors là, comme c'est du code après qui est généré automatiquement par des scripts, vous pourriez faire bien sûr des trucs plus compliqués. Et comme il va mouliner un petit peu et que je suis limité en temps, je préfère rester dans le simple. Je lui demande ça, il va détecter qu'il faut qu'il utilise une skill."
+ ],
+ [
+  2547,
+  "Ça passe un peu vite, mais dans les résultats ils vont le mettre. Donc normalement, il a déjà dû créer voilà le demo go, le code, pardon. Donc qu'est-ce qu'il a dit ?"
+ ],
+ [
+  2562,
+  "Donc il a dit qu'il avait tout créé, les get, post et compagnie, la skill. Il a bien détecté la skill et Les paramètres à passer. Donc, si je vais dans le dossier des pi-mono et que je le lance, théoriquement, ça devrait marcher si j'ai été chanceux."
+ ],
+ [
+  2580,
+  "Go, hop. Donc là, il me lance un serveur. On va aller voir. Ok, c'est pas foufou en termes de design, mais c'est pas ma spécialité non plus. Philippe, Charrière."
+ ],
+ [
+  2597,
+  "Je ne sais pas mis d'accent, peu importe. 57, et voilà. Donc j'ai ma web app machin, mais vous pouvez imaginer des scripts de lancement beaucoup plus compliqués. Avoir un agent comme ça dédié à du démarrage de projets, c'est plutôt pratique, surtout sur des choses répétitives."
+ ],
+ [
+  2617,
+  "Reste combien de temps ? Cinq minutes ? Cinq minutes. Alors j'en ai un qui normalement se connecte à la Fortero. C'est un, c'est comme un GitHub ou un GitLab, mais fait en Go que vous pouvez hoster facilement sur votre machine. Moi, j'utilise la version qui est chez, alors hoster sur ma machine, mais j'utilise aussi Codeberg."
+ ],
+ [
+  2636,
+  "C'est un FortGeo hosté en Allemagne. C'est mon petit côté souverain. Mais je vais pas vous le montrer. Mais celui-là, on pouvait créer des issues directement à partir du modèle. J'ai un autre, un autre modèle. Je vous ai dit que je voulais apprendre le Rust. Je me suis dit, bah, je vais essayer de faire un."
+ ],
+ [
+  2654,
+  "Un agent pour apprendre le Rust avec toutes mes expérimentations et mes hypothèses. Donc j'ai mes directives dynamiques. Donc ça, ça sera chargé dans les Instruction system s'il détecte qu'il en a besoin. Alors elles ont été indexées dans des vecteurs dans directives.json."
+ ],
+ [
+  2671,
+  "J'ai ma doc avec plein d'exemples de Rust ou des concepts qui eux sont indexés dans index.json. Alors l'agent l'indexe au démarrage si c'est pas indexé. Sinon, ils réutilisaient exemple. Il y a un système de mise à jour de l'index aussi. Les logs, ça peut être pratique pour déboguer quand il y a des trucs qui marchent pas."
+ ],
+ [
+  2689,
+  "Je prends tout ça. Là, par contre, je repasse sur de l'IA costaud et je dis, comprends pas ce qui se passe. Aide-moi. J'ai des skills. Donc Rust, c'est assez normé. Donc j'ai des skills pour expliquer comment faire le build, comment faire du check, comment aller interroger la doc, le formatage, etc."
+ ],
+ [
+  2709,
+  "Qu'est-ce que j'utilise comme modèle ? Alors on va aller là-dessus. J'utilise mon Gemma parce que finalement je trouve sympa. Le Queen 9b marche super bien aussi, mais il est gourmand en ressources."
+ ],
+ [
+  2726,
+  "Et puis on va essayer de lancer. Donc P K. Donc j'ai activé le LSP là, donc il va pouvoir vérifier si ses syntaxes sont bonnes. Alors pareil pour la démo, j'ai un."
+ ],
+ [
+  2742,
+  "Alors vous pouvez aller assez loin, pas de Vibe coding, c'est vraiment pas possible. Mais là, je vais. Alors là, je vais pas très loin parce que je lui demande pas un truc compliqué. Je veux un projet Hello Word, et je voudrais qu'au projet Hello Word, il Ben, j'apprends donc je dis comment on fait une structure en Rust et puis comment on ajoute une méthode à la structure et comment on l'appelle dans la fonction main."
+ ],
+ [
+  2762,
+  "Donc en fait, je lui fais un mini plan en lui disant, ben crée-moi un HelloWorld, ajoute une structure Human, une méthode greeting et appelle-la dans la fonction main. Et tiens, je lui dis aussi cherche des informations sur Option."
+ ],
+ [
+  2777,
+  "Je ne sais pas pourquoi j'ai rajouté ça. J'espère que ça va marcher. Et donc là, il va mouliner tout seul. Il a activé une directive. Je ne sais pas laquelle. J'aurais dû faire afficher ça. Il est en mode thinking. Maintenant, les modèles ont un mode pseudo réflexion. Pas tous, mais vous pouvez l'activer."
+ ],
+ [
+  2794,
+  "Puis au moins, ça permet de voir qu'il est en train de faire quelque chose plutôt que d'attendre devant un écran blanc où rien ne se passe. Ça va me laisser le temps de boire une gorgée d'eau. Donc, il a créé le projet déjà. Ouais."
+ ],
+ [
+  2809,
+  "Donc le modèle s'est créé déjà une bonne structure de projet Rust parce qu'en fait il sait qu'il faut utiliser Cargo donc Cargo le fait automatiquement et donc là qu'est-ce qu'il fait d'autre ? Eh bien il a créé la structure Human, il est en train de le faire, il a créé la méthode."
+ ],
+ [
+  2826,
+  "Alors vu mon niveau en Rust pour l'instant, ça je sais pas le faire de tête, même si c'est très simple. Il sait l'exécuter et là il doit me parler des options alors qui n'ont aucun rapport dans ce cas-là, mais Il est encore en train de bosser."
+ ],
+ [
+  2842,
+  "Hop, et il a fini, avec une petite explication sur les options. J'aurais pu lui dire de sauvegarder le document. Là, les outils fonctionnent, mais comme il doit me rester Orchestration minutes, on ne va pas le faire tout de suite. Par contre, on peut lui dire exécute le programme."
+ ],
+ [
+  2861,
+  "Théoriquement, ça devrait le faire. Hop, croisez les doigts. Parce que pareil, c'est des stats. On est en train de baser toute notre informatique, toute la génération de notre Code agents venir sur des probas et sur des trucs aléatoires, ce qui veut dire que pour la même question, la seconde fois, peut-être qu'il va vous répondre autre chose."
+ ],
+ [
+  2880,
+  "Donc là, il est arrivé à l'exécuter. Ouais. Hello, my name is Raiker and I'm thirty years old. Et il a bien trouvé la skill pour exécuter des programmes Rust. Donc à partir de ça, c'est mon programme pour le mois d'août. J'espère que fin août, j'aurai fait de gros progrès en Rust, mais ça marche."
+ ],
+ [
+  2898,
+  "Combien de temps il me reste ? Une minute. Alors je vous montre pas l'exemple, mais il fonctionne. Il y a un langage qui s'appelle Lisette. C'est un mélange de Rust et de Go. Je trouve ça super sympa. Alors ça fait hurler les puristes, mais moi je kiffe énormément. Aucun LLM connaît Lisette, mais par contre, en lui donnant les bonnes informations, les bonnes directives, les bonnes docs, j'arrive à avoir un agent qui me fait du Code agents Lisette comme il me fait du Code agents Rust."
+ ],
+ [
+  2921,
+  "Donc c'est tout à fait possible. Par contre, ça prend du temps. Je me suis servi de Claude pour générer de la doc, pour faire les chunks, des choses comme ça. Et après, j'ai plus besoin de Claude. Par contre, j'ai plus besoin de Claude, mais je suis obligé de faire fonctionner mon cerveau. Et c'est alors j'ai mal, je vous en ai parlé."
+ ],
+ [
+  2936,
+  "Les directives, les Instruction system dynamiques, ça a apporté un réel amélioration à mon agent. Le LSP encore meilleur, je l'ai ajouté la semaine dernière avant de venir. Mon projet suivant, toujours pour l'agence, c'est de bosser sur la partie ontologie. J'ai déjà une démo qui fonctionne et ça me donne encore de meilleurs résultats dans la recherche."
+ ],
+ [
+  2954,
+  "C'est des graphes en fait de recherche dans votre doc. Et je vais tenter le fine-tuning aussi pour voir si ça améliore. Mais j'ai un doute. Je pense que le fine-tuning ne sert à rien pour ça. Et si vous voulez utiliser quelque chose qui n'a pas été fait par moi, parce que là je l'ai fait tout seul avec Claude, il y a un agent qui s'appelle Pi."
+ ],
+ [
+  2969,
+  "C'est ce qui était utilisé dans AnoClo, je crois, ou dans le OpenClo au départ, qui est super bien. Et en fait, vous pouvez partir de zéro, donc mettre des Instruction system super légères. Il y a un système de built-in tools. Je suis inspiré de Pi Agent pour ça. Il marche très très bien. Par contre, c'est fait en Node.js."
+ ],
+ [
+  2984,
+  "Moi, je suis en Go, donc je suis juste un binaire. Et chez Docker, on a un truc qui s'appelle Docker Adjunct. Mon ami Stéphane a fait un article ce matin ou tout à l'heure qui est publié sur sur VH, mais vous trouverez dans Blusky et sur LinkedIn le lien."
+ ],
+ [
+  2999,
+  "Docker Adjunct fonctionne sur les mêmes principes, donc vous pouvez partir de zéro pour les Instruction system. Il a été fait normalement pour bosser avec des gros systèmes d'IA, mais marche très bien avec les les modèles de les petits modèles de langage locaux, même si c'est pas Docker Model Runner."
+ ],
+ [
+  3014,
+  "C'est vraiment Comment on dit agnostique et vous n'avez pas besoin de Docker pour le faire fonctionner. Pareil, c'est un binaire en Go donc qui fonctionne sur n'importe quel OS, enfin sur les Linux, Windows, Mac. J'avais une demo aussi, mais vous pouvez faire exactement les mêmes choses."
+ ],
+ [
+  3029,
+  "Et là, par contre, c'est une équipe de, je sais pas combien ils sont, mais ils sont pas loin d'être dix à bosser dessus. Donc c'est un peu plus sérieux que ce que je fais moi. Mais moi, ça me permet de les challenger, ce que je fais, parce que je leur pose des questions chiante et après ils me répondent. Il y a une conne, ils ont quand même dit qu'il y avait un gars un peu chiant chez Docker qui les embêtait."
+ ],
+ [
+  3048,
+  "C'est moi. Du coup, en fait, moi, le message c'était : il y a pas mal de choses qui sont possibles avec les petits modèles de langage, et pas que pour le code. Mais utilisez-les, ça va vous permettre de refaire marcher vos cerveaux. Pour ceux qui ont un cerveau éteint comme le mien actuellement, pour ceux que c'est pas le cas, je dis continuez."
+ ],
+ [
+  3065,
+  "Enfin, continuez à faire marcher votre cerveau. Je vous souhaite une très bonne suite de Sony Tech. Et puis, merci pour votre attention. On a droit aux questions. Enfin, pour ceux qui veulent partir, ceux qui veulent partir. Il n'y a personne après. Ceux qui veulent rester pour des questions, n'hésitez pas."
+ ],
+ [
+  3080,
+  "Et merci pour votre attention."
+ ]
+]

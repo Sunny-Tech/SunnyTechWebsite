@@ -1,0 +1,319 @@
+---
+import LayoutWithTitle from '../../layouts/LayoutWithTitle.astro'
+import ExplorerNav from '../../components/explorer/ExplorerNav.astro'
+import { getTalks, speakerNames } from '../../explorer/data'
+import { layoutMap, type MapEdge } from '../../explorer/layout'
+
+const WIDTH = 1000
+const HEIGHT = 640
+const MARGIN = 40
+
+const talks = await getTalks()
+const edges = new Map<string, MapEdge>()
+for (const talk of talks) {
+    for (const { id } of talk.related) {
+        const [a, b] = [talk.id, id].sort()
+        const key = `${a}:${b}`
+        edges.set(key, { a, b, weight: (edges.get(key)?.weight ?? 0) + 1 })
+    }
+}
+
+const placed = layoutMap(
+    talks.map(({ id, category }) => ({ id, group: category.name })),
+    [...edges.values()]
+)
+const position = new Map(
+    placed.map(({ id, x, y }) => [id, { x: MARGIN + x * (WIDTH - 2 * MARGIN), y: MARGIN + y * (HEIGHT - 2 * MARGIN) }])
+)
+const categories = [...new Map(talks.map(({ category }) => [category.id, category])).values()]
+const details = talks.map((talk) => ({
+    id: talk.id,
+    title: talk.title,
+    speakers: speakerNames(talk),
+    takeaway: talk.analysis.takeaway,
+    related: talk.related.map(({ id, reason }) => ({
+        id,
+        reason,
+        title: talks.find((other) => other.id === id)?.title ?? '',
+    })),
+}))
+---
+
+<LayoutWithTitle
+    htmlTitle="Carte des talks 2026"
+    title="Carte des talks"
+    description="Chaque point est un talk, chaque trait une idée commune. Choisissez un point pour voir ses voisins."
+    metaDescription="Une carte des talks de Sunny Tech 2026, reliés par leurs idées communes.">
+    <ExplorerNav />
+    <talk-map>
+        <ul class="legend">
+            {
+                categories.map(({ name, color }) => (
+                    <li>
+                        <span style={{ backgroundColor: color }} />
+                        {name}
+                    </li>
+                ))
+            }
+        </ul>
+        <label>
+            Aller à un talk
+            <select>
+                <option value="">Choisir…</option>
+                {talks.map(({ id, title }) => <option value={id}>{title}</option>)}
+            </select>
+        </label>
+        <div class="board">
+            <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="group" aria-label="Talks reliés par leurs idées communes">
+                {
+                    [...edges.values()].map(({ a, b }) => (
+                        <line
+                            data-a={a}
+                            data-b={b}
+                            x1={position.get(a)!.x}
+                            y1={position.get(a)!.y}
+                            x2={position.get(b)!.x}
+                            y2={position.get(b)!.y}
+                        />
+                    ))
+                }
+                {
+                    talks.map((talk) => (
+                        <a href={talk.url} data-id={talk.id} aria-label={talk.title}>
+                            <circle class="target" cx={position.get(talk.id)!.x} cy={position.get(talk.id)!.y} r="20" />
+                            <circle
+                                class="dot"
+                                cx={position.get(talk.id)!.x}
+                                cy={position.get(talk.id)!.y}
+                                r="9"
+                                fill={talk.category.color}
+                            />
+                            <title>{talk.title}</title>
+                        </a>
+                    ))
+                }
+            </svg>
+            <aside aria-live="polite">
+                <p>Choisissez un talk sur la carte ou dans la liste.</p>
+            </aside>
+        </div>
+        <script is:inline type="application/json" set:html={JSON.stringify(details).replaceAll('<', '\\u003c')} />
+    </talk-map>
+</LayoutWithTitle>
+
+<script>
+    interface Details {
+        id: string
+        title: string
+        speakers: string
+        takeaway: string
+        related: { id: string; title: string; reason: string }[]
+    }
+
+    class TalkMap extends HTMLElement {
+        private details = new Map<string, Details>()
+
+        connectedCallback() {
+            const data = JSON.parse(this.querySelector('script')!.textContent!) as Details[]
+            this.details = new Map(data.map((talk) => [talk.id, talk]))
+            this.querySelectorAll<SVGAElement>('a[data-id]').forEach((dot) =>
+                dot.addEventListener('click', (event) => {
+                    event.preventDefault()
+                    event.stopPropagation()
+                    this.select(dot.dataset.id!)
+                })
+            )
+            this.querySelector('select')!.addEventListener('change', (event) =>
+                this.select((event.target as HTMLSelectElement).value)
+            )
+        }
+
+        private select(id: string) {
+            const talk = this.details.get(id)
+            if (!talk) return
+            const neighbours = new Set(talk.related.map((related) => related.id))
+            this.setAttribute('data-selected', id)
+            this.querySelector('select')!.value = id
+            this.querySelectorAll<SVGAElement>('a[data-id]').forEach((dot) => {
+                dot.classList.toggle('selected', dot.dataset.id === id)
+                dot.classList.toggle('neighbour', neighbours.has(dot.dataset.id!))
+            })
+            this.querySelectorAll<SVGLineElement>('line').forEach(({ classList, dataset }) => {
+                const other = dataset.a === id ? dataset.b : dataset.b === id ? dataset.a : undefined
+                classList.toggle('active', other !== undefined && neighbours.has(other))
+            })
+            this.renderDetails(talk)
+        }
+
+        private renderDetails(talk: Details) {
+            const node = (tag: string, text: string) =>
+                Object.assign(document.createElement(tag), { textContent: text })
+            const title = node('h2', '')
+            title.append(Object.assign(node('a', talk.title), { href: `/sessions/${talk.id}` }))
+            const list = node('ul', '')
+            for (const { id, title: name, reason } of talk.related) {
+                const item = node('li', '')
+                const button = node('button', name) as HTMLButtonElement
+                button.type = 'button'
+                button.addEventListener('click', () => this.select(id))
+                item.append(button, node('p', reason))
+                list.append(item)
+            }
+            const panel = this.querySelector('aside')!
+            panel.replaceChildren(
+                title,
+                node('p', talk.speakers),
+                node('p', talk.takeaway),
+                node('h3', 'Talks reliés'),
+                list
+            )
+            panel.scrollTop = 0
+        }
+    }
+
+    customElements.define('talk-map', TalkMap)
+</script>
+
+<style is:global>
+    talk-map {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s0);
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--s-3) var(--s0);
+            padding: 0;
+            list-style: none;
+            font-size: 0.875rem;
+
+            li {
+                display: flex;
+                align-items: center;
+                gap: var(--s-2);
+            }
+
+            span {
+                width: 0.75rem;
+                height: 0.75rem;
+                border-radius: 50%;
+            }
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--s0);
+
+            @media (min-width: 960px) {
+                grid-template-columns: minmax(0, 1fr) 22rem;
+            }
+        }
+
+        svg {
+            width: 100%;
+            border-radius: var(--border-radius);
+            background-color: var(--component);
+        }
+
+        line {
+            stroke: var(--border);
+            stroke-opacity: 0.6;
+        }
+
+        line.active {
+            stroke: var(--text);
+            stroke-opacity: 1;
+            stroke-width: 2;
+        }
+
+        .target {
+            fill: transparent;
+        }
+
+        .dot {
+            stroke: var(--background);
+            stroke-width: 2;
+            transition: opacity var(--animation);
+        }
+
+        a[data-id]:hover .dot,
+        a[data-id]:focus-visible .dot,
+        .selected .dot {
+            stroke: var(--text);
+            stroke-width: 3;
+        }
+
+        &[data-selected] a[data-id]:not(.selected, .neighbour) .dot,
+        &[data-selected] line:not(.active) {
+            opacity: 0.25;
+        }
+
+        aside {
+            display: grid;
+            gap: var(--s-1);
+            align-content: start;
+
+            @media (min-width: 960px) {
+                max-height: 36rem;
+                overflow-y: auto;
+            }
+
+            h2 {
+                font-size: var(--fs1);
+                line-height: 1.25;
+
+                a {
+                    color: var(--text);
+                    text-decoration: 2px underline var(--line);
+                    text-underline-offset: 2px;
+                }
+            }
+
+            h3 {
+                font-size: var(--fs0);
+            }
+
+            ul {
+                display: grid;
+                gap: var(--s-1);
+                padding: 0;
+                list-style: none;
+            }
+
+            li p {
+                color: var(--text-subtle);
+                font-size: 0.875rem;
+            }
+
+            button {
+                padding: 0;
+                border: 0;
+                background: none;
+                color: var(--brand-solid);
+                font-weight: 600;
+                text-align: left;
+                cursor: pointer;
+            }
+        }
+
+        label {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--s-3);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        select {
+            width: 100%;
+            min-height: 2.75rem;
+            padding: var(--s-2);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            background-color: var(--background);
+            color: var(--text);
+        }
+    }
+</style>

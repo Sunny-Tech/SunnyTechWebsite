@@ -1,0 +1,618 @@
+[
+ [
+  10,
+  "Bonjour. Merci à tous et à toutes. Je cherchais les filles qui étaient tout au fond. Il y a deux filles. Eh bien, bienvenue à cette conférence sur l'accessibilité numérique. Moi, je m'appelle Vanessa Strube. Je suis consultante et formatrice en accessibilité numérique chez Atalant, donc un cabinet d'audit et de formation."
+ ],
+ [
+  34,
+  "Je suis certifiée à la réalisation d'audits RG2A. Et certifié Website donc qualité web. Et moi c'est Gabriel, je suis développeur Fullstack. Je m'intéresse pas mal à l'accessibilité."
+ ],
+ [
+  49,
+  "J'ai fait une app pour les aveugles qui m'a un petit peu mis dedans où j'étais un petit peu obligé de faire de l'accessibilité forcément. Et en ce moment je bosse sur un projet qui facilite la saisie des audits d'accessibilité. Mais c'est pas le sujet aujourd'hui. Et si je parle pas assez fort, faut pas hésiter à me le dire parce que comme je m'entends pas parler, n'hésitez pas."
+ ],
+ [
+  68,
+  "Alors, on va commencer un petit peu par expliquer ce que c'est que l'accessibilité numérique. On va donner une petite définition. C'est très simple. Ça permet à tous les individus d'accéder aux contenus numériques, quelles que soient leurs outils et leurs aptitudes physiques ou mentales."
+ ],
+ [
+  83,
+  "Qu'est-ce qu'on entend par contenus numériques ? Les contenus numériques, ça va être évidemment les sites web, les Web applications. Ça peut être aussi les documents PDF, les plateformes de e-learning. Voilà, tout ce qui concerne le le contenu, le partage d'informations en format numérique, les outils, on va en parler un petit peu plus loin, et les aptitudes physiques ou mentales."
+ ],
+ [
+  105,
+  "Ici, on va introduire la notion de handicap. Alors, on a six petites statistiques pour un petit peu changer de regard sur le handicap. Parce que quand on pense au handicap en tant que valide, moi, souvent un regard un petit peu Un petit peu direct où on va penser à un aveugle avec une canne blanche ou un chien d'aveugle, une personne qui se balade en fauteuil roulant, mais c'est quand même beaucoup plus vaste que ça."
+ ],
+ [
+  132,
+  "Donc déjà en France, le nombre de personnes concernées par le handicap c'est 17,5 %. C'est un gros chiffre. Il varie selon selon l'étude, mais en gros sur les 12 millions, c'est une personne qui va avoir une aptitude, un problème de santé qui va lui qui va lui poser des gênes dans la vie."
+ ],
+ [
+  152,
+  "quotidienne et professionnelle de manière de manière persistante. Je désole, je tremble un peu. C'est pas le stress, je vous rassure. On a une personne sur deux qui, dans sa vie, sera en situation de handicap de manière temporaire ou permanente."
+ ],
+ [
+  171,
+  "Par non, on reviendra dessus un tout petit peu plus tard. Aussi, on se rend compte que, au final, il y a seulement 15% des gens qui sont Qui ont handicap dès la naissance. Et donc 85% des handicaps surviennent au cours de la vie."
+ ],
+ [
+  189,
+  "Et donc par rapport à ce qu'on disait tout à l'heure, au final, il y a moins de 5% des personnes qui sont en situation de handicap moteur qui utilisent un fauteuil roulant. C'est pas tant que ça. Et 80% des handicaps sont invisibles."
+ ],
+ [
+  204,
+  "Donc ouais, l'excuse qu'on entend souvent quand on veut pas mettre d'accessibilité en place, c'est on n'a pas d'utilisateur handicapé. de toute façon alors vu les stats pas vu les stats il y a peu de chances en tout cas même si vous êtes sur un B to B même si vous avez que trois utilisateurs vous pouvez avoir quelqu'un qui a un handicap ou vous pouvez avoir quelqu'un qui va avoir un handicap donc votre logiciel sera plus utilisable s'il n'est pas adapté à ce type de handicap là on va faire un petit un petit exercice à votre avis là vous avez toutes les stats combien Quel est le pourcentage de handicap dans un panel très réduit qui se trouve dans ces deux mètres carrés ici, sachant qu'on va"
+ ],
+ [
+  245,
+  "parler juste handicap permanent et pas de handicap. Sinon là, on s'en sort plus. On vous laisse réfléchir trois trois petites secondes. Eh ben c'est raté. On est à 150% de handicap sur scène."
+ ],
+ [
+  261,
+  "Puisque Vanessa, moi j'ai un TDAH du coup un trouble de l'attention avec hyperactivité. Et que moi j'ai un TDA donc un trouble de l'attention sans hyperactivité et que je suis bipolaire également. Alors on a le handicap est donc rangé entre guillemets en six grandes familles."
+ ],
+ [
+  282,
+  "On va avoir d'abord les handicaps sensoriels donc qui vont toucher un sens, ce qui ça va être tout ce qui est cécité, malvoyance, etc. surdité voilà par exemple on va avoir les handicaps moteurs donc qui vont qui vont entraver les mouvements donc ça va être tout ce qui est paralysie ça peut être suite à un AVC une amputation etc on va avoir tout ce qui est aussi maladies chroniques invalidantes donc on va retrouver ici par exemple l'endométriose on va avoir les problèmes d'épilepsie on va avoir aussi le diabète qui est une des premières causes de cécité voilà fibromyalgie etc donc Ça, ça fait partie vraiment des handicaps invisibles la plupart du temps."
+ ],
+ [
+  323,
+  "On a aussi la famille des handicaps cognitifs, donc dont le TDAH fait partie par exemple. On a aussi tous les troubles dys, donc la dysgraphie, la dyslexie, etc. On va avoir le handicap mental qui va, lui, être généré par un problème génétique la plupart du temps."
+ ],
+ [
+  340,
+  "Donc on va avoir la trisomie 21, etc. Et puis les handicaps psychiques comme le trouble bipolaire par exemple ou la schizophrénie, le trouble anxieux généralisé, etc. Alors on vient ici d'évoquer le handicap et donc des limitations physiques ou mentales, mais on va séparer ça de la situation de handicap qui n'est pas la même chose."
+ ],
+ [
+  363,
+  "Une personne avec une limitation, comme on vient de citer là, elle peut ne pas être en situation de handicap. Alors Voilà, moi, il y a trois semaines, j'ai eu un accident d'escalade de bloc. Je me suis retrouvée avec une grosse entorse de la cheville et une luxation du coude en même temps."
+ ],
+ [
+  381,
+  "Donc, je me suis retrouvée avec une béquille et un bras totalement immobilisé. C'est pas très pratique au quotidien, je vous le dis. Donc, je me suis retrouvée en handicap temporaire et en situation de handicap total dans mon propre appart, chez moi, parce que je ne pouvais rien faire. Rien n'était adapté à cette situation."
+ ],
+ [
+  398,
+  "Ici, vous avez une image d'un outil. Qui permet aux personnes qui n'ont qu'un seul bras valide toute leur vie, potentiellement, de cuisiner, de couper leurs légumes, de les éplucher, etc. Ce que moi j'étais incapable de faire. Heureusement que Gabrielle m'a fait manger tous les jours parce que voilà."
+ ],
+ [
+  414,
+  "Donc c'est là qu'il faut bien différencier les choses. C'est pas parce qu'on a une limitation qu'on est en situation de handicap. Ça dépend de l'environnement. Et donc là, on a vu un exemple avec la planche à découper, mais ces outils qu'on appelle des technologies d'assistance."
+ ],
+ [
+  431,
+  "existe aussi pour le numérique. Donc déjà, ce qu'il faut essayer de comprendre, parce que quand on est une personne valide, des fois, on a un petit peu du mal à se projeter, c'est qu'en fait, le numérique, forcément, il a été construit pour la majorité des personnes."
+ ],
+ [
+  446,
+  "On ne va pas blâmer les valides du tout. Donc, avec tous les sens qu'un être humain standard, on va dire, a, tous les membres qu'un être humain standard a, mais tout Toutes ces petites features de l'être humain peuvent être perdues en fonction d'un dégât."
+ ],
+ [
+  463,
+  "Donc, on peut avoir besoin d'utiliser le numérique sans son, sans entendre, sans une souris ou sans un clavier quand on a des difficultés motrices, sans couleurs quand on est daltonien ou qu'on a d'autres pathologies visuelles, et sans écran si on est très malvoyant ou aveugle."
+ ],
+ [
+  480,
+  "Donc, on a des technologies d'assistance pour combler le vide. On a d'abord des technologies qui sont physiques, qui sont des équipements. Donc, par exemple, toute la gamme des contacteurs, qui vont être des boutons, des joysticks, qui vont être dérivés sous toute forme de série."
+ ],
+ [
+  496,
+  "On peut avoir la possibilité d'utiliser encore ses mains. Donc, on va avoir des boutons qui vont être à ce niveau-là, mais des personnes qui sont en fauteuil roulant peuvent en avoir au niveau de la tête, parce qu'ils vont juste pouvoir appuyer comme ça. Et on a une déclinaison un peu spécifique qui est le \"tip and puff\"."
+ ],
+ [
+  513,
+  "Qui va même pas utiliser les mouvements, mais qui va utiliser le souffle. Donc, faut imaginer inspirer, expirer pour faire des actions. En fait, utilisateur. C'est là qu'on se rend compte que même un site très accessible, ça peut être quand même compliqué à utiliser selon les handicaps et la technologie."
+ ],
+ [
+  531,
+  "Donc, faire des sites qui ont quinze étapes très difficiles, etc. Même si votre site est super accessible, ça peut être difficile. En dessous, on a une image. D'une plage braille. Donc ça c'est pour les personnes aveugles qui lisent le braille."
+ ],
+ [
+  548,
+  "On a une petite plaque en plastique avec des picots qui vont monter et descendre en fonction du texte qui est inscrit sur l'écran, donc qui va retranscrire en braille. Et la personne a un clavier associé qui est spécifique. On voit pas très bien, mais il y a des petits points aussi en relief dessus pour se situer avec les mains et pour pouvoir écrire."
+ ],
+ [
+  566,
+  "À côté, on a un autre clavier qui s'appelle, c'est un clavier avec un guide doigts. Donc, par dessus, on a une espèce de, on a une petite surcouche en métal avec des trous et ça permet aux personnes qui ont des gros tremblements, par exemple, de pas appuyer sur deux touches en même temps et de bien mettre les doigts où il faut sur les touches et de reposer la main en cas de douleurs articulaires ou musculaires ou quelque chose comme ça."
+ ],
+ [
+  594,
+  "En plus des technologies d'assistance qui sont matérielles, on va avoir toute une gamme de technologies d'assistance qui sont logicielles. On va penser bien sûr tout de suite au lecteur d'écran qui permettent aux personnes malvoyantes et aveugles d'utiliser un ordinateur ou un téléphone."
+ ],
+ [
+  611,
+  "Donc, ce qu'il faut comprendre, c'est que ça lit pas les pixels sur l'écran. Bien sûr, ça va lire une API d'accessibilité qui est disponible envoyée par le système ou par le navigateur. Donc, en gros, ça va interpréter du code qu'il y a derrière. Ça s'utilise sur un ordi avec un clavier et sur mobile, on va remplacer les gestes très fins qu'on a de touch et de swipe etc par des gestes qui sont vraiment déterministes."
+ ],
+ [
+  636,
+  "Donc ça va être toujours des swipes ou des touchs mais avec plusieurs doigts etc etc mais on va plus avoir accès à des gestes très fins. Par contre on va pouvoir faire tout ce qu'on peut habituellement. On parlait des contacteurs donc du coup c'est pareil ça marche avec une surcouche sur votre système d'exploitation."
+ ],
+ [
+  653,
+  "Avec plusieurs modes de fonctionnement, le plus courant c'est le balayage. Je ne sais pas si vous voyez un petit cercle bleu là sur le téléphone qui montre en fait où est le focus. Et en fait, on va appuyer une fois, ça va lancer un balayage sur l'écran, et on va réappuyer une fois quand on est arrivé à l'élément qu'on a envie de d'appuyer, et puis ça va puis."
+ ],
+ [
+  676,
+  "On va avoir les systèmes de suivi oculaire pour les personnes qui ne vraiment n'ont aucune mobilité. au niveau des bras etc donc on a voilà eye control ou eye tracking et ça va ça va nécessiter évidemment une calibration il y a tout tout un aspect aussi sur mesure là dedans et donc ça fonctionne en maintenant le regard quelque part assez longtemps et ça active un bouton et ça vous pouvez le tester sur si vous avez un iPhone c'est c'est intégré ensuite on a les systèmes de navigation vocale Pareil, c'est intégré."
+ ],
+ [
+  711,
+  "On a Voice Control, Voice Access sur sur Android par exemple. Il y a différentes façons de faire. On a par exemple d'abord, on va demander un affichage d'étiquettes sur les différents composants, sur les différents boutons, toutes les choses qui sont activables, et on va pouvoir nommer les chiffres là où on veut aller en fait."
+ ],
+ [
+  732,
+  "On a aussi un système de grille qui va diviser l'écran en neuf, ensuite de nouveau en neuf, de nouveau en neuf, etc. dans les de plus en plus petits et ça va permettre de cibler en fait certains éléments voilà on va avoir aussi des systèmes de saisie de texte qui vont être assez avancés et c'est assez impressionnant qu'on a vu des démos sur Word par exemple c'est ça va ça marche extrêmement bien pour les malentendants et les sourds il y a aussi la transcription automatique bah c'est ce qu'on a oh bien sûr Sur macOS, par exemple, j'ai découvert il y a un mois que c'était intégré."
+ ],
+ [
+  769,
+  "Vraiment, Donc c'est pratique si vous faites du partage d'écran. C'est aussi intégré dans tous les logiciels de visio maintenant pour permettre à tout le monde de fonctionner comme les autres en télétravail. Et il y a des logiciels spécifiques comme Ava qui sont vraiment dédiés à ça et qui permettent même de donner sa propre, comment dire."
+ ],
+ [
+  795,
+  "de taper du texte au clavier et de donner une voix au texte qu'on donne en visio, ça permet d'être un peu mieux intégré parce que souvent les sourds ont des difficultés aussi à s'exprimer à l'oral. On a d'autres solutions qui sont des améliorations de contraste, de taille de texte, de etc."
+ ],
+ [
+  813,
+  "qui sont souvent disponibles par les options d'accessibilité des systèmes. Du coup, tout à l'heure on a parlé de situations de handicap. L'idée de l'accessibilité numérique, le but, c'est de supprimer les situations de handicap sur les supports numériques en prenant en compte correctement les technologies d'assistance et les besoins spécifiques."
+ ],
+ [
+  837,
+  "Ça veut dire que tous les outils dont on vient de parler, les lecteurs d'écran, tout le suivi oculaire, etc., c'est des supers outils. Mais derrière, si le site, l'application, etc., n'est pas codé correctement et de manière à pouvoir être favorable à ces outils, ils ne pourront pas être utilisés."
+ ],
+ [
+  854,
+  "Donc tout, tout, voilà. Le but de l'accessibilité numérique et de toutes les règles qui ont été mises en place, c'est de permettre aux technologies d'assistance de fonctionner correctement sur tous les supports. Ouais, il y a une petite petite spécificité, c'est que bah il y a certains handicaps ou certaines comment dire certaines limitations qui n'ont pas besoin de technologie d'assistance pour exister."
+ ],
+ [
+  874,
+  "Par exemple, si vous êtes daltonien, on a juste besoin d'utiliser les bonnes couleurs ou ne pas ou de ne pas donner des informations uniquement avec la couleur. Ou si vous avez des difficultés cognitives, bah là ça va être plutôt faire faire en sorte que les textes soient compréhensibles par le plus grand nombre. On n'a pas besoin d'utiliser technologie pour ça."
+ ],
+ [
+  892,
+  "Donc aujourd'hui, on va vous parler d'accessibilité plutôt orientée web parce qu'on est un petit peu plus dedans. Mais tout ce qu'on dit, c'est vrai pour tous les contenus numériques, notamment les Web applications mobiles qu'on oublie un petit peu, mais c'est exactement le même principe."
+ ],
+ [
+  909,
+  "Alors Vanessa, du coup, la grande question est-ce que mon site, mon nouveau projet, doit être accessible ? Oui, évidemment. Oui, alors. Est-ce qu'il doit être accessible en termes, en termes légaux déjà ?"
+ ],
+ [
+  926,
+  "Oui. Alors vous pouvez être dans cette, dans cette, dans ce cas-là. Il y a, On ne va pas rentrer dans le détail des normes et des lois parce que c'est compliqué et ça va prendre beaucoup trop de temps. Mais sachez que en France, il y a des normes."
+ ],
+ [
+  942,
+  "Donc il y a le RG2A qui est le référentiel d'accessibilité qu'on utilise pour, avec toutes les règles qui sont à suivre. Et donc il y a par dessus ça la norme européenne qui se base sur les normes internationales qui s'appellent les WCAG et voilà et qui doivent être suivies."
+ ],
+ [
+  959,
+  "Alors il y a des cas selon le chiffre d'affaires etc des entreprises, mais globalement c'est en train de devenir de plus en plus pour tout le monde. Donc que ce soit vous ou vos clients, si vous êtes une agence vous travaillez pour faire des sites internet etc, à un moment donné ils seront concernés par l'aspect légal."
+ ],
+ [
+  976,
+  "Au niveau business aussi évidemment c'est Plus on donne accès à nos Web applications et à nos sites à un plus grand nombre, plus y a de trafic et plus voilà, plus c'est intéressant. Et puis en termes éthique, à un moment donné, évidemment, on se dit que tout le monde doit avoir un accès équitable à l'information et tout le monde doit pouvoir faire ses courses en ligne correctement, par exemple, sans discrimination."
+ ],
+ [
+  1000,
+  "Ouais, tout à fait. Donc la discrimination, c'est important parce que c'est un concept qui est souvent oublié en accessibilité numérique. Accessibility audit, vous pouvez être à 100% de RGAA ou pas du tout, enfin peu importe votre situation. Si vous avez un handicapé qui vient vers vous pour vous demander une alternative à un contenu numérique qui ne l'est pas capable d'accéder, qu'il ou elle, et que vous lui refusez, eh bien c'est de la discrimination."
+ ],
+ [
+  1025,
+  "Et la discrimination, c'est pas le RGAA avec une petite amende régulière, etc. C'est un procès, c'est gros, c'est des choses qui sont pas à prendre à la légère. Donc voilà. Même votre site n'est pas accessible. Faut quand même que vous puissiez répondre."
+ ],
+ [
+  1041,
+  "Alors vous pouvez donner des alternatives qui sont pas numériques, peu importe, mais il faut répondre. Un petit sondage sur vos projets actuels. Est-ce que vous pensez que votre site ou votre Web applications contenu sont accessibles à la main si c'est le cas ?"
+ ],
+ [
+  1057,
+  "Deux, trois, quatre, cinq, six, sept. C'est plus que d'habitude dans les confs. Neuf, c'est pas mal. 10 % non attends il y a pas 100 personnes ici bref donc c'est pas mal c'est alors ça dépend quel quel statut on met sur accessible mais si on veut dire totalement conforme au RGAA c'est 0,47 % en France sur une étude de la fédération des aveugles et amblyopes de France qui touche plus de 6000 sites dans des secteurs divers et variés quand on voit le partiellement conforme Accessibility audit Totalement conforme, il faut avoir 100% RGAA, donc vraiment nickel."
+ ],
+ [
+  1095,
+  "Partiellement conforme, c'est 50%, réduit beaucoup. On tombe à 10%. Et en fait, il y a beaucoup de sites, notamment des sites publics, qui sont vraiment obligés, obligés, obligés de le faire, qui n'ont même pas leurs obligations déclaratives. Donc, on est vraiment aujourd'hui encore pas très, très bon."
+ ],
+ [
+  1113,
+  "Alors, je vais vous donner un petit exemple de code qui n'est pas accessible rapidement, parce que c'est pas trop, trop le sujet. Sujet de faire du code, mais on va parler du menu burger, donc le petit menu qui s'affiche quand on est en mobile. Donc ici on voit que il y a quatre cinq erreurs d'accessibilité, donc on a une div, on a une image et on a une liste de liens."
+ ],
+ [
+  1137,
+  "Une liste de liens, c'est pas une liste en vrai, c'est des divs. Donc le problème avec ça, c'est que ça marche bien, à la souris, mais c'est tout. Ça marche pas au clavier, le bouton il est pas annoncé. parce qu'en fait comme il n'y a pas de d'alternative donc l'attribut alt sur l'image il va lire le nom de l'image c'est comme ça que ça marche les navigateurs donc il va lire burger un deux trois images Et pareil, pas de contexte de navigation ni de contexte de liste au lecteur d'écran."
+ ],
+ [
+  1165,
+  "Ça, c'est important. Pourquoi ? Parce qu'un aveugle qui écoute son site au lecteur d'écran, il a besoin de savoir où il est parce qu'il ne voit pas ce qui entoure, ce qu'il est en train d'être vocalisé. Donc, on va lui donner un maximum de contexte. On va lui dire : ça, c'est une navigation, ça, c'est une liste."
+ ],
+ [
+  1180,
+  "Elle a tant d'éléments pour savoir où on en est. En fait. Donc, pour corriger, on va utiliser la sémantique. On a plein de balises HTML qui servent à ça et quelques attributs ARIA. Donc par exemple on va mettre un nav pour dire qu'on est dans une navigation, un button pour dire que c'est vraiment un bouton, on va lui mettre un label pour dire que c'est le menu principal, on va mettre un alt\"\" vide à l'image pour éviter qu'elle soit vocalisée et on va mettre une vraie liste sur le code."
+ ],
+ [
+  1208,
+  "On va devoir aussi adapter un peu le JavaScript pour maintenir l'attribut aria-expanded qui dit est-ce que le menu est ouvert ou est-ce qu'il est fermé parce que pareil visuellement vous le voyez mais quelqu'un au lecteur d'écran ne le verra pas. Et aussi important un truc Qu'on oublie tout le temps la gestion de la touche échap pour sortir des menus et des modales qui peuvent être utilisés par les contacteurs, donc il faut la prendre en compte."
+ ],
+ [
+  1230,
+  "Et on a quelque chose qui est peu accessible. Donc maintenant, comment on fabrique un projet en entier de zéro pour qu'il soit accessible ? Là, on a trois méthodes. Alors, la première méthode, c'est on va faire comme on fait."
+ ],
+ [
+  1248,
+  "d'habitude sans forcément s'en rendre compte mais pour les personnes valides donc on crée notre site internet après la livraison on attend que le client il demande la réalisation d'un audit RG2A pour mesurer le taux de conformité on voit qu'on est à 32% de conformité donc non conforme on passe six mois à tout refaire et ça coûte très cher et on demande un contreaudit et peut-être que le contreaudit sera meilleur derrière et du coup bah clients ils sont pas pas ravis ravis Sinon, on peut aussi commencer par former les équipes, impliquer un peu tout le monde, Accessibility audit la direction, le design, l'UX, le produit, la QA, les devs, etc."
+ ],
+ [
+  1291,
+  "Tout ne repose pas sur les devs, on est très clair là-dessus. Dès le début du projet, tout au long du projet, et au final, on aura un produit nickel. On va avoir un super audit de conformité et les clients seront ravis. Alors on a une troisième méthode qui s'appelle overlay."
+ ],
+ [
+  1309,
+  "Un overlay, c'est on va installer un plugin qui va donner des options d'accessibilité diverses et variées sur le site, et puis après on n'y touche plus. C'est une méthode qui est universellement décriée dans les milieux de l'accessibilité, pas parce que, pas pour des raisons business ou quoi, juste parce qu'il y a eu des études qui montrent que ça marche pas."
+ ],
+ [
+  1332,
+  "Que ça couvre que 20% des besoins ou 30% des besoins, et que même souvent les personnes qui utilisent des lecteurs d'écran, par exemple, sont encore plus gênées par la présence d'un overlay que pas. Donc on a des liens qui détaillent ça. Et le pire, en fait, c'est que le client qui va installer ça, il croit bien faire parce qu'on lui a vendu la solution."
+ ],
+ [
+  1352,
+  "Et après, il se dit ah c'est bon mon site, j'ai géré la partie accessibilité, c'est génial. C'est comme de dire qu'on a 100% dans l'IT house et qu'on a fait le travail, c'est pas C'est malheureusement pas suffisant. Alors, comment on a parlé un petit peu rapidement de formation tout à l'heure, mais du coup aussi comment on apprend à faire des projets accessibles."
+ ],
+ [
+  1374,
+  "Alors, juste un petit tour rapide des formations disponibles. Il y en a énormément. Toutes ces entreprises-là sont extrêmement bien qualifiées pour les donner. Il y a différents types de formations. On va avoir des formations pour les devs."
+ ],
+ [
+  1389,
+  "On va avoir des formations Pour les les personnes qui s'occupent globalement du projet, qui vont apprendre à tester un peu l'accessibilité, voir comment comment comment on peut voir ça, le pilotage de projets accessibles, etc. Il y a aussi des formations pour les UXUI."
+ ],
+ [
+  1405,
+  "Voilà, il y a énormément de choses. Toutes ces boîtes-là, elles sont elles sont un peu leader sur le marché là-dessus, et et c'est des formations très qualitatives. Alors, on a différentes ressources aussi qu'on peut trouver en ligne. Il y a aussi Et c'est pas, on n'est pas obligé forcément d'aller suivre une formation comme ça pour être capable de faire un peu d'accessibilité sur ces sites."
+ ],
+ [
+  1431,
+  "Il y a beaucoup de auto formation, on va dire aussi, il y a énormément de contenus disponibles sur le web. Alors bon, moi je travaille, je travaille chez Châtelon, je fais pas ça pour leur faire de la pub, mais on a beaucoup de contenus sous forme de notices Châtelon, donc c'est accès web."
+ ],
+ [
+  1450,
+  "C'est pas uniquement pour les devs, mais en fait, on va avoir des notices, Accessibility audit des des des petits articles qui vont détailler en fait différents composants, comment rendre accessible, par exemple, des carrousels, des accordéons, des boutons, des choses comme ça, avec des exemples de code, etc."
+ ],
+ [
+  1466,
+  "Donc, et il y en a aussi pour le design, pour l'éditorial et pour énormément de choses. On va avoir ensuite deux sources pour trouver des exemples de composants accessibles avec des exemples de code. Encore une fois, donc ici c'est le ARIA Authoring Practices Guide."
+ ],
+ [
+  1483,
+  "Ça c'est en anglais, donc vous avez différents exemples, pareil avec comment ça comment ça fonctionne, etc. Et vous avez aussi un exemple du design system de l'État qui est disponible directement en ligne. Vous pouvez aller voir ça. Et pour chaque composant, vous avez un exemple de comment ça doit être en termes d'accessibilité."
+ ],
+ [
+  1502,
+  "Donc vous avez les interactions clavier qui sont attendues par exemple et les exemples de code. Alors c'est le système de l'État, vous pouvez pas l'utiliser comme ça, mais mais c'est c'est des bons exemples pour voir comment un composant doit fonctionner avec un clavier ou avec un lecteur d'écran et avec des exemples de code derrière."
+ ],
+ [
+  1518,
+  "Donc à la fin ou même quand on fait une nouvelle feature, comment on vérifie qu'un site est accessible ? Non plutôt à la fin, pardon. Ouais. Alors, on a parlé rapidement de l'audit RG2A tout à l'heure, donc ça c'est vraiment quelque chose qui doit arriver. Quand on a déjà fait pas mal de travail au niveau de l'accessibilité, donc ça permet d'obtenir un taux de conformité à un instant T sur un échantillon de pages."
+ ],
+ [
+  1542,
+  "Donc ça ne va pas être sur tout le site, et c'est vraiment un instant T. Donc si des pages sont rajoutées derrière, ça ne sera pas inclus. Il y a 106 critères techniques, donc il faut connaître assez bien le code, etc. Et vous pouvez très bien en faire un, même si vous n'êtes pas auditeur certifié. Accessibility audit que les critères du RG2S sont totalement disponibles en ligne et vous pouvez faire vous-même votre propre audit."
+ ],
+ [
+  1564,
+  "Et souvent, bon, c'est réalisé à la fin du projet. Voilà, on peut faire des audits plus courts avant pour voir un petit peu le niveau général, mais il vaut mieux le faire à la fin quand tout est bien calé, quoi. Donc, j'ai parlé de taux de conformité."
+ ],
+ [
+  1579,
+  "Donc, c'est le taux qui va vous dire si vous êtes conformes, partiellement conformes ou non conformes. C'est très différent de l'accessibilité ressentie. Vous pouvez être à 80 % de conformité, ce qui est un très bon taux, mais avoir un menu qui permet pas une navigation au clavier, par exemple. Si c'est la seule chose qui n'est pas accessible dans votre site, votre site ne sera pas accessible du tout, en fait."
+ ],
+ [
+  1597,
+  "Donc c'est assez différent. C'est pas parce qu'on a un très bon taux que le site est forcément bon pour l'utilisateur. Et puis aussi, ce qui commence un peu à se sentir dans le milieu d'accessibilité, c'est que finalement, l'audit, c'est c'est pas la meilleure chose à faire en premier Accessibility audit que si vous avez un site qui est tout cassé et que vous demandez à quelqu'un de l'auditer déjà l'auditeur il va il va il va raser ses cheveux quoi et ensuite il va remonter lui c'est son job une liste de recommandations qui sont exhaustives donc vous allez avoir 200 problèmes à régler par exemple ce qui peut être vachement pour les équipes en fait difficile à prendre"
+ ],
+ [
+  1637,
+  "comment on va le gérer comment le planifier pour corriger etc etc donc moi Ce sujet, il a été abordé pendant un webinaire qui est vachement intéressant. D'ideance, qui est une boîte qui fait de l'accessibilité, et Frogger, qui est une boîte qui automatise l'accessibilité, en disant qu'en fait, il y a plein de choses qu'on peut faire de manière automatique ou de manière rapide pour améliorer l'accessibilité de base, les choses qui servent à rien, auditer, parce que c'est des contrastes ou des choses comme ça, pour laisser après le travail de fond un audit quand on a déjà fait une moitié du travail."
+ ],
+ [
+  1671,
+  "On a dit vite fait QA tout à l'heure. Alors QA c'est l'assurance qualité. Et pour ceux qui connaissent pas le concept, l'assurance qualité c'est de valider qu'un projet ou une feature qu'on est en train de développer n'a pas de défaut. Sauf que aujourd'hui, quand on fait de l'assurance qualité, c'est n'a pas de défaut entre guillemets pour les valides."
+ ],
+ [
+  1691,
+  "Accessibility audit qu'on va vérifier s'il n'y a pas d'erreurs dans les formulaires, ce genre de choses, si le formulaire il marche bien, la souris truc. Sauf que on oublie tous les défauts. Qui peuvent arriver pour une personne qui n'est qui n'est pas valide. Donc moi j'aime bien relier un petit peu la différence qualité et l'accessibilité en disant que quand on va faire de la QA, on va penser à tester au clavier, on va penser à sortir notre lecteur d'écran, comme on va vous le montrer tout à l'heure."
+ ],
+ [
+  1718,
+  "C'est un peu ce qu'on voulait vous dire là, Accessibility audit que aujourd'hui ou demain ou lundi, si vous voulez améliorer l'accessibilité de votre site Ça va être difficile d'aller faire de la formation. Il va falloir convaincre votre patron. Ça va être difficile de faire un audit."
+ ],
+ [
+  1734,
+  "Ça coûte cinq mille euros au minimum. Et puis on vous a dit que c'était pas forcément la meilleure chose à faire. Donc qu'est-ce qu'on peut faire pour améliorer l'accessibilité rapidement ? Donc nous, on a trouvé une méthode qui s'appelle le TDA. Parce qu'on est tous les deux de grands experts du TDA, Test Driven Accessibility audit."
+ ],
+ [
+  1755,
+  "En fait, le concept. c'est de se dire. On n'a pas forcément besoin de connaître toute la théorie de comment arriver à faire des contenus accessibles. Ce qui est important, c'est de régler des problèmes. Pour régler des problèmes, il faut les trouver d'abord. Donc, on va tester le site de manière assez facile, puisqu'on a tous les outils."
+ ],
+ [
+  1772,
+  "Et une fois qu'on aura trouvé les problèmes, bah dans ce cas, on va on va chercher à comment les corriger, comme comme des développeurs ou des développeuses quand ça touche le code ou du design si ça touche le design. Donc, je vais juste passer en mode Démon."
+ ],
+ [
+  1790,
+  "Toutes les slides contiennent ce qu'on va vous montrer. Elles seront disposées sur notre LinkedIn si ça vous intéresse. Donc moi je vais faire la démo et Vanessa va me guider. Donc on va commencer par la navigation au clavier."
+ ],
+ [
+  1805,
+  "Clavier. Donc oui, ça, c'est vraiment quelque chose que vous pouvez faire extrêmement facilement puisqu'il ne vous faut qu'un clavier. Donc là, Gabriel, il est en train d'appuyer sur la touche tabulation. C'est ce qui va nous permettre de passer d'un élément cliquable à un autre. Dans l'écran."
+ ],
+ [
+  1820,
+  "Vas-y. Là, on voit le. Ah oui, j'avais pas vu. Tout en haut, on a allé au contenu principal qui vient d'apparaître puisque on vient d'appuyer sur la touche tabulation. Donc ça, c'est un menu complémentaire qui n'apparaît que quand on navigue au clavier ou au lecteur d'écran, qui permet d'aller rapidement à une partie du site."
+ ],
+ [
+  1836,
+  "Donc là, c'est le contenu principal, mais il y a d'autres choses. Il est obligatoire. Il est obligatoire pour l'accessibilité. Ici, vous avez vu, il y a un petit encadré bleu qui s'est mis autour du petit logo. Mon été à Montpellier. C'est ce qu'on appelle le focus. Focus clavier, donc ça c'est quelque chose qui est pareil, qui doit obligatoirement être visible puisque c'est la seule façon dont vont avoir vont avoir les personnes qui naviguent au clavier pour voir où elles se trouvent en fait dans le site."
+ ],
+ [
+  1859,
+  "Alors là on est descendu au niveau du au niveau du de la période là du calendrier, donc il est en train de naviguer avec les flèches du clavier pour aller choisir la date et donc là on va aller choisir le lieu ensuite."
+ ],
+ [
+  1874,
+  "Et là qu'est-ce qui se passe ? Bah Le focus, il est parti. On a, on a plus de focus, donc on ne sait pas où on se trouve. Et en fait, ce qui se passe, c'est souvent ce qui se passe dans les listes déroulantes, c'est qu'en fait, il est à l'intérieur. Et donc, il est là, c'est un problème de, par rapport au conteneur, etc."
+ ],
+ [
+  1889,
+  "Mais là, ici, on se retrouve à un endroit où la personne ne sait plus où aller. Souvent, dans les, dans les menus à deux niveaux aussi hiérarchiques, ben, on gère pas le focus correctement en tant qu' développeur et le focus il disparaît dans le deuxième niveau, mais le niveau ne sort pas, ne se déplie pas."
+ ],
+ [
+  1905,
+  "C'est un problème qu'on voit très régulièrement. Donc là, on va regarder un deuxième truc qui est très rapide à regarder, c'est le zoom. Donc pendant qu'il installe, juste avec le focus, vous pouvez déjà commencer par passer tout le site comme ça avec la touche tabulation et vérifier si le focus est bien visible. C'est une première chose."
+ ],
+ [
+  1921,
+  "Ah désolé, c'est un peu petit, mais en gros le concept c'est qu'on va se mettre en mode mobile puisque les gens qui sont malvoyants vont vouloir zoomer, mais aussi sur leur téléphone. Donc tant qu'à faire, on va se mettre dans les combinaisons. Et là, le deuxième test que vous pouvez faire, c'est zoomer à 200 %."
+ ],
+ [
+  1936,
+  "C'est ce que demande le RG2A. Vous zoomez à 200 % dans votre page, en mode desktop et en mode mobile aussi, et vous pouvez vous rendre compte de ce qui ne va pas. Donc ici, déjà tout le haut est devenu invisible. C'est souvent le problème des fonds à image quand on a un texte par dessus."
+ ],
+ [
+  1954,
+  "Et ici, en fait, il y a pas mal de choses qui se superposent. Il y a des choses qui fonctionnent pas. Qui fonctionne pas bien, ça devient assez compliqué à utiliser. Donc, ça aussi, vous pouvez le vérifier hyper facilement. Ensuite, on a aussi plein d'extensions d'accessibilité dans vos navigateurs qui sont très pratiques."
+ ],
+ [
+  1971,
+  "Par exemple, pour les contrastes. On a Waycag Contrast Checker, donc ça va être c'est une extension qui est gratuite que vous pouvez installer et qui va aller vérifier les contrastes. Donc là, par exemple, il va nous dire qu'il y a deux problèmes, il y a deux problématiques de contrastes. Donc, si on clique dessus."
+ ],
+ [
+  1987,
+  "On va pouvoir afficher à quel endroit se trouve le problème. Et ici, on est là où, voyez, juillet-août 2026, là où les deux bleus ensemble, le contraste n'est pas assez fort. On a des, pardon, il y a des des ratios de contraste minimales qui sont demandés."
+ ],
+ [
+  2005,
+  "Voilà, ça ne va pas rentrer dans le détail, mais en tout cas, ça se base donc là-dessus. Et là, on en a un autre problème, c'est le blanc sur orange qui est clairement pas visible ici. Voilà, donc c'est alors je fais juste une aparté rapide. On m'a souvent posé la question, mais en fait il n'y a pas de couleur qu'on n'a pas le droit d'utiliser ou qu'il ne faut pas utiliser ou d'autres qu'il faut utiliser sur un site par rapport au daltonisme, par exemple ou la malvoyance."
+ ],
+ [
+  2029,
+  "C'est uniquement un rapport de contraste. Vous pouvez utiliser n'importe quelle couleur du moment que le contraste est suffisant, c'est bon. Ensuite, on peut monter un petit peu dans le niveau des outils d'accessibilité. Moi, j'utilise beaucoup Wave. Vanessa, elle déteste cet outil."
+ ],
+ [
+  2044,
+  "J'aime pas parce qu'il y a des trucs de partout et ça bouge dans les coulisses. Je sais pas. J'aime pas ce truc-là. Donc, déjà, on a, on a, on retrouve les erreurs de contraste et on peut les cibler. Alors, on peut virer ce qu'on n'a pas envie de voir. On a toutes les informations sur les ARIA, par exemple, les alternatives sur les images."
+ ],
+ [
+  2061,
+  "Est-ce qu'elles sont bien renseignées ? Est-ce qu'elles sont vides ? On peut les visualiser. On a les informations sur la hiérarchie des titres, mais ça on va y revenir juste après. Les attributs ARIA et au final on a aussi les erreurs qui sont bien indiquées. Donc là par exemple on a une erreur sur une étiquette de champ de formulaire qui n'existe pas et on en a encore une tout en bas où ici on a il nous dit j'ai un lien image mais qui n'a pas d'alternative de texte."
+ ],
+ [
+  2090,
+  "Donc pareil si je vais au lecteur d'écran dessus On peut regarder le code ici. Bien sûr, j'ai la pop-up qui sort dessus. On voit que j'ai un lien qui contient une image, mais qui n'a pas d'attribut. Donc c'est pareil, ça va lire le nom du fichier. Ça va faire Logo Ville Métro lien, ce qui est pas forcément très utile pour le lecteur d'écran."
+ ],
+ [
+  2110,
+  "Donc on avait dit les niveaux d'en-tête. Les niveaux d'en-tête à quoi ça sert ? Alors les niveaux d'en-tête, ça va servir à hiérarchiser le contenu avec des niveaux de titres. Vous là, quand vous lisez la page, vous voyez directement où sont les titres principaux et avec là, vous pouvez aller directement où vous voulez."
+ ],
+ [
+  2126,
+  "Là, vous voyez les gros titres en bleu en dessous, c'est facile de naviguer rapidement dans la page. Quand on est aveugle, on peut pas avoir ça, donc on va avoir dans le code des niveaux de titres qui vont nous dire titre de niveau 1, titre de niveau 2, etc., et qui vont nous permettre de naviguer rapidement d'un titre à l'autre avec des raccourcis clavier, par exemple."
+ ],
+ [
+  2142,
+  "Donc c'est hyper important que les pages soient correctement correctement hiérarchisé en termes de titres et voilà et tout ce qui introduit un contenu est un titre bon après il y a d'autres règles mais voilà donc ici vous avez une extension qui s'appelle headings map et qui vous permet en fait d'afficher tous les titres comme un sommaire en fait donc c'est hyper pratique puisque vous pouvez voir directement toute la hiérarchie de la page si c'est bon ou pas en fait là on voit qu'il y a un problème parce que donc pour ça c'est des h2 les les différents événements et à la fin on a un H4 alors qui s'appelle pagination il est masqué on ne voit pas mais il existe quand même dans le code justement il est là pour les lecteurs d'écran puissent y aller sauf que le"
+ ],
+ [
+  2184,
+  "problème c'est qu'il est à l'intérieur d'un H2 donc en fait c'est comme si la pagination elle appartenait à cet article là ce qui n'est ce qui n'est pas logique ça devrait être un H2 ça c'est une erreur au RGAA rater un critère après on parlait de light house rapidement Donc LightHouse, si vous connaissez pas, ça va exécuter des tests de performance, mais aussi d'accessibilité."
+ ],
+ [
+  2207,
+  "Donc là sur ce site, j'ai 82, 82, 82. On peut se dire c'est pas mal ? Non. Dans LightHouse, il y a un seul score qui est bon, c'est 100. En fait, ça va vous donner toutes les toutes les erreurs à corriger. C'est vraiment, faut voir ça comme un linter, Accessibility audit que ça vérifie des trucs qui sont vraiment évidents que vous avez fait une erreur, mais ça n'interprète pas."
+ ],
+ [
+  2228,
+  "C'est pas possible. La preuve, je vous montre. Revenons dans mes slides. Pendant très longtemps, j'étais très fier de mon ancien portfolio qui était à 100. Et puis un jour, j'ai appris à utiliser un lecteur d'écran et je me suis rendu compte que le texte de mon site, il est lu en anglais."
+ ],
+ [
+  2243,
+  "Pourquoi ? Parce que j'avais mis le lang égal en. Et en fait, c'est là-dessus que se base. Il fait pas une interprétation, le lecteur d'écran. Il va lire le code. Et ça, c'est une erreur qui est très fréquente. C'est pas la seule bizarrerie. Si vous si vous lisez lire mon CV, par exemple, ça va lire lire mon cheval vapeur."
+ ],
+ [
+  2261,
+  "Vous lire mon chevaux, ça dépend des lecteurs d'écran. Donc il y a quelques bizarreries qui vous dit que c'est pas mal de tester avec un lecteur d'écran. Le lecteur d'écran, on y vient. Est-ce que quelqu'un a déjà utilisé un lecteur d'écran dans la salle ? Ah. Ouais, pas mal quand même. C'est bien. Et ben pour les autres, on va vous apprendre comment ça marche et pourquoi c'est génial."
+ ],
+ [
+  2280,
+  "Alors pourquoi c'est trop bien ? Parce que vous allez tester avec le même outil que vos utilisateurs. Donc si ça marche pour vous, ça marche pour eux. Si ça marche au lecteur d'écran, ça marchera presque. Je dis bien presque au clavier. Il y a des petites petites différences parfois."
+ ],
+ [
+  2295,
+  "L'inverse n'est pas forcément vrai, mais voilà. On va entendre tout de suite tous les problèmes. Accessibility audit que vous allez passer votre lecteur d'écran sur la page et vous allez entendre directement en fait ce qui ne va pas. Et c'est pas du tout compliqué. C'est juste différent. Il faut juste s'habituer un peu."
+ ],
+ [
+  2310,
+  "Il y a une petite demi-heure au début de tâtonnement où on est un peu perdu, mais ça vient assez vite. Et en plus, le plus beau, c'est que Vous avez tous un lecteur d'écran dans la poche, donc sur vos téléphones déjà, sur soit Android ou sur des iPhones, il y a Talkback et VoiceOver qui sont intégrés."
+ ],
+ [
+  2327,
+  "C'est pareil sur les Mac, VoiceOver est intégré, et sur Windows, vous avez NVDA qui est gratuit et que vous pouvez installer, voilà, directement et ça marche hyper bien. On va vous montrer avec VoiceOver sur le téléphone."
+ ],
+ [
+  2342,
+  "Alors, du coup, c'est un setup un peu compliqué. J'espère que vous allez entendre. Donc, déjà pour lancer VoiceOver, s'il vous plaît, ne le faites pas en même temps, sinon ça va être cacophonique. Donc, on a plein de méthodes. Le mieux, c'est de mettre un raccourci d'accessibilité. Moi, j'appuie trois fois sur le bouton de droite."
+ ],
+ [
+  2361,
+  "Ah, on n'a pas de son. Non, non, c'est bon, c'est moi, Donc voilà, on voit le focus qui s'affiche. Ça c'est pour nous aider nous, hein. Avec eux quand tu parles parce que."
+ ],
+ [
+  2376,
+  "Oui, pardon. Oui. Pas parler en même temps parce que ça va être un enfer. C'est un peu compliqué parce que j'ai pas de volume. Donc excusez-moi si c'est un peu cacophonique. Je vais essayer de faire vraiment au mieux. Donc on n'a plus le touch en fait, parce que."
+ ],
+ [
+  2395,
+  "Parce que le touch il est remplacé par sélectionner un élément. Donc si avec mon doigt je parcours l'écran comme ça, ça va me sélectionner tous les éléments. C'est pratique pour savoir où est un bouton dans dans dans le téléphone. C'est pas parce qu'on est aveugle qu'on n'a pas besoin de savoir où sont les boutons parce que on veut avoir des accès rapides."
+ ],
+ [
+  2413,
+  "Ensuite, on va faire des swipes vers la droite ou vers la gauche. Pour aller voir le programme. Ah, je ne sais pas si vous entendez, mais si Tech and Sun Soleil niveau d'en-tête deux."
+ ],
+ [
+  2432,
+  "Bon, déjà, on a le Soleil qui sert un peu à rien. Les émojis, c'est un peu compliqué, et c'est pas trop un en-tête en fait. Ça sert pas à la navigation. Donc là, on a détecté déjà, déjà, déjà un petit souci. Comme on n'a plus le scroll, on utilise les doigts, mais par contre, ça va faire une pagination linéaire."
+ ],
+ [
+  2453,
+  "Donc c'est trois doigts. Je vais revenir. La navigation globale, ça c'est pratique si vous voulez rapidement écouter ce que fait votre site. Donc je vais vous montrer. On peut l'interrompre en tapant les deux doigts. Donc si je fais deux doigts vers le haut, là ça me dit tout, de manière séquentielle."
+ ],
+ [
+  2477,
+  "Ça marche pareil vers le bas, mais dans ce cas ça le prend à partir du curseur où vous êtes. Les interactions, donc par exemple, ah bah super, je suis sur le menu, c'est génial. On va juste revenir sur le menu parce qu'il y a un problème."
+ ],
+ [
+  2492,
+  "Case à cocher, case à cocher, non coché. Moi, je pensais être dans un formulaire là, si j'ai pas dû. Donc c'est un menu. Normalement, ça devrait être un bouton. Je double clique dessus. Alors les gestes, pour ceux qui vont essayer VoiceOver plus tard, les gestes, il faut qu'ils soient vraiment très fins."
+ ],
+ [
+  2508,
+  "Donc on va naviguer ici. Je ne sais pas si je suis dans une liste, donc je ne sais pas combien il y a de liens dans le menu. Et le pire, c'est que si je suis là, bon, j'ai quand même fin de navigation, mais si je continue, là, je passe dans le contenu."
+ ],
+ [
+  2524,
+  "Normalement, si j'ai un menu qui est ouvert, je devrais boucler dessus. C'est un pattern, c'est un pattern arrière, comme dans une modal, on ne devrait pas pouvoir sortir de la modal pour revenir au contenu. Voilà. Donc le rotor, ça permet d'accéder à d'autres paramètres."
+ ],
+ [
+  2540,
+  "Donc on va faire un petit cercle comme ça avec son doigt. Donc par exemple ajuster le débit vocal, ce qui est pratique quand on indique des fois parce qu'on n'a pas envie de tout écouter, et c'est vraiment des débits qui sont utilisés par les personnes qui ont."
+ ],
+ [
+  2560,
+  "Tu vois ce que vous êtes entendu une personne aveugle qui utilise un lecteur d'écran, il l'utilise à cette vitesse. C'est complètement fou. Donc là par exemple j'ai changé de mode, je suis sur en tête. Et donc, quand je suis sur un mode, je peux faire haut et bas pour aller."
+ ],
+ [
+  2575,
+  "Tu ralentis parce que. Ah oui, pardon, il faut connaître le. Je précise que on leur a demandé avant de d'utiliser leur site à Sony Tech pour leur pour montrer faire la démo, parce que après, il faut qu'on leur donne les problèmes d'ailleurs. Ouais. Donc là, en en tête, bah, je peux rapidement aller à l'information que je veux si le site est structuré correctement."
+ ],
+ [
+  2597,
+  "C'est les titres dont je parlais tout à l'heure, du coup. Je crois que c'est tout. Et le dernier truc, qui est un petit peu l'effet waouh, si vous voulez faire des démos dans votre boîte et faire vraiment utiliser des gens en conditions réelles, vous faites trois taps. Et là, on voit plus rien, mais ça fonctionne toujours pareil."
+ ],
+ [
+  2616,
+  "Accessibility audit qu'on peut essayer de l'utiliser vraiment comme une personne qui n'a pas de yeux, et ça fonctionnera pareil. Vous pouvez faire un petit challenge, dire : vas-y, mets un produit dans le panier jusqu'au tunnel d'achat avec l'écran noir, quoi."
+ ],
+ [
+  2633,
+  "Ça se fait, hein. Donc oui, ce que j'disais tout à l'heure, c'est que là, donc c'est sur un mobile, c'est un tout petit peu différent évidemment parce qu'on n'a pas de clavier, mais par contre sur un PC ou alors sur sur Mac, on a aussi on a aussi le lecteur d'écran."
+ ],
+ [
+  2649,
+  "Sur PC, on a NVDA, donc je le disais tout à l'heure, il est gratuit, il permet de naviguer dans toute la page aussi. Par contre, on va utiliser les flèches haut et bas du clavier, donc c'est ce qu'on appelle la lecture linéaire. On va passer tout le site avec la flèche du bas ou la flèche du haut pour remonter."
+ ],
+ [
+  2665,
+  "Et quand on va arriver sur un sur un sur quelque chose d'interactif, on va appuyer sur Entrée ou sur la barre d'espace pour l'utiliser. NVDA c'est pareil, il va lire le code dans l'ordre du DOM, donc il va aller analyser la sémantique et il va interpréter ça et il va pouvoir retranscrire les choses vocalement."
+ ],
+ [
+  2683,
+  "Donc c'est hyper important que la sémantique soit bonne, sinon il peut pas savoir si c'est une liste, si c'est un bouton, etc. Par exemple, ce qui est hyper intéressant avec NVDA, c'est qu'en plus vous avez ce qu'on appelle une visionneuse de paroles. Donc ça veut dire que vous pouvez couper le son d'NVDA et vous avez cette petite fenêtre qui va vous dire exactement ce qu'il est en train de dire."
+ ],
+ [
+  2700,
+  "Donc ça c'est hyper bien parce que au bout d'un moment toute la journée avec NVDA dans les oreilles c'est un peu pénible, surtout quand on audite. Là on va avoir tout le détail. Donc par exemple que faire cette semaine à Marseille, on voit que c'est un niveau trois, que c'est un lien, que il y a une liste d'un élément, etc."
+ ],
+ [
+  2715,
+  "On voit vraiment toutes les choses qui sont écrites ici. Donc c'est hyper pratique, même pour revenir dessus après quand on a loupé quelque chose ou quoi. Il y a des petits des petits liens qui existent, notamment fait par Alexis De Gruy. C'est un site qui va qui va avoir tous les tous les raccourcis clavier d'NVDA pour s'en servir, etc."
+ ],
+ [
+  2734,
+  "Il y a pas mal de documentation sur comment utiliser NVDA, mais c'est hyper simple à utiliser vraiment. Faut faut pas voilà. Donc on vous encourage vraiment à apprendre à utiliser. Comme elle a dit, c'est c'est simple. Alors c'est simple, c'est très différent quand on a un lecteur d'écran notamment."
+ ],
+ [
+  2749,
+  "Au début, on est on est vraiment perdu. Là, on vous l'a montré en cinq minutes, à peu près chrono rapidement. Moi, j'estime qu'il faut à peu près une demi-heure tranquille dans votre bureau avec la doc pour maîtriser soit Talkback, parce qu'on n'a pas trop parlé, mais Talkback c'est la même chose, sauf que les gestes sont un peu différents sur Android."
+ ],
+ [
+  2766,
+  "Soit Voiceover. Moi, je vous conseille plutôt le téléphone pour commencer parce que c'est un petit peu plus didactique, mais c'est vraiment un outil qui est très utile que vous soyez développeur, développeuse. Frontend ou PO ou QA ou décideur ou peu importe en fait tout le monde peut l'utiliser c'est pas vraiment un outil technique donc vraiment c'est c'est quelque chose qui apporte pas mal de valeur par contre bon bah on vous a montré là des tests le clavier etc bien sûr ça couvre pas tous les handicaps et toutes les situations là ça peut être cool aussi d'aller voir le RGAA même si c'est des fois un petit peu"
+ ],
+ [
+  2806,
+  "verbeux et juste de parcourir rapidement les thèmes pour voir que si on diffuse une vidéo il faut des sous-titres ce genre de choses mais mais voilà quoi en tout cas ces outils-là permettent quand même de détecter des soucis et de les réparer on vous demande pas d'être conforme mais juste de débloquer des situations en fait c'est ça et quand vous première chose à apprendre avec un lecteur d'écran c'est comment l'éteindre aussi ça s'arrête jamais hein sinon donc on l'a pas dit mais c'est le même raccourci vous pouvez dire à Siri ferme vos serveurs s'il te plaît Alors, sur ceux qui ont levé la main, est-ce que vous pensez que vous êtes toujours accessible après la présentation ?"
+ ],
+ [
+  2845,
+  "Levez la main, s'il vous plaît. Ouais. Il y a un petit peu moins. La moitié de moins. C'est bien. Merci. On est là jusqu'à pas trop trop tard parce qu'on rentre à Lyon à dix-sept heures, mais hésitez vraiment surtout pas à venir nous voir et nous demander des démos."
+ ],
+ [
+  2860,
+  "On aime bien faire ça sur votre site, voilà. C'est tout. Est-ce qu'on a du temps un peu pour des questions ou ? Ouais, trop cool. Pas de question, ça a été très clair pour tout le monde."
+ ],
+ [
+  2876,
+  "Est-ce que vous pensez pouvoir mettre des choses en place dans vos entreprises ou dans votre pratique personnelle rapidement ?"
+ ],
+ [
+  2899,
+  "Oui. Oui, oui, je vais répéter. Donc, on a une question sur sur l'IA. En gros, est-ce que l'IA peut aider et les agents à rendre nos sites accessibles ? Non, c'est la question."
+ ],
+ [
+  2927,
+  "Ah, tu veux dire, ok, en tant que client, utiliser l'IA en tant que client, ben c'est possible. Il y a des gens en fait qui disent que si tu rends ton site accessible, tu vas le rendre accessible aussi pour l'IA, parce qu'en fait l'IA elle se base sur l'arbre d'accessibilité comme comme l'accessibilité."
+ ],
+ [
+  2943,
+  "Après, moi j'ai pas pu en faire la démo. Ah, après si, tu vois, moi je fais du développement mobile un petit peu. Et j'utilise un agent qui va se connecter directement à mon simulateur iOS et qui va aller dans la page pour faire des actions."
+ ],
+ [
+  2961,
+  "Donc en fait, c'est des choses qui, je pense, potentiellement peuvent arriver. Après, faut voir si ces outils-là sont accessibles. Par exemple, j'avais testé rapidement Mistral Lab quand elle était sortie et on ne pouvait pas se connecter Web applications avec un lecteur d'écran."
+ ],
+ [
+  2977,
+  "Alors c'est con, c'est juste un chat. Ils auraient pu faire l'effort. Donc c'est toujours là le même problème. C'est oui il y a un potentiel vraiment. Et donc c'était pas ta question mais pour l'IA qui fait du code accessible il y a aussi un potentiel mais on n'est pas encore j'expérimente dessus."
+ ],
+ [
+  2996,
+  "Il y a trop de choses encore qui sont liées à une décision humaine que l'IA ne peut pas prendre pour l'instant seule quoi. Enfin. On peut pas tout faire. Et même si tu demandes à une IA de faire un code accessible, en fait, vu qu'elle est entraînée sur des bases de codes très larges et qu'on a vu tout à l'heure que, en fait, l'accessibilité, ça représente une toute petite portion des sites totaux, bah, en fait, même si tu lui dis, même si tu lui guides, fais moins un site accessible, etc., bah, elle est pas entraînée pour ça, donc voilà."
+ ],
+ [
+  3027,
+  "Bon. Pas de question ? Si. Eh ben, alors déjà c'est quelque chose qui peut-être déjà peut être suivi en interne chez les personnes qui ont créé l'application, etc."
+ ],
+ [
+  3047,
+  "Refaire des tests réguliers. Après, les audits d'accessibilité ils sont valables deux ans si je me trompe pas, trois ans je me rappelle plus. C'est mon métier pourtant, mais pardon. Et du coup il faut refaire des audits, des contre-audits et des audits régulièrement s'il y a vraiment eu beaucoup de changements dans le contenu par exemple."
+ ],
+ [
+  3064,
+  "Nous on a des clients tous les deux ans et ils font des audits pour revoir retester des nouvelles pages etc et voilà ils refont les corrections s'il y a besoin et surtout en fait de plus en plus ils forment les équipes et du coup eux-mêmes sont capables de faire les tests et de de créer les nouvelles features et les nouvelles pages de façon accessible en fait donc oui bah on refait des tests et on refait des audits et on suit les corrections comme ça et souvent nous on est on est aussi enfin nous en tant que consultant on a ils nous Ils nous partagent leur gira par exemple et dès qu'il y a une feature qui a été créée, ils nous demandent est-ce que tu peux vérifier si c'est accessible, etc."
+ ],
+ [
+  3101,
+  "Donc au fur et à mesure, nous on contribue aussi à vérifier au fur et à mesure. Mais ça dépend des fonctionnements des boîtes en fait au final. Il y a aussi des boîtes tech qui automatisent, qui mettent dans la CI des tests automatisés. Ça fait pas un audit complet, mais ça couvre une bonne partie quand même de certaines choses qu'on peut louper."
+ ],
+ [
+  3119,
+  "C'est comme un light house mais en beaucoup plus avancé et qui se fait vraiment Merci à vous."
+ ]
+]

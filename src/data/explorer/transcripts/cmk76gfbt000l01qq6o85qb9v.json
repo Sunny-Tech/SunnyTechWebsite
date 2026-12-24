@@ -1,0 +1,266 @@
+[
+ [
+  11,
+  "L'idée de ce talk, c'est vraiment de passer en revue quelques exemples et voir un peu pourquoi est-ce que certaines personnes poussent effectivement des toutous dans le code, d'autres non, est-ce qu'il y a des méthodologies qui fait que effectivement il y en a qui vont effectivement en poser. C'est un peu l'idée de d'explorer tout ça."
+ ],
+ [
+  27,
+  "Donc je vais vous raconter une petite histoire qui aurait pu m'arriver. C'est en gros l'histoire d'un développeur. Est-ce qu'on peut avoir les petits slides, peut-être ? J'ai pas vu. Yes, une histoire qui aurait pu m'arriver."
+ ],
+ [
+  45,
+  "En gros, ben, on va dire qu'on a l'histoire d'un développeur qui est en USN, un peu classique, envoyé chez un client, qui est pas forcément senior, mais qui qui quand même se débrouille un petit peu. Et puis, ah ben, j'ai oublié de un petit toutou, je vais le corriger en live."
+ ],
+ [
+  61,
+  "Et ben, cette cette personne-là, en fait, c'est moi-même, en Donari, tout ça, etc., consultant en USN. J'ai fait quand même pas mal de boîtes et puis ce que je vous racontais là évidemment c'est pas le code client que j'ai pu voir mais disons que ça peut effectivement se rapprocher un peu souvent."
+ ],
+ [
+  78,
+  "Du coup classiquement qu'est-ce qui se passe quand j'arrive chez un client d'entretien je dis je code proprement ok c'est bon t'es engagé je vais intégrer chez le client et puis généralement on prend en connaissance en cause le projet toute la Codebase etc et qu'est-ce que je vois il y a toujours plein de problèmes par-ci par-là et certaines complexités que j'ai envie d'attaquer aujourd'hui c'est le niveau du des toutous ils sont gentils parce que pour mon premier jour ils me DONE petit ticket c'est un ticket bug à corriger bon rien de bien folichon mais ça permet un peu de d'entrer un peu dans le bain de voir un peu ce que ce que ce que ça donne je vais t'agrandir un"
+ ],
+ [
+  118,
+  "petit peu par là aussi parce que sinon je veux pas trop trop dans cet exemple là Là, c'est issu d'un code open source, donc c'est pas un code client. C'est du Python. Vous inquiétez pas pour le langage, ça a pas vraiment d'importance. Mais en gros, là, on a un petit bout de code qui va regarder en fait si on a certaines propriétés dans ce qu'on lui passe, et ensuite elle va faire un certain traitement derrière."
+ ],
+ [
+  140,
+  "Donc, on va juste regarder si on a un instance de string dans le schéma. Ensuite, on a encore un autre if qui est dire que ben on va regarder s'il y a ça dans le, s'il y a un arrêt en chaîne de caractères. Et encore un autre truc, un autre if derrière, etc. Et on continue, on arrive jusqu'à une chaîne d'exception."
+ ],
+ [
+  158,
+  "Et ensuite, si on n'est pas là-dedans, on continue le schéma, etc. Et puis je vous épargne tous les détails, mais en fait, le bloc de code il est extrêmement long, il est beaucoup de if imbriqués, ça fait beaucoup de charge mentale dès qu'on arrive sur ce bout de code."
+ ],
+ [
+  174,
+  "Et évidemment, l'auteur il est trop gentil, il nous a laissé un petit to do en disant que en fait il manquait des trucs que j'ai pas géré du tout. Du coup, je ne sais pas ce qui va se passer si on ne passe ce genre de chaîne de caractères. Et ben, c'est dommage parce que quand j'ai regardé un petit peu ce bout de code, Git blame, je vois que ça date un petit peu en 2026, ça a toujours pas été corrigé."
+ ],
+ [
+  193,
+  "Donc, potentiellement, en plus c'est un petit projet qui est quand même en prod. Donc, je sais pas si vous connaissez Open MediaVault, mais en gros, c'est pour faire des serveurs NAS, quand même pas mal utilisé. C'est un petit peu dommage et je me moque un petit peu d'eux, mais en réalité, il y a beaucoup de projets comme ça qui ont des des petites surprises dans le code."
+ ],
+ [
+  211,
+  "Du coup, moi, je vois devant ce code, je me dis mais c'est pas possible, il y a déjà trop de TODO. Je fais contrôler, il y en a 150 000. Je ne l'ai jamais traité. Là, ça date de 2017. C'est la pollution dans le code. Bref, j'ai beaucoup roulé devant le code."
+ ],
+ [
+  228,
+  "Malheureusement, le temps passe. Là, on est déjà au deuxième jour. Le leader me dit bon, c'est le daily. Qu'est-ce que tu as fait hier ? J'ai analysé le code. Ouais, mais plus concrètement. Je n'ai pas Covid, c'est vrai. J'ai beaucoup râlé. Bon, ok, je me suis dissipé, mais là, promis, je me focus."
+ ],
+ [
+  245,
+  "Je vais être productif. Je vais produire de la valeur et je vais travailler là-dessus. Ok. Bon, alors, sur ce bout de code qui est déjà assez compliqué, qu'est-ce qu'on peut faire ? Alors, on peut se poser la question. On est en mode de team. Est-ce que je supprime tous les TODO ? Oui, non ?"
+ ],
+ [
+  260,
+  "À main levée, qui est en tête, dire oui. Ah. Ah pas tout le monde, c'est étonnant parce que moi j'ai envie de dire que bah on est quand même un petit Guessman donc on va s'apercevoir s'attaquer là-dessus donc les Guessmans sont gros, on va dérouiller tout et on va on va y aller à fond."
+ ],
+ [
+  277,
+  "Mais malheureusement il y a des gens dans l'équipe qui ne l'apprécient pas. Ça fait des merdes confuses sur certains trucs. Y en a qui disent mais attends attends attends là l'information qui est sur le TODO il est super important, on n'a pas eu le temps de traiter, il faut le traiter un jour. Laisse, on sait jamais. Et en plus Ce que tu me montres là, c'est un peu horoscope de ton bug."
+ ],
+ [
+  295,
+  "À priori, c'était pas là. Donc on me dit non. Ok. Bon ben La question, peut-être, est-ce qu'il faut supprimer ce toutou ? Bah, je vais dire, team non, alors. Le problème, c'est que là, manteau qui sert à rien en fait, parce que je parle juste tant de arrêter les toutous. Et en plus, en début d'entretien, je dis que je code proprement, clean code, tout ça."
+ ],
+ [
+  313,
+  "Il faut gérer la dette technique. Bon, ok, on va couper l'apport en deux, on va dire. Oui, mais effectivement, on va pas tout faire. Il y a des compromis qu'on va faire, etc. C'est un peu l'idée. Et l'idée pour faire ce compromis-là, on va adopter une petite règle."
+ ],
+ [
+  329,
+  "La règle du bosqueau troule, en gros, c'est l'idée que quand vous êtes face à un code, bon, comme là présentement, un petit peu dégueulasse, c'est le laisser un peu plus propre que vous l'avez trouvé. Peut-être pas forcément ultra clean, mais au moins un peu plus proche que au moment où vous êtes arrivé. Et donc, pour ça, des petites actions extrêmement simples, peut-être un petit nommage qui peut aider de temps en temps, regarder un peu les fonctions si on peut passer moins d'arguments, etc."
+ ],
+ [
+  352,
+  "Et évidemment, écrire un commentaire qu'à l'ultime recours. Ce genre de petites actions, je ne les sors pas de mon chapeau. En gros, c'est un livre qui est quand même assez connu maintenant, enfin qui commence à dater un petit peu, qui s'appelle Clean Code, la version française de Codé proprement."
+ ],
+ [
+  367,
+  "Je Source code plutôt la version anglaise, elle était plus parlante. Mais grosso modo, c'est de là où je tire en fait mes différentes actions. Je me dis OK, on va prendre, on va adopter ces règles-là de ce livre, on va se dire bon OK, bon ce bout de code, on va un peu l'attaquer et on va voir un peu ce qu'on peut faire."
+ ],
+ [
+  383,
+  "Un truc simple qu'on peut qu'on peut commencer. Mais en fait, je vais commencer à remonter un petit peu plus dans le code. Je vais faire un petit paramétrage juste en tout, tout début pour juste récupérer le type de schéma sur une variable un peu plus explicite. Et ensuite, avec un seul bloc d'attention de if, je vais juste lever tous les exceptions qui avaient précédemment dans le code."
+ ],
+ [
+  403,
+  "Donc là, je les, là, j'ai pas touché fonctionnellement le code, c'est-à-dire qu'il fait exactement la même chose, si ce n'est que je vais juste remonter un peu plus haut tous les exceptions que que le code bloquait. Et ensuite, un peu plus loin dans le code. Ben je vais juste retourner la suite du schéma et puis hop, on a un code qui est déjà beaucoup moins indenté, ça fait moins de charge mentale, etc."
+ ],
+ [
+  424,
+  "Et ça, en gros, c'est peut-être plus clair que ça. Bon, la petite exemple, là c'était la version un peu plus clean, la version où on a trop d'indentation, ça fait beaucoup de charge mentale. Et l'idée de ce pattern-là, en gros, je sors d'un autre livre."
+ ],
+ [
+  441,
+  "Qui s'appelle Refactoring, donc de Martin Fowler, un des signataires du Manifest Agile. Et donc là-dedans, il nous parle un peu des différents types d'utilisation de Refactoring qu'on peut faire, donc mettre le moins d'intrusion possible, etc. Il y a plein d'autres, plein d'autres conseils là-dessus."
+ ],
+ [
+  456,
+  "Je vous laisserai regarder. Donc Close Guard, c'est vraiment l'un des plus utiles. Donc bah le temps passe. Et puis je remarque qu'on est déjà au troisième jour. Il Dave dit bon ben c'est le délire. T'as fait quoi hier ? Ben c'est cool. J'ai nettoyé le code. Oui, mais t'avais un ticket bug à corriger quand même."
+ ],
+ [
+  473,
+  "Ok, ok, bon, là, Probi, je me refocus. On va aller vraiment sur le bug. Je me suis trop éparpillé, je suis trop clean code tout ça. On va se concentrer sur le bug et y aller directement. Donc, on va aller vraiment au plus vite. On va se dire, ben, si je fais un petit if une variable avec une condition vraiment ultra spécifique, est-ce que ça corrige le bug ?"
+ ],
+ [
+  494,
+  "Est-ce que mon hypothèse est bonne ? Ah ben, devinez quoi ? Ça marche, ça marche trop bien. Bon ben, c'est bon, je commit, je pousse ça dans le code. Bah attends, non non non, faut pas faire ça. Les règles sonares ça bloque. T'as dit que tu faisais du clean code."
+ ],
+ [
+  509,
+  "C'est quoi ce t'advers que tu m'as que tu m'as mis ? Bon ok, bon, on va pas faire un Git push. On va rester dans les mêmes étapes. Donc c'est à dire qu'on a quand même commité, mais que en local. Et ensuite on fait du refactor. Et si besoin à la fin, on fait un git squash pour ensuite recliner un peu le message du code, etc."
+ ],
+ [
+  525,
+  "Pour que ce soit un peu plus propre. Et ça, en gros, cette méthodologie là. En gros, on peut le décliner en plusieurs étapes. C'est un se définir un objectif clair. J'ai un ticket bug à corriger. Je reste là-dessus."
+ ],
+ [
+  540,
+  "Je trace les étapes. Donc, je regarde ce que je peux faire, etc. Je fais une approche itérative. Donc, c'est vraiment le côté. Je vérifie tout le l'enchainement. Donc, je crée le bug directement de manière salie. Et puis, je vois si ça marche. Ensuite, je refactor petit à petit pour le rendre de plus en plus clean, etc. Et j'avance comme ça de manière itérative."
+ ],
+ [
+  557,
+  "Je valide mes hypothèses. Et ça, en fait. C'est utiliser les TODO comme alliés et non comme ennemis. C'est-à-dire que là, durant mes différents cycles d'itération, je peux potentiellement utiliser des TODO. C'est-à-dire que moi-même, dans mon code, j'écris des TODO. Ok, j'ai fait ça, puis je fais TODO refactorise."
+ ],
+ [
+  572,
+  "Ensuite, TODO etc etc. Et ça, cette méthodologie-là, pareil, ça c'est pas un truc que je sors de mon chapeau. C'est une méthodologie qui s'appelle le Mikado méthode et qui décrit précisément ces méthodes-là que je dis un petit peu en accéléré, mais c'est vraiment l'idée que c'est une méthode où on On peut effectivement utiliser les toutous Code comments moyen de de ben un moyen d'aide tout simplement."
+ ],
+ [
+  595,
+  "Ben du coup ben quatrième jour, qu'est-ce que j'ai fait hier au Delhi ? Ben j'ai codé le Le code proprement, il ça a été accepté, etc. Bah cool. Bah on a un nouveau, on a un autre code sale pour toi. Puis challenge accepté. Je suis précisez voilà, juste avant éliminer le code sale et le terminer."
+ ],
+ [
+  614,
+  "Donc encore un autre to do que que j'aime bien. Et puis bah là c'est pareil aussi dans notre projet open source. Et là ce to do là, il est assez intéressant. C'est-à-dire que le le c'est c'est un to do qui qui va potentiellement être corrigé de lui-même, enfin pas exactement de lui-même, mais en fait c'est l'idée que sur ce projet-là, tout ce bloc de if, et ben effectivement une version plus tarde du logiciel n'en aura plus besoin."
+ ],
+ [
+  643,
+  "Donc en fait ça c'est un to do qui est quand même assez spécial. Un autre to do qui est vraiment dans le dans le même esprit, ou si pareil sur dans les projets open source, il y avait un utilisateur qui avait remonté un issue Les gens étaient assez embêtés, ça avait pas trop comment le corriger, donc ils commencent un peu à le commenter dans le code en disant, ben on a trouvé cet tissu là, et va falloir un peu le corriger et rajouter le TODO."
+ ],
+ [
+  666,
+  "Ben en fait, en mettant ce bout de code là, et ben temporairement ça corrige le code. Mais c'est effectivement une fois que cet tissu là sera terminé, et ben en fait ce bout de code peut très bien être supprimé."
+ ],
+ [
+  682,
+  "Donc là, pareil, c'est aussi un autre projet qui est quand même pas mal utilisé. Donc C'est aussi, entre autres, une des preuves qu'effectivement on peut utiliser Toodoo même dans des projets assez d'envergure. Et donc en fait, que ce soit le premier ou le deuxième exemple, en fait ces Toodoo là, ils sont quand même intéressants dans le sens où dans tous les cas ils vont être vraiment terminés d'eux-mêmes une fois que les yeux sont terminés, une fois que la version du logiciel est suffisamment avancée, qu'il n'y en a plus besoin de ce bout de code."
+ ],
+ [
+  707,
+  "Et donc en fait c'est quelque chose qui est potentiellement pas du code sale, du code du code crade. Une autre façon de traiter ce genre de TODO qui est de manière un peu plus, on va dire, automatisable, sur GitHub, on a notamment dans le Marketplace un outil qui permet en fait de transformer tous les TODO qu'il y a dans le code, c'est-à-dire qu'en fait, ça analyse votre base de code, ça regarde les TODO qui y a dedans et directement dès qu'il en voit un, et ben en fait, il le pousse en issue GitHub et le link directement, comme ça en fait."
+ ],
+ [
+  739,
+  "Il n'y a pas que le développeur qui regarde avec son IDE avec Version control pour retrouver tout et tout doux. C'est-à-dire que c'est vraiment dans les dans les issues GitHub une version en fait un peu simplifiée de faire du ticketing et du coup qui est mis à jour au fur et à mesure qu'on qu'on attaque ce tout doux là."
+ ],
+ [
+  755,
+  "Donc ça c'est un outil qui existe, ça c'est la version un peu GitHub, mais il y a très certainement d'autres outils qui équivalent pour tous vos outils de de ticketing préférés. Donc en fait c'est tout doux là, on va juste les intégrer un peu en mode. Tout doux ticketing, c'est un tout doux où en fait ça aurait pu très bien se mettre dans un ticket Girard, un tableau camban, etc., etc."
+ ],
+ [
+  778,
+  "Et du coup, je continue un peu à avancer. Un autre, un autre tout doux qui est assez intéressant. En fait, j'ai un gros, un gros if puis un petit bout de code à la fin. Le if, il a l'air assez simple, mais en fait, l'auteur de ce code là, il a été sympa, il nous a laissé un gros pâté de commentaires en expliquant le pourquoi Code comments."
+ ],
+ [
+  797,
+  "Il y a une seule ligne ensuite qui suit, mais derrière il nous précise qu'en fait il a choisi telle implémentation parce que ci parce que ça. Et évidemment s'il a pas fait le Code comments bas, il a aussi le code, le commentaire au dessus avec le bon TODO qui va bien."
+ ],
+ [
+  812,
+  "Ça fait quand même beaucoup de commentaires pour seulement quelques lignes de code. Et ça en fait ça c'est un TODO qui en fait caboufflé un peu avec un commentaire puisqu'en fait c'est plutôt le commentaire qui est le plus important. Et ça ce type de commentaire slash TODO C'est un truc qui est assez intéressant."
+ ],
+ [
+  828,
+  "Je vais faire une petite parenthèse avec le créateur de Redis, qui en gros, il y a longtemps, a écrit un article de blog en disant que tous les applications ne ne sont pas forcément architecturées de façon à ce que le code est suffisamment explicite de telle sorte qu'il n'y a pas besoin de mettre un commentaire."
+ ],
+ [
+  845,
+  "C'est-à-dire qu'en fait, ce qui ce qui rejette comme idée, c'est tous les principes Kraf en disant que si le code est bien fait, il n'y a pas besoin de commentaire et en fait, le code est suffisamment explicite. Et lui, il nous dit que, en fait, ben non, il y a certains codes. En fait, tu as besoin de mettre des commentaires. Et là-dessus, en fait, il a caractérisé les commentaires, etc."
+ ],
+ [
+  861,
+  "Et ça, justement, c'est une de commentaires que je vais vous montrer. C'est un peu le type de commentaire qui vient vous expliquer un contexte. Et donc, en fait, si on revient un peu sur le sujet des TODO, ben en fait, ce genre de TODO, c'est en fait, c'est un faux commentaire déguisé. Et ben, je suis sûr d'une chose, c'est que ça va jamais être résolu."
+ ],
+ [
+  878,
+  "C'est un truc qui qui va rester potentiellement longtemps dans le code. Donc c'est un peu embêtant. Là on est un peu plus tard dans dans dans mon entreprise. Daily, il est pas là le dev. Bon, il est en congé."
+ ],
+ [
+  893,
+  "J'ai un peu embêté parce qu'il a pas poussé son code et j'avais besoin de de son dev pour mon ticket. Là, un autre to do qui est intéressant, c'est en fait c'est un to do qui s'adresse à une autre personne. Donc là, c'est pareil, c'est un code d'un open source."
+ ],
+ [
+  909,
+  "Donc là, c'est un to do qui s'adresse directement à un autre mainteneur qui dit, ben en fait, là, je te balise le truc. On a besoin de de ça à tel endroit. Donc en fait, littéralement, en fait, ça, c'est le genre de to do qui est vraiment en mode balisage. Donc là, c'est encore un petit projet React, je pense que vous connaissez."
+ ],
+ [
+  925,
+  "Et donc ça, ce genre de to do, c'est Tu laisses des petits indices pour une autre équipe. Là, j'ai mis plusieurs personnes dans les équipes, mais en fait, ça peut très bien être un autre dev individuel ou même un dev de votre même équipe à qui vous laissez des petits messages pour dire attention."
+ ],
+ [
+  941,
+  "Là, je te laisse des petits trucs, etc. Bon, ça, j'ai appelé ça les toudous de balisage. Un autre toudou qui est un peu plus embêtant, en fait, c'est un toudou qui, lui aussi, je suis certain qu'il ne sera jamais résolu."
+ ],
+ [
+  958,
+  "To do find a better name. Bon, il était peut-être pas très inspiré sur le moment. Ça, c'est plutôt un to do qui, pour moi, a dû rester en local. Et c'est-à-dire qu'il y a, par exemple, si vous restez dans la recherche de méthodologie pour écrire des to do ou pas, il y a un monsieur assez connu qui écrit quand même des to do."
+ ],
+ [
+  979,
+  "On dirait pas. C'est aussi un des signataires du Manifeste Agile, XP, Extreme Programming, etc. Oui, en fait, il a décrit sa méthode TDD ou plus récemment en 2023 la version Canon TDD. En fait, il a voulu repréciser ce que c'était TDD parce qu'il était un peu embêté que les gens ne comprenaient pas suffisamment."
+ ],
+ [
+  997,
+  "Et en gros, je vous ai pas la méthode parce qu'en fait, ça mettrait tout un tacle complet pour comprendre ce que c'est. Mais littéralement, la première étape du Canon TDD, c'est à cette étape-là, s'écrire un TODO. Littéralement, il demande explicitement d'écrire le maximum de TODO avant de commencer votre cycle de TDD."
+ ],
+ [
+  1014,
+  "Et ensuite, il y aura tout le reste du cycle. Là, je vous ai parlé en gros, mais c'est un article qui est disponible en ligne. Et puis, il y a plein de topos qui précisent ce que c'est que cette méthodologie. Et ben, en fait, littéralement, en fait, on peut imaginer que là-dessus, on aurait pu penser que ce commentaire-là serait pu très bien être dans un cycle de Canne TDD, c'est-à-dire que tu commences à avancer, tu dis OK, je me décharge mon esprit, je mets littéralement TODO find a better name."
+ ],
+ [
+  1041,
+  "Et là-dessus, en fait, je continue à itérer et à la fin de mon cycle, je vais faire un git squash, j'enlève tous les TODO et je pousse un code sans sans les TODO. Et donc ça, ces genres de TODO, c'est littéralement du TODO qui sont dessinés qu'en local, c'est du work in progress, c'est avant le commit."
+ ],
+ [
+  1059,
+  "Et donc un peu l'idée de de tout ça, où je décris des TODO qui sont dans le code, des TODO qui sont qui qui restent en local, donc Pour un petit peu résumer ça, j'ai un peu voulu catégoriser ça un peu en deux grandes catégories : les TODO poussés, les TODO qui sont gardés en local donc pas poussés."
+ ],
+ [
+  1078,
+  "C'est ceux qui sont poussés. Potentiellement, c'est ceux qu'on a vus au début, c'est peut-être un peu du take-iting destiné à un autre développeur. Il y a des TODO qui sont plus des commentaires qui sont totalement inutiles. Et enfin, on a les TODO en local qui sont vraiment liés aux méthodologies, aux façons de du développeur d'écrire du code en se disant : bon, ok, je vais je décharge mon esprit."
+ ],
+ [
+  1100,
+  "Je lâche, je baisse ma charge cognitive en écrivant que je vais faire ça, mais je ne vais pas le pousser tant que je ne vais pas gérer tout ça. Et donc, en fait, très simplement, les seuls TODO qu'on peut accepter, c'est ceux de la première catégorie, et tous les autres, normalement, si c'est bien fait, vous ne devrez pas pouvoir les voir apparaître dans le code."
+ ],
+ [
+  1123,
+  "Et puis voilà. J'ai un peu speedé. Je suis allé un peu en mode TGV. Mais si jamais vous avez besoin de plus de précision ou même de me donner des feedbacks sur ce talk, je suis preneur."
+ ],
+ [
+  1154,
+  "Dis un peu le système de ticketing dont on met pas le nom du destinataire, mais de celui qui l'a écrit."
+ ],
+ [
+  1169,
+  "Ouais. Pour l'entourer à travers les connus. Pourquoi ? Parce que moi j'aime bien que c'est quand tu fais un tout du ticketing, enfin le tout du que tu fais @quelqu'un, tu fais pas sur l'@de quelqu'un, tu l'@de toi-même pour justement le résoudre, pour t'assurer de le résoudre toi, c'est ça ? Ok."
+ ],
+ [
+  1186,
+  "Oui, potentiellement. Ok. En fait, c'est intéressant parce que je pense que en fait un guide, un guide blame, tu peux le retrouver ta propre personne. Donc en fait, tu peux savoir normalement si t'as bien fait le commit, commercial commit, tu nommes bien ton commit, etc. Tu devrais pouvoir retrouver la personne et ton ticket original."
+ ],
+ [
+  1203,
+  "Donc après, effectivement, si t'as pas le nom de la personne, si tu sais pas à qui tu vas t'adresser, une autre variante, c'est de mettre au lieu du nom de la personne, puis met le nom du prochain ticket. Si on a le backlog qui est déjà prêt, on dit ben tout douc sera géré dans le ticket truc muce."
+ ],
+ [
+  1218,
+  "Donc ça peut être une autre méthode comme ça. La prochaine personne qui prend le prochain ticket avec effectivement ce nom de ticket, il a juste à mettre ce nom de ticket là dans dans la recherche de l'idio, il le trouvera assez rapidement."
+ ],
+ [
+  1238,
+  "Merci."
+ ]
+]

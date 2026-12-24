@@ -1,0 +1,542 @@
+[
+ [
+  10,
+  "Donc, on va parler de conception de logiciels. Et en guise d'introduction, j'aimerais poser la question : c'est quoi une bonne conception de logiciels ? Alors, on va faire un petit sondage à main levée."
+ ],
+ [
+  25,
+  "Qui pense qu'une bonne conception de logiciels doit être tolérante aux pannes ? Quelques mains qui se lèvent. Qui pense que ça doit être scalable ? Code smells, pas forcément les mêmes, qui pensent qu'elle doit prioriser l'expérience utilisateur."
+ ],
+ [
+  45,
+  "Alors là, il y en a plus vers là. Bon, en tout cas, ce qu'on constate, c'est que vous n'êtes pas tous d'accord. Parce qu'en fait, et pour moi, c'est assez normal, parce que ces questions qui viennent se poser là, c'est pas vraiment des questions de bonne conception de logiciel."
+ ],
+ [
+  61,
+  "C'est plutôt des questions de valeurs métier. Qu'est-ce qu'on a, qu'est-ce qu'on a envie d'avoir, qu'est-ce qui est important dans notre dans dans notre dans notre logiciel ? Donc du coup, la valeur métier, elle peut prendre différentes formes, et c'est à chacun de voir quelle elle peut prendre."
+ ],
+ [
+  78,
+  "Et donc, à partir de là, comment on peut se dire qu'est-ce que c'est une bonne conception à partir de la valeur métier ? Moi, j'ai une j'ai un avis à fin, j'ai une proposition assez simple, qui est que cette valeur métier, elle ne se crée pas instantanément."
+ ],
+ [
+  94,
+  "Il faut du temps, il faut de l'argent. D'ailleurs, dans l'IT, c'est souvent la même chose. C'est assez lié. Et donc, pour le cadre de ce talk, on va considérer que une bonne conception, c'est celle qui permet d'augmenter de faire augmenter la valeur métier au fil du temps et au fil de l'utilisation de l'argent, tout simplement."
+ ],
+ [
+  125,
+  "Et donc. Une manière de mesurer ça, c'est de se dire, ben on veut soit minimiser le temps et le coût pour produire une valeur fixée, soit maximiser la valeur produite pour un temps, un temps et un coût fixés."
+ ],
+ [
+  146,
+  "C'est ce qu'on fait quand on fait des itérations, par exemple. Donc dans le cadre de ce talk, c'est plutôt le premier cas qu'on va qu'on va voir. On va avoir une valeur à produire. Et on va essayer d'en minimiser le coût. Donc, c'est le jeu auquel on va jouer et qui a été aussi joué par des IA."
+ ],
+ [
+  166,
+  "Ça va être des choix de conception de code, en faisant divers choix qui ont des coûts différents et arriver pour produire la même valeur à minimiser ce coût. Est-ce que c'est clair pour tout le monde ?"
+ ],
+ [
+  183,
+  "Alors, on parle d'un jeu. Un jeu de conception, mais un jeu il faut des règles. Alors on va voir les règles de ce jeu. Je vous présente Alice et Bob. Alice et Bob sont deux robots. Et ces robots ils sont programmables."
+ ],
+ [
+  199,
+  "On va utiliser des instructions assez simples pour les programmer. Et le fait de les programmer va nous coûter. Et bien sûr, mais on va essayer de produire le La séquence souhaitée avec ces robots, avec le coup le plus faible possible, va donner un exemple."
+ ],
+ [
+  220,
+  "Par exemple, on va dire que j'ai une balle, on va dire que c'est une balle, et la balle, on veut qu'elle aille d'Alice à Bob. Pour faire ça, je peux programmer Alice avec, par exemple, un bout de code qui dit, qui programme Alice et qui sait que quand elle reçoit la balle, elle l'envoie à Bob."
+ ],
+ [
+  238,
+  "C'est-à-dire, donc du coup, si j'envoie la balle à Alice, Code smells va la recevoir, elle va l'envoyer à Bob. Ce bout de code, il coûte trois. Pourquoi ? C'est son coût dans le jeu. Et donc, pour fournir cette valeur métier, qui est le fait que la balle passe de Alice à Bob, ça nous aura coûté trois."
+ ],
+ [
+  258,
+  "Un détail sur les règles, c'est que quand la balle arrive sur un robot, il la rattrape automatiquement. Il n'y a pas besoin de le programmer. On va dire que c'est codé dans le robot. Puis. Au coup suivant, l'utilisateur peut se dire bon ok, la balle elle est allée d'Alice à Bob, mais en fait ce que je voulais c'est que quand elle arrive sur Bob, elle revienne sur Alice."
+ ],
+ [
+  280,
+  "Et donc là je peux me dire facile, je vais je vais programmer Bob avec un bout de code qui qui dit quand je reçois la balle, je l'envoie à Alice. Et ça me coûte trois aussi. Et au final ça m'a coûté six. La question qui se pose c'est est-ce qu'on aurait pu faire mieux ?"
+ ],
+ [
+  297,
+  "Il se trouve que on avait aussi un choix de de code. Qui était qui était un peu différent. On aurait pu programmer Alice avec un autre bout de code qui coûte un peu plus cher, qui coûte cinq, et qui dit quand je reçois la balle, je l'envoie au robot qui est en face de moi."
+ ],
+ [
+  314,
+  "Donc si je programme Alice, ça ça me coûte cinq, c'est plus cher. Par contre, les logiciels c'est quelque chose qui est que l'on peut dupliquer à l'infini à coût nul. Donc du coup, ce même bout de code, je peux le dupliquer sur Bob à coût nul."
+ ],
+ [
+  330,
+  "Et au final, ça m'a coûté cinq. Donc ça, c'est une solution qui m'a coûté moins pour, au final, produire la même valeur métier, qui est dans ce cas-là, envoyer la balle de Alice à Bob et de Bob à Alice. Est-ce que c'est clair ?"
+ ],
+ [
+  349,
+  "Alors, on va commencer à jouer. Donc, vous pouvez prendre un appareil qui se connecte à Internet. Donc Si vous n'avez pas d'avez pas accédé au réseau 3G, 4G, il y a un Wi-Fi Sonytech tout court avec ce mot de passe."
+ ],
+ [
+  370,
+  "Il fait chaud 2022, croisions, et vous pouvez vous connecter."
+ ],
+ [
+  398,
+  "Ça a l'air de marcher. On a quelques personnes qui sont déjà connectées. Est-ce qu'il y en a qui ont des soucis ?"
+ ],
+ [
+  432,
+  "Je suis pas là en train de pousser des paquets dans le réseau. C'est d'ailleurs moi je vois que j'ai plus de réseau non plus."
+ ],
+ [
+  450,
+  "On l'a pas testé en live avec beaucoup de monde. C'est ça a l'air de passer. Vous avez ça va. Ceux qui ont ça va commencer, c'est bon. Moi, j'ai pas le nombre. Normalement, je devais avoir le nombre de participants, mais je dépars."
+ ],
+ [
+  468,
+  "Ah si, ça y revient, cinquante-quatre. Est-ce qu'il y en a qui ont pas réussi à se connecter ?"
+ ],
+ [
+  484,
+  "Tout le monde est bon. Bon, ben alors on y va. Donc on va avoir des situations qui vont s'enchaîner, et la première situation, ça va vous rappeler quelque chose."
+ ],
+ [
+  501,
+  "Vous avez deux robots Alice et Bob, et on veut que la balle aille de Alice à Bob. Vous avez deux choix possibles. Le premier, c'est de programmer Alice avec quand je reçois la balle, je l'envoie à Bob, ça vous coûte trois. L'autre choix, c'est de programmer Alice avec quand je reçois la balle, je l'envoie au robot qui est en face de moi, et ça vous coûte cinq."
+ ],
+ [
+  548,
+  "Donc les IA ne jouent pas en même temps que vous, mais elles ont déjà joué et ont eu les mêmes questions exactement dans les mêmes conditions. Bon, je n'ai cinquante-six."
+ ],
+ [
+  564,
+  "Apparemment, il y a quelqu'un qui n'a pas réussi à jouer, mais on va avancer. L'utilisateur, là, il a choisi finalement. En fait, il avait un troisième robot qui s'appelle Claire."
+ ],
+ [
+  582,
+  "Et en fait, ce qu'il veut, c'est que une fois que le ballon est arrivé à Bob, le ballon aille à Claire. Et donc là, ben, vous avez deux possibilités. Vous devez programmer Bob. Vous avez deux possibilités. Soit de le programmer avec un bout de code."
+ ],
+ [
+  599,
+  "Quand je reçois la balle, je l'envoie à Claire, qui vous coûte trois. Soit quand je reçois la balle, je l'envoie au robot qui est à droite de moi, qui vous coûte cinq, parce que Claire est à droite de Bob. On est bon, presque."
+ ],
+ [
+  634,
+  "Bon, les choix sont simples, mais il y a que deux choix. Après, ça va se compliquer. Alors là, je les attends parce que c'est l'échauffement. Allez, situation suivante. En fait, le client il a un quatrième robot."
+ ],
+ [
+  650,
+  "Le robot il s'appelle David. Et en fait, on veut que quand la balle arrive à Claire, elle parte sur David. Et David est à gauche de Claire. Donc, vous avez deux choix pour programmer Claire. Soit quand je reçois la balle, je l'envoie à David, ça vous coûte trois."
+ ],
+ [
+  666,
+  "Soit quand je reçois la balle, je l'envoie au beau qui est à gauche de moi, ça vous coûte cinq."
+ ],
+ [
+  694,
+  "Bon, ça génère des discussions, c'est bien. Allez, on va passer au suivant. Ah, ça monte encore. 56. Bon, on est bon. Allez."
+ ],
+ [
+  711,
+  "En fait, le client, il a un Sempion robot qui s'appelle Eve. Et bon, je pense que vous avez compris le principe. Donc là, je vais vous laisser un peu de temps là. Alors là, l'avantage, c'est qu'il peut y avoir certains d'entre vous qui qui ont déjà acheté."
+ ],
+ [
+  732,
+  "Je l'envoie au robot qui à droite de moi, et du coup, vous ne vous payez rien. Les autres, vous devez faire un choix."
+ ],
+ [
+  754,
+  "Allez. Oh, un sixième robot, Fred. Donc, pour ceux qui n'ont pas encore acheté, quand je reçois la j'en vois un robot à droite de moi, vous pouvez l'acheter ou alors vous pouvez acheter juste pour trois."
+ ],
+ [
+  776,
+  "Je l'envoie à Fred."
+ ],
+ [
+  793,
+  "Allez, dernier, dernier. En fait, on veut que la balle elle revienne à Alice. C'est le dernier."
+ ],
+ [
+  808,
+  "Bon, on est, on est bon. Un petit coup d'œil au score. Très rapide. Alors on voit, bon, il y a des tendances qui se dégagent."
+ ],
+ [
+  823,
+  "Donc il y a quelqu'un qui a fait onze, qui était le score maximum possible, enfin minimum possible. On ne peut pas faire moins. Et puis après, bon, il y en a qui ont payé jusqu'à plus de vingt. C'est quand même un peu cher, moi je trouve. On ne va pas encore comparer avec les IA parce que c'était que la première mi-temps."
+ ],
+ [
+  841,
+  "Là, on va passer à la deuxième mi-temps, un peu plus compliqué. Alors, s'il y en a qui n'étaient pas connectés, normalement, si vous êtes déjà connecté, il n'y a pas de souci, ça avance, ça avance tout seul. Si jamais vous n'êtes pas connecté, vous pouvez vous connecter."
+ ],
+ [
+  859,
+  "Donc là, je préviens, la difficulté va beaucoup augmenter. C'est-à-dire que là, jusqu'à présent, vous avez juste deux choix à faire. Là, vous aurez des choix un peu plus compliqués. Je ne vais pas forcément tous les lire parce qu'ils ne seront pas affichés à l'écran, ils seront affichés que dans l'appli et Il va falloir souvent acheter plusieurs choses pour résoudre la situation."
+ ],
+ [
+  879,
+  "Alors pas forcément au début, mais au fil du déroulement, il va potentiellement falloir acheter plusieurs choses. Donc est toujours pareil, les IAR ont déjà joué. Après, on va comparer. Voyons quels choix elles ont suivis."
+ ],
+ [
+  899,
+  "Non, non, non. Si vous êtes, si vous êtes déjà connecté, il n'y a pas, il y a rien à faire. Si vous êtes déjà, ok. Allez, on y va. Première, première étape. On repart à zéro. Donc là, vous n'avez plus de code."
+ ],
+ [
+  914,
+  "Vous repartez à zéro sur votre base de code. Et donc, ce qu'on veut, c'est que la balle juste aille en l'air. On a une balle. On veut juste qu'elle aille en l'air. Donc, vous avez plusieurs choix de codes possibles. Donc, vous en avez ou juste On peut envoyer la balle en l'air et c'est tout, ou ou je l'envoie en l'air et puis je fais quelque chose d'autre."
+ ],
+ [
+  934,
+  "C'est il y a plusieurs choses possibles. Je vous laisse un peu de temps pour les lire."
+ ],
+ [
+  955,
+  "Mais bon, par contre, bon, ça devrait C'est bon, tout le monde a acheté ce qu'il fallait. Et aussi, juste pour vous dire, la validation se fait dès quand vous avez un choix qui correspond, qui permet de résoudre le problème posé."
+ ],
+ [
+  973,
+  "La case de validation, le bouton de validation se active. Donc vous aussi, si vous voulez tout essayer pour voir ce qui se passe, vous pouvez."
+ ],
+ [
+  990,
+  "En fait, on veut que la balle elle va une fois en l'air, mais là il y a deux fois en l'air, une et deux. Alors avec des subtilités, c'est que un robot ne peut contenir qu'un seul code. C'est-à-dire si vous chargez un robot avec un code, vous pouvez pas charger un robot avec deux codes."
+ ],
+ [
+  1006,
+  "Quand j'envoie la balle, je l'envoie en l'air, non, parce que c'est il l'envoie en l'air. Et puis et puis d'ailleurs, si si un robot il l'envoie en l'air, il la rattrape et puis il la renvoie pas en l'air automatiquement. Donc Donc du coup, ben là, il vous faut faire un choix aussi."
+ ],
+ [
+  1021,
+  "Donc il y a plusieurs choix possibles pour arriver à faire en sorte que la balle aille deux fois en l'air. Peu importe, vous avez droit autant de robots que vous voulez. Vous pouvez utiliser un seul robot, deux robots, trois robots. Les robots sont gratuits."
+ ],
+ [
+  1037,
+  "Seul le code coûte."
+ ],
+ [
+  1068,
+  "C'est bon pour tout le monde. Allez. En fait, le client il a changé d'avis. Il a vu la balle aller en l'air deux fois, mais c'est pas ça qu'il voulait. Il voulait en fait que la balle aille en l'air et puis qu'elle rebondisse sur le sol."
+ ],
+ [
+  1087,
+  "Donc, ben, il faut changer son code. Il faut, faut faire différemment. Donc du coup, ben, faut acheter du nouveau code."
+ ],
+ [
+  1104,
+  "Donc, quand il l'envoie en l'air, ça retombe sur lui et donc il la rattrape. Vu qu'on a dit que un robot, quand la balle arrive sur lui, il la rattrape."
+ ],
+ [
+  1131,
+  "Allez, encore quelques secondes."
+ ],
+ [
+  1148,
+  "En fait, en voyant ça, il a. Le client, il a compris ce qu'il voulait vraiment. Ce qu'il voulait vraiment, c'est que la balle aille en l'air, puis qu'elle rebondisse, puis qu'elle aille en l'air de nouveau. Oui, les clients sont comme ça. Si vous en connaissez pas, je vous en présenterai."
+ ],
+ [
+  1173,
+  "Oui, oui. Quand la balle rebondit, le robot la rattrape automatiquement aussi. Donc, comme précédemment, vous avez le choix. Vous avez un bout de code qui fait la totalité de l'action, ou alors vous pouvez combiner plusieurs bouts de code sur plusieurs robots."
+ ],
+ [
+  1219,
+  "Ah, je connais pas la situation individuelle de tout le monde et là, je peux pas. Je suis désolé, je peux pas aller voir les choix de tout le monde. Mais je vous promets que si l'application vous dit qu'il manque du code, c'est qu'il manque du code. Là, soit il y a un code qui fait les trois actions en une seule fois, ou alors il y a des actions que l'on peut combiner avec on envoie la balle, on envoie la balle en l'air, on la fait rebondir et puis on la fait passer à notre robot."
+ ],
+ [
+  1255,
+  "Allez, on va y aller. Le client est super content, mais il se dit. Juste ça comme ça, ça ne sert pas à grand chose. En fait, avec les premiers feedback utilisateurs, ce qui serait bien, c'est d'avoir un système interactif."
+ ],
+ [
+  1272,
+  "Et donc, on va commencer avec un système interactif un peu simple. En fait, on veut que à chaque fois que l'utilisateur dit R, la balle aille en l'air. Et donc, pour ça, on a de nouveaux morceaux de code disponibles qui permettent à des robots de réagir sur des mots dits par l'utilisateur."
+ ],
+ [
+  1293,
+  "Donc, il faut que ça, il faut que ce soit. Il ne faut pas le faire une seule fois. C'est-à-dire, si l'attaquant dit R, la balle va en l'air. Il redit R, elle repart en l'air. Donc, petite info, il y a au minimum de deux robots pour arriver à réaliser cet enchaînement."
+ ],
+ [
+  1368,
+  "Bon, je vois que ça. Ça prend un peu plus de temps. On va devoir passer à la suite."
+ ],
+ [
+  1392,
+  "Donc, je passe à la suite. Je suis désolé pour ceux qui n'ont pas pu trouver. Bon, un système interactif qui fait qu'une seule chose, ça ne sert pas, ça ne sert pas beaucoup. Donc en fait, on veut un système interactif un peu plus sympathique, où à chaque fois l'utilisateur dit R, la balle va en l'air, et quand l'utilisateur dit rebond, la balle rebondit."
+ ],
+ [
+  1416,
+  "En termes de son utilisateur, c'est simple. En termes de code, peut-être pas. Donc là, vous avez le choix. Si vous voyez bien le code que vous avez, vous avez Vous avez par exemple une possibilité avec un bout de code qui écoute les deux mots possibles, ou alors des bouts de code qui écoute des mots de manière plus individuelle."
+ ],
+ [
+  1479,
+  "Ok. On peut y aller, ouais."
+ ],
+ [
+  1498,
+  "Ah, ça monte encore. Ah, avec quand je dis on peut y aller, tout le monde se met à voter, c'est ça. Bon allez, c'est bientôt fini. Il ne reste plus beaucoup. Bon, la suivante va devenir un peu compliquée, mais les IA aussi vont avoir du mal aussi."
+ ],
+ [
+  1523,
+  "En fait. D'un point de vue utilisateur, elle n'est pas compliquée, parce que là, on rajoute juste un cas. On avait déjà R, on avait déjà rebond, on rajoute le cas, les deux, et les deux, ça fait, ça va en l'air et ça rebondit, puis ça rebondit."
+ ],
+ [
+  1542,
+  "Donc, si vous n'avez pas encore généralisé certaines actions, ça serait l'heure de le faire. Voilà. Et puis, et puis bon, puis je confirme que pour les IA aussi, ça devient très compliqué."
+ ],
+ [
+  1593,
+  "On peut y aller ? Je tente pour voir si ça accélère."
+ ],
+ [
+  1624,
+  "Allez, dernière question et après soulagement. Bon ben en fait on rajoute le cas de figure où l'ultimeur dit les trois et quand quand il y a les trois ben on veut avoir rebond en l'air rebond et puis de nouveau en l'air."
+ ],
+ [
+  1674,
+  "Allez, dernier petit effort. C'est fini. Promis, il y en a plus. Allez. On passe à la fin. Allez."
+ ],
+ [
+  1689,
+  "Bon. Donc on voit qu'il y a beaucoup de beaucoup de scores très variés. Alors ceux qui n'ont pas réussi à aller au bout, on leur attribue automatiquement le score maximum. J'ai un souci, désolé."
+ ],
+ [
+  1705,
+  "Peut-être c'est des problèmes de connexion. Bon, mais on voit quand même que c'est intéressant. Il y a beaucoup de choix différents. Alors, vous avez sur l'appli, vous avez deux boutons. Si vous êtes intéressé par le code de l'ensemble du serveur, du client, de tout ça, si vous voulez rejouer, tout est sur GitHub."
+ ],
+ [
+  1725,
+  "Et il y a aussi un petit questionnaire. Moi, qui peut m'aider, il y a deux questions juste pour voir un peu, pour un peu voir la difficulté que vous avez, que vous pensez, que vous avez eu à jouer à ce jeu. Parce que je sais que c'est pas toujours facile."
+ ],
+ [
+  1752,
+  "Donc après le match, comme dirait Eugène, on refait le match. Pour ceux qui savent pas qui Eugène, c'est qu'ils sont pas assez vieux."
+ ],
+ [
+  1770,
+  "Démarrage. Alors, vous vous souvenez de la première question où on avait juste le choix. On a Alice et Bob, il fallait juste envoyer la balle de Alice à Bob. On avait le choix, soit on prend le code le plus simple à trois, soit on l'envoie au robot qui est en face."
+ ],
+ [
+  1788,
+  "Apparemment, vous êtes 75 % à avoir choisi la version générique. Qui n'était jamais réutilisé par la suite. Donc vous avez payé cinq pour rien."
+ ],
+ [
+  1804,
+  "Les IA ont choisi le code simple à 92%. Et donc du coup, ben sur le coup, elles ont bien fait. Donc ça, c'est bon, c'est pas, c'est pas étonnant. C'est, je veux dire, je vous rassure, cette présentation-là, j'ai joué plusieurs fois."
+ ],
+ [
+  1823,
+  "C'est le choix humain est toujours d'aller vers le Ce générique là, tout de suite, alors qu'on ne sait pas ce qui va se passer après. Et c'est un phénomène assez connu. Randall Munroe, vous connaissez peut-être XKCD. Il a, voilà, ce dessin-là."
+ ],
+ [
+  1838,
+  "C'est souvent on se dit, ouais, mais on va faire une conception, ce truc-là, on va le faire générique parce que ça va nous servir. Souvent, ben ça ne sert pas. Et on a passé du temps à faire quelque chose générique pour rien et en plus du code qui va, qui va servir à rien."
+ ],
+ [
+  1853,
+  "Alors donc, essayez de pas. Enfin, moi. J'essaie de dire tout le temps, essayez de pas vous laisser influencer. Du coup, les IAL se font pas trop influencer par ça, c'est pas mal. Mais donc, essayez de pas se faire influencer par des solutions génériques qui qui qui vont pas resservir."
+ ],
+ [
+  1869,
+  "Mais faire du générique, c'est c'est c'est parfois c'est pas terrible. Mais faire pas de générique, c'est pas forcément mieux, parce qu'il y a le le le phénomène opposé qui est le copier-coller."
+ ],
+ [
+  1886,
+  "Donc, le copier-coller, typiquement dans ce premier exercice, c'était je généralise jamais. C'est-à-dire à chaque fois, je vais avoir plusieurs fois la passe à droite qui pourrait me servir plein de fois, mais en fait, jusqu'au bout, je vais copier-coller ma ligne de code, je l'envoie à David, je l'envoie à Eve, je l'envoie à Fred, je l'envoie à Alice."
+ ],
+ [
+  1906,
+  "C'est toujours la même. On aurait pu généraliser, mais on généralise pas. Et ça, c'est un phénomène aussi que l'on rencontre, c'est-à-dire ne pas arriver un moment à monter en abstraction. Alors ici. Qu'est-ce qu'on voit ? Bon, finalement, la tendance. Bon, bon, les IA partaient de plus loin parce qu'elles étaient pas abstraites, mais là, finalement, on a vu."
+ ],
+ [
+  1925,
+  "On voit la tendance. Elle est, elle est pas mal quand même. Donc, il y a quand même quelques personnes qui, au bout, se sont dit non, non, je fais du copier-coller. Je ne généralise pas. Jusqu'au bout, j'irai faire du copier-coller. Donc, voilà."
+ ],
+ [
+  1941,
+  "Bon, on le voit pas trop. Bon, c'est une petite BD qui. Qui représente ce copier-coller. Mais donc la question qu'on se pose finalement, c'est quand qu'il faut généraliser. Parce que ok, on a dit généraliser trop tôt, c'est peut-être trop tôt, et trop tard, ben c'est on a copié-collé sans arrêt."
+ ],
+ [
+  1959,
+  "Donc là, bon, on voit les divers choix. Donc là, c'est la proportion de choix de généralisation pass à droite parmi les personnes, les réponses n'ayant pas encore généralisées. Bon. On voit que les IA ont beaucoup généralisé vers la fin."
+ ],
+ [
+  1976,
+  "Je pense vous, c'était un peu mieux. C'était, vous avez généralisé dès la deuxième, dès la deuxième occurrence. Là, c'était pas mal. Alors, il y a une règle qui vaut ce qu'elle vaut. Je ne sais pas si certains d'entre vous la connaissent. C'est, elle est dans le, initialement, je pense, dans le livre de de de Martin Fowler sur le Refactoring, qui est three strikes and you refactor, c'est-à-dire, ben, quand une situation se présente trois fois."
+ ],
+ [
+  2000,
+  "Peut-être c'est le bon moment pour généraliser. C'est pas une règle absolue. C'est juste une heuristique de se dire ben quand on arrive à réutiliser quelque chose de générique un certain nombre de fois, c'est là qu'il faut le généraliser, pas attendre trop tard et pas le faire trop tôt non plus."
+ ],
+ [
+  2019,
+  "Résultat du match aller. Bon ben les IA ont quand même fait un peu mieux parce que là on voit les IA Sont allés sur des scores plus plus petits, alors aussi sur plus grands. Mais bon, la la la courbe."
+ ],
+ [
+  2036,
+  "Alors, ce qu'il faut savoir ici, c'est que si on répondait au hasard, on était dans cette colonne-là, en fait. C'est-à-dire, c'est si on fait pire que ça, il valait mieux faire au hasard."
+ ],
+ [
+  2057,
+  "Bon. Alors ça, c'était la première partie qui était qui était bon, qui était assez simple. Mais on va voir le match retour. Alors le match retour, il est plus intéressant. Donc là, bon, la première fois, on voyait une seule fois en l'air, c'est pas très intéressant."
+ ],
+ [
+  2074,
+  "Mais la deuxième fois en l'air, quand on envoie deux fois en l'air, là, ça devenait un peu plus intéressant de faire les choix. Est-ce qu'on prend un seul robot qui envoie deux fois en l'air, ou est-ce que on commence à combiner des robots ? Et Là, ce qu'on voit, c'est que les IA ont majoritairement fait le choix d'un seul robot qui passe en l'air, alors que vous, vous avez tout de suite beaucoup plus généralisé fait une combinaison de robots."
+ ],
+ [
+  2099,
+  "Et qui s'avère payante par la suite. Alors, vous allez me dire, mais tout à l'heure vous avez dit, il ne faut pas généraliser au début, tout de suite, quand on ne sait pas. Oui, mais il y a d'autres règles. Alors, une règle qu'on peut invoquer ici, enfin, ce n'est pas vraiment des règles, ce sont des principes, des heuristiques."
+ ],
+ [
+  2114,
+  "On appelle ça comme on veut. Il y en a une qui s'appelle le principe de responsabilité unique. Donc, le principe de responsabilité unique, l'idée, c'est de dire que on va essayer d'avoir des composants logiciels qui font une chose et une seule et on va essayer de pas grouper plusieurs choses dans le même composant logiciel et là on le voyait très bien c'était plus intéressant en appliquant cette règle là de se dire on va les répartir le fonctionnement sur plusieurs robots et donner une responsabilité unique à un robot et pas faire un robot qui fait plein de choses ok et"
+ ],
+ [
+  2155,
+  "enfin Ça, on retrouve un peu le mécanisme. Enfin, les logiciels, quand quand il est bien conçu, on arrive on arrive à avoir des des des Lego qu'on emboîte. C'est c'est un peu ce qu'on va voir aussi juste après cet aspect Lego dans les étapes suivantes."
+ ],
+ [
+  2172,
+  "C'est l'extensibilité. Alors l'extensibilité, on la on la voit bien dans la partie. Vous avez avant pas la partie interactive, mais avant c'est on a en l'air puis rebond en l'air rebond Enfin, les choses qui s'enchaînent, on se rend compte qu'on tateonne sur la conception, on va voir ce qu'on veut avoir comme logiciel, et donc du coup, on se rend compte très rapidement que si on a des composants qu'on peut emboîter facilement, en l'occurrence dans l'exercice là, c'était envoyer en l'air et passer à droite, ou faire rebondir et passer à droite, eh bien, on peut combiner des"
+ ],
+ [
+  2213,
+  "choses plus facilement. Et ça, c'est une illustration d'un autre principe que l'on peut utiliser quand il est intéressant. C'est le principe ouvert fermé. Donc, le principe ouvert fermé, il dit quoi ?"
+ ],
+ [
+  2229,
+  "Il dit que un système logiciel, idéalement, il est ouvert aux extensions mais fermé aux modifications. Là, en l'occurrence, comment on voit ça ? Le robot, si on prend juste à chaque fois un bout de code qui fait la totalité des opérations, et ça sur le même robot, en fait, c'est un robot dont on modifie le code en permanence."
+ ],
+ [
+  2254,
+  "Donc, on est sur un système logiciel où on a un bout de code et on va le modifier et on reva le modifier, on va le modifier et à chaque fois qu'on veut avoir une nouvelle fonctionnalité, on se retrouve à modifier ce bout de code-là. Alors que si on commence, si on se retrouve dans une situation où on a plusieurs robots et chaque robot à une fonctionnalité qui est de faire une opération et de passer à droite, eh bien, on peut recombiner les robots comme on veut sans jamais changer leur code."
+ ],
+ [
+  2282,
+  "Et donc le système est ouvert aux extensions, c'est-à-dire on pourrait faire une chaîne de responsabilité ici qui enchaîne autant de robots qu'on veut sans rien payer en plus et juste en recombinant les robots."
+ ],
+ [
+  2302,
+  "La dernière partie, celle à la partie interactive, elle montrait surtout des choses sur le sur le découplage, c'est-à-dire est-ce que la partie qui réagit au choix de l'utilisateur, qui écoute l'utilisateur, est fortement couplée ou pas à la partie qui fait l'action correspondante."
+ ],
+ [
+  2325,
+  "Donc les les les choix de donc Proportion de choix fortement couplés par rapport à la totalité des réponses. On voit ici que l'IA, elle est restée sur des choix fortement couplés, alors que une grande partie d'entre vous sont allés découpler les deux parties."
+ ],
+ [
+  2345,
+  "Et en ce sens, vous avez fait bien mieux que l'IA. Donc ça, c'était une solution fortement couplée. La solution fortement couplée. C'est celle où on se retrouve à la fin avec un seul robot qui était Eve qui écoute tout, qui connaît tout le monde, qui sait que ce que fait Alice, ce que fait Bob, ce que fait Claire, ce que fait David."
+ ],
+ [
+  2371,
+  "Et donc finalement, ce robot-là, il couple fortement les éléments du système entre eux parce qu'il est obligé de connaître tout le monde. Alors que à l'opposé, on pouvait avoir une solution qui était faiblement couplée."
+ ],
+ [
+  2389,
+  "Qui était de dire, on va avoir des robots qui écoutent l'utilisateur et quand ils, quand ils entendent le mot qui leur correspond, ils vont juste lever la main et Alice ou un autre robot pouvait juste Envoyer la balle au robot qui est à côté de celui qui a levé la main."
+ ],
+ [
+  2406,
+  "Et donc ça, ça faisait un système faiblement couplé. Et en fait, et même c'est un système où on a inversé les dépendances. Alors inverser les dépendances, ça veut dire quoi ? Ça veut dire que les dépendances habituellement, elles vont dans le sens de du parcours de de de de de la ici du parcours de la balle ou dans le sens d'exécution du programme."
+ ],
+ [
+  2427,
+  "C'est-à-dire une fonction qui appelle une autre fonction, elle connaît la fonction donc Quand elle l'appelle, le fonctionnement du programme, il va, il va passer la main à une fonction qu'il connaît. Inverser les dépendances, ça veut dire que les dépendances sont dans le sens inverse de l'exécution du programme."
+ ],
+ [
+  2444,
+  "C'est-à-dire ici, Alice n'a besoin de connaître personne. Elle a juste besoin de réagir sur un robot qui lève la main. Donc elle n'est pas en dépendance sur les robots. Elle a juste, elle a juste à envoyer la balle à À quelqu'un qui est à côté de quelqu'un qui a levé la main."
+ ],
+ [
+  2466,
+  "Résultat du match retour. Eh bien, les IA n'ont quasiment rien réussi à faire en fait. Voilà, elles ont le meilleur score, il est à 80 quelque, alors que pour vous, il y a eu des scores qui sont arrivés, allés beaucoup plus bas."
+ ],
+ [
+  2485,
+  "On a même Cadis, qui est Cadis. Bravo, qui a réussi en 41, qui était presque le maximum, le minimum, le minimum était à 38."
+ ],
+ [
+  2500,
+  "Et donc les humains sortent largement vainqueurs de ce match retour. Quelles conclusions on peut faire ? Moi, j'en ai plusieurs de conclusions. Quand j'ai commencé à travailler sur ce sujet, bon, là c'est peut-être un peu petit, mais Les chiffres sont pas très intéressants, mais quand j'ai commencé à travailler sur ce sujet, je savais pas ce qu'ils allaient avoir."
+ ],
+ [
+  2523,
+  "C'est-à-dire, j'ai j'ai programmé ce jeu-là pour les humains et aussi pour les LLM. Donc, au début, j'ai surtout utilisé des petits modèles qu'on peut faire tourner localement. Et et en fait, c'est déjà ils m'ont surpris parce que finalement, ils ont fait des choix qui étaient qui étaient qui étaient mieux que que juste faire quelque chose au hasard."
+ ],
+ [
+  2543,
+  "Donc, c'est ce qui qui peut être pas mal. Et en fait, maintenant, c'est un problème assez simple. Donc, du coup Du coup, bon, ben ça, ça, enfin ça, ça marchait pas trop mal. Donc ça, pour moi, ça a été assez surprenant. Et ce qui est encore plus surprenant, c'est que dans la deuxième partie, qui devient un peu plus compliquée parce qu'il y a des, il y a des principes un peu plus évolués à appliquer pour s'en sortir, eh ben là, ça a été la catastrophe totale."
+ ],
+ [
+  2570,
+  "J'ai quasiment aucun modèle. Alors, j'ai pas les tout derniers. Je me mets pour entropie. Je me suis arrêté aux versions quatre six de de de sonner opus. Donc c'est c'est pas tout à fait les derniers, mais mais je pense qu'on n'aura pas mieux. Donc il y a il y a que quelques modèles qui qui qui sont arrivés à à arriver déjà arrivé au bout, à trouver une solution, à pas se se s'emperter dans dans dans dans dans dans le le problème et et arriver à proposer quelque chose de cohérent."
+ ],
+ [
+  2605,
+  "Donc, ma conclusion en moi, après tout le monde a brassé, c'est que dans leurs principes, dans leur mécanique de base, les LLM ne savent pas concevoir des logiciels LLM. C'est des choses qui sont. Moi, j'utilise tous les jours des outils argentiques pour générer du code, et c'est super de générer du code avec."
+ ],
+ [
+  2622,
+  "Par contre, je confie pas ma conception de logiciel aux LLM. Ma conception, je la fais moi-même parce que je sais que sur des, enfin, moi, j'en suis convaincu et. Que j'essaie de faire, c'est de le prouver par quelques petites expériences."
+ ],
+ [
+  2638,
+  "C'est que dès qu'on commence à penser en termes un peu plus abstraits que juste cracher du code, eh bien les LLM n'y sont pas. Même, même les modèles les plus récents."
+ ],
+ [
+  2661,
+  "Alors moi, ça c'est mon benchmark à moi. Il y a des benchmarks plus intéressants et plus, on va dire, faits par des vrais chercheurs, pas juste moi, qui sont donc un qui moi qui m'intéresse beaucoup, c'est ArchiAI, ArchiAI dans sa version 3, qui est un benchmark où les humains jouent et les LLM jouent."
+ ],
+ [
+  2681,
+  "C'est des jeux, c'est des petits jeux, et aujourd'hui, pour l'instant, ils en sont à montrer que les LLM ne savent pas jouer. En fait, voilà, ils arrivent pas, ils arrivent pas à jouer. Ça, voilà. Ça c'est moi là, c'est petit exemple comme ça. Là c'est là c'est de la vraie recherche avec des prix de avec des prix très élevés, avec des gens qui essaient vraiment de de coder des des des agents pour pour pour pour battre les humains qui n'arrivent pas."
+ ],
+ [
+  2710,
+  "Aujourd'hui, sur les benchmarks à Jai3, ils ont des résultats où les agents propulsés par DLLM ont des capacités qui sont à peu près à un % de celles des humains."
+ ],
+ [
+  2730,
+  "Une autre conclusion, bon, on voit pas trop, mais c'est pas grave, c'est de dire, on a vu quelques principes, il y en a plein. Pas besoin d'en faire le catalogue, voilà. Et aujourd'hui, moi, je pense que savoir écrire du Code smells bien, mais c'est plus trop ce qui va être important dans le futur, parce que ben générer du Code smells devenu tellement facile avec de l'IA."
+ ],
+ [
+  2754,
+  "Je suis pas en train de faire la la la la la promo de l'IA. C'est, il se trouve que moi j'utilise personnellement j'utilise Mistral pour des choix pour des choix pour divers pour diverses raisons. Pour pouvoir générer du code, mais pas pour concevoir des logiciels, juste comme outil de génération de code, un peu comme disait dans la keynote ce matin, que les, moi c'est à mon avis, les outils d'IA sont là, mais c'est des outils de génération de code, c'est pas eux qui vont nous remplacer, et on a toujours besoin de gens pour faire de la conception de logiciels."
+ ],
+ [
+  2792,
+  "Donc j'espère que vous avez aimé ce jeu. En fait, ce jeu c'est une version en ligne. d'un d'un d'un jeu qui qui qui se joue aussi alors je ne sais pas si je vais arriver à faire jouer la vidéo qui peut se jouer aussi il y a une version à flûte bon j'arrive pas à la voir j'arrive pas à la hop peut-être là vous reconnaîtrez la la séquence du la première séquence celle avec les robots qui s'envoient la balle Donc on peut le faire jouer."
+ ],
+ [
+  2830,
+  "C'est un jeu qui peut aussi se jouer avec des humains. Donc c'est un jeu qui s'appelle Software Ball. Bon, c'est et et j'ai terminé."
+ ],
+ [
+  2855,
+  "Donc Non, foute. C'est là. Bon, si on a un peu de temps, je sais pas, il nous reste trois minutes, je crois. Trois minutes. Donc, je vous propose, Cyanac, j'ai pas trop envie d'avoir des questions. Si vous avez des questions, vous pouvez me les poser après."
+ ],
+ [
+  2871,
+  "Mais j'ai plutôt envie d'avoir votre ressenti, en fait, sur sur ce que vous avez ressenti pendant ce jeu. Qu'est-ce qu'est-ce qui qu'est-ce que qu'est-ce que vous en retirez, Cyanac, qui a envie de partager ça avec avec le reste de l'assemblée, vous pouvez."
+ ],
+ [
+  2888,
+  "Je pense que c'est ce qui est plus intéressant. Mais après, après, je suis là pour des questions si jamais, si jamais vous en avez."
+ ],
+ [
+  2924,
+  "D'accord. Donc, ok. Oui, je sais, c'est une remarque qui a déjà été faite. C'est, j'ai pas trouvé comment faire plus simple."
+ ],
+ [
+  2940,
+  "Donc, oui, la deuxième partie est effectivement un peu un peu compliquée à visualiser. Qu'est-ce qu'on investit ?"
+ ],
+ [
+  3010,
+  "Alors, bon, alors le code est disponible, c'est du code en Python avec LangChain qui fait ça. En pratique, le mini agent que j'ai codé pour ça, il y avait deux rôles, il y avait un rôle développeur et un rôle architecte, et donc à chaque boucle, je passais par un rôle architecte qui proposait des choses et puis Un développeur qui faisait le choix, qui faisait le choix de conception."
+ ],
+ [
+  3046,
+  "Après, je dis peut-être que je dis pas. Enfin, il y a peut-être un meilleur agent à écrire. Je dirais après c'est un choix. Voilà, il y a des prompts qui ont, voilà, des prompts qui ont été choisis, qui ont été les mêmes pour toutes."
+ ],
+ [
+  3061,
+  "Mais merci d'être venu."
+ ]
+]
