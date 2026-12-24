@@ -11,6 +11,8 @@ import Speaker from '../../components/schedule/Speaker.astro'
 import FlagUK from '../../components/icons/FlagUK.astro'
 import ButtonLink from '../../components/ui-elements/ButtonLink.astro'
 import ShareSession from '../../components/schedule/ShareSession.astro'
+import TalkInsights from '../../components/explorer/TalkInsights.astro'
+import { getTalks } from '../../explorer/data'
 import { PROGRAM_EDITION } from '../../og/event'
 
 export async function getStaticPaths() {
@@ -72,6 +74,8 @@ const {
     presentationLink,
 } = Astro.props
 
+const talk = (await getTalks()).find((candidate) => candidate.id === id)
+
 const rawAbstract = abstract ? markdownToTxt(abstract) : undefined
 const metaDescription = rawAbstract ? rawAbstract?.split('\n')?.[0] : undefined
 
@@ -123,7 +127,7 @@ const openFeedbackLink = showInFeedback
             }
             {track && !hideTrackTitle && <div class="fw-bold">Salle : {track.name}</div>}
             {
-                videoLink && (
+                videoLink && !talk?.analysis && (
                     <ButtonLink href={videoLink} target="_blank" external>
                         Voir le replay
                     </ButtonLink>
@@ -164,10 +168,18 @@ const openFeedbackLink = showInFeedback
     }
 
     {
-        abstract && (
-            <MarkdownWrapper>
-                <Markdown of={abstract} />
-            </MarkdownWrapper>
+        talk?.analysis && abstract ? (
+            <TalkInsights talk={talk} analysis={talk.analysis}>
+                <MarkdownWrapper>
+                    <Markdown of={abstract} />
+                </MarkdownWrapper>
+            </TalkInsights>
+        ) : (
+            abstract && (
+                <MarkdownWrapper>
+                    <Markdown of={abstract} />
+                </MarkdownWrapper>
+            )
         )
     }
     {

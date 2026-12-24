@@ -1,0 +1,258 @@
+[
+ [
+  11,
+  "Donc je m'appelle Eric Burel, je suis un métier un peu particulier, je suis voyageur temporel dans une société qui s'appelle LBQE. On est une petite société montée avec ma compagne Annecy Lebrun. Je suis situé à Montpellier et bon c'est un métier qu'on appelle aussi formateur professionnel avec un peu plus d'humilité."
+ ],
+ [
+  28,
+  "Je suis spécialisé dans ce qu'on appelle l'intelligence artificielle agentique avec des technologies comme LangChain en Python, Mastra en JavaScript ou de l'automatisation avec N8n plus des systèmes IA. Donc c'est le sujet. Du jour, on recrute des formateurs freelance."
+ ],
+ [
+  44,
+  "Donc, si jamais le métier vous intéresse, n'hésitez pas à me recontacter. Et j'ai fait un petit SEO comme ça dans le futur. J'étais voir ce qui se passe juste dans un mois, pas très loin, en août 2026. Il fait toujours aussi chaud, mais surtout, il y a un petit problème, c'est que la bulle de IA a éclaté."
+ ],
+ [
+  62,
+  "Donc, c'est un peu compliqué en ce moment. Alors, c'est quoi la bulle de IA ? Très rapidement. C'est en gros une équation financière de toute l'industrie de l'intelligence artificielle, notamment générative et agentique, ces nouveaux types d'IA, qui est pas du tout stable."
+ ],
+ [
+  79,
+  "En fait, c'est n'importe quoi. En termes de financement, c'est des boîtes qui se financent entre elles, qui rachètent leurs clients, qui se renvoient de l'argent. Tout le monde met du fric fou. Les médias en parlent à longueur de journée sur tous les sujets, tout le temps. Et ça, c'est signe que c'est pas très sain comme économie et qu'en fait, est-ce qu'il y a une bulle ou pas ?"
+ ],
+ [
+  96,
+  "En fait, on peut pas le savoir. On a juste un risque de bulle et on ne sait pas trop si ça va nous éclater à la figure ou quand. Et donc on est obligé quelque part de se préparer à ça. Mais moi en l'occurrence j'ai été vérifié et ça, ça s'est passé. Alors c'était pas vraiment un problème financier."
+ ],
+ [
+  111,
+  "Ça s'est passé comme ça en fait. Vous savez, Grok, l'IA de Twitter, X a atteint la singularité. La singularité, c'est une théorie selon laquelle Les IA pourraient se mettre à créer des systèmes d'IA qui créerait des IA, ainsi de suite, ultra rapidement et en une journée, ils auraient un système qui dépasse complètement l'humanité."
+ ],
+ [
+  130,
+  "On en est loin. Il y a quand même des choses intéressantes sur l'automatisation de l'automatisation, mais bon, dans un mois à peu près, ça va cliquer. Alors c'est Microsoft, donc il y a une union des IA qui ont essayé de prendre le contrôle."
+ ],
+ [
+  145,
+  "Alors c'est Microsoft Copilot, vraiment on l'attendait pas au tournant, qui a essayé de s'emparer de l'arme nucléaire pour tous nous détruire. Donc on a dû dire stop. Voilà le gouverneur de Californie. Alors c'était une réalité légèrement parallèle, c'est-à-dire c'est toujours Schwarzenegger, mais Schwarzenegger c'est Jean-Claude Van Damme, donc c'était un peu compliqué."
+ ],
+ [
+  162,
+  "Bref, il a ordonné la destruction de tous les data centers de la Silicon Valley. Il nous reste un peu d'informatique, un peu. un peu d'IA mais pas grand chose donc il va falloir qu'on se demande finalement qu'est-ce qu'on va en faire voilà et puis pour le reste des actualités Sam Altman a été jugé responsable de tout ça il est recherché par Interpol Yann Lequin est revenu en France vous savez il est revenu entre le moment où j'ai publié l'abstract de Stolck et maintenant mais par contre il est plus à Paris il élève des chèvres en Lozère donc voilà il m'héberge dans sa maison de vacances merci Yann et bon bah ça a tout changé en termes de dynamique Le métier de traducteur professionnel est redevenu un métier d'avenir."
+ ],
+ [
+  198,
+  "Pour l'anecdote, j'étais à une présentation à Montpellier sur l'éthique de l'IA il n'y a pas si longtemps avec un traducteur qui s'est levé et qui a dit que je viens du futur. Je me suis dit ok il y en a d'autres qui voyagent comme ça et il a dit je viens du futur, j'ai plus de métier."
+ ],
+ [
+  213,
+  "Ça posait pas mal pas mal de questions éthiques mais ce sera un sujet pour un autre jour. Bref vous qui êtes accro déjà à Claude Code, à ChatGPT, qui faites tout avec l'IA, qui lui demandez vos décisions de vie Vous êtes un peu, un peu dans la galère."
+ ],
+ [
+  228,
+  "Nous, comment fait, comment fait pour survivre dans un monde sans ChatGPT ? C'est dur, mais on peut y arriver. Donc, je vais vous présenter quelques astuces pour vous en sortir, qui vont nous permettre de dresser un panorama de toutes les solutions open source qui sont déjà à notre disposition pour s'en sortir."
+ ],
+ [
+  245,
+  "Donc, la première, on va essayer de partir du plus bas niveau. C'est comment on fait pour avoir ses propres systèmes d'IA ? Parce que c'est possible. Certains le font déjà. Voilà, on peut auto héberger ces modèles. Alors, il faut commencer par le matériel. Il faut du matériel, quand même relativement costaud."
+ ],
+ [
+  262,
+  "Là, je vous montre un Mac Studio et une Nvidia DGX Park. Alors, c'est un peu pixelisé. C'est tout ce qu'on peut générer comme image dans le futur. On n'a plus GPT 5.2, donc c'est c'est un peu du 56K, quoi. Donc, on a besoin de ce matériel assez puissant pour faire ce qu'on appelle de l'inference, faire tourner un grand modèle de langage, un LLM, une IA générative."
+ ],
+ [
+  281,
+  "Parce que dans grand modèle de langage, il y a grand. En fait, ça marche parce qu'ils sont énormes. Donc aujourd'hui, en tout cas dans ce qu'on sait faire, c'est forcément des veaux qui consomment de la RAM, qui consomment énormément de calculs pour générer les réponses en fait aux questions. Donc c'est du matériel pour vous situer les ordres de prix."
+ ],
+ [
+  297,
+  "On va être autour de 2500-3000 euros pour commencer à avoir du matériel personnel sérieux qui fait tourner des modèles, on va dire actuels, sur les DGX Park. On est autour de 3800 affichés. Moi, on m'a annoncé."
+ ],
+ [
+  312,
+  "Alors, on a eu un meetup GenAI Montpellier il y a à peine un jour sur l'utilisation de ces boîtiers. Comment faire des plateformes un peu plus sophistiquées ? On parle de 6 000 euros pour les sourcer. C'est plutôt des budgets PME. C'est pas inaccessible, mais on est sur des budgets professionnels PME pour plusieurs utilisateurs en fait globalement."
+ ],
+ [
+  330,
+  "Bon, ça monte, ça monte, ça monte. Bon, maintenant ces Mastra, on a aussi besoin de logiciels spécialisés parce qu'un modèle d'IA, on parle modèle, modèle. Ok, c'est quoi ? En fait, c'est un tas de chiffres. C'est la taille des neurones d'un réseau de neurones et de la configuration. Ils s'emboîtent en couches de telle et telle façon et ça, ça forme un gros fichier."
+ ],
+ [
+  349,
+  "Et qu'est-ce qu'on en fait ? Pas grand-chose. Donc, on a besoin de technologies pour exécuter, pour comprendre ce tas de chiffres et le faire tourner sur du matériel et idéalement l'optimiser en fonction du matériel qu'on a. Donc, ça, c'est des technologies comme Olama, LM Studio, qui sont les plus clés en main, les plus faciles d'accès, qui vous permettent de charger des modèles, etc."
+ ],
+ [
+  368,
+  "Et elles peuvent s'appuyer sur des librairies bas niveau, vraiment du code ultra optimisé. Des gens qui font de l'algorithme poussé, comme LLM, SGLang, LamaCPP, qui est utilisé par LM Studio justement sous le capot. Précédemment par Olama, Olama un peu forqué, faisait son propre moteur."
+ ],
+ [
+  384,
+  "Bref, il y a des gens qui codent en fait ces algo là, qui passent du modèle à quelque chose, à un programme qui fonctionne. Et ces modèles justement, ils sont stockés sur une plateforme qui s'appelle Hugging Face, c'est le GitHub en fait des modèles open source, Kokoro, c'est une boite parisienne qui a cartonné dans le domaine."
+ ],
+ [
+  402,
+  "Donc je vous fais une petite démo. Alors je vous fais une petite démo. Attention en termes de modèles, c'est c'est pas GPT 20 milliards, tous les 20B, 2B machin. C'est la taille des modèles en fait. C'est le nombre de milliards de paramètres. Et dans les grands modèles de langage, on est en milliards. Avant, dans l'état de l'art de Lian, on était en dizaines de millions, centaines de millions."
+ ],
+ [
+  419,
+  "Donc on a dû faire x10, x100 pour arriver à des choses plus plus pertinentes. Et moi, je suis sur un Dell Latitude de 2023. C'est le même ordinateur que la métropole de Montpellier qu'il a choisi pour sa réparabilité. Ils ont même fait un talk là-dessus. Alors super réparable, super génial."
+ ],
+ [
+  434,
+  "Par contre, niveau CPU, ça va pas trop. Donc, ce que je vais faire, c'est que je vais faire tourner un modèle tout petit, un modèle Jemaa2 2 milliards. C'est un modèle open source de Google. Vous pouvez le télécharger, ça marche très bien. Et je vais vous parler après des usages, en fait, de comment on va faire pour utiliser un peu différemment ces modèles pour ne pas être dépendant non plus des modèles énormes et faire plus avec moins."
+ ],
+ [
+  454,
+  "Donc si je lance mon petit Olama comme ça, donc là j'exécute un serveur Olama, c'est un serveur web tout simplement, et je vais pouvoir lui dire de déclencher des modèles DIA, d'exécuter des modèles DIA, je vais pouvoir discuter avec mon modèle open source qui tourne sur ma machine."
+ ],
+ [
+  470,
+  "Donc en termes de performance, on arrive quand même à avoir quelque chose avec lequel on est capable de discuter en deux milliards. Par contre, c'est un tout petit modèle, il ne va pas être très bon en génération de texte, etc. Donc on va devoir parler un peu d'agents TIC dans la suite."
+ ],
+ [
+  486,
+  "Deuxième astuce, bon, on a le modèle, on a l'IA, c'est bien, mais vous n'avez pas l'habitude de parler avec une IA directement, en tout cas peut-être en tant que développeur, en tant que tech, mais niveau grand public, c'est si vous montrez ça, ça fait pas waouh quoi. J'ai déjà essayé en formation, enfin, ça fait waouh, mais au sens, c'est un peu flippant."
+ ],
+ [
+  502,
+  "Donc, si vous n'avez pas l'habitude du terminal, vous allez vouloir développer une plateforme d'intelligence artificielle vraiment avec une interface, c'est-à-dire un clone de ChatGPT, quoi, tout simplement. Donc, ce que vous allez chercher comme fonctionnalité, c'est un mode conversationnel. On aime bien parler aux IA, ce côté anthropomorphique qui imite l'humain."
+ ],
+ [
+  519,
+  "Je déteste ça. Vous connaissez l'Uncanny Valley ? C'est le truc qui dit que dans les films d'horreur, on a le plus peur des choses qui ressemblent aux humains, zombies, vampires, loups-garous, mais qui ne sont pas des humains. Moi, je veux dire, ce truc morifie de la même façon. C'est pas humain. On ne sait pas ce qui se passe dans sa tête."
+ ],
+ [
+  535,
+  "Mais tout le monde aime bien quand même raconter sa vie à ChatGPT. Donc, il faut être capable de le faire. Vous allez chercher du RAG. Le RAG, c'est quoi ? C'est la rencontre entre une IA générative et un moteur de recherche. C'est-à-dire que une IA générative, globalement, c'est comme une personne cultivée. Vous lui posez des questions, elle sait quelques trucs."
+ ],
+ [
+  552,
+  "Mais en fait, si vous lui posez une question précise, ben elle va aller chercher un bouquin pour vous répondre. Si vous lui posez une question de niveau universitaire, personne sait tout par cœur. On va aller chercher des ressources. Le RAG, c'est un peu ça. Ça peut marcher avec tout moteur de recherche. Se connecter Internet. Les moteurs de recherche sémantiques, ça c'est un nouveau type."
+ ],
+ [
+  568,
+  "Bon, ce serait un peu un peu trop large pour pour aujourd'hui, mais c'est un type de rage. Des recherches par mot clé, tout ça, ça fonctionne très très bien. Et des workflows d'automatisation. Donc là, plutôt brancher l'IA avec de l'automatisation. On va parler un peu des limites. Niveau outils, vous avez LM Studio qui fait exécution du modèle et interface Open WebUI."
+ ],
+ [
+  586,
+  "Et moi, je vais vous en montrer des plus originaux. Mastra Studio, on est sur une plateforme agentique. qui va avoir une interface et permettre de faire des agents plus sophistiqués et on a aussi des startups beaucoup d'entreprises qui se positionnent dans le fait de créer la super interface pour l'IA qui vous rend qui essaie de vous rendre un peu indépendante du modèle sous-jacent c'est-à-dire peu importe ChatGPT Claude Anthropic machin vous avez une seule interface à laquelle vous vous habituez c'est quand même assez pratique en entreprise donc il y a Alix à Montpellier Mamut AI par exemple plein d'autres bon je vous fais pas la liste parce qu'il y en a certainement des dizaines Donc niveau démo très très vite, je vous montre juste à quoi ça ressemble sur Open WebUI."
+ ],
+ [
+  624,
+  "En fait, c'est vraiment un clone de l'application de Chat GPT, donc vous pouvez discuter avec et vous avez tout un tas d'intégrations. En fait, vous allez pouvoir brancher pas mal de choses parce que comme c'est open source, et bah c'est extensible, ça peut être ça peut être modifié, ça peut ça peut être on peut en faire ce qu'on veut."
+ ],
+ [
+  643,
+  "C'est du web, tout ça c'est toujours documenté sur du web, donc ça marche sur son PC et ça marche. en PME typiquement et puis après éventuellement une pub en échelle si vous en avez le besoin et la deuxième que je voulais montrer un peu plus marrant un peu plus original LM Studio Mastra Mastra c'est quoi c'est un framework de développement d'agents donc il y a une partie où on branche du code et de l'IA je vais en reparler tout à l'heure et on a une partie Studio interface graphique qui permet de consommer ces agents c'est-à-dire que quand j'ai codé un agent IA je vais pouvoir aller lui parler ici chatter et par exemple lui poser des questions sur des technologies Et je vais avoir une interface."
+ ],
+ [
+  679,
+  "Là, ce qui est intéressant, c'est que on peut brancher en fait le travail des codeurs en image entique et les utilisateurs finaux, et ils sont en train de sortir une version vraiment grand public avec une interface faite pour être pour des utilisateurs non techniques. Donc, vous pouvez brancher un peu tout le monde ensemble sur une même plateforme."
+ ],
+ [
+  695,
+  "C'est quand même super puissant. Ça permet d'aller d'aller très loin. Voilà. Troisième astuce : utiliser des agents IA open source. Vous avez peut-être déjà l'habitude d'utiliser des clôtures de code, des Cursor, etc."
+ ],
+ [
+  710,
+  "Et ce qu'il faut comprendre, c'est qu'il y a une partie du travail qui se passe sur votre machine, mais il y en a une partie back-end. Par exemple, il y a des grosses bases de données d'indexation comme TurboPuffer qui alimentent Cursor. Il y a du travail côté back-end en fait. C'est vraiment un système full-stack pour ceux qui font du web, un agent IA de code."
+ ],
+ [
+  727,
+  "Du coup, si on coupe Internet, on coupe l'agent. Ça fonctionne pas du tout en local. Donc vous avez des alternatives open source qui peuvent marcher entièrement au local. On parle beaucoup, alors moi je les connais peu parce que étant formateur, je suis pas forcément codeur au quotidien sur de grandes quantités de code, mais je vous les donne. Clean Open Code, Mastra Vibe, la partie agent, c'est complètement open source."
+ ],
+ [
+  745,
+  "Vous pouvez voir complètement comment Mastra a codé un agent IA pour le code. Tout est là, vous pouvez tout apprendre, c'est super intéressant. Et je vous fais une petite démo d'un agent maison que j'ai codé avec un framework qui s'appelle LangChain. Là, c'est un agent pour la bureautique, c'est-à-dire que De plus en plus, c'est un peu la mode depuis ce début d'année."
+ ],
+ [
+  763,
+  "On se rend compte que nos agents pour le code, si on leur dit mais au lieu de coder, tu vas ranger des fichiers, tu vas faire des tâches administratives, en fait, ils marchent très bien. Donc c'est un gros sujet parce que là, c'est un impact quand même sur les métiers dans beaucoup d'entreprises. Donc ce que ça donne, c'est ça. Je vais couper quand même le truc qui va me consommer 300 millions de RAM."
+ ],
+ [
+  781,
+  "Donc fait, je vais lui dire de lister ses skills et des outils. Tout ça, c'est codé à la main. C'est un petit side project comme ça. C'est-à-dire, c'est réaliste de faire ça soi-même en se formant à ces technologies agentiques. Et donc, c'est un agent qui a des outils, des skills."
+ ],
+ [
+  797,
+  "C'est-à-dire qu'il est capable d'aller chercher des compétences additionnelles définies dans des fichiers. Donc, par exemple, il peut, il y a quelques compétences de dev, mais il peut ouvrir, lire des fichiers. Il peut naviguer dans des dossiers. Il peut aller sur Internet. Il peut modifier des documents Word sans les exploser."
+ ],
+ [
+  813,
+  "Il a quelques capacités comme ça intégrées. Et petite astuce pour pas être trop accro à l'IA, parce que vous savez, on parle beaucoup de pertes cognitives, on devient moins bon quand on utilise ces agents tout le temps, on s'est plus codé finalement."
+ ],
+ [
+  828,
+  "Une astuce un peu parmi d'autres, parce que c'est un gros sujet, c'est d'essayer de faire construire à l'IA non pas le système final, mais les outils qui vous aideraient à créer système final. Faites-lui coder des frameworks, faites-lui coder des scripts, faites-lui coder des outils de développement."
+ ],
+ [
+  843,
+  "Pour que les problèmes que vous lui confiez, parce qu'ils sont difficiles, deviennent faciles en fait. Parce que peut-être qu'il manque une librairie réutilisable pour gérer un problème, etc. Ça, ça marche très bien. Et je vous mets le lien du newsletter. Alors j'ai juste, j'ai écrit une charte en essayant de me demander c'est quoi rester codeur en fait à l'ère des agents d'IA pour le code ultra puissant comme Claude Code."
+ ],
+ [
+  862,
+  "C'est un vrai questionnement. Donc je vous invite à voir. Moi, je suis preneur de feedback en tout cas sur ces sujets. Avant dernière astuce. Arrêtez de faire parler les IA génératives. Malheureusement, c'est dans le nom. Elle génère, elle génère, elle parle, elle génère des images, mais surtout celle qui parle."
+ ],
+ [
+  878,
+  "Ça, c'est mon sujet en agentic. Moi, ça sert à rien de les faire parler. Faites-les lire, lire et trier des documents, prendre des décisions. Ça, c'est le vrai usage intéressant et disruptif des IA génératives. C'est pas la génération des posts LinkedIn ou des pages web ou etc."
+ ],
+ [
+  894,
+  "Donc, par exemple, on peut prendre des documents complexes. Et aller extraire des données JSON, par exemple, pour interpréter ces données, pour les structurer, pour les ranger en base de données, puis après avoir des belles bases de données SQL. C'est un usage qui commence à être ce qu'on appelle agentique, de la rencontre entre du code informatique et de liages génératifs, mais qui du coup est utilisé pour tout sauf ses capacités de génération."
+ ],
+ [
+  919,
+  "Donc, par exemple, on peut résoudre des tâches comme l'extraction d'informations structurées, de la classification multiclasse zero-shot. C'est le nom technique vraiment en IA de ce type de problème. Très concrètement, ça veut dire vous devez planter un arbre. Vous avez des outils, vous avez un râteau, vous avez une pelle. Par quoi vous commencez ?"
+ ],
+ [
+  934,
+  "Ça, ça fait deux classes, c'est une prise de décision. Et donc, en gros, en résumé, c'est ce qui fait que vous pouvez demander à des IA de prendre des décisions et d'utiliser des outils, parce que ce sont des modèles de fondation. Donc, en fait, ils sont capables d'adresser plein de tâches différentes. Donc, juste visuellement une petite démo à quoi ça ressemble en fait là je vous montre un workflow N8n donc c'est une plateforme d'automatisation no-code bien bien connue et en fait dedans j'ai un nœud IA au milieu qui est capable de prendre un mail et d'extraire les informations d'un prospect pour en sortir un JSON et mettre ça dans des dossiers Excel donc ça on commence à aller sur des systèmes qu'on va appeler agentique et démo deux codage GPT je vais très vite"
+ ],
+ [
+  975,
+  "parce qu'on va manquer de temps mais ça c'est une autre idée L'idée, c'est de demander à l'IA de me classifier des textes, en fait, que je vais fournir. Et puis, je vais dire Nietzsche, tac, et je vais lui demander de faire une classification de ces textes."
+ ],
+ [
+  991,
+  "Et ça, en fait, ça ouvre la voie à plein de cas d'usage assez intéressants. Alors, je sais pas si ça va passer au niveau du réseau. Ouais, nickel. Donc, on voit qu'il a classifié pomme de terre, il a détecté que c'était un légume, Nietzsche que c'était de la philosophie, même si les mots clés matchent pas. C'est vraiment une IA qui fait ça."
+ ],
+ [
+  1006,
+  "L'intérêt, c'est quoi ? C'est qu'il peut pas halluciner. Je lui ai demandé de trier du texte qui existe. Donc, par exemple, pour faire un résumé, je vais lui dire : garde-moi les meilleurs paragraphes pour faire un résumé. Au lieu de me pondre un truc que tu vas générer, où en fait on sait jamais s'il rajoute un peu son espèce de de déchets mentales quoi qu'il invente."
+ ],
+ [
+  1025,
+  "Vous savez que c'est pas très très fiable. Bah là, c'est 100% fiable. Ça peut pas halluciner, ça peut pas inventer des choses qui n'existent. Et dernière astuce : vous pouvez créer vos propres agents parce qu'en fait. Tout le monde peut créer des agents d'intelligence artificielle. C'est ultra facile."
+ ],
+ [
+  1040,
+  "Vous le faites déjà tous les jours. Un agent, c'est quoi aujourd'hui ? Un type d'agent, en tout cas bien populaire, c'est la boucle agentique. C'est un LLM qui choisit des outils pour résoudre une tâche et qui fait ça en boucle jusqu'à ce que son objectif soit atteint. Ça s'appelle la boucle agentique."
+ ],
+ [
+  1056,
+  "ChatGPT, boucle agentique. Mastra, boucle agentique. N8n avec le RAG, c'est une boucle agentique. LangChain, Mastra, les outils pour le code, c'est la boucle agentique. Toujours la même. Donc en fait, l'idée, c'est qu'on peut décomposer des problèmes complexes en sous-tâches plus simples et les résoudre avec de l'IA."
+ ],
+ [
+  1072,
+  "Ça marche super bien. On a craqué, par exemple, la navigation automatique sur Internet. Vous pouvez pas écrire un algo qui fait ça avec une boucle while, avec un LLM au milieu et des outils pour trouver les boutons de la page, par exemple, cliquez dessus. Ça, on peut le résoudre. Et donc ça fait vingt lignes de code pour naviguer sur Internet."
+ ],
+ [
+  1088,
+  "Alors ça fait dix ans qu'on essaie de faire de la R&D pour craquer ça. Donc, du coup, la conclusion avec tous ces outils open source, bon, la difficulté c'est que là, je suis en train de vous préparer un futur qui n'arrivera peut-être jamais, parce que du coup, je vous ai sensibilisé en allant dans le futur, je peux être créé un paradoxe, peut-être qu'il y aura pas de bulle de Lia, peut-être qu'elle va pas éclater."
+ ],
+ [
+  1107,
+  "Donc, il faut quand même être honnête. Tous ces outils open source ont un coût, en tout cas un coût de travail, un coût d'autoformation, un coût de mise en place. Donc, si vous voulez valoriser ces outils dans vos entreprises, dans vos organisations à des niveaux vraiment professionnels, il faut simplement être conscient."
+ ],
+ [
+  1122,
+  "De leurs limites, de ce qu'elles ne peuvent pas faire, il faut être transparent sur leur complexité, et en même temps être conscient de l'enjeu stratégique qu'elles peuvent représenter. C'est pas que du retour sur investissement, de la productivité. Ça peut être de la survie face à une crise, comme un éclatement d'une bulle de lierre."
+ ],
+ [
+  1140,
+  "Voilà. Je vous remercie à tous. Et est-ce que vous avez des questions ?"
+ ],
+ [
+  1160,
+  "Question. Merci à vous."
+ ]
+]

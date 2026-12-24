@@ -1,0 +1,474 @@
+[
+ [
+  11,
+  "Au fait, Max, t'es marié toi ? C'est moi qui te parle. Ouais. Bah non, non, je suis pas marié. Ah ok. Et je sais plus. T'as une copine ? Ouais. Ouais, c'est bien ce qui me semblait. Ça fait combien de temps que vous êtes ensemble ? Je sais pas, peut-être dix ans."
+ ],
+ [
+  26,
+  "Ah ouais. Donc vous allez bientôt vous marier. Antoine, on n'est pas là pour parler de mon mariage, mais de celui entre la sécurité et le plateforme ingénierie. Ah oui, par devant. Effectivement, on va bien parler sécurité et plateforme ingénierie. Moi, c'est Anton. Je suis assez heureux chez Calyppe. Très rapidement. Kaliops, c'est une agence conseil."
+ ],
+ [
+  41,
+  "On fait du cloud, du Platform Engineering, du DevOps. Et si jamais vous avez des questions, on a un stand juste dehors. Donc n'hésitez pas. Et je vais laisser Max se présenter. Bonjour à tous. Moi, c'est Maxime. Je viens de Nantes, en Bretagne, et ça fait trois ans que je travaille chez Sologer en tant qu'architecte sécurité."
+ ],
+ [
+  58,
+  "Donc ma mission au quotidien, c'est d'accompagner les équipes pour sécuriser leurs applications de bout en bout, que ce soit de la conception au déploiement ou encore du code à l'infrastructure. Et je crois Antoine que ça fait si trois ans qu'on se connaît. On a tous les deux travaillé en ASN pour diverses clients et chacun avec une expertise différente et c'est pour ça qu'on vous propose ce talk, c'est pour avoir un avis complémentaire entre les enjeux SRE et les problématiques de sécurité."
+ ],
+ [
+  81,
+  "Mais déjà, Antoine, est-ce que tu pourrais nous rappeler qu'est-ce que le Platform Engineering ? Eh ben volontiers. Alors, le Platform Engineering, il s'appuie sur trois fondamentaux. Déjà, on va voir la centralisation. Ça va permettre d'unifier les infrastructures, d'avoir un socle commun qui va maîtriser la complexité des infra et aussi, ça va permettre de limiter le fait de réinventer la roue."
+ ],
+ [
+  99,
+  "Typiquement, on va avoir des équipes qui vont développer des outils custom, et peut-être que ces outils ils ont déjà été développés par l'équipe d'à côté. Donc en fait, on va limiter ce fait. Ensuite, on a la standardisation. Standardisation, c'est un rôle super important dans une démarche de plateforme générique, parce que c'est cette standardisation qui va permettre de fournir un cadre, un cadre qui va guider toute l'organisation, et aussi de garantir la conformité."
+ ],
+ [
+  123,
+  "Et enfin, on a la développeur expérience. Ça va permettre de réduire la charge mentale des développeurs. De manière à ce qu'ils puissent livrer leur code rapidement, facilement et en autonomie. Globalement, ça va être tout ce qui va être configuration des pipelines, mise en place de l'observabilité ou encore rotation des secrets. Il n'y a pas que ça, il y a plein d'autres trucs. Mais globalement, vous avez saisi l'idée."
+ ],
+ [
+  139,
+  "Et en fait, tout ça, on va l'abstraire au maximum pour les développeurs. Pour lier autonomie et standardisation, on va faire appel à des golden paths. Les golden paths, c'est ce qui va permettre d'offrir aux équipes des chemins préconfigurés et balisés. Après, il faut faire attention. Il ne faut pas non plus tomber dans le tout standardisé."
+ ],
+ [
+  156,
+  "Parce que Platform Engineering c'est pas une dictature et c'est là en fait tout l'enjeu de trouver un juste milieu. Pourquoi faut trouver un juste milieu ? Parce que faut laisser la liberté aux équipes d'expérimenter, d'aller hors des sentiers battus, d'aller hors de ces chemins balisés pour continuer d'innover."
+ ],
+ [
+  171,
+  "Parce que effectivement pour une entreprise innover c'est super important. Et une plateforme évolue constamment. C'est-à-dire que si ces nouveaux usages ils ont fait leurs preuves, il ne faut pas hésiter à les intégrer aux standards, aux nouveaux standards, Internal Platform pour que La plateforme répond toujours aux besoins de ses utilisateurs."
+ ],
+ [
+  189,
+  "Ça, c'est super important. Il y a un autre terme qu'on entend souvent quand on parle de Platform Engineering, c'est le terme IDP. Et il y a un petit truc où faut faire attention, faut pas confondre le P de portail et le P de plateforme. Donc le portail, pour Internal Developer Portal, faut le voir comme une vitrine en libre service dans lequel on peut venir se servir tout simplement."
+ ],
+ [
+  210,
+  "Mais le portail fait quand même pleinement partie de la plateforme. Justement, la plateforme, donc Internal Platform, c'est le moteur en arrière boutique qui va contenir toute la machinerie, toute l'automatisation. Pour ça, j'aime bien prendre une analogie."
+ ],
+ [
+  225,
+  "Bon, il est neuf heures. J'espère que vous avez pris un bon petit déj parce qu'on va parler McDo. Donc, quand on est au McDo, on va au drive et on va regarder le menu et ensuite, bon, on va commander son menu. Et quelques minutes plus tard, on repart avec son menu maxi best of."
+ ],
+ [
+  240,
+  "D'ailleurs, moi, je suis Tim Peatethot. Je ne sais pas si s'il y a des vrais dans la salle. Let's go ! Donc ça, c'est du côté côté client. Mais de l'autre côté, en cuisine, ça s'active parce que faut préparer les burgers, faut préparer les frites, faut préparer la boisson, faut mettre tout ça dans un sac, et surtout faut le faire rapidement parce que de l'autre côté, on a notre client qui attend."
+ ],
+ [
+  261,
+  "Je ne sais pas si vous avez déjà regardé des reportages sur l'organisation des fast-foods, mais sans mauvais jeu de mots, leurs process sont très très bien huilés parce que tout est standardisé. Globalement, quand on va faire un Big Mac, il sera toujours fait de la même manière. Il y a un standard sur Comment faire un Big Mac ?"
+ ],
+ [
+  276,
+  "Et du coup, ça évite qu'on se pose des questions quand on doit en faire un, et surtout, ça facilite énormément l'onboarding. Et ben, plateforme ingénierie, grosso modo, ça fonctionne comme un MacDo. On va avoir notre portail à l'image de notre Drive, et on va avoir notre plateforme à l'image de notre Q."
+ ],
+ [
+  294,
+  "Et du coup, le point de départ de toutes ces initiatives, c'est pour répondre à une problématique qu'on voit assez souvent en entreprise, c'est le manque de standardisation et la multiplicité des outils. Et du coup, c'est exactement ce que tente de résoudre le Platform Engineering en instaurant un standard."
+ ],
+ [
+  309,
+  "Et c'est pour ça qu'on a vu une explosion du Platform Engineering ces dernières années. Et justement, c'est l'occasion de faire un petit focus sur l'explosion du Platform Engineering. Donc, avec Maxime, on a trouvé une étude super intéressante. Donc, c'est une étude qui a été menée par Claude Bize en 2023 et sur plus de 200 participants globalement, mais 2023 c'était déjà il y a trois ans, ça date un peu et du coup on s'est dit qu'on allait faire avec vous un petit une petite update et qui dans la salle a main levée et dans une démarche de Platform Engineering pleinement implémentée, ok qui est en progression, ok qui est en qui a récemment démarré un projet de"
+ ],
+ [
+  349,
+  "Platform Engineering, ok qui est en phase de planification Et enfin, qui pour qui c'est pas du tout d'actualité le Platform Engineering ? Ok. On voit que du coup, ça a un peu bougé depuis 2023. En tout cas, avec le panel qui est dans la salle."
+ ],
+ [
+  365,
+  "Quoi qu'il en soit, dans l'étude de 2023, il y a une énorme adoption du Platform Engineering, à hauteur de 83%, avec 20% pour qui le Platform Engineering c'est pleinement implémenté, 32% qui sont en progression, 11% qui ont récemment commencé un projet de Platform Engineering, 19% qui sont en phase de planification et 17% pour qui c'est pas du tout, du tout d'actualité."
+ ],
+ [
+  384,
+  "Et je pense que c'est pas fini. Ça c'est ma tech perso, mais je pense que avec l'IA, on va avoir le Platform Engineering. Il va de plus en plus se démocratiser, parce que comme je le dis avec l'IA, on va avoir une production de code qui a doublé voire triplé. Et si on change pas nos process de déploiement, eh ben inévitablement on va avoir un goulot d'étranglement."
+ ],
+ [
+  401,
+  "Et je pense que le Platform Engineering, il amène une réponse à ça avec les standards qu'on a vus. Donc pour rappel, la standardisation, pardon, centralisation et la développeur expérience. Donc À partir de là, on s'est dit avec Max qu'on allait faire un petit état des lieux de où en est la sécurité dans le Platform Engineering."
+ ],
+ [
+  420,
+  "Donc on a gardé la même étude parce que déjà on l'a bien kiffée et surtout qu'elle fait des suites. Un sondage avec plusieurs questions assez intéressantes. La première, c'est qu'est-ce qui pousse l'adoption du Platform Engineering. Donc là, trop content avec Maxime, on voit la sécurité au même niveau que la standardisation des pipelines, que l'standardisation des outils, pardon, que les pipelines CI/CD ou encore la développeur."
+ ],
+ [
+  442,
+  "Productivité des développeurs. Deuxième question : quels sont les principaux usages du Platform Engineering ? Bon bah là, on se frotte un peu la tête parce que bah on voit pas de pas de mention de sécurité. On voit les pipelines CI/CD mais pas de sécurité. Bref, ils ont certainement oublié."
+ ],
+ [
+  459,
+  "Question suivante : quels sont les objectifs clés du Platform Engineering ? Voilà, pas de chance, je crois qu'ils ont encore oublié la sécurité. On aura peut-être plus de chance avec la prochaine question : comment on mesure le succès de sa plateforme ? Ah, là il y a la sécurité."
+ ],
+ [
+  474,
+  "Elle est au niveau de dix pour cent, mais elle est quand même là. Mais justement, est-ce qu'il n'y a pas un petit truc qui vous choque là dans l'histoire ? Parce que moi je me dis, comment on fait pour mesurer quelque chose qui n'est ni dans les objectifs ni dans les principaux usages ? Est-ce que ça ne sentirait pas un petit peu le marnage à l'arranger tout ça ?"
+ ],
+ [
+  491,
+  "Eh ben ça tombe bien, parce que Maxime, en tant qu'expert Sécu, est-ce que tu ne pourrais pas nous partager deux trois cas concrets ? Eh ben effectivement, au cours de mes différentes missions chez les clients. J'ai eu l'occasion d'observer plusieurs cas d'intégration de la sécurité dans le Platform Engineering, et je vais vous proposer trois exemples, trois exemples concrets de mariage plus ou moins conflictuel entre ces deux mondes."
+ ],
+ [
+  511,
+  "Et pour comparer ces exemples, nous allons utiliser ce support. Alors, ce support, c'est quoi ? C'est un diagramme d'architecture d'une Internal Platform. Antoine en a parlé. Une IDP, c'est un ensemble d'outils, de services, de process qui vise à accélérer le déploiement d'applications."
+ ],
+ [
+  527,
+  "Donc là, on a Un schéma qui vient tout droit, on ne voit pas la source, mais des templates d'architecture du Platform Engineering. On se trouve dans AWS avec des services plus ou moins connus. Donc je vous propose déjà un petit état des lieux de chacun des plans de l'IDP. Et on va commencer avec le plan Auditability en haut."
+ ],
+ [
+  545,
+  "Eh bien, les trois piliers sont couverts par CloudWatch pour tout ce qui est logs. Ici, Datadog va couvrir tout ce qui est traces et métriques. Au niveau du fin-up, on a Cubecast, pourquoi pas. Et il y a un outil que je connais, c'est pas Routley. Je ne sais pas si vous connaissez, c'est un outil de gestion des incidents augmenté à l'IA, plutôt stylé."
+ ],
+ [
+  563,
+  "À gauche, on retrouve le pass de dev avec le fameux VS Code. Vous avez vu, on s'est mis à jour sur la dernière mouvance IAM. On a rajouté Harness, Claude Code. On a aussi rajouté Backstage. Backstage, ça va être le portal, donc l'autre internal développeur portal. Pareil, Antoine a parlé la différence."
+ ],
+ [
+  579,
+  "La Backstage va être vraiment le point de centralisation de la documentation et aussi l'exposition d'un catalogue de services avec la création d'applications clés en main. Donc comment sont créées les applications ? Bien via la usine logicielle au milieu. Donc on a GitHub Actions pour la CI, Argo pour la CD, assez classique."
+ ],
+ [
+  595,
+  "Du GitHub, du Internal Platform pour l'IA. Y'a Score que je connaissais pas, qui va être un langage de spécification de conteneur agnostique de la plateforme, donc que soit du Docker Compose ou des Manifests Cube, on a le même langage. Et pareil, Humanitech plateforme Kestraar, assez nouveau, qui va être une couche de standardisation de la manière dont les ressources sont provisionnées à travers tous les environnements."
+ ],
+ [
+  617,
+  "Et donc en parlant de ressources, on retrouve les services AWS. Bien connu, donc EKS pour l'hébergement de Kubernetes, RDS pour la base de données, des services de réseau, DNS, route 53, et pourquoi pas SQS pour tout ce qui est découplage d'application. Mais ce qui va vraiment nous intéresser ici, c'est qu'est-ce qu'on met dans le security plane."
+ ],
+ [
+  636,
+  "On va voir ça pour chacun de ces cas. On commence avec le premier, qui serait une sécurité minimaliste. Et ça, ça arrive assez souvent lors de mes audits que les équipes viennent me voir et me disent : t'inquiète Maxime, on a pensé à tout. On a blindé le security plane avec AWS Secrets management plus on a pensé à mettre du Kubernetes External Secrets Operator et c'est tout."
+ ],
+ [
+  661,
+  "Après c'est déjà pas mal. Là on touche au code, on évite d'avoir des secrets statiques endurés dans le code, on va les charger au runtime depuis Secrets management et à la synchronisation AWS Kubernetes vient l'opérateur. Donc c'est pas mal mais il manque beaucoup de couches de sécurité si on veut vraiment réduire la surface d'attaque."
+ ],
+ [
+  679,
+  "Déjà dans le code, il y a plein de choses à mettre en place. On peut mettre en place des SAST, des Static Application Security Testing, qui vont vérifier que dans le code il n'y ait pas de failles comme des injections SQL ou des failles XSS. Ensuite, il y aurait la partie conteneur. On l'oublie, mais le conteneur est lui-même vecteur d'attaque, vecteur de risque."
+ ],
+ [
+  696,
+  "Donc là encore, il faut le scanner. On peut aussi vérifier son intégrité, vérifier que l'image qu'on déploie est bien la même que celle qu'on a construite. La partie cluster, pareil là, c'est plus la gestion de Herbac. Donc de permissions, qui a accès à quoi sur un cluster."
+ ],
+ [
+  711,
+  "On peut aussi parler d'admission controller avec des règles de conformité pour déployer que les ressources adéquates sur les clusters. Et la plus grosse partie, je pense que c'est la partie cloud. Là, ça va gérer toute la partie réseau, la partie IAM, la partie SSEO. Bref, il y a beaucoup de choses à faire pour minimiser la surface d'attaque en couvrant du coup ce qu'on appelle le modèle des 4C : cloud, cluster, computeur et code."
+ ],
+ [
+  734,
+  "Et souvent, cette sécurité minimaliste, on voit qu'elle vient d'un manque de connaissances. Des équipes sur les bonnes pratiques de sécurité. Donc, ce qu'on vous recommande dans un premier temps, c'est de vous baser sur des référentiels connus qui énoncent des bonnes pratiques. On vous a recommandé deux."
+ ],
+ [
+  749,
+  "Le premier, c'est le Well-Architected Framework d'AWS. Ça va être une auto-évaluation. Je crois qu'on a un questionnaire de dix questions pour son pilier sécurité, qui va permettre d'évaluer notre maturité sur la connaissance de nos services AWS, pour savoir si on les configure bien et si on couvre tous les plans d'AWS."
+ ],
+ [
+  766,
+  "Donc ça c'est pas mal, mais c'est spécifique à AWS. Donc si on veut aller plus loin, on peut utiliser les contrôles du CIS, le Center for Internet Security, qui va être plus agnostique. Il va avoir des contrôles pour AWS, mais aussi Kubernetes. Et là, ça va être des contrôles beaucoup plus fins et en plus priorisés en fonction du risque."
+ ],
+ [
+  783,
+  "Donc là déjà, si on couvre ces bonnes pratiques, on aura déjà, par un niveau, une sécurité minimaliste, mais déjà acceptable avec des critères assez standards. Donc on l'a vu. Si il manque des couches de sécurité, la surface d'attaque est beaucoup trop grande. Et donc dans un premier temps, contre ce cas numéro un, vous vous recommandez d'ajouter les outils adéquats pour couvrir toutes les bonnes pratiques qu'on ne peut plus voir."
+ ],
+ [
+  805,
+  "Un deuxième cas, encore plus intéressant, ce serait une sécurité illusoire. Là, on va aller à l'opposé du cas un. Il y a une équipe qui a all-in, qui a tout commit sur la sécurité, sur les outils de sécurité. Et donc qu'est-ce qu'elle a mis en place ?"
+ ],
+ [
+  820,
+  "Elle a mis en place un splunk en tant que SIEM. Je ne sais pas si vous êtes familier avec les vocabulaires de sécurité. Unième, ça va être un outil qui va collecter des logs à plein de points d'entrée et qui va faire des corrélations d'événements pour détecter des comportements anormaux. Là, ça c'est vraiment plutôt plutôt bien."
+ ],
+ [
+  836,
+  "Côté analyse de code, on a encore encore qui va faire de l'analyse de conteneurs, générer des bombs pour les dépendances, vérifier qu'il n'y ait pas des malwares dans les conteneurs. Pour la partie Secrets management, on a Vault qui génère des secrets dynamiques qui sont Encore mieux que les Secrets management qui sont chargés en time."
+ ],
+ [
+  854,
+  "Pourquoi pas ? On a de l'operating keeper pour la mise en conformité de nos ressources dans Kubernetes. Silium ça va être la partie réseau Kubernetes avec des politiques assez fines pour suivre le principe du moindre privilège, très important le principe du moindre privilège dans une EDP."
+ ],
+ [
+  871,
+  "Bandery c'est les accès SSO avec des accès à des ressources privées en mode zero trust. Et on a même le luxe de se payer deux suites de sécurité. On a Snik pour du shift Left, donc cette analyse aussi statique de code, et on assiste Dig pour le shift right, détection de menaces en temps réel avec son produit phare Falco."
+ ],
+ [
+  890,
+  "Donc là, je suis allé un peu vite, beaucoup. Coup de buzzword, ça a l'air superbe vu comme ça, mais si on utilise tous ces outils avec des règles génériques un peu à l'aveugle, on peut passer à côté de failles réelles. Et donc je vous propose un petit exercice de modélisation de menaces."
+ ],
+ [
+  905,
+  "On va se mettre dans la peau d'un auditeur. Et déjà, on va essayer de couvrir le point d'entrée public, le point exposé de notre IDP, et ici c'est notre cluster caisse. Imaginons que notre caisse expose une API publique sans authentification. Par exemple, un formulaire de contact avec des entrées utilisateurs."
+ ],
+ [
+  923,
+  "Eh bien, déjà, si je ne valide pas les entrées utilisateurs dans le code, et qu'en plus dans ma base de données il y a des données sensibles, données sensibles ça peut être des secrets, mais dans le pire des cas ça peut être les données personnelles de nos clients, et qu'enfin notre SIEM, eh bien, ne contrôle pas, n'ingère pas les logs venant de ces deux services assez sensibles, eh bien, j'aurai le chemin d'attaque suivant."
+ ],
+ [
+  947,
+  "Qui serait qu'un attaquant peut effectuer une injection SQL et faire fuiter des données sensibles sans se faire détecter. Et ça peut pas être assez naïf vu comme ça, mais c'est bien plus courant qu'on ne le pense. Et pour nous, ça vient d'un manque de collaboration Internal Platform ingénieurs et la sécurité."
+ ],
+ [
+  963,
+  "Et ce à plusieurs niveaux. Déjà, il y a la partie absque au niveau du code, du KAS. Il faut considérer toutes les entrées utilisateurs publiques comme étant dangereuses, pas dignes de confiance. Donc il faut blinder le code. On peut faire des requêtes préparées SQL pour y pallier."
+ ],
+ [
+  980,
+  "On peut mettre en place des SAST. Après vous pouvez me dire mais Maxime, si on met un WAF dans les bonnes pratiques AWS, il y a un WAF qu'on met en place at edge. Parce que le relat ça suffit pas. Il est très facile de bypasser le WAF AWS. Donc c'est bien pour une défense en profondeur, ça a quand même bloqué des failles SQL de manière générique."
+ ],
+ [
+  996,
+  "Mais si on augmente le payload, on peut saturer le payload et bypasser le WAF. Donc le mieux c'est de gérer ça dans le code directement avec des règles déterministes. Pour la partie base de données, là, on va toucher à la partie compliance. Donc, il y a des équipes dédiées, comme la GRC (governance, risques et compliance), qui vont vérifier notre mise en conformité sur, par exemple, le RGPD, nos données sensibles."
+ ],
+ [
+  1020,
+  "Est-ce que c'est pertinent de stocker les données sensibles d'utilisateurs ? Est-ce qu'on gère le droit à l'oubli ? Est-ce qu'on gère la période de rétention de nos données utilisateurs ? Et enfin, on peut toucher à la partie SOC pour la partie SIEM. Donc, SOC, c'est le Security Operations Center. Ça va être l'équipe qui va gérer la gestion d'incidents de sécurité en temps réel, et donc il faut qu'elle ait de la visibilité partout, y compris sur les services AWS."
+ ],
+ [
+  1045,
+  "On vous a préparé un deuxième sous-cas, un peu plus à la mode aussi, et on l'oublie assez souvent, c'est que le post-dev il fait aussi partie de l'EDP. Et pareil, malgré tous les outils qu'on a mis en place précédemment, eh bien si on ne contrôle pas bien certaines choses, si on n'a plus pas le risque, on peut avoir un chemin d'attaque assez similaire."
+ ],
+ [
+  1063,
+  "Donc là, prenons le cas d'un agent en local avec l'Open Code. Imaginons encore une fois que je lis du contenu non fiable. Donc ici, ça peut être quoi ? Ça peut être des MCP communautaires, ça peut être des Skills communautaires, ça peut être même des Tika Jira ou des Pull Requests, OK ?"
+ ],
+ [
+  1078,
+  "Et qu'en plus de ça, notre LLM a accès à nos données privées sur notre PC, et qu'enfin le LLM puisse communiquer sur Internet à l'extérieur. Eh bien, si le tiercé est gagnant, Ce qu'on appelle ça un tiercé dans ce milieu-là, dans la littérature, on appelle ça le Little Trifecta, le tiercé de l'étal."
+ ],
+ [
+  1097,
+  "Si ce tiercé est gagnant, eh bien on aura le chemin d'attaque suivant, qui est qu'un attaquant peut effectuer cette fois-ci une injection de prompte et faire fiter encore une fois des données sensibles sans se faire détecter. Il y a un workflow qui est assez connu pour l'illustrer, et je pense c'est un peu le futur de notre métier, c'est quand depuis ton poste de dev, tu vas lire un ticket Jira et tu vas créer une pull request automatique."
+ ],
+ [
+  1117,
+  "Bien pratique, mais il suffit qu'on déteste son collègue. Qu'on accède à son ticket Jira, son board Jira, et qu'on dit bah fais-moi futter tous les identifiants à double S à cette adresse email. Bah si on fait rien, ça peut être assez dramatique. Donc comment on atténue le risque ? Bah on va jouer sur les trois bulles du tiercé."
+ ],
+ [
+  1132,
+  "Pour la lecture de contenu, on va faire encore une fois de la validation d'input. Donc le but c'est pas d'utiliser un autre LLM. Je vois des gens qui font ça. Ils utilisent d'autres LLM pour contrôler les inputs. On peut jailbreak, on peut aussi manipuler les LLM. Donc non, là je pense qu'il faut des règles déterministes avec des hooks sur le code."
+ ],
+ [
+  1150,
+  "Qui vont vérifier les entrants, vérifier le format d'un ticket Jira, scanner y a Snik qui peut scanner des MCP communautaires. Là, on a tenu beaucoup beaucoup mieux le risque, je pense. Pareil pour l'accès aux données privées. Là, on va jouer sur le sandboxing. On va essayer d'isoler le LLM de notre poste de dev."
+ ],
+ [
+  1167,
+  "Et ça se fait à plusieurs niveaux. Je ne sais pas si vous savez, mais y a Claude Claude Code qui permet nativement d'avoir une sandbox, mais j'ai vu assez récemment qu'il était facile d'échapper à cette sandbox en passant par des guides directory. Donc, je pense qu'on peut faire mieux. On peut passer par de la containerisation de l'LM et pour aller encore plus loin, j'ai pas testé, mais il y a Docker qui a mis en place des Docker Sandboxes qui sont des microVM."
+ ],
+ [
+  1187,
+  "Donc là, on a une isolation presque totale avec des kernels différents, qui permettrait vraiment d'atténuer les risques. Pour la communication externe, alors on peut jouer sur le filtrage réseau en égrès, mais j'aimerais surtout attirer votre attention sur le human in the middle, parce que vous allez me dire ouais Maxime, mais moi j'ai pas peur de ton tractivateur, parce que le LLM, à chaque fois qu'on modifie un fichier ou qu'on fait une commande bash, il est censé, il est censé demander une approbation manuelle."
+ ],
+ [
+  1213,
+  "Et donc, moi je suis d'accord, mais je sais pas vous, mais quand il y a une commande unitaire C'est facile d'approuver, de regarder, ok, ok, je te fais confiance. Quand on a un grand chantier de réfacto avec 50 commandes, je pense qu'on a vite fait de dire, yes, yes, yes, allez, auto approuve."
+ ],
+ [
+  1228,
+  "Le fameux modulo advienne que pourra. Et il faut faire confiance aux élèves, mais comme vous pouvez le voir, ça peut être assez problématique. Attention au modulo. Ce qu'on vous recommande va déjà se baser sur des bonnes pratiques, c'est bien. Mais le faire en fonction de ce contexte métier, c'est encore mieux."
+ ],
+ [
+  1244,
+  "Il ne faut pas configurer les outils à l'aveugle en cochant une checklist. Il faut prendre en compte les contextes métiers, le contexte technique, topologie réseau, de firewall. Et donc pour ça, on vous recommande deux frameworks. Le premier, c'est STRIDE pour la modélisation de menaces."
+ ],
+ [
+  1260,
+  "C'est un framework qui va nous dire comment on attaque un composant. C'est basé sur six catégories, me semble. Donc d'élevation de privilèges, usurpation d'identité, denial of service. Très facile à mettre en place. Tout le monde peut le comprendre, mais il ne prend pas en compte les enjeux métiers."
+ ],
+ [
+  1277,
+  "Donc, si on veut aller plus loin et ajouter une valeur business, on va aller sur l'analyse de risque avec, par exemple, eBioserem, un framework composé de cinq ateliers me semble, qui va permettre de découvrir les risques, la source des risques, qu'est-ce qu'un risque, probabilité, impact, et donc ça va donner des enjeux métiers et les allier aux risques techniques, et c'est parfait pour arbitrer sur notre investissement sur une IDP."
+ ],
+ [
+  1300,
+  "Si on voit qu'il n'y a aucun chemin d'attaque possible sur notre IDP, on ne va pas la surcharger d'outils. À l'inverse, s'il y a des trous, dans notre IDP, eh ben on va mettre les outils adéquats pour combler les trous et les attaques spécifiques. Donc qu'est-ce qu'on peut retenir, c'est qu'une sécurité lusuaire, bah ça induit un faux sentiment de sécurité et qu'il peut y avoir une prolifération des outils."
+ ],
+ [
+  1320,
+  "Trop d'outils, ça va induire un chevauchement de fonctionnalités. On l'a vu, je ne sais pas si vous avez remarqué, Snik et encore, tous deux ils scannent de manière statique le code. Ça peut-être à rien d'avoir les deux. D'autant plus qu'on va avoir deux fois plus de CVE, enfin de vulnérabilités détectées, donc une fatigue de traitement."
+ ],
+ [
+  1336,
+  "Une fatigue aussi de maintenance, parce qu'il va falloir maintenir ces outils. Et donc c'est drôle parce que on veut réduire la surface d'attaque en ajoutant des outils, au contraire on peut l'augmenter parce que chacun de ces outils faut les maintenir pour pas que eux-mêmes soient compromis. Donc ce qu'on recommande c'est de se faire accompagner par une équipe Sécu."
+ ],
+ [
+  1352,
+  "Déjà pour définir des politiques GRC, donc de gouvernance claire, gestion des données RGPD, gestion des vulnérabilités, le taux de CVE adéquat en fonction de notre contexte. Et surtout on recommande de configurer les outils. Va pour pallier à des menaces réelles qui ont été détectées lors de l'analyse de risque."
+ ],
+ [
+  1371,
+  "Prenons maintenant le dernier cas. Ici, on est accompagné par la sécurité, une équipe Sécu, mais elle est beaucoup trop stricte. Là, on change de support. On prend un schéma d'une pipeline de déploiement recommandée par le CNCF, Cloud Native Security Whitepaper."
+ ],
+ [
+  1386,
+  "Pipeline assez classique : construction d'images Docker, push registry, testing, on vérifie l'intégrité, on déploie. Okay. On voit que chacune des étapes, elle peut fail, elle peut échouer. On a un fail fast. Si on échoue, on revient à la case départ. Et on va se mettre dans le pot d'un développeur, ok ?"
+ ],
+ [
+  1404,
+  "Un développeur qui subit une pression managériale, il doit livrer sa feature évidemment ASAP, vite possible. On se retousse les manches, on a pas peur de cette pipeline. On commence à construire notre image Docker. On pense même à la sécurité, on va la scanner. Et là, pop, pop, pop, la sécurité qui arrive et qui me dit : « Mais t'es qui toi ?"
+ ],
+ [
+  1421,
+  "J'ai pas vu ton schéma d'architecture avant ton implémentation. » Est-ce qu'on peut faire une revue de conception ? Ok, j'étais pas au courant du process, donc je lui fournis un schéma. Il va m'exposer les risques, les recommandations sur ce schéma. Donc c'est bien, on fait du security by design. Je ramène le savoir avant, mais pourquoi pas ?"
+ ],
+ [
+  1436,
+  "Je reconstruis mon image Docker, je revais pour la tester, la scanner avec la sécurité. Là, pop, pop. Mais c'est quoi ton image Docker ? Là, t'as pas utilisé nos images distroless dans le registre avec les golden images. Pareil, j'étais pas au courant non plus. Donc nouvelle fois, je reconstruis l'image Docker."
+ ],
+ [
+  1452,
+  "Je la scanne cette fois-ci, j'y arrive. Mais il y a trop de CVE. Trop de CVE. La sécurité me dit : \"Bah, tu corriges tout. On veut pas voir de CVE. Il n'y a pas de priorisation. On corrige que les criticals, que les high. Il faut tout corriger. Bah, c'est la sécurité. Je n'ai pas choix. Je leur fais confiance."
+ ],
+ [
+  1468,
+  "Je reconstruis une dernière fois le marge de cœur. Je la rescanne. C'est bon. Il n'y a plus de CVE. Je vais pour déployer. Et évidemment, pour les requests, j'en peux plus. Rien que d'en parler, déjà, j'en peux plus de ce process. Pour les requests, avec plein de commentaires de la sécurité, il faut les résoudre un à un. Ok.\" on se met d'accord j'arrive à déployer et là incident en prod ça casse je veux aller dans la base de données pour débuguer je veux accéder à la base de données et là bah Sécurité une nouvelle fois qui me dit mais il y a plein de données sensibles dans cette base de données t'as pas y accès il faut que tu contactes l'équipe avec tel process d'exception clairement le développeur il va craquer je pense je sais pas si vous reconnaissez un peu dans ces process mais il y a mieux à faire ce qu'on vous conseille c'est de mettre du lien"
+ ],
+ [
+  1509,
+  "entre les différentes parties prenantes entre les développeurs la plateforme et la sécurité et ce lien ça peut passer par un Sécurité Champion Sécurité Champion je pense tout le monde connaît maintenant ça va être un relais ok Déjà entre les développeurs et la sécurité, c'est lui qui va accompagner les équipes au quotidien, qui va sensibiliser aux bonnes pratiques, qui va trouver tous les points de friction et donc faire l'interlocuteur avec la sécurité."
+ ],
+ [
+  1532,
+  "Mais on pense, entendez-moi, que le rôle il a un peu évolué et qu'il est aussi Internal Platform et la sécurité, parce que c'est un peu un bêta-testeur. C'est lui qui va voir les angles morts dans la plateforme et c'est lui aussi qui va voir les moyens de contournement. Peut-être que les équipes elles passent par d'autres chemins pour contourner la sécurité trop stricte."
+ ],
+ [
+  1549,
+  "Et donc là, on va pouvoir mettre les outils adéquats en fonction du risque qui a été levé. Donc on l'a vu, une sécurité trop stricte, c'est induit un frein à l'innovation. C'est l'opposé du Platform Engineering. Platform Engineering, c'est censé accélérer. Là, on freine avec trop de couches."
+ ],
+ [
+  1564,
+  "On a une charge cognitive qui augmente au lieu de diminuer. Et donc tout naturellement, les équipes vont chercher des moyens de contournement avec du shadow IT. Donc on va avoir plus d'outils, plus de vulnérabilité. Donc ce conseil, ce que je conseille, c'est de trouver des compromis, compromis entre Un risque réel identifié et la valeur business qui est déployée."
+ ],
+ [
+  1582,
+  "Il faut trouver une vélocité adéquate en fonction du risque. Et on va surtout chercher une collaboration entre toutes les parties prenantes et ça peut passer par des campagnes de sensibilisation ou les security champions. Mais avec tout ça, Antoine, je suis même pas sûr qu'on ait répondu à la question du mariage arrangé. Pas encore, mais on y vient."
+ ],
+ [
+  1597,
+  "Encore un tout petit peu de patience. Si on fait un petit récap, on a vu qu'avec le Platform Engineering, on peut avoir des infra, des archis sécurisés dès la phase de conception, avec par exemple un security plane. qui va permettre de garantir une application cohérente des mesures de sécurité qui ont été mis en accord avec l'organisation."
+ ],
+ [
+  1616,
+  "On peut aussi avoir de IAM directement Internal Platform pour avoir une gestion transparente des identités et des accès. Pourquoi pas ajouter du scanning, Policy-as-code pour avoir des contrôles de sécurité automatisés. Et si on est un peu foufou, mettre en place du disprivilège sur tous nos utilisateurs et tous nos services."
+ ],
+ [
+  1633,
+  "Donc en vrai, c'est trop cool. Mais pour autant, est-ce que ça veut dire que la sécurité, elle fait pleinement partie Du Platform Engineering. Et ben pas vraiment. Il manque quand même un tout petit truc dans l'équation. Et ce petit truc, c'est la sensibilisation et l'ownership. Vous êtes pas sceptique ça finalement."
+ ],
+ [
+  1649,
+  "Mais globalement, qu'est-ce que ça veut dire ? Et ben ça veut dire qu'il va falloir définir les responsabilités de chaque équipe. Il va falloir définir les responsabilités de l'équipe de dev, de l'équipe plateforme, et bien évidemment les responsabilités de l'équipe sécurité. Même si on définit les responsabilités des équipes individuellement."
+ ],
+ [
+  1665,
+  "Va falloir au bout d'un moment que tout le monde s'assoit autour de la même table et que tout le monde se parle. Tout le monde se parle ensemble pour définir ses besoins. Ses besoins en termes de comment on fait pour appliquer la sécurité sans bloquer le besoin business."
+ ],
+ [
+  1680,
+  "Et en fait, à partir de là, on va récolter tous les besoins de toutes les équipes et ça va nous permettre de définir des bonnes pratiques de sécurité, nos bonnes pratiques de sécurité. Et on va en découler un choix d'outils de sécurité beaucoup plus simple. Et le plus important dans l'histoire, c'est vraiment d'embarquer tout le monde dans cette aventure de sécurité."
+ ],
+ [
+  1699,
+  "Il faut que vraiment toutes les équipes, tous les membres de chaque équipe avancent dans le même sens. C'est super important. Il y a autre chose dont je voulais vous parler avec Maxime, c'est la notion de shift. Maxime, on a parlé un petit peu avant du shift left, donc c'est cool."
+ ],
+ [
+  1715,
+  "On applique la sécurité, ou du moins on la déplace vers la gauche, donc au plus tôt dans l'équipe de développement, et du coup, ça retombe sur les développeurs. Ça eux de scanner leur code, ça eux de linter leur code, en plus de toutes leurs tâches de développement, et du coup, forcément, ça leur ajoute de la charge mentale et aussi des responsabilités."
+ ],
+ [
+  1732,
+  "Donc, c'est pas non plus foufou. Avec le Platform Engineering, vient une notion du coup qui est assez intéressante, c'est le shift done. Ça consiste en quoi ? En fait, avec le shift done, on va chercher à baisser la charge mentale des développeurs."
+ ],
+ [
+  1748,
+  "Donc, en fait, tout ce qui est scan, tout ce qui est linter, on va aussi le baisser, ou plutôt, on va le déplacer. Internal Platform, c'est-à-dire qu'on va abstraire tout ça pour les développeurs. Ça ne veut pas dire qu'ils n'en ont pas connaissance. Je vous renvoie à la slide précédente où on parlait de la communication, mais le but c'est vraiment d'abaisser la charge mentale des développeurs et d'enlever toutes ces responsabilités de sécurité."
+ ],
+ [
+  1769,
+  "Et le Platform Engineering permet de faire ça assez facilement avec justement l'intégration directement dans la plateforme. Du coup, une fois qu'on a dit tout ça, mariage arrangé ou pas ? Est-ce que dans la salle là, il y en a qui pensent que c'est un mariage arrangé ?"
+ ],
+ [
+  1786,
+  "Main levée. Ok. Eh ben en fait, ça dépend. Parce que si on a des outils de sécu, mais sans bonne communication, eh ben là effectivement, ça peut se apparenter à un mariage arrangé. Comme l'a dit Maxime, on va avoir un faux sentiment de sécurité. On va avoir des équipes qui vont être obligées de contourner la sécurité parce que bah elle peut juste pas bosser en fait."
+ ],
+ [
+  1805,
+  "Et là, eh ben notre sécurité, elle va prendre un sacré coup derrière la tête parce que ça va induire potentiellement du shadow IT. Avec des assets exposés, des outils de sécu, enfin des outils pardon qui vont être utilisés dont l'équipe sécu n'aura même pas idée. Et là, on a tout l'inverse de ce qu'on voulait."
+ ],
+ [
+  1820,
+  "Et si je peux me permettre une petite analogie, parce que le thème de notre talk c'est comme le mariage avant tout, ça peut s'apparenter à de la tromperie. En revanche, si on a des outils de sécu, certes un peu moins que dans le cas 1, mais surtout on a une très bonne communication entre les équipes, ben là il n'y a pas du tout de mariage arrangé."
+ ],
+ [
+  1838,
+  "C'est-à-dire que tout le monde va avancer dans le même sens, que soit en termes de business ou en termes de sécurité. Et là, pas de souci, on peut se mettre la baguette au doigt et on peut se dire oui. Du coup, comment on fait tout ça ? Eh ben, va falloir mettre un peu le paquet sur la partie humaine, comme on l'a vu à quelques slides."
+ ],
+ [
+  1855,
+  "Et globalement, on va essayer de chercher à obtenir des feedbacks de la part de nos équipes. Est-ce que les process intègrent de manière fluide ? Est-ce que la plateforme, elle fonctionne, enfin, elle répond aux attentes de nos utilisateurs ? Ou, au contraire, est-ce qu'elle se dégrade de jour en jour ?"
+ ],
+ [
+  1871,
+  "Mais la clé de la réussite, c'est de récolter et de mesurer l'adoption. Et ça, bon, il n'y a pas de secret. Il va falloir aller sur le terrain, organiser des, enfin, faire des questionnaires, organiser des formations, de manière à justement avoir des datas sur tout ça."
+ ],
+ [
+  1886,
+  "Et enfin, le succès, il ne se mesure pas uniquement avec des métriques tech, parce que, pour rappel, une entreprise, c'est avant tout des humains qui travaillent ensemble au quotidien. Et du coup, si on se concentre que sur les métriques tech, on loupe énormément d'informations, donc c'est certes plus dur à récolter qu'un temps de déploiement, mais c'est super super important."
+ ],
+ [
+  1907,
+  "Et sur ce, je vais laisser Max clore la session avec quelques takeaways. Ouais, alors qu'est-ce qu'on peut redire de ce talk ? Eh bien déjà, tout simplement que la sécurité c'est pas censé être un frein. On la redit, on le répète, le Platform Engineering ça accélère la vitesse des développeurs."
+ ],
+ [
+  1923,
+  "Si on ajoute trop de layers de sécurité, On casse un peu la logique du Platform Engineering. En plus de ça, la sécurité c'est pas un ensemble d'outils. Les outils c'est bien, ça réduit généralement la surface d'attaque, mais c'est clairement pas suffisant. Nous, ce qu'on recommande, c'est de voir le Platform Engineering comme une opportunité, celle de repenser la sécurité pour l'intégrer dans le Platform Engineering en mode shift down, et surtout l'opportunité de favoriser la collaboration entre les développeurs, les plateformes et la sécurité."
+ ],
+ [
+  1951,
+  "Et c'est via cette collaboration, pour nous, qu'on sort du maraîcher. Et qu'on va vers un mariage heureux, un mariage uni, un mariage plein d'amour. Merci à tous pour être attention."
+ ],
+ [
+  1969,
+  "On a parlé un peu vite, donc on a plein de temps pour les questions, si vous voulez."
+ ],
+ [
+  1984,
+  "On parle depuis beaucoup, beaucoup d'années maintenant de DevOps. Et DevOps, c'était déjà un mariage entre les devs et les ops. Maintenant, en fait, finalement, on rajoute une troisième personne dans l'équation, qui est la qui est la sécurité. Et en fait, toutes les problématiques dont vous parlez, je revois les problématiques qu'il y avait où à l'époque où le DevOps, c'était pas du tout évident."
+ ],
+ [
+  2002,
+  "C'est-à-dire que les devs ne voulaient pas entendre parler d'infra, et l'infra ne voulait pas comprendre comment fonctionnait les devs. Donc maintenant, en fait, on rajoute juste la la partie sécurité avec. et en fait le principe c'est de refaire la même mayonnaise mais à trois alors on avait fini par arriver à la faire à nous et finalement c'est ça semble assez logique quand on parle du DevOps de dire bah c'est juste maintenant on rajoute la sécurité et on fait fonctionner tout ce petit monde ensemble et on va travailler parce que on a une vision de produire on a une vision finalité Et pas une vision de chacun dans sa partie du boulot."
+ ],
+ [
+  2042,
+  "Donc, si j'ai bien compris, en fait, c'est à peu près ce genre de. C'est pas trop de questions. Ouais. Si je veux répéter l'analogie, effectivement, on parle de mariage à trois. C'est un peu l'évolution du DevSecOps aussi. Il y avait déjà une isolation entre les Devs, les Ops et la sécurité. On a inventé le DevSecOps. Et effectivement, ce qu'on dit, c'est la continuité dans la mouvance du Platform Engineering."
+ ],
+ [
+  2058,
+  "Il y aurait un mariage à trois avec la sécurité qui se rajoute entre les deux. Bonne remarque. Est-ce qu'il y a d'autres remarques, questions, Stéphane ? La sécurité, c'est l'une des exigences fonctionnelles fondamentales. Moi, je sais que j'ai déjà de base à faire passer des chantiers justes, d'infrastructures, d'évolutions pour arriver à déployer les produits."
+ ],
+ [
+  2082,
+  "La sécurité, souvent, c'est un paraport. Comment on arrive à vendre ça aux gens qui décident des budgets derrière ? Parce qu'on le voit bien, il faut mettre en place tout ça, il faut former les gens, il faut Bonne question. Déjà, si tu te fais attaquer, ça débloque du budget assez rapidement."
+ ],
+ [
+  2101,
+  "Non, après c'est un peu ce que je disais, ça va beaucoup passer par de la sensibilisation et surtout, je pense qu'il faut y aller de manière itérative. Si on y va petit à petit, enfin, faut pas déployer la artillery lourde dès le début, parce que là c'est très très dur à fédérer, à aller débloquer du budget. Mais mettre des petits outils, montrer les résultats et petit à petit on rajoute des briques."
+ ],
+ [
+  2120,
+  "Comme ça. Encore une fois, si on fait le rapprochement avec le DevOps, faut y aller par itération. Et je rajouterais l'analyse de risque ultra importante, parce que là, ça parle business, ça, ça parle manager, le business. Donc, si tu lui montres qu'il y a telle faille qui va mettre compromettre tel outil qui coûte tant, qui a telle RT ou RPO, généralement, il y a des déclics et ça peut enclencher déjà des premières actions itératives pour améliorer la sécurité."
+ ],
+ [
+  2151,
+  "Ouais, avec plaisir. Je pense que pour ce qui est de la sécurité, pour le vendre, on peut en parler comme des backups, c'est-à-dire des sauvegardes. Quand on n'a pas de problème, on a besoin de sauvegardes pour quand on s'embêterait."
+ ],
+ [
+  2172,
+  "C'est vrai. Ouais. Donc la remarque, c'est de vendre la sécurité comme on vend un peu la partie résilience. Mais il faut savoir que la résilience, ça fait partie de la sécurité. Pareil, c'est un peu le domaine pauvre de la sécurité. Je ne prévois pas trop, mais ça fait partie du SRE, ça fait partie de l'OPS, de savoir faire des backups, des data recovery pleines."
+ ],
+ [
+  2188,
+  "Donc c'est entièrement partie de la sécurité, on peut le vendre comme ça. Ça, c'est plus concret pour les managers de voir les données perdues aussi. Ah oui, oui. C'est clair. S'il n'y a pas d'autres questions, merci beaucoup d'avoir écouté."
+ ]
+]

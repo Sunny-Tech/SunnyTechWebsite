@@ -1,0 +1,3330 @@
+{
+ "cmimz7cx8003901mkd0x90om9": {
+  "source": "abstract",
+  "keyPoints": [
+   "L’atelier applique l’architecture Clean et l’architecture hexagonale côté front-end, et pas uniquement côté back-end.",
+   "Les intervenants codent ensemble une petite application front pour illustrer la mise en place de ces principes.",
+   "Redux n’est pas présenté comme une solution universelle pour les applications front-end.",
+   "Les stores ne sont pas toujours obligatoires."
+  ],
+  "moments": [],
+  "rawThemes": [
+   "Architecture Clean côté front-end",
+   "Architecture hexagonale",
+   "Création d’une application front-end",
+   "Redux et stores",
+   "Stratégie de tests"
+  ],
+  "summary": "L’atelier montre comment appliquer l’architecture Clean et l’architecture hexagonale côté front-end, alors que ces architectures sont souvent associées au back-end. Le talk présente le codage en commun d’une petite application front pour mettre en pratique ces concepts. Le talk rappelle également que Redux n’est pas une solution universelle et que les stores ne sont pas toujours indispensables.",
+  "takeaway": "Comprendre et manipuler les concepts d’architecture logicielle et de stratégie de tests en les appliquant à une petite application front-end.",
+  "technologies": [
+   "Redux"
+  ],
+  "whyItMatters": "Cette approche montre que les principes Clean et hexagonaux peuvent structurer le front-end, sans imposer Redux ou des stores systématiques."
+ },
+ "cmin4rs57004k01mka6nd81od": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le talk présente les nuits blanches et les longues journées comme des facteurs de risque, en citant des études sur les AVC et le burnout.",
+   "Le talk évoque aussi les effets positifs du bien-être sur la productivité et des bases simples : boire de l’eau, dormir et marcher.",
+   "Le talk explique qu’une habitude suit un cycle de signal, d’envie, de réaction et de récompense, souvent sans effort conscient.",
+   "Le talk recommande de commencer par une action minuscule, de réduire les obstacles aux bonnes habitudes et d’en ajouter aux mauvaises, en rappelant que l’installation d’une habitude peut prendre environ 66 jours.",
+   "Le talk décrit la volonté comme une énergie qui se fatigue et invite à demander de l’aide sans honte lorsque l’autocritique devient trop forte."
+  ],
+  "moments": [
+   {
+    "start": 93,
+    "description": "Le talk pose un cadre non médical et annonce que les informations présentées sont chiffrées et sourcées.",
+    "quote": "Je ne suis pas médecin, donc je ne peux pas vous dire"
+   },
+   {
+    "start": 386,
+    "description": "Le talk explique le mécanisme automatique d’une habitude avec l’exemple de l’odeur du McDo qui déclenche une envie de frites.",
+    "quote": "Il y a un signal qui arrive."
+   },
+   {
+    "start": 513,
+    "description": "Le talk illustre le point de départ d’une bonne habitude par une seule pompe, un effort volontairement minuscule.",
+    "quote": "Vous pouvez faire juste une pompe,"
+   },
+   {
+    "start": 947,
+    "description": "Le talk illustre la modification de l’environnement avec les M&M’s : les cacher ou les confier pour réduire les risques de les manger.",
+    "quote": "si vous dites non, vous les cachez, vous les mettez sous clé"
+   },
+   {
+    "start": 1144,
+    "description": "Une invitation à demander de l’aide sans honte, puis le lien entre autocritique, envies et stagnation.",
+    "quote": "Rien ne marche si vous ne vous aimez pas."
+   }
+  ],
+  "rawThemes": [
+   "longs horaires et burnout",
+   "eau, sommeil et marche",
+   "cycles d’habitude",
+   "environnement et tentations",
+   "volonté et autocritique",
+   "demander de l’aide"
+  ],
+  "summary": "Luis Rubiera présente les longues journées et les nuits blanches de la tech comme des facteurs de risque pour la santé, sans se présenter comme médecin. Le talk s’appuie sur l’expérience de Luis Rubiera et sur des études présentées comme sourcées pour décrire les cycles d’habitude et les effets de la fatigue, de l’environnement et de l’autocritique. Le talk propose de commencer par un geste minuscule, de faciliter les bonnes habitudes et de compliquer les mauvaises, tout en invitant à demander de l’aide si nécessaire.",
+  "takeaway": "La volonté n’étant pas infinie, il vaut mieux rendre les bonnes habitudes faciles et les mauvaises plus difficiles, en commençant par une action minuscule.",
+  "technologies": [],
+  "whyItMatters": "Le talk montre que de petits changements d’environnement et de routine peuvent soutenir la santé au quotidien sans transformation radicale."
+ },
+ "cminbmru5009901mke67omrrd": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le jeu tient sur une disquette haute densité de 1,44 mégaoctet avec un exécutable de 24 kilooctets et des ressources de 1,2 mégaoctet.",
+   "Toute la logique est pilotée par du bytecode et sept types de ressources, sans logique de jeu dans l’exécutable.",
+   "ByteKiller compresse les ressources avec une décompression à rebours dans un buffer unique, pour un taux moyen annoncé de 33 %.",
+   "La VM repose sur 64 threads coopératifs et 256 registres de 16 bits, avec un framerate adaptatif de 12 à 25 images par seconde.",
+   "Le moteur abstrait le matériel, et sa réimplémentation en C++ par Olivier Poncet tourne sous Linux ou via WebAssembly dans le navigateur."
+  ],
+  "moments": [
+   {
+    "start": 191,
+    "description": "Le talk présente l’exécutable de 24 kilooctets, les ressources de 1,2 mégaoctet et leur tenue sur une disquette.",
+    "quote": "Alors, je vais vous parler du paquetage du jeu vidéo."
+   },
+   {
+    "start": 1063,
+    "description": "Le talk explique la décompression ByteKiller à rebours dans un buffer unique, puis montre la réimplémentation en C++ d’Olivier Poncet.",
+    "quote": "Là, l'avantage, c'est qu'on utilise un seul buffer."
+   },
+   {
+    "start": 1246,
+    "description": "Le talk détaille les threads coopératifs, les 256 registres de 16 bits et le passage de la main avec yield.",
+    "quote": "Cette machine virtuelle, elle dispose de 64 threads."
+   },
+   {
+    "start": 2408,
+    "description": "La démonstration ralentie montre le décor pré-rendu et mis en cache, puis les objets mobiles dessinés par-dessus.",
+    "quote": "Rien que cette scène-là, pour rendre le décor de la scène d'introduction, c'est 700 polygones."
+   },
+   {
+    "start": 2878,
+    "description": "Le talk lance la réimplémentation en C++ d’Olivier Poncet et montre la cible WebAssembly permettant de jouer dans le navigateur.",
+    "quote": "Alors, il tourne sous Linux, mais aussi je propose une cible Wasm"
+   }
+  ],
+  "rawThemes": [
+   "Architecture d’une machine virtuelle à bytecode",
+   "Gestion des ressources et compression ByteKiller",
+   "Threads coopératifs et mémoire de la VM",
+   "Rendu polygonal, palettes et mise en cache",
+   "Audio PCM et entrées",
+   "Portage vers Linux et WebAssembly"
+  ],
+  "summary": "Olivier Poncet décortique l’architecture logicielle d’Another World, commercialisé en novembre 1991 et conçu presque seul par Éric Chahi. Le talk décrit la machine virtuelle à bytecode, les ressources indexées et compressées, ainsi que les sous-systèmes vidéo, audio et d’entrée qui abstraient le matériel. Le talk se termine par la réimplémentation du moteur en C++ d’Olivier Poncet, exécutable sous Linux et compilable en WebAssembly pour le navigateur.",
+  "takeaway": "Une machine virtuelle dédiée et des ressources pilotant toute la logique peuvent simplifier les portages malgré de fortes contraintes matérielles.",
+  "technologies": [
+   "GFA Basic",
+   "C++",
+   "WebAssembly",
+   "JavaScript",
+   "Linux",
+   "ByteKiller",
+   "PCM",
+   "machine virtuelle à bytecode",
+   "rotoscopie",
+   "Amiga 500",
+   "processeur 68000"
+  ],
+  "whyItMatters": "Ce talk montre comment des choix d’abstraction, de compression et d’exécution coopérative ont permis de faire tenir et de porter un jeu complet avec très peu de ressources."
+ },
+ "cmin5ajej005j01mk7p0badxf": {
+  "source": "transcript",
+  "keyPoints": [
+   "Un type UserEmail encapsulant une chaîne validée applique l’idée de Parse Don’t Validate et empêche d’utiliser directement un String ou un autre type.",
+   "Le pattern matching, éventuellement avec des garde-fous, oblige le compilateur à signaler les cas non couverts et peut être assisté par le LSP.",
+   "Option et Result rendent explicites l’absence de valeur et les chemins de succès ou d’erreur, tandis qu’un unwrap sur une erreur peut provoquer une panique.",
+   "Les traits définissent des contraintes d’implémentation et des ports pour l’architecture hexagonale, et les blanket implementations évitent certaines implémentations répétitives.",
+   "Les tests unitaires restent dans le fichier du code, les exemples de documentation sont exécutés par cargo test et wiremock contrôle les requêtes reçues."
+  ],
+  "moments": [
+   {
+    "start": 279,
+    "description": "Le passage montre comment le type UserEmail encapsule une chaîne et la valide avant de l’utiliser.",
+    "quote": "J'ai encodé dans mon système de type la caractéristique Email de mon string"
+   },
+   {
+    "start": 1281,
+    "description": "La partie sur les traits présente le polymorphisme par composition, les implémentations génériques et leur usage pour les ports de l’architecture hexagonale.",
+    "quote": "Ce sont les Traits. Voilà. Alors en Rust, y a pas de classes"
+   },
+   {
+    "start": 2129,
+    "description": "Le test d’intégration avec wiremock montre comment vérifier le nombre de requêtes reçues sans assertion explicite.",
+    "quote": "Je vais vous parler de Wiremocks, ce qui me permettra de revenir sur un truc"
+   },
+   {
+    "start": 2290,
+    "description": "Avec SQLx et PostgreSQL, les requêtes et les noms de colonnes sont vérifiés très tôt, directement dans l’IDE.",
+    "quote": "Bah voyez-vous, mesdames et messieurs, SQLX lit vos requêtes SQL"
+   }
+  ],
+  "rawThemes": [
+   "Modélisation métier avec les types Rust",
+   "Pattern matching et gestion des erreurs",
+   "Traits et architecture hexagonale",
+   "Tests et documentation dans l’écosystème Rust",
+   "Frameworks web et vérification SQL"
+  ],
+  "summary": "Le talk part de l’expérience d’un développeur web pour montrer comment Rust permet de modéliser des applications métier avec des types expressifs. Le talk illustre les types encapsulant une valeur validée, Option, Result, le pattern matching exhaustif et les traits, en les reliant à l’architecture hexagonale. Le talk présente ensuite les tests, la documentation générée depuis le code et des bibliothèques comme serde, SQLx, wiremock, Axum, actix-web et Dioxus.",
+  "takeaway": "Rust peut être utilisé pour des applications métier expressives si les règles, les erreurs et les contrats sont exprimés dans ses types et ses traits.",
+  "technologies": [
+   "Rust",
+   "JavaScript",
+   "TypeScript",
+   "serde",
+   "anyhow",
+   "thiserror",
+   "wiremock",
+   "SQLx",
+   "Axum",
+   "actix-web",
+   "Dioxus",
+   "Chrono"
+  ],
+  "whyItMatters": "Cette approche permet de faire vérifier par le compilateur les types, les cas d’erreur et certains contrats d’interface, au lieu de disperser ces contrôles dans le code."
+ },
+ "cmin74jkf007501mk9x9w2uso": {
+  "source": "transcript",
+  "keyPoints": [
+   "Kyverno intervient après l’authentification et l’autorisation de la requête, pour appliquer les politiques à la création ou à la mise à jour des ressources.",
+   "Les règles validate et mutate bloquent ou modifient les ressources, la mutation s’exécutant avant la validation.",
+   "La règle generate crée ou copie des ressources, tandis que cleanup supprime des ressources selon une programmation cron.",
+   "Le mode dry run ou audit génère des policy reports sans bloquer les ressources, et les nouveaux types de politiques sont recommandés avant la suppression des anciens en octobre.",
+   "La règle verifyImages peut exiger des signatures Cosign, des attestations ou des SBOM CycloneDX pour les images."
+  ],
+  "moments": [
+   {
+    "start": 143,
+    "description": "On suit la création d’un pod : authentification, autorisation, puis contrôle des politiques Kyverno.",
+    "quote": "Tout d'abord, l'API server va recevoir la requête et va effectuer quelques vérifications."
+   },
+   {
+    "start": 411,
+    "description": "La politique de validation illustrée bloque les Deployments de plus de 100 réplicas avec un message explicite.",
+    "quote": "Si le nombre de réplicas est supérieur à cent, alors un message sera affiché."
+   },
+   {
+    "start": 627,
+    "description": "La règle generate copie un secret existant dans chaque nouveau namespace et le resynchronise s’il est supprimé.",
+    "quote": "Lorsqu'un nouveau namespace va être créé, au lieu de créer ton secret partout"
+   },
+   {
+    "start": 754,
+    "description": "Le cleanup utilise une programmation cron pour supprimer des ressources, avec un mode audit pour vérifier la politique avant suppression.",
+    "quote": "La règle de nettoyage, ça va supprimer des ressources basées sur un calendrier"
+   },
+   {
+    "start": 966,
+    "description": "La règle verifyImages permet notamment d’exiger une signature Cosign ou un SBOM CycloneDX.",
+    "quote": "Ça sert à autoriser, par exemple, uniquement les images de confiance."
+   }
+  ],
+  "rawThemes": [
+   "Flux d’admission Kubernetes",
+   "Cinq types de règles Kyverno",
+   "Mode audit et policy reports",
+   "Migration des politiques",
+   "Nettoyage planifié",
+   "Supply chain des images"
+  ],
+  "summary": "Le talk présente Kyverno comme un moteur de politiques open source natif de Kubernetes, avec des sketchnotes et des exemples en YAML. Le talk suit la création d’un pod dans le flux d’admission, puis détaille les règles validate, mutate, generate, cleanup et verifyImages. Les exemples couvrent le mode audit, les policy reports, la copie de secrets et la vérification d’images avec Cosign et CycloneDX.",
+  "takeaway": "Kyverno automatise la conformité des clusters Kubernetes avec des politiques déclaratives, à tester d’abord en mode audit.",
+  "technologies": [
+   "Kyverno",
+   "Kubernetes",
+   "YAML",
+   "CRD",
+   "cron",
+   "Cosign",
+   "CycloneDX",
+   "SBOM",
+   "OIDC",
+   "GitHub"
+  ],
+  "whyItMatters": "Ces règles permettent de bloquer ou modifier les ressources, de planifier leur nettoyage et de contrôler les images avant leur déploiement."
+ },
+ "4kMwfR25gPg4Y90MnQaO": {
+  "source": "transcript",
+  "keyPoints": [
+   "La keynote relie la fortune de Stanford, les partenariats universitaires avec l’industrie et les financements publics à la formation de l’écosystème technologique californien.",
+   "Audrey Neveu présente le transhumanisme, l’extropianisme, l’altruisme efficace et le long-termisme comme des courants partageant l’idée qu’une élite doit transformer l’humanité.",
+   "Audrey Neveu identifie le coût écologique des cartes graphiques et des data centers, la limite des données disponibles et la bulle financière comme des obstacles à l’AGI.",
+   "Audrey Neveu affirme que les licenciements dans les entreprises d’IA servent à habiller les comptes et à faciliter l’emprunt, plutôt qu’à traduire une productivité qui remplacerait les humains.",
+   "Audrey Neveu conclut que l’IA restera dans la stack des développeurs, qui peuvent se réapproprier l’architecture, la résolution de problèmes complexes et la sécurité."
+  ],
+  "moments": [
+   {
+    "start": 356,
+    "description": "Le récit relie la fortune de Leland Stanford aux chemins de fer et à la fondation de l’université, puis à ses partenariats avec l’industrie et l’armée.",
+    "quote": "Qui va fonder l'université de Stanford en 1885"
+   },
+   {
+    "start": 627,
+    "description": "La keynote résume l’objectivisme de Rand et son influence supposée sur plusieurs figures de la Tech.",
+    "quote": "L'égoïsme c'est bien, l'altruisme c'est mal."
+   },
+   {
+    "start": 1630,
+    "description": "Le passage présente Prospera au Honduras comme une zone économique spéciale où les expérimentations transhumanistes et extropianistes sont testées.",
+    "quote": "C'est là-bas que Brian Johnson expérimente ses cures de longévité."
+   },
+   {
+    "start": 1782,
+    "description": "La comparaison avec ELIZA introduit les obstacles que la keynote attribue à l’AGI : coût écologique, données, data centers et bulle financière.",
+    "quote": "c'est le premier chatbot qui a été créé dans les années 70"
+   },
+   {
+    "start": 2326,
+    "description": "La conclusion invite à juger l’IA sur ses usages actuels plutôt que sur les promesses d’AGI.",
+    "quote": "Je vous propose qu'on regarde l'IA pour ce qu'elle fait réellement maintenant."
+   }
+  ],
+  "rawThemes": [
+   "Mythologie de la Silicon Valley",
+   "Transhumanisme et extropianisme",
+   "Altruisme efficace et long-termisme",
+   "Collusion entre Tech, État et armée",
+   "Limites écologiques et financières de l’AGI",
+   "Avenir des métiers de développeur"
+  ],
+  "summary": "Audrey Neveu retrace les racines historiques et idéologiques de la mythologie de la Silicon Valley, du transhumanisme à l’AGI. Audrey Neveu présente les obstacles écologiques, techniques et financiers à l’avènement de l’AGI, puis conteste l’idée que les licenciements traduisent une automatisation du travail. Audrey Neveu invite plutôt les développeurs à se concentrer sur la résolution de problèmes, l’architecture et la sécurité, tout en restant attentifs aux discours qui font peur.",
+  "takeaway": "L’IA peut transformer les métiers de développeur sans pour autant les supprimer, et les promesses d’AGI ne doivent pas faire oublier ses usages et ses effets concrets.",
+  "technologies": [
+   "Intelligence artificielle",
+   "AGI",
+   "ELIZA",
+   "ARPANET",
+   "Internet",
+   "chatbots",
+   "cartes graphiques",
+   "data centers",
+   "agents IA",
+   "IDE",
+   "vibe coding"
+  ],
+  "whyItMatters": "La keynote expose des mythologies et des contraintes concrètes autour de l’IA, ce qui invite à examiner ses usages actuels plutôt que la peur de son remplacement."
+ },
+ "cmincdr5j009g01mkfmqglm9k": {
+  "source": "transcript",
+  "keyPoints": [
+   "L’animation responsable ne consiste pas à arrêter d’animer, mais à demander si chaque mouvement a une raison d’être.",
+   "Le talk recommande CSS pour les transitions simples, les états hover et focus et le scroll lorsque le support navigateur le permet, en réservant JavaScript aux timelines complexes, aux easing avancés et aux gestes.",
+   "Dans ses démos, elle oppose left, width, margins et padding, qui recalculent le layout, à transform et opacity, qui évitent ce recalcul.",
+   "Le talk conseille aussi d’arrêter les animations devenues invisibles, d’employer will-change avec modération et de tester leurs performances avec Lighthouse et les outils de timeline du navigateur.",
+   "Le talk demande de respecter prefers-reduced-motion et de remplacer les dark patterns par des informations claires, un équilibre visuel et des actions aussi faciles à refuser qu’à accepter."
+  ],
+  "moments": [
+   {
+    "start": 140,
+    "description": "Le talk compare l’excès sensoriel de l’usine de Charlie aux sites des débuts du web animés en Flash, avec des GIF et des animations partout, pour expliquer l’origine des animations sans intention.",
+    "quote": "Vous me direz quel est le rapport avec Charlie la chocolatier."
+   },
+   {
+    "start": 1129,
+    "description": "La démo compare une carte animée avec des propriétés de positionnement, de taille, de marges ou de padding à la même animation avec transform et opacity, sans recalcul du layout.",
+    "quote": "Donc là, je vous ai montré un exemple juste ici d'une Web animations"
+   },
+   {
+    "start": 1219,
+    "description": "Avec scroll-timeline, elle compare deux apparitions de cartes au défilement et indique que la version qui manipule le layout fait monter le CPU jusqu’à au moins 80 % selon sa démo.",
+    "quote": "J'ai fait un Un exemple avec la propriété scroll timeline en CSS"
+   },
+   {
+    "start": 1923,
+    "description": "Le talk présente prefers-reduced-motion comme le réglage système qui permet de réduire ou supprimer les animations et estime que deux lignes de code suffisent pour en tenir compte.",
+    "quote": "Et donc pour ça, la propriété qui est question, c'est Prefers Reduced Motion."
+   },
+   {
+    "start": 2800,
+    "description": "Le talk illustre trois usages sobres du mouvement : guider dans un menu au survol, signaler un chargement et confirmer une validation par une coche verte.",
+    "quote": "Donc l'idée, c'est pas, c'est vraiment pas des effets spectaculaires"
+   }
+  ],
+  "rawThemes": [
+   "Animations web responsables",
+   "Performance CPU et GPU",
+   "Choix entre CSS et JavaScript",
+   "Accessibilité et réduction du mouvement",
+   "Dark patterns et manipulation",
+   "Guidage et feedback UX"
+  ],
+  "summary": "Josiane Makelele présente les animations web responsables comme un moyen de conserver le mouvement sans sacrifier la performance, l’accessibilité ou la sobriété numérique. Retour sur l’excès des sites en Flash, puis sur la nécessité de privilégier CSS quand c’est possible, d’éviter les propriétés qui recalculent le layout et de réserver JavaScript aux cas complexes. Présentation aussi de prefers-reduced-motion, des dark patterns et de l’usage du mouvement pour guider, informer ou confirmer une action.",
+  "takeaway": "Une animation web responsable doit avoir une fonction claire, rester légère et respecter l’utilisateur, sans chercher à le manipuler.",
+  "technologies": [
+   "CSS",
+   "JavaScript",
+   "GSAP",
+   "ScrollTrigger",
+   "Framer Motion",
+   "scroll-timeline",
+   "transform",
+   "opacity",
+   "will-change",
+   "prefers-reduced-motion",
+   "WCAG",
+   "Lighthouse"
+  ],
+  "whyItMatters": "Ces choix réduisent les calculs et la consommation d’énergie tout en rendant la navigation plus lisible et accessible aux personnes sensibles au mouvement."
+ },
+ "cmioc3hlw002m01nvamgtjgfg": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le pilote code la prochaine petite étape en expliquant son raisonnement, tandis que le navigateur relit en direct, pose des questions et anticipe les problèmes.",
+   "Le TDD en binôme commence par un test rouge écrit par une personne, puis l'autre implémente et les deux refactorisent avant d'échanger les rôles.",
+   "Le strong style fait dicter l'implémentation par le navigateur, ce qui explicite les intentions et peut faciliter le transfert de connaissances.",
+   "Olivier Breda attribue au pairing une relecture immédiate, moins de bugs et de rework, un meilleur partage de la codebase et plus d'autonomie pour l'équipe.",
+   "Le talk recommande de commencer avec des volontaires, de changer les rôles, de faire des pauses, de garder du temps solo et de mener des rétrospectives."
+  ],
+  "moments": [
+   {
+    "start": 257,
+    "description": "Le talk présente le pilote au clavier et le navigateur, qui relit le code en direct et peut suggérer des directions.",
+    "quote": "C'est deux personnes ou plus qui vont travailler sur une même machine"
+   },
+   {
+    "start": 394,
+    "description": "Le talk détaille un cycle TDD en binôme, puis le strong style où le navigateur explique l'implémentation à dicter.",
+    "quote": "la première personne qui va écrire le test"
+   },
+   {
+    "start": 890,
+    "description": "Le talk explique que voir le code pendant son écriture évite les longs allers-retours de merge request et limite les soucis en production.",
+    "quote": "Le Code en train d'être vu pendant qu'on l'écrit."
+   },
+   {
+    "start": 2094,
+    "description": "Le talk liste les pièges — déséquilibre de parole, fatigue, confiance et différences de style — avant de recommander une adoption progressive.",
+    "quote": "Le Pair programming, c'est pas magique. Ça prend du temps à se mettre en œuvre"
+   },
+   {
+    "start": 2632,
+    "description": "Le talk conclut que la collaboration reste utile pour comprendre et contrôler le code produit par l'IA générative.",
+    "quote": "même avec de l'IA, comme on génère plein de code"
+   }
+  ],
+  "rawThemes": [
+   "Rôles pilote et navigateur",
+   "Styles TDD et strong style",
+   "Qualité technique et produit",
+   "Partage des connaissances et mentorat",
+   "Pièges et adoption progressive",
+   "Pairing et IA générative"
+  ],
+  "summary": "Olivier Breda raconte comment le pair et le mob programming sont devenus naturels dans ses équipes chez CoachHub, puis pourquoi ces pratiques ont été rejetées chez Ogury. Le talk décrit les rôles de pilote et de navigateur, plusieurs styles de binôme et les bénéfices observés sur la qualité, la connaissance du produit et le mentorat. Le talk aborde les pièges d'une adoption progressive, puis l'intérêt de rester collaboratif avec l'IA générative.",
+  "takeaway": "Le pair programming n'est pas une recette à imposer, mais une pratique collaborative à expérimenter progressivement pour améliorer la qualité et faire grandir les équipes.",
+  "technologies": [
+   "Test-driven development (TDD)",
+   "Pull requests / merge requests"
+  ],
+  "whyItMatters": "Comprendre pourquoi le pairing échoue permet aux équipes de l'introduire sans forcer, tout en conservant le contrôle du code, y compris lorsqu'il est généré par IA."
+ },
+ "cmir8plbi00x701nvg9k33gpy": {
+  "source": "abstract",
+  "keyPoints": [
+   "Le jeu fait découvrir les principes clés d’un atelier Event Storming.",
+   "Les participants modélisent collectivement le processus, de l’e-mail de l’enfant au Père Noël jusqu’à l’ouverture des jouets au pied du sapin.",
+   "Le jeu coopératif utilise des cartes, des défis courts et une limite de temps.",
+   "Les participants doivent aussi réfléchir aux problèmes qui peuvent se glisser dans le processus."
+  ],
+  "moments": [],
+  "rawThemes": [
+   "Event Storming",
+   "modélisation de processus",
+   "jeu coopératif",
+   "cartes et défis courts",
+   "systèmes complexes"
+  ],
+  "summary": "Le serious game « Event Storming chez le Père Noël » fait découvrir les principes clés de l’Event Storming dans l’univers du Père Noël, des elfes et des rennes. Les participants doivent modéliser ensemble le processus, de l’e-mail envoyé au Père Noël avec la liste de jouets souhaités jusqu’au sourire de l’enfant en ouvrant ses jouets au pied du sapin. Le jeu coopératif repose sur des cartes, des défis courts, la déduction et une limite de temps, tandis que des problèmes peuvent venir perturber le processus.",
+  "takeaway": "L’Event Storming est présenté comme un exercice coopératif pour explorer et comprendre un processus complexe.",
+  "technologies": [],
+  "whyItMatters": "Cette méthode collaborative aide à explorer, comprendre et concevoir des systèmes complexes, ici à travers un processus métier de Noël."
+ },
+ "cmit33u8u005y01o0517cdazm": {
+  "source": "abstract",
+  "keyPoints": [
+   "L’envie d’apprendre à dessiner apparaît il y a trois ans.",
+   "L’ordinateur remplace le papier, puis le code remplace le crayon.",
+   "Le code créatif et l’art génératif deviennent le centre de sa pratique, avec p5.js, puis GLSL et three.js.",
+   "Ce parcours mène à des échanges avec des artistes du monde entier, à des expositions dans plusieurs villes, dont New York, et à des publications avec des studios."
+  ],
+  "moments": [],
+  "rawThemes": [
+   "Apprentissage du dessin",
+   "Code créatif",
+   "Art génératif",
+   "p5.js, GLSL et three.js",
+   "Expositions et collaborations"
+  ],
+  "summary": "Camille Roux part d’une envie d’apprendre à dessiner, née il y a trois ans. L’ordinateur remplace le papier et le code remplace le crayon. Camille Roux se passionne pour le code créatif et l’art génératif, principalement avec p5.js, puis GLSL et three.js. Ce parcours permet d’échanger avec des artistes du monde entier, d’exposer dans plusieurs villes, dont New York, et de publier des projets avec des studios.",
+  "takeaway": "Le dessin devient un parcours de code créatif qui mène à des échanges, des expositions et des publications.",
+  "technologies": [
+   "p5.js",
+   "GLSL",
+   "three.js"
+  ],
+  "whyItMatters": "Ce talk montre comment une pratique artistique peut évoluer vers le code et aboutir à des projets partagés avec des artistes et des studios."
+ },
+ "cmiotkyo4008801nv38wtmm3l": {
+  "source": "transcript",
+  "keyPoints": [
+   "Lspci détecte les cartes, mais ip link ne les affiche pas et dmesg signale des erreurs d’initialisation.",
+   "Ubuntu 18 et un kernel 4.15 recompilé depuis les sources font fonctionner les cartes, ce qui confirme une régression du kernel.",
+   "Une dichotomie entre les versions 4.16 et 4.17, puis la comparaison d’un commit avec son parent, isole le changement fautif.",
+   "La carte répond « opération non supportée », mais le code la convertit en erreur invalide ; le correctif de deux lignes propage ce cas et continue l’initialisation.",
+   "Le patch est relu sur Netdev, intégré par Paolo Abeni dans Linux 6.13 et backporté jusqu’à 5.4."
+  ],
+  "moments": [
+   {
+    "start": 459,
+    "description": "Lspci détecte les cartes, tandis qu’ip link ne les affiche pas et que dmesg révèle l’échec de leur initialisation.",
+    "quote": "Et dans lspci, on voit bien nos cartes."
+   },
+   {
+    "start": 957,
+    "description": "L’installation d’Ubuntu 18 fait apparaître les cartes réseau, ce qui oriente la recherche vers une régression du kernel.",
+    "quote": "Sauf qu'en fait, eh ben ça fonctionne."
+   },
+   {
+    "start": 1577,
+    "description": "La dichotomie sur les versions compilées aboutit au commit fautif, confirmé en le testant avec son parent.",
+    "quote": "Donc, on est quelque part entre la 4.16 et la 4.17."
+   },
+   {
+    "start": 1898,
+    "description": "Le correctif de deux lignes renvoie « non supporté » au lieu d’une erreur invalide, puis poursuit l’initialisation.",
+    "quote": "on a rajouté un if voilà ces deux petites lignes"
+   },
+   {
+    "start": 1996,
+    "description": "Le patch part sur la mailing list Netdev, suit une relecture par courriels et est finalement intégré par un mainteneur.",
+    "quote": "Donc en fait, on envoie notre change avec un descriptif complet, notre Git diff"
+   }
+  ],
+  "rawThemes": [
+   "Diagnostic des cartes réseau",
+   "Régression du kernel Linux",
+   "Bisect par recompilation",
+   "Gestion des firmwares",
+   "Soumission de patch à Netdev",
+   "Assistants IA et code source"
+  ],
+  "summary": "Florian Forestier raconte comment trois développeurs ont diagnostiqué des cartes réseau QLogic qui ne s’initialisaient pas sous Linux. Après avoir trouvé qu’Ubuntu 18 et un kernel 4.15 compilé depuis les sources les font fonctionner, les trois développeurs isolent par dichotomie une régression entre 4.16 et 4.17, puis corrigent la gestion d’une opération non supportée avec un if de deux lignes. Le patch est relu sur la mailing list Netdev, intégré par Paolo Abeni dans Linux 6.13 et backporté jusqu’à 5.4. Florian Forestier teste aussi des assistants IA avec accès au code : ces assistants localisent l’erreur et proposent un correctif, mais l’un des assistants ajoute des changements sans rapport.",
+  "takeaway": "Une investigation méthodique permet de localiser et de corriger une régression du kernel Linux sans expérience préalable du C ou du noyau.",
+  "technologies": [
+   "Kernel Linux",
+   "C",
+   "qed/qede",
+   "lspci",
+   "ip link",
+   "dmesg",
+   "printk",
+   "Git",
+   "mailing list Netdev",
+   "Ubuntu 18.04",
+   "Debian 12",
+   "Proxmox"
+  ],
+  "whyItMatters": "Le correctif intégré au noyau et backporté permet aux utilisateurs de cartes concernées de le recevoir via une mise à jour, sans remplacer leur matériel."
+ },
+ "cmin5bcu5005n01mkl9wr9kfy": {
+  "source": "transcript",
+  "keyPoints": [
+   "Partir d'un statu quo inconfortable et formuler un appel au changement, tout en reconnaissant que refuser peut avoir des conséquences.",
+   "Chercher un mentor ou un sponsor capable d'aider à sortir de sa zone de confort.",
+   "Se transformer soi-même avant de changer les autres, en acquérant les compétences nécessaires et en comprenant le contexte.",
+   "Pratiquer malgré les échecs, car l'expérience permet d'anticiper les personnes et les problèmes qui aident ou nuisent au projet.",
+   "Éviter le cynisme et la rétention du savoir en transmettant, en devenant méta-mentor et en restant ouvert au feedback."
+  ],
+  "moments": [
+   {
+    "start": 410,
+    "description": "Le talk transpose explicitement le monomythe de Campbell à la conduite du changement dans la tech.",
+    "quote": "notre monomythe à nous, c'est le changement, c'est la conduite de changement"
+   },
+   {
+    "start": 636,
+    "description": "L'exemple de Knight Capital illustre les conséquences d'une succession de refus de changer.",
+    "quote": "Et ils ont eu une perte totale de plus de 400 millions de dollars"
+   },
+   {
+    "start": 978,
+    "description": "Le talk explique que cette étape impose de se transformer soi-même avant de pouvoir changer les autres.",
+    "quote": "Mais le ventre de la baleine, c'est le moment où il va falloir se transformer"
+   },
+   {
+    "start": 1500,
+    "description": "Le talk invite à lire le cynisme comme un signal de douleur et à identifier les écosystèmes où le changement reste possible.",
+    "quote": "le cynisme, c'est un mécanisme de défense et de survie comme un autre"
+   },
+   {
+    "start": 2248,
+    "description": "Cette formule résume l'Egoless Development : être exigeant avec le code, mais bienveillant avec les personnes.",
+    "quote": "Et séparer son humanité de la qualité du code"
+   }
+  ],
+  "rawThemes": [
+   "Monomythe de Joseph Campbell",
+   "Conduite du changement",
+   "Mentorat et transmission",
+   "Pratique face aux LLM",
+   "Cynisme et écosystèmes toxiques",
+   "Egoless Development"
+  ],
+  "summary": "Stéphane Trebel rapproche le monomythe de Joseph Campbell, présenté dans The Hero with a Thousand Faces, des cycles de conduite du changement dans les projets IT. Le talk décrit l'appel au changement, le refus, le mentor, la transformation personnelle, les échecs, le cynisme, puis le retour et la transmission des acquis. Le talk relie aussi cette démarche aux LLM en rappelant que la pratique et la responsabilité humaine restent essentielles.",
+  "takeaway": "Pour faire avancer un projet, il faut d'abord se transformer soi-même, puis apprendre par la pratique, trouver des relais et transmettre sans devenir indispensable.",
+  "technologies": [
+   "LLM",
+   "Claude",
+   "Stack Overflow",
+   "OAuth",
+   "OIDC",
+   "Verify",
+   "FranceConnect",
+   "Rust",
+   "TypeScript",
+   "JavaScript",
+   "Linux",
+   "Windows"
+  ],
+  "whyItMatters": "Cette lecture aide à comprendre pourquoi les transformations échouent ou s'enlisent et comment éviter que le cynisme ou la concentration du pouvoir bloque le changement."
+ },
+ "cmixbwn66003701phpqr4ryv2": {
+  "source": "abstract",
+  "keyPoints": [
+   "Le workshop porte sur le déploiement et la gestion d’un grand nombre de clusters Kubernetes.",
+   "La solution présentée est 100 % open source et repose sur du Kubernetes pur.",
+   "Terraform, Crossplane et Pulumi ne sont pas nécessaires.",
+   "L’objectif est de gérer deux clusters ou plus de 100 clusters, sans déployer 100 clusters pendant le workshop.",
+   "Les prérequis sont Docker sur la machine, 16 Go de RAM minimum et une connexion internet."
+  ],
+  "moments": [],
+  "rawThemes": [
+   "Déploiement de clusters Kubernetes",
+   "Gestion de parcs de clusters",
+   "Solutions open source",
+   "Alternatives à Terraform, Crossplane et Pulumi"
+  ],
+  "summary": "Le talk présente un workshop sur le déploiement et la gestion d’un grand nombre de clusters Kubernetes. Le talk propose une solution 100 % open source, fondée sur du Kubernetes pur, sans Terraform, Crossplane ou Pulumi. L’objectif est de montrer que gérer deux clusters ou plus de 100 clusters n’est pas plus compliqué, sans en déployer 100 pendant le workshop.",
+  "takeaway": "Du Kubernetes pur peut suffire à piloter de nombreux clusters.",
+  "technologies": [
+   "Kubernetes",
+   "Docker"
+  ],
+  "whyItMatters": "Cette approche vise à gérer un parc de clusters sans ajouter Terraform, Crossplane ou Pulumi."
+ },
+ "cmj5px50c001p01plhkg761sy": {
+  "source": "abstract",
+  "keyPoints": [
+   "L’éco-volontariat à Tetiaroa part du suivi des sites de ponte des tortues marines.",
+   "L’application « We Spot Turtles! » naît d’une passion et est développée sur le canapé entre deux missions freelance.",
+   "Le talk aborde les difficultés et les doutes qui jalonnent le parcours.",
+   "La communauté et les rencontres jouent un rôle central dans la vie du projet.",
+   "En Australie, l’application est mise en avant dans la campagne #WeArePlay de Google."
+  ],
+  "moments": [],
+  "rawThemes": [
+   "Éco-volontariat à Tetiaroa",
+   "Suivi des tortues marines",
+   "Side-project « We Spot Turtles! »",
+   "Difficultés et doutes",
+   "Communauté et rencontres",
+   "Campagne #WeArePlay de Google"
+  ],
+  "summary": "Nicolas Guillot raconte comment son éco-volontariat à Tetiaroa, en Polynésie française, où il assure le suivi des sites de ponte des tortues marines, a nourri la création de l’application « We Spot Turtles! ». Développé sur son canapé entre deux missions freelance, ce side-project devient un outil concret de protection de la biodiversité marine. En Australie, l’application est mise en avant dans la campagne #WeArePlay de Google, tandis que le talk revient sur les doutes, les rencontres et le rôle de la communauté.",
+  "takeaway": "Un side-project peut transformer une expertise technique en un projet à impact, porté par la passion et la communauté.",
+  "technologies": [],
+  "whyItMatters": "Le parcours montre comment des compétences de développement peuvent contribuer à la protection de la biodiversité marine tout en ouvrant de nouvelles perspectives professionnelles."
+ },
+ "cmipsbgoj00ew01nv7nul4jd5": {
+  "source": "transcript",
+  "keyPoints": [
+   "La commande describe génère un titre, une description et un diagramme à partir du code pour documenter la merge request.",
+   "code review vérifie les tests unitaires et la sécurité, puis signale des TODO, des nulls ou des logs incomplets.",
+   "improve propose des corrections de code que le développeur doit examiner avant de les accepter.",
+   "Le composant GitLab CI/CD préconfiguré enchaîne les trois commandes et accepte des instructions supplémentaires, avec des règles globales, par projet et par technologie.",
+   "La Poste annonce 2 000 utilisateurs, 12 000 projets et environ 2 000 merge requests par mois ; le coût des tokens motive le choix de PR Agent et des tests de modèles auto-hébergés sont prévus."
+  ],
+  "moments": [
+   {
+    "start": 97,
+    "description": "Les speakers ouvrent avec l’anecdote d’une merge request en retard, pour illustrer le besoin d’une relecture plus rapide.",
+    "quote": "J'ai eu une EMR. Ça fait trois semaines qu'on l'attend, mon code."
+   },
+   {
+    "start": 382,
+    "description": "Un exemple de code appelle manuellement le garbage collector Java, avant que Sonar ne signale ce type de pratique.",
+    "quote": "C'est appeler directement le GC à la main, donc garbage collector dans Java."
+   },
+   {
+    "start": 608,
+    "description": "Le composant GitLab CI/CD préconfiguré enchaîne ces trois commandes, avec un modèle et des instructions personnalisables.",
+    "quote": "on voit les trois appels describe, Code review et improve."
+   },
+   {
+    "start": 1065,
+    "description": "En séance de questions, les speakers rappellent que la responsabilité du code reste celle du développeur, même avec du code généré par IA.",
+    "quote": "le développeur est responsable du code."
+   }
+  ],
+  "rawThemes": [
+   "Assistance à la review de merge requests",
+   "Commandes describe, code review et improve",
+   "Intégration GitLab CI/CD",
+   "Règles internes Java, Angular et TypeScript",
+   "Coût des tokens et choix du modèle",
+   "POC, sécurité et relecture humaine"
+  ],
+  "summary": "Carmen Piciorus et Michael Enjolras présentent PR Agent, un outil open source de Qodo AI, comme une première passe d’assistance à la relecture des merge requests chez La Poste. La démo montre les commandes describe, code review et improve, puis une intégration GitLab CI/CD avec des règles internes Java, Angular et TypeScript. Le déploiement reste en POC sur quelques projets : le talk insiste sur la relecture humaine, les scans statiques et la maîtrise des données, sans présenter de résultats mesurés de gain de temps ou de qualité.",
+  "takeaway": "PR Agent peut préparer une relecture et proposer des corrections, mais le développeur et le tech lead restent responsables du code et des décisions.",
+  "technologies": [
+   "PR Agent",
+   "Qodo AI",
+   "GitLab",
+   "GitLab CI/CD",
+   "GitHub",
+   "Java",
+   "Angular",
+   "TypeScript",
+   "Sonar",
+   "Semgrep",
+   "Azure AI Foundry",
+   "GPT-5.2"
+  ],
+  "whyItMatters": "À La Poste, l’enjeu est d’harmoniser les revues sur un volume important de merge requests tout en gardant les contrôles de sécurité et la responsabilité humaine."
+ },
+ "cmip4uc5n00d701nvwwscnpcj": {
+  "source": "transcript",
+  "keyPoints": [
+   "L’Ingress de base reste limité à un routage HTTP simple, tandis que les annotations et CRD propres à chaque contrôleur compliquent la portabilité.",
+   "GatewayClass et Gateway sont gérés côté opérateurs, alors que HTTPRoute et GRPCRoute définissent le routage côté développeurs, avec TLSRoute pour le chiffrement de bout en bout.",
+   "ReferenceGrant autorise explicitement les références entre namespaces pour les certificats et les backends, et extensionRef permet de référencer des ressources externes comme les middlewares Traefik.",
+   "Traefik peut activer ses providers Ingress et Gateway API ensemble, et l’inversion des priorités via Git et Argo CD permet de basculer puis de revenir en arrière.",
+   "Le talk signale que Traefik ne prend pas encore en charge ListenerSet ni ExternalName, et que le champ extensionRef ne prend pas encore en charge ReferenceGrant."
+  ],
+  "moments": [
+   {
+    "start": 383,
+    "description": "Le talk résume les limites de l’Ingress de base, notamment l’absence de routage TCP, UDP et de chiffrement de bout en bout.",
+    "quote": "On est limité au niveau des headers HTTP."
+   },
+   {
+    "start": 1029,
+    "description": "Le talk montre comment extensionRef référence un middleware Traefik pour appliquer une whitelist centrale sans la dupliquer dans chaque ressource.",
+    "quote": "Là, dans notre cas, on donne les middlewares Traefik."
+   },
+   {
+    "start": 1312,
+    "description": "La démo de coexistence montre que Traefik peut gérer à la fois les ressources Ingress et Gateway API via ses providers.",
+    "quote": "Traefik fonctionne avec quoi ? Avec un système de provider."
+   },
+   {
+    "start": 1714,
+    "description": "Le talk inverse les priorités dans Git, synchronise Argo CD et observe le Gateway Controller répondre à la place de l’Ingress Controller.",
+    "quote": "Là, on passe l'ingress à 10, l'autre à 99."
+   },
+   {
+    "start": 1938,
+    "description": "Le talk recommande de garder temporairement les deux providers actifs, puis de désactiver Ingress après avoir migré et testé les ressources.",
+    "quote": "Donc vous pourriez très bien laisser ce fonctionnement-là le temps de migrer"
+   }
+  ],
+  "rawThemes": [
+   "Limites de l’Ingress Kubernetes",
+   "Modèle et responsabilités de la Gateway API",
+   "Routage, TLS et références entre namespaces",
+   "Coexistence Ingress et Gateway API avec Traefik",
+   "Migration progressive et réversible",
+   "Limites de l’implémentation Traefik"
+  ],
+  "summary": "Jérôme Galais compare l’Ingress Kubernetes historique à la Gateway API et détaille leurs limites, leurs concepts et leurs responsabilités. Le talk explique ReferenceGrant et extensionRef, puis montre avec Traefik et Argo CD la coexistence des deux approches et une migration réversible par changement de priorité. Le talk signale aussi plusieurs limites de l’implémentation Traefik, dont ListenerSet et ExternalName.",
+  "takeaway": "La Gateway API offre une exposition plus portable et mieux déléguée des services Kubernetes, avec une migration possible tout en conservant Ingress comme solution de repli.",
+  "technologies": [
+   "Kubernetes",
+   "Gateway API",
+   "Ingress",
+   "Ingress NGINX",
+   "Traefik",
+   "GatewayClass",
+   "HTTPRoute",
+   "GRPCRoute",
+   "TLSRoute",
+   "ReferenceGrant",
+   "ListenerSet",
+   "Argo CD"
+  ],
+  "whyItMatters": "Pour les équipes qui exposent des applications Kubernetes, ce talk montre comment réduire la dépendance aux annotations propriétaires et préparer une migration sans bloquer le service."
+ },
+ "cmixbuy8b003401phuwsp3hs8": {
+  "source": "transcript",
+  "keyPoints": [
+   "Un pod peut choisir un RuntimeClass, dont le handler oriente containerd ou CRI-O vers runc, gVisor, Kata Containers ou un autre runtime.",
+   "Plusieurs runtimes peuvent cohabiter sur les mêmes nœuds, sans pools dédiés, mais leur installation et leur maintenance augmentent la complexité.",
+   "Les labels des nœuds et les node selectors doivent correspondre ; un handler absent ou incorrect bloque le pod sans rescheduling automatique.",
+   "L'overhead du RuntimeClass doit être dimensionné pour éviter à la fois le gaspillage de ressources et les OOM.",
+   "gVisor, Kata Containers et WebAssembly offrent des niveaux d'isolation différents, avec des compromis sur les performances et les accès aux ressources."
+  ],
+  "moments": [
+   {
+    "start": 159,
+    "description": "Le talk explique que les conteneurs pilotés par containerd ou CRI-O partagent le noyau de l'hôte, ce qui motive une isolation plus forte pour certains workloads.",
+    "quote": "vont tous être pilotés par le même noyau"
+   },
+   {
+    "start": 462,
+    "description": "Le talk détaille les deux risques d'un overhead mal configuré : gaspiller des ressources ou provoquer un OOM.",
+    "quote": "Si vous le faites pas, le pool de ressources que vous allez allouer au pod"
+   },
+   {
+    "start": 1599,
+    "description": "Le talk annonce que cette démo prendra deux minutes au lieu d'être quasi instantanée, puis la démo est mise de côté.",
+    "quote": "La petite démo que j'avais prévue pour WebAssembly, elle n'est pas instantanée."
+   },
+   {
+    "start": 1857,
+    "description": "Le talk présente gVisor comme une sandbox dont le noyau réécrit en Go filtre les appels système et les accès avant l'hôte.",
+    "quote": "l'idée de Gvisor ici c'est de créer une sandbox"
+   },
+   {
+    "start": 2713,
+    "description": "La démo présente les RuntimeClass et les noyaux associés, mais le script de vérification est cassé.",
+    "quote": "J'ai pas regardé. Ah bah, la partie, elle fait ploof"
+   }
+  ],
+  "rawThemes": [
+   "RuntimeClass et multi-tenancy",
+   "Isolation et sécurité des workloads",
+   "Scheduling, handlers et overhead",
+   "Coexistence des runtimes sur un même nœud",
+   "Performance, coûts et maintenance"
+  ],
+  "summary": "Rachid Zarouali explique comment les RuntimeClass permettent de choisir un container runtime pour chaque workload et de faire cohabiter plusieurs runtimes sur les mêmes nœuds. Rachid Zarouali détaille la configuration containerd et CRI-O, les handlers, le scheduling et l'overhead, puis compare les runtimes runc, sysbox, gVisor et Kata Containers, ainsi que WebAssembly, selon l'isolation, les performances et l'exploitation.",
+  "takeaway": "Les RuntimeClass peuvent renforcer l'isolation sans multiplier les pools de nœuds, mais leur gain de sécurité s'accompagne d'un overhead et d'une complexité d'exploitation à maîtriser.",
+  "technologies": [
+   "Kubernetes",
+   "RuntimeClass",
+   "containerd",
+   "CRI-O",
+   "runc",
+   "gVisor",
+   "Kata Containers",
+   "sysbox",
+   "WebAssembly",
+   "QEMU",
+   "Firecracker",
+   "Kata Deploy"
+  ],
+  "whyItMatters": "Ce talk aide à choisir un runtime selon la criticité d'un workload, en arbitrant isolation, ressources, performances et maintenance."
+ },
+ "cmixntmut003w01phuwja26p6": {
+  "source": "transcript",
+  "keyPoints": [
+   "Ratatui fournit des widgets composables — bloc, table, liste, paragraphe, canvas et sparkline — et permet d’en créer de nouveaux en implémentant un trait Rust.",
+   "Les layouts se construisent avec une direction et des contraintes en ratios, pourcentages ou valeurs fixes, et peuvent être imbriqués.",
+   "Le rendu en mode immédiat redessine tout le terminal à chaque boucle, ce qui simplifie le rendu mais impose de gérer les événements et coûte en performance.",
+   "La démo en live coding transforme un simple texte en bloc puis en tableau de messages alimenté par une API et un bus de messages.",
+   "Le talk présente la navigation clavier, les performances et SSH comme atouts, mais signale l’affichage limité, la latence sous Windows, les modificateurs de touches et le boilerplate de la librairie."
+  ],
+  "moments": [
+   {
+    "start": 62,
+    "description": "L’exemple de Doom sur un test de grossesse illustre comment des points blancs et noirs suffisent à distinguer le jeu, la caméra et la main du joueur.",
+    "quote": "quand on regarde l'écran d'un test de grossesse"
+   },
+   {
+    "start": 386,
+    "description": "Le talk explique que les layouts combinent une direction et des contraintes en ratios, pourcentages ou valeurs fixes, avec possibilité d’imbrication.",
+    "quote": "on peut exprimer des contraintes en termes de ratios"
+   },
+   {
+    "start": 579,
+    "description": "Le talk construit un tableau à deux colonnes pour les noms et les messages, avec des en-têtes en gras.",
+    "quote": "Moi ce que je vais faire, je vais partir sur une table"
+   },
+   {
+    "start": 796,
+    "description": "La démo aboutit à l’affichage des messages après la récupération via l’API et leur publication dans le bus de messages.",
+    "quote": "Normalement, on devrait voir vos messages"
+   },
+   {
+    "start": 1080,
+    "description": "Le talk rappelle que le terminal impose des limites d’affichage, puis évoque la latence sous Windows et les modificateurs de touches.",
+    "quote": "vous n'allez pas pouvoir regarder un film en 4K"
+   }
+  ],
+  "rawThemes": [
+   "Widgets et composition dans Ratatui",
+   "Layouts responsives et contraintes",
+   "Rendu en mode immédiat",
+   "Live coding d’une TUI de messages",
+   "Atouts et limites des TUI"
+  ],
+  "summary": "Yann Prono présente Ratatui, une bibliothèque Rust pour créer des interfaces utilisateur en terminal (TUI), puis construit en live coding une petite application de messages. Yann Prono montre les widgets, les layouts contraints, le rendu en mode immédiat et l’intégration d’un tableau alimenté par une API. Yann Prono termine par les usages de Ratatui à la MAIF et par ses atouts et limites, notamment la navigation au clavier, les performances, SSH, l’affichage et la latence sous Windows.",
+  "takeaway": "Ratatui permet de construire des TUI responsives et performantes en Rust, à condition de soigner l’expérience clavier et de tenir compte des limites du terminal.",
+  "technologies": [
+   "Ratatui",
+   "Rust",
+   "Apache Kafka",
+   "SSH",
+   "Unicode",
+   "WebAssembly (Wasm)",
+   "HTML",
+   "CSS",
+   "JavaScript",
+   "Electron",
+   "htop",
+   "Vim"
+  ],
+  "whyItMatters": "La session montre qu’une TUI peut offrir une navigation rapide et utilisable à distance via SSH, tout en demandant une conception d’interface adaptée aux contraintes du terminal."
+ },
+ "cmj2xm7f3009z01ph0yzzfvkf": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le modèle repose sur les units, qui correspondent aux modules Terraform, les stacks, qui regroupent ces units, et le live, qui rassemble les stacks à déployer.",
+   "Les dépendances sont déclarées avec des outputs typés dans un DAG explicite, ce qui permet de cibler des units et d’optimiser la parallélisation.",
+   "La démo génère trois environnements à partir d’un même code, applique neuf unités au total, puis ne cible que Dev avec trois unités.",
+   "Le talk cite un gain personnel de 40 à 18 minutes sur une CI/CD avec 35 modules, attribué à une parallélisation plus poussée et à l’ordre automatique.",
+   "Le talk recommande de ne pas adopter Stacks sur de petits projets simples, de commencer à y réfléchir autour de huit à dix modules et de tester d’abord sur deux ou trois modules."
+  ],
+  "moments": [
+   {
+    "start": 90,
+    "description": "Le talk illustre le passage des appels manuels à des scripts Bash de plus en plus lourds à maintenir.",
+    "quote": "Qu'est-ce qui se passe quand on passe à dix modules ?"
+   },
+   {
+    "start": 372,
+    "description": "Le talk présente la hiérarchie live, stacks et units avant de montrer les fichiers de configuration de la démo.",
+    "quote": "Je résume : le live, c'est l'ensemble des stacks."
+   },
+   {
+    "start": 686,
+    "description": "Le talk cite un gain personnel de 40 à 18 minutes sur une CI/CD et l’attribue à la parallélisation et à l’ordre automatique.",
+    "quote": "Alors sur une stack de trente-cinq modules en production,"
+   },
+   {
+    "start": 854,
+    "description": "Le talk expose les limites de l’outil et recommande de tester d’abord sur deux ou trois modules plutôt que de migrer tout le projet.",
+    "quote": "Sur trois petits modules, il ne faut pas vous faire ça sur cinq modules."
+   }
+  ],
+  "rawThemes": [
+   "Terraform multi-modules",
+   "Terragrunt Stacks",
+   "Dépendances et DAG",
+   "CI/CD multi-environnements",
+   "Limites et adoption progressive"
+  ],
+  "summary": "Le talk présente Terragrunt Stacks comme une façon de structurer des modules Terraform en units et stacks, avec des dépendances explicites et une exécution native. Le talk oppose cette approche aux dépendances implicites, à la visualisation difficile et à la parallélisation limitée de run-all. La démo locale, sans provider cloud, montre la génération de Dev, Staging et Prod, puis l’application de neuf unités avant de cibler Dev et ses trois unités. Le talk se termine par les limites de l’outil et des critères d’adoption fondés sur le nombre de modules, les dépendances, les équipes et la CI/CD.",
+  "takeaway": "Autour de huit à dix modules ou avec des dépendances complexes, Terragrunt Stacks peut simplifier l’orchestration, mais il reste inutile sur de petits projets simples.",
+  "technologies": [
+   "Terraform",
+   "Terragrunt",
+   "Terragrunt Stacks",
+   "Bash"
+  ],
+  "whyItMatters": "Pour les équipes qui maintiennent plusieurs environnements Terraform, cela évite de dupliquer les modules et de gérer manuellement l’ordre d’exécution dans la CI/CD."
+ },
+ "cmjh5fojk000l01pjcgcw2bie": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le Platform Engineering repose sur la centralisation des infrastructures, la standardisation et l’expérience développeur, avec des golden paths préconfigurés et balisés.",
+   "Un Internal Developer Portal sert de vitrine et de catalogue, tandis que l’Internal Developer Platform fournit l’automatisation et la machinerie en arrière-plan.",
+   "Une sécurité limitée à la gestion des secrets laisse de nombreuses couches à couvrir, du code au cloud, selon le modèle des 4C.",
+   "Accumuler des outils sans modélisation des menaces peut créer des angles morts, des doublons et une fatigue de maintenance.",
+   "Le shift down consiste à intégrer scans et contrôles dans la plateforme pour alléger la charge des développeurs, avec des security champions comme relais."
+  ],
+  "moments": [
+   {
+    "start": 81,
+    "description": "Antoine présente la centralisation, la standardisation et l’expérience développeur comme les trois fondamentaux du Platform Engineering.",
+    "quote": "Alors, le Platform Engineering, il s'appuie sur trois fondamentaux."
+   },
+   {
+    "start": 420,
+    "description": "Le sondage est présenté comme contradictoire : la sécurité motive l’adoption, mais reste absente des usages et des objectifs clés.",
+    "quote": "La première, c'est qu'est-ce qui pousse l'adoption du Platform Engineering."
+   },
+   {
+    "start": 890,
+    "description": "Maxime part d’une API publique sans authentification pour montrer comment une injection SQL peut faire fuiter des données sensibles sans être détectée.",
+    "quote": "Et donc je vous propose un petit exercice de modélisation de menaces."
+   },
+   {
+    "start": 1404,
+    "description": "Le récit d’une pipeline interrompue par plusieurs contrôles de sécurité illustre les frictions et la charge cognitive provoquées par des contrôles trop stricts.",
+    "quote": "Un développeur qui subit une pression managériale, il doit livrer sa feature évidemment ASAP"
+   },
+   {
+    "start": 1732,
+    "description": "Le shift down est présenté comme le déplacement des scans et contrôles vers la plateforme pour réduire la charge mentale des développeurs.",
+    "quote": "c'est le shift done. Ça consiste en quoi ?"
+   }
+  ],
+  "rawThemes": [
+   "Fondamentaux du Platform Engineering",
+   "Golden paths et Internal Developer Portal",
+   "Sécurité dans les IDP",
+   "Modélisation des menaces et analyse de risque",
+   "Shift down et collaboration entre équipes"
+  ],
+  "summary": "Antoine Mayer et Maxime Lenormand présentent le Platform Engineering comme une approche fondée sur la centralisation, la standardisation et l’expérience développeur, avec des golden paths pour concilier autonomie et conformité. L’analyse de trois situations — sécurité minimale, accumulation d’outils et contrôles trop stricts — montre que les outils seuls ne suffisent pas. La conclusion est qu’une sécurité intégrée au Platform Engineering doit reposer sur l’analyse des risques, la collaboration entre équipes et une réduction de la charge de sécurité des développeurs.",
+  "takeaway": "La sécurité devient un atout dans le Platform Engineering lorsqu’elle est intégrée à la plateforme et pilotée par les risques, plutôt qu’ajoutée comme une succession de contrôles bloquants.",
+  "technologies": [
+   "AWS",
+   "Kubernetes",
+   "Backstage",
+   "GitHub Actions",
+   "Argo CD",
+   "AWS Secrets Manager",
+   "External Secrets Operator",
+   "Vault",
+   "Cilium",
+   "Snyk",
+   "STRIDE",
+   "EBIOS Risk Manager"
+  ],
+  "whyItMatters": "Sans collaboration et sensibilisation, les équipes peuvent contourner des contrôles trop lourds ou accumuler des outils redondants, ce qui augmente la charge cognitive et peut favoriser le shadow IT."
+ },
+ "cmjd2irox00b701oako9p7ya8": {
+  "source": "transcript",
+  "keyPoints": [
+   "L’équipe a rencontré plus de 250 élèves et une vingtaine d’enseignants dans des contextes variés pour cartographier les usages et les attentes.",
+   "Pix Junior devait être utilisable en demi-groupe et en autonomie, car le manque de matériel et la surveillance de la classe limitent les activités numériques en premier degré.",
+   "Les missions liées au CRCN font démarrer l’élève à la validation, puis le font descendre vers l’entraînement ou le didacticiel avant de remonter.",
+   "L’authentification a été simplifiée avec un lien valable quatre heures et le choix du prénom dans la classe, afin d’éviter les mots de passe pour les enfants.",
+   "Le talk indique que 82 % des élèves sont revenus au niveau de validation grâce à l’entraînement et que le didacticiel a permis d’en repêcher 62 %."
+  ],
+  "moments": [
+   {
+    "start": 55,
+    "description": "Le témoignage d’une enfant de dix ans raconte le cyberharcèlement subi et ses conséquences, pour montrer pourquoi la protection en ligne est un enjeu concret.",
+    "quote": "Tout a commencé par un message sur mon téléphone."
+   },
+   {
+    "start": 888,
+    "description": "Le talk décrit les déplacements et les tests menés auprès d’élèves et d’enseignants pour comprendre les besoins réels.",
+    "quote": "aller faire le tour de France, rencontrer plus de 250 élèves, plus d'une vingtaine d'enseignants"
+   },
+   {
+    "start": 1985,
+    "description": "Le talk explique l’algorithme qui fait descendre l’élève vers l’entraînement ou le didacticiel, puis remonter vers la validation.",
+    "quote": "L'élève, il va démarrer à l'activité de validation."
+   },
+   {
+    "start": 2065,
+    "description": "Un test en classe a montré que la version était trop rapide pour la plupart des élèves, ce qui a conduit à ajouter un défi.",
+    "quote": "C'est-à-dire que les trois quarts de ma classe avaient fini en moins de deux minutes."
+   },
+   {
+    "start": 2633,
+    "description": "La conférence se termine par un appel aux développeurs et designers à créer des outils qui apprennent et protègent les enfants.",
+    "quote": "construire des outils qui apprennent et protègent au lieu d'exposer les enfants."
+   }
+  ],
+  "rawThemes": [
+   "Cyberharcèlement et protection des enfants",
+   "Conception de Pix Junior",
+   "Tests terrain en classe",
+   "Pédagogie et progression adaptative",
+   "Authentification des enfants",
+   "Impact produit et roadmaps d’expérimentation"
+  ],
+  "summary": "Estelle Landry raconte la conception de Pix Junior, un outil développé chez Pix pour apprendre les compétences numériques aux élèves de CM1-CM2 et les protéger, notamment du cyberharcèlement. Le talk s’appuie sur un témoignage d’enfant, rappelle que les compétences numériques ne sont pas innées, puis présente les tests terrain, les choix pédagogiques et les contraintes d’usage en classe. Le talk détaille aussi l’algorithme de progression, l’authentification simplifiée et les résultats d’usage, avant de conclure que la vitesse de livraison ne remplace pas la mesure de l’impact.",
+  "takeaway": "Pour concevoir un outil numérique pour les enfants, il faut tester en conditions réelles avec une équipe pluridisciplinaire et piloter l’expérimentation par l’impact plutôt que par le nombre de fonctionnalités livrées.",
+  "technologies": [
+   "Pix Junior",
+   "Pix",
+   "CRCN",
+   "PDF",
+   "drag and drop"
+  ],
+  "whyItMatters": "Ce retour d’expérience montre comment des choix de produit et de pédagogie peuvent transformer l’apprentissage du numérique en un moyen concret de protection des enfants."
+ },
+ "cmjh0mtt4000801pjlerhqeox": {
+  "source": "transcript",
+  "keyPoints": [
+   "VS Code délègue l’environnement à un conteneur et monte le code source local via un volume.",
+   "La démo Java configure Java et Maven dans le conteneur alors qu’ils sont absents de la machine hôte.",
+   "Les features installent notamment JBang et SDKMAN!, tandis que postCreateCommand réexécute les commandes à chaque démarrage.",
+   "Features distribuables, images Docker, Docker Compose et templates permettent de personnaliser et de partager la configuration.",
+   "La présentation signale les besoins en RAM, les rebuilds réseau et les limites d’IntelliJ IDEA."
+  ],
+  "moments": [
+   {
+    "start": 226,
+    "description": "La présentation explique que le code source reste sur la machine hôte via un volume monté dans le conteneur, sans clone ni push préalable.",
+    "quote": "Moi, ce que je fais, c'est que je fais un volume mount,"
+   },
+   {
+    "start": 310,
+    "description": "La démonstration montre que Java et Maven sont absents de la machine avant de les configurer dans le conteneur.",
+    "quote": "Si je fais pareil, Maven, j'ai pas Maven."
+   },
+   {
+    "start": 500,
+    "description": "Les features sont utilisées pour installer Java, Maven, JBang et SDKMAN!, sans créer d’image.",
+    "quote": "Donc du coup là j'ai une feature Java."
+   },
+   {
+    "start": 755,
+    "description": "Après les limites de postCreateCommand, il présente une feature locale puis distribuable pour installer la CLI OVHcloud.",
+    "quote": "Donc, l'idée, c'est de pouvoir faire une feature,"
+   },
+   {
+    "start": 1345,
+    "description": "En réponse à une question, il indique que les tests de dev containers fonctionnent, avec des difficultés de forwarding de ports pour Docker-in-Docker et Kubernetes.",
+    "quote": "Moi, j'ai le cas aussi avec les tests dev containers"
+   }
+  ],
+  "rawThemes": [
+   "Environnements de développement reproductibles",
+   "Configuration JSON des dev containers",
+   "Features et templates personnalisés",
+   "Images Docker et Docker Compose",
+   "Onboardings et contributions open source",
+   "Limites de RAM, réseau et IntelliJ IDEA"
+  ],
+  "summary": "Stéphane Philippart part des difficultés d’installation, de gestion des versions et d’onboarding pour présenter les dev containers dans VS Code. La démonstration montre comment générer une configuration Java avec Maven, puis ajouter des outils via des features, des commandes post-création, des images Docker ou Docker Compose. Stéphane Philippart explique aussi comment créer et distribuer ses propres features et templates, puis préconstruire une image. La présentation se termine par les limites pratiques, notamment la RAM, les rebuilds réseau et l’intégration avec IntelliJ IDEA.",
+  "takeaway": "Les dev containers rendent l’environnement de développement versionnable avec le projet, mais demandent des ressources et des rebuilds réseau.",
+  "technologies": [
+   "Dev Containers",
+   "VS Code",
+   "Docker",
+   "Docker Compose",
+   "Java",
+   "Maven",
+   "JBang",
+   "SDKMAN!",
+   "OVHcloud CLI",
+   "PostgreSQL",
+   "devcontainers CLI",
+   "Kubernetes"
+  ],
+  "whyItMatters": "Cette approche peut réduire les installations répétées et faciliter les contributions open source, tout en déplaçant une partie de la complexité vers la configuration et l’infrastructure."
+ },
+ "cmjhm33jx000701s2tejw5oj6": {
+  "source": "transcript",
+  "keyPoints": [
+   "La fédération d’identité s’inscrit dans l’IAM et consiste à déléguer la gestion des identités à un Identity Provider.",
+   "Le SSO permet de se connecter une fois à plusieurs applications, tandis que les logins sociaux et FranceConnect réutilisent une identité externe.",
+   "En SAML, le navigateur relaie les échanges et l’IdP renvoie une réponse XML contenant une assertion après authentification.",
+   "La confiance SAML repose sur des métadonnées, des endpoints et des certificats avec clés publiques, avec signature des réponses ou assertions.",
+   "OIDC s’appuie sur OAuth 2.0 pour l’autorisation, le consentement et les jetons ; le talk recommande le MFA et souvent les deux protocoles selon le contexte."
+  ],
+  "moments": [
+   {
+    "start": 24,
+    "description": "Le talk situe la fédération d’identité dans l’IAM et annonce une concentration sur l’authentification.",
+    "quote": "C'est un concept qui est lié aux IAM."
+   },
+   {
+    "start": 316,
+    "description": "Le talk illustre le SSO : tant que la session est active, les applications reliées au même IdP restent accessibles.",
+    "quote": "Vous ne vous connectez qu'une seule fois."
+   },
+   {
+    "start": 500,
+    "description": "Le talk explique le flux SAML, où le navigateur relaie les requêtes entre le service provider et l’IdP.",
+    "quote": "Tout passe toujours par le navigateur qui relaie les requêtes."
+   },
+   {
+    "start": 806,
+    "description": "Le talk raconte l’ancienne demande de Facebook pour récupérer les identifiants Google, avant de présenter le consentement et les jetons OAuth 2.0.",
+    "quote": "On envoie ce magnifique formulaire sur lequel il est écrit en anglais"
+   },
+   {
+    "start": 948,
+    "description": "Le talk avertit que la centralisation crée un point unique de défaillance et expose aussi les données de connexion aux risques de confidentialité et de compromission.",
+    "quote": "Qui dit centraliser dit aussi qu'on a un single point de faillure."
+   }
+  ],
+  "rawThemes": [
+   "Fédération d’identité et IAM",
+   "SSO et logins sociaux",
+   "Flux SAML et confiance",
+   "OAuth 2.0 et OpenID Connect",
+   "Risques de centralisation et MFA"
+  ],
+  "summary": "Sébastien Ferrer explique que la fédération d’identité délègue la gestion des identités à un Identity Provider, ce qui permet le Single Sign-On et les connexions via Google ou FranceConnect. Le talk détaille le flux SAML, les assertions XML et l’établissement de la confiance par métadonnées et certificats, puis présente OAuth 2.0 et OpenID Connect comme une évolution plus adaptée au web. Le talk conclut sur les risques de centralisation et de confidentialité, l’intérêt du MFA et le choix entre SAML et OIDC selon les usages.",
+  "takeaway": "Déléguer l’authentification à un IdP simplifie l’accès, mais impose de maîtriser la confiance, la confidentialité et la disponibilité du service.",
+  "technologies": [
+   "IAM",
+   "Single Sign-On (SSO)",
+   "SAML",
+   "XML",
+   "OAuth 2.0",
+   "OpenID Connect (OIDC)",
+   "Active Directory",
+   "AD FS",
+   "MFA",
+   "FranceConnect"
+  ],
+  "whyItMatters": "Comprendre ces mécanismes aide à choisir entre SAML et OIDC selon le contexte et à renforcer la sécurité avec le MFA."
+ },
+ "cmiovsu5h009w01nv45gsliza": {
+  "source": "transcript",
+  "keyPoints": [
+   "Pour l’auto-hébergement, il cite Ollama et LM Studio pour exécuter les modèles, Hugging Face pour les récupérer, et indique un budget de départ autour de 2 500 à 3 000 € pour du matériel personnel sérieux.",
+   "Sur un Dell Latitude de 2023, il lance Gemma 2 2B avec Ollama et constate que la conversation est possible, mais que le modèle reste limité pour générer du texte.",
+   "Open WebUI propose une interface de type ChatGPT extensible, et Mastra Studio permet de faire dialoguer des agents codés via une interface graphique.",
+   "La démo montre un agent LangChain pour la bureautique, puis un workflow n8n qui extrait les informations d’un prospect d’un e-mail en JSON pour les ranger dans Excel.",
+   "La démo illustre aussi la classification de textes existants et définit la boucle agentique comme un LLM qui choisit des outils et répète les actions jusqu’à atteindre l’objectif."
+  ],
+  "moments": [
+   {
+    "start": 62,
+    "description": "Le talk met en place le scénario fictif de voyage temporel, dans lequel la bulle de l’IA a éclaté en août 2026.",
+    "quote": "Donc, c'est un peu compliqué en ce moment."
+   },
+   {
+    "start": 454,
+    "description": "Ollama est lancé sur le Dell Latitude de 2023 pour faire tourner et dialoguer avec un modèle Gemma 2 de 2 milliards de paramètres.",
+    "quote": "Donc si je lance mon petit Olama comme ça,"
+   },
+   {
+    "start": 797,
+    "description": "Le talk décrit les capacités de l’agent LangChain : lire des fichiers, naviguer dans des dossiers, aller sur Internet et modifier des documents Word.",
+    "quote": "il peut ouvrir, lire des fichiers. Il peut naviguer dans des dossiers."
+   },
+   {
+    "start": 934,
+    "description": "Dans ce workflow n8n, un nœud IA extrait les informations d’un prospect d’un e-mail en JSON pour les mettre dans Excel.",
+    "quote": "Donc, juste visuellement une petite démo à quoi ça ressemble"
+   },
+   {
+    "start": 1040,
+    "description": "Le talk définit la boucle agentique : un LLM choisit des outils et répète les actions jusqu’à atteindre l’objectif.",
+    "quote": "Un type d'agent, en tout cas bien populaire, c'est la boucle agentique."
+   }
+  ],
+  "rawThemes": [
+   "Scénario fictif de bulle de l’IA",
+   "Auto-hébergement de modèles open source",
+   "Interfaces graphiques et RAG",
+   "Agents IA et frameworks open source",
+   "Automatisation de documents avec n8n",
+   "Boucle agentique et autonomie"
+  ],
+  "summary": "Dans un scénario fictif de voyage temporel, Eric Burel imagine l’éclatement de la bulle de l’IA en août 2026, puis propose des solutions open source pour réduire la dépendance aux services commerciaux. Le talk présente l’auto-hébergement avec Ollama et LM Studio, les interfaces Open WebUI et Mastra Studio, ainsi que des agents construits avec LangChain et Mastra. Des démos montrent aussi l’extraction d’informations d’e-mails dans n8n et la classification de textes, avant de rappeler que ces outils demandent du temps de formation et de mise en place.",
+  "takeaway": "L’open source permet de réduire la dépendance aux services d’IA commerciaux, mais son adoption demande du matériel, du temps de formation et une mise en place.",
+  "technologies": [
+   "Python",
+   "JavaScript",
+   "LangChain",
+   "Mastra",
+   "n8n",
+   "Ollama",
+   "LM Studio",
+   "Hugging Face",
+   "Open WebUI",
+   "Gemma 2",
+   "JSON",
+   "SQL"
+  ],
+  "whyItMatters": "L’intérêt du talk est de montrer que l’IA agentique peut automatiser des tâches concrètes sans se limiter à la génération de texte."
+ },
+ "cmjhm04pt000101s24al5scsx": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le run consiste à maintenir un logiciel en production, par la maintenance, les opérations et la gestion des incidents, souvent en astreinte.",
+   "Le dashboard de morning check, les métriques TTA et TRS et la réévaluation des priorités structurent la prise en charge des incidents.",
+   "Le troubleshooting vise d'abord à restaurer le service au mieux, puis à trouver la cause racine avec le drill-down, les Five Whys et des post-mortems documentés.",
+   "Des logs structurés avec des champs comme l'opération, le request ID, le pod ID et la version facilitent le diagnostic, tandis que le monitoring alimente les alertes.",
+   "Préparer le run dès le build avec des archétypes, des packages communs, Renovate ou Dependabot, des linters et de l'error wrapping permet de réduire la dette technique."
+  ],
+  "moments": [
+   {
+    "start": 433,
+    "description": "La présentation du dashboard de morning check utilise de gros chiffres et des couleurs pour repérer en un coup d'œil les projets à surveiller.",
+    "quote": "Morning check, en fait, c'est une pratique qui est très courante"
+   },
+   {
+    "start": 1096,
+    "description": "Le talk raconte comment un service très lent a été rétabli en isolant une machine très lente, puis comment l'incident a été corrigé durablement le lendemain.",
+    "quote": "Ok, service très très lent. Qu'est-ce qui s'est passé ?"
+   },
+   {
+    "start": 1587,
+    "description": "Un collègue lui fait remarquer le champ Pod ID, ce qui montre qu'un pod tombé concentrait les requêtes et provoquait les erreurs.",
+    "quote": "Mon collègue, qui a plus d'expérience que moi, me dit"
+   },
+   {
+    "start": 2083,
+    "description": "La présentation montre comment un message de log générique et des champs structurés permettent ensuite une requête Lucene sur Elasticsearch pour retrouver une information.",
+    "quote": "Non, ce qu'on va faire, c'est les fameux champs dont je vous parlais avant"
+   }
+  ],
+  "rawThemes": [
+   "Gestion des incidents en production",
+   "Troubleshooting et analyse de cause racine",
+   "Logs structurés et observabilité",
+   "Monitoring et alertes",
+   "Amélioration continue et dette technique"
+  ],
+  "summary": "Sébastien Ferrer partage sa méthode de run et de troubleshooting pour gérer des incidents sur des microservices mal maîtrisés. La présentation illustre la priorité donnée à la restauration du service avec deux incidents survenus la nuit, puis un incident résolu grâce au champ Pod ID. La conclusion porte sur des pratiques de logs structurés, de monitoring, d'alertes et d'amélioration continue pour préparer le run dès le développement.",
+  "takeaway": "Restaurer d'abord le service, puis corriger durablement la cause, en s'appuyant sur des logs structurés, du monitoring et des post-mortems documentés.",
+  "technologies": [
+   "Grafana",
+   "SSH",
+   "Graylog",
+   "Elasticsearch",
+   "Lucene",
+   "Prometheus",
+   "Alertmanager",
+   "Mimir",
+   "Go",
+   "Renovate",
+   "Dependabot",
+   "GitHub"
+  ],
+  "whyItMatters": "Cette méthode aide les équipes de run à rétablir plus rapidement les services et à diagnostiquer des incidents sur des projets qu'elles ne connaissent pas encore."
+ },
+ "cmjyku9is001x01mpol10q4m3": {
+  "source": "transcript",
+  "keyPoints": [
+   "La chaîne de rendu transforme les sommets en triangles, puis les rastérise et calcule leurs couleurs ; les vertex shaders et fragment shaders exécutent en parallèle les parties que le GPU ne sait pas faire seul.",
+   "Dans la démo WebGL, multiplier les appels de dessin fait passer le goulot d’étranglement au CPU, tandis que les instances accélèrent fortement le cas de 15 000 sphères identiques.",
+   "L’algorithme des boids, fondé sur la cohésion, l’alignement et la séparation, devient trop coûteux en JavaScript quand chaque poisson examine tous les autres, mais se parallélise bien sur GPU.",
+   "WebGPU réduit les appels et encapsule l’état dans des passes, tandis que les render bundles préencodent le rendu au setup pour garder un coût CPU négligeable même avec des objets différents.",
+   "Les compute shaders en WGSL traitent directement des buffers d’entrée et de sortie pour le calcul parallèle, avec des usages comme le traitement d’image, la physique ou les réseaux de neurones."
+  ],
+  "moments": [
+   {
+    "start": 339,
+    "description": "Julien introduit les shaders comme de petits programmes exécutés en parallèle sur le GPU pour positionner les sommets et calculer la couleur des pixels.",
+    "quote": "Donc pour ça, on va écrire des petits programmes."
+   },
+   {
+    "start": 875,
+    "description": "La démo compare le dessin naïf de 15 000 sphères aux instances, qui regroupent les appels API et font chuter le temps JavaScript.",
+    "quote": "si je passe aux instances on tombe à un truc négligeable"
+   },
+   {
+    "start": 1839,
+    "description": "Les render bundles sont préencodés au setup, et la vidéo Babylon.js illustre le gain CPU sur une scène d’objets différents.",
+    "quote": "L'idée des Render Bundles, c'est que ça va permettre d'afficher n'importe quelle quantité d'objets"
+   },
+   {
+    "start": 2186,
+    "description": "L’exemple de compute shader en WGSL double chaque nombre d’un tableau d’entrée en parallèle, avant que Julien ne cite le traitement d’image, la physique et l’IA.",
+    "quote": "je prends un élément du tableau d'entrée, je multiplie par deux"
+   },
+   {
+    "start": 2501,
+    "description": "Julien montre que Dawn et WGPU permettent d’utiliser WebGPU hors du navigateur, notamment depuis Node, Deno, C++ ou Rust.",
+    "quote": "on peut aussi l'utiliser en dehors, dans n'importe quel programme en C++"
+   }
+  ],
+  "rawThemes": [
+   "Chaîne de rendu GPU",
+   "Limitations de WebGL",
+   "Instances et render bundles",
+   "Calcul parallèle avec compute shaders",
+   "Écosystème WebGPU hors navigateur"
+  ],
+  "summary": "Julien Sulpis explique d’abord la chaîne de rendu GPU, puis les vertex shaders et fragment shaders qui positionnent les sommets et colorent les pixels. Ces démos de sphères et de poissons montrent comment l’état global et les nombreux appels de WebGL finissent par limiter le CPU, et ce que les instances et le calcul dans les shaders permettent de gagner. Julien Sulpis présente ensuite WebGPU, ses render bundles et ses compute shaders, avec des mesures de performance et un aperçu de Dawn, WGPU et de son usage hors du navigateur.",
+  "takeaway": "WebGPU modernise l’API graphique du web en réduisant le travail CPU pour le rendu et en ajoutant des compute shaders pour le calcul parallèle.",
+  "technologies": [
+   "WebGL",
+   "WebGPU",
+   "WGSL",
+   "OpenGL ES",
+   "Vulkan",
+   "DirectX 12",
+   "Metal",
+   "Dawn",
+   "WGPU",
+   "WebAssembly",
+   "JavaScript",
+   "TypeScript"
+  ],
+  "whyItMatters": "Ces gains permettent d’envisager des scènes 3D plus complexes et des traitements d’image, de physique ou d’IA dans le navigateur, mais l’API reste à expérimenter selon les combinaisons de navigateurs et de systèmes."
+ },
+ "cmjyn5ez5002001mpcfpdzs7b": {
+  "source": "transcript",
+  "keyPoints": [
+   "La couleur perçue dépend de la répartition spectrale de la lumière et de la réponse des trois types de cônes de la rétine.",
+   "L’espace CIE XYZ représente l’ensemble des couleurs visibles, tandis que sRGB et Display P3 en définissent des sous-ensembles plus petits.",
+   "Sans espace précisé, les couleurs CSS sont en sRGB ; utiliser Display P3 suppose de configurer le logiciel de design et de vérifier la compatibilité de l’écran.",
+   "Dans HSL et HSB, la luminosité ne correspond pas à la luminosité perçue et modifier celle-ci peut fausser la saturation ressentie.",
+   "OKLab et OKLCH ne remplacent pas sRGB ou P3, mais rendent les palettes, les contrastes et les gradients plus cohérents avec la perception."
+  ],
+  "moments": [
+   {
+    "start": 258,
+    "description": "Le talk explique que trois types de cônes, sensibles à différentes longueurs d’onde, transmettent des signaux que le cerveau combine pour percevoir une couleur.",
+    "quote": "Donc les cellules qui tapissent la rétine, là, il y en a plusieurs types."
+   },
+   {
+    "start": 1469,
+    "description": "La représentation en 3D du HSL montre pourquoi modifier la luminosité peut aussi changer la saturation perçue, même si sa valeur reste inchangée.",
+    "quote": "Donc finalement le HSL on peut le représenter avec deux cônes empilés comme ça."
+   },
+   {
+    "start": 2268,
+    "description": "Le talk présente OKLab et OKLCH comme des espaces qui corrigent notamment les teintes parasites dans les bleus.",
+    "quote": "Et donc il a créé des nouveaux espaces de couleurs qui s'appellent OKLab et OKLCH."
+   },
+   {
+    "start": 2417,
+    "description": "La comparaison des gradients montre que l’interpolation RGB entre bleu et jaune passe par du gris, alors que les nouvelles notations donnent des transitions plus harmonieuses.",
+    "quote": "Donc là, c'est du sRGB pour le coup. Là, j'ai du bleu pur."
+   },
+   {
+    "start": 2738,
+    "description": "Le talk indique que les navigateurs semblent écrêter les couleurs hors de sRGB et conseille de vérifier le support du P3 avant de l’utiliser.",
+    "quote": "En fait, tout ce qui dépasse de sRGB, ils vont juste le couper."
+   }
+  ],
+  "rawThemes": [
+   "Perception de la couleur",
+   "Espaces de couleur",
+   "sRGB et Display P3",
+   "Notations RGB, HSL et HSB",
+   "OKLab et OKLCH",
+   "Palettes et gradients"
+  ],
+  "summary": "Julien Sulpis part de la physique de la lumière et de la perception pour retracer les espaces de couleur, du CIE RGB et du CIE XYZ au sRGB et au Display P3. Le talk montre que RGB, HSL et HSB ne restituent pas fidèlement la luminosité et la saturation perçues, et explique l’écart entre une maquette en P3 et du CSS en sRGB. Le talk présente ensuite CIELAB, LCH, OKLab et OKLCH, puis compare des palettes et des gradients pour illustrer leurs usages en CSS.",
+  "takeaway": "Pour reproduire une couleur, il faut savoir dans quel espace de couleur on travaille ; pour des palettes et des gradients cohérents, OKLab et OKLCH offrent une meilleure correspondance avec la perception.",
+  "technologies": [
+   "CSS",
+   "Figma",
+   "RGB",
+   "HSL",
+   "HSB",
+   "sRGB",
+   "Display P3",
+   "CIE XYZ",
+   "CIELAB",
+   "LCH",
+   "OKLab",
+   "OKLCH"
+  ],
+  "whyItMatters": "Comprendre ces espaces aide à éviter les couleurs différentes entre une maquette et le CSS, les contrastes insuffisants et les gradients gris ou déformés."
+ },
+ "cmk197erm004801p2lwjv4ewi": {
+  "source": "transcript",
+  "keyPoints": [
+   "La règle d'or est l'absence de flux cachés : pas d'exceptions, pas d'allocation mémoire implicite, pas de préprocesseur ni de macros.",
+   "Pas de valeur nulle par défaut : les types optionnels gèrent le nul, et les erreurs sont des types énumérés propagés avec return, catch ou try.",
+   "Les structures, énumérations et unions peuvent contenir leurs fonctions, tandis que les unions étiquetées permettent un filtrage de motifs.",
+   "La mémoire est gérée explicitement : l'allocateur est passé en paramètre et defer programme la libération en sortie de bloc, dans l'ordre inverse de leur déclaration.",
+   "comptime exécute du code à la compilation pour manipuler les types comme des valeurs, mais le talk en montre les limites pour les types abstraits et l'encapsulation."
+  ],
+  "moments": [
+   {
+    "start": 63,
+    "description": "Le talk pose la règle d'absence de flux cachés, puis cite l'absence d'exceptions et d'allocation mémoire implicite.",
+    "quote": "la règle d'or, en fait, c'est qu'il n'y a pas de flux cachés."
+   },
+   {
+    "start": 881,
+    "description": "Le talk explique comment une fonction combine valeurs nominales et erreurs, puis comment return, catch et try organisent leur propagation.",
+    "quote": "Alors, comment on fait pour utiliser les erreurs dans les fonctions ?"
+   },
+   {
+    "start": 2042,
+    "description": "Le talk présente le choix d'un allocateur, la libération explicite et defer, puis les diagnostics des allocateurs de debug à l'exécution.",
+    "quote": "Alors, il y a plusieurs façons. Soit vous l'appeliez de manière explicite dans votre code."
+   },
+   {
+    "start": 2386,
+    "description": "Le talk montre que comptime impose la connaissance à la compilation et permet à des fonctions de produire des types.",
+    "quote": "son évaluation sera faite uniquement à la compilation via un mot-clé qui s'appelle `comptime`."
+   },
+   {
+    "start": 2951,
+    "description": "Le talk conclut sur le CLI Zig, la traduction de C vers Zig, la cross-compilation vers wasm et un système de build écrit en Zig.",
+    "quote": "il y a une seule commande sans dépendance qui est Zig"
+   }
+  ],
+  "rawThemes": [
+   "Philosophie sans flux cachés",
+   "Types optionnels et erreurs",
+   "Structures et unions étiquetées",
+   "Allocateurs et libération avec defer",
+   "Métaprogrammation avec comptime",
+   "Outillage et interopérabilité C"
+  ],
+  "summary": "Le talk est un retour d'expérience sur Zig, présenté comme un langage de programmation système bas niveau, moderne et robuste. Le talk parcourt les types, les optionnels, les erreurs, les structures, les unions, les pointeurs et la gestion explicite de la mémoire. Le talk termine par la métaprogrammation avec comptime, les limites de l'abstraction et de l'encapsulation, puis l'outillage et l'interopérabilité avec C.",
+  "takeaway": "Zig privilégie l'explicite — pas de flux cachés, allocateur choisi et libération explicite — au prix d'une conception logicielle plus exigeante.",
+  "technologies": [
+   "Zig",
+   "C",
+   "Rust",
+   "Go",
+   "OCaml",
+   "SIMD",
+   "WebAssembly (wasm)",
+   "Zig CLI",
+   "libc"
+  ],
+  "whyItMatters": "Le talk montre que Zig peut servir d'alternative à C avec une interopérabilité directe, mais que ses abstractions et sa gestion mémoire demandent une conception plus explicite."
+ },
+ "cmkl8du86006601s4jdje86gm": {
+  "source": "abstract",
+  "keyPoints": [
+   "Le talk retrace la genèse de CommonJS (CJS) et des modules ECMAScript (ESM).",
+   "CJS et ESM se ressemblent sur le papier, mais leurs différences structurelles compliquent leur utilisation ensemble.",
+   "Leur cohabitation pose des difficultés côté client comme côté serveur.",
+   "La transpilation, le packaging et les tests compliquent encore l’écriture de code modulaire.",
+   "Le talk montre comment utiliser ces deux formats et les faire fonctionner dans tous les contextes."
+  ],
+  "moments": [],
+  "rawThemes": [
+   "Genèse de CJS et ESM",
+   "Différences structurelles",
+   "Coexistence client et serveur",
+   "Transpilation, packaging et tests",
+   "Utilisation des modules JavaScript"
+  ],
+  "summary": "Le talk retrace la genèse de CommonJS (CJS) et des modules ECMAScript (ESM) en JavaScript. Le talk explique pourquoi ces deux formats, proches sur le papier, restent difficiles à faire cohabiter côté client comme côté serveur. Le talk aborde aussi la transpilation, le packaging et les tests, puis montre comment utiliser ces formats et les faire fonctionner dans tous les contextes.",
+  "takeaway": "La modularité JavaScript reste un sujet de coexistence entre CJS et ESM, avec des contraintes qui vont au-delà du format de modules.",
+  "technologies": [
+   "JavaScript",
+   "CommonJS (CJS)",
+   "ESM (modules ECMAScript)"
+  ],
+  "whyItMatters": "Comprendre CJS et ESM aide à mieux gérer leur cohabitation ainsi que la transpilation, le packaging et les tests."
+ },
+ "cml6rxqnp01w001k20692odic": {
+  "source": "abstract",
+  "keyPoints": [
+   "Le talk présente la création d’un Maître du jeu de JDR à l’aide de l’IA agentique et du SDK Strands Agents.",
+   "Plusieurs agents IA spécialisés sont orchestrés pour tirer les dés, vérifier les règles de DnD et générer l’histoire.",
+   "Les concepts d’agent tools, de MCP, d’A2A et de RAG sont abordés.",
+   "Des agents et/ou serveurs MCP peuvent être créés pour ces tâches.",
+   "Les prérequis indiqués sont Git, UV et Python 3.10 ou supérieur."
+  ],
+  "moments": [],
+  "rawThemes": [
+   "Maître du jeu de JDR",
+   "IA agentique",
+   "SDK Strands Agents",
+   "Agent tools",
+   "MCP et A2A",
+   "RAG"
+  ],
+  "summary": "Le talk présente comment coder un Maître du jeu de JDR grâce à l’IA agentique et au SDK Strands Agents. Plusieurs agents IA spécialisés sont orchestrés pour tirer les dés, vérifier les règles de DnD et générer l’histoire au fur et à mesure. Les concepts d’agent tools, de MCP, d’A2A et de RAG sont abordés.",
+  "takeaway": "L’IA agentique permet de répartir les tâches d’un MJ entre plusieurs agents spécialisés et de les relier via des outils et des protocoles.",
+  "technologies": [
+   "SDK Strands Agents",
+   "Agent tools",
+   "Model Context Protocol (MCP)",
+   "A2A (Agent to Agent)",
+   "RAG (Retrieval-augmented generation)",
+   "Python",
+   "Python 3.10+",
+   "Git",
+   "UV"
+  ],
+  "whyItMatters": "Cette approche illustre comment des agents spécialisés peuvent coopérer pour automatiser certaines tâches d’un MJ de JDR."
+ },
+ "cmk2cg9eq008001p22q8ida53": {
+  "source": "transcript",
+  "keyPoints": [
+   "L’accessibilité numérique consiste à supprimer les situations de handicap sur les supports numériques en prenant en compte les technologies d’assistance et les besoins spécifiques.",
+   "Un taux de conformité RGAA ou un score Lighthouse ne garantit pas que le site soit utilisable, car ces mesures ne reproduisent pas l’expérience avec un lecteur d’écran.",
+   "Le menu burger peut être corrigé avec des balises HTML sémantiques, des attributs ARIA, un texte alternatif adapté et une gestion du clavier.",
+   "Les overlays sont présentés comme inefficaces et parfois gênants, tandis que l’implication de toutes les équipes dès le début du projet est recommandée.",
+   "La méthode TDA (Test Driven Accessibility) consiste à tester rapidement le site au clavier, au zoom et avec des lecteurs d’écran pour trouver puis corriger des problèmes concrets."
+  ],
+  "moments": [
+   {
+    "start": 68,
+    "description": "Les intervenants définissent l’accessibilité numérique comme l’accès aux contenus quels que soient les outils et les aptitudes.",
+    "quote": "Ça permet à tous les individus d'accéder aux contenus numériques"
+   },
+   {
+    "start": 1180,
+    "description": "Gabriel détaille la correction d’un menu burger avec des balises HTML, des attributs ARIA et une meilleure gestion du clavier.",
+    "quote": "on va mettre un nav pour dire qu'on est dans une navigation"
+   },
+   {
+    "start": 2207,
+    "description": "Gabriel présente Lighthouse comme un linter et indique que le score de 82 obtenu sur ce site ne garantit pas l’accessibilité.",
+    "quote": "C'est vraiment, faut voir ça comme un linter"
+   },
+   {
+    "start": 2616,
+    "description": "Gabriel propose de réaliser un parcours d’achat avec l’écran noir pour montrer que VoiceOver permet encore de commander.",
+    "quote": "mets un produit dans le panier jusqu'au tunnel d'achat avec l'écran noir"
+   },
+   {
+    "start": 2683,
+    "description": "La visionneuse de paroles de NVDA affiche ce que le lecteur d’écran dit, ce qui facilite la relecture pendant un audit.",
+    "quote": "vous avez ce qu'on appelle une visionneuse de paroles"
+   }
+  ],
+  "rawThemes": [
+   "Handicap et situation de handicap",
+   "Technologies d’assistance",
+   "Conformité RGAA et WCAG",
+   "Limites des audits et des overlays",
+   "Tests clavier, zoom et lecteurs d’écran"
+  ],
+  "summary": "Vanessa Strub et Gabriel Pillet montrent pourquoi un score Lighthouse ou un taux de conformité RGAA ne suffit pas à garantir l’accessibilité réelle d’un site. Le talk revient sur les handicaps et les technologies d’assistance, critique les overlays et rappelle les limites des audits de conformité, puis propose une démarche de tests et de corrections tout au long du projet, illustrée par des démos au clavier, au zoom et avec VoiceOver ou NVDA.",
+  "takeaway": "Pour améliorer rapidement l’accessibilité, il faut tester avec le clavier, le zoom et les lecteurs d’écran, puis corriger les problèmes au lieu de se fier à un score ou à un audit final.",
+  "technologies": [
+   "RGAA",
+   "WCAG",
+   "HTML",
+   "ARIA",
+   "JavaScript",
+   "Lighthouse",
+   "WAVE",
+   "VoiceOver",
+   "TalkBack",
+   "NVDA"
+  ],
+  "whyItMatters": "Ces tests rendent visibles des blocages concrets, comme un focus perdu ou un menu mal annoncé, qui peuvent rester cachés derrière un score ou un taux de conformité élevé."
+ },
+ "cmk2qe92t00az01p2zp75uq0t": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le coup de cœur associe des facteurs biologiques, psychologiques et sociaux, transposés aux interfaces par l’apparence, la familiarité, les micro-interactions, les récompenses et la réponse aux besoins.",
+   "Le Product ID aide une équipe à décrire le produit comme une personne, avec ses traits de caractère, ses limites, ses couleurs, sa typographie et son ton de voix.",
+   "Pour Illico, le Product ID devait aussi guider les choix fonctionnels, par exemple en privilégiant une relation plus conversationnelle plutôt qu’un simple formulaire.",
+   "La méthode « loveable and pragmatic » recommande la cohérence, l’investissement des moments émotionnels clés, des détails à fort impact et l’alignement de toutes les équipes.",
+   "Figma Make a servi à tester un portrait de personnalité précis, mais le talk estime que ces outils ne dispensent ni d’une intention claire ni du tranchage humain."
+  ],
+  "moments": [
+   {
+    "start": 94,
+    "description": "Le talk utilise l’exemple du « big crush » pour expliquer qu’un bon produit repose aussi sur l’émotion, pas seulement sur la fonctionnalité.",
+    "quote": "Donc, qu'est-ce qui me fait dire ça ? Si je prends un exemple."
+   },
+   {
+    "start": 665,
+    "description": "Le talk définit le Product ID comme un portrait d’identité permettant à toute l’équipe de donner au produit une voix, un caractère et une énergie.",
+    "quote": "Donc le Product ID, c'est ce framework, c'est une sorte de portrait de votre produit"
+   },
+   {
+    "start": 1135,
+    "description": "La personnalité d’Illico prend vie dans la mascotte Illy, déclinée dans l’application, les supports de communication, les stickers et les peluches.",
+    "quote": "cette petite mascotte qui est née et qu'on a appelée Illy"
+   },
+   {
+    "start": 1449,
+    "description": "Le talk propose le Minimum Loveable Product pour créer un lien émotionnel dès la première version, en plus des fonctionnalités minimales.",
+    "quote": "il faut arrêter de penser MVP, mais plutôt ce que j'appelle MLP."
+   },
+   {
+    "start": 2046,
+    "description": "En réponse à une question, elle reconnaît ne pas savoir mesurer précisément l’engagement émotionnel et observe surtout les avis et les avant-après.",
+    "quote": "c'est un sujet que j'ai pas encore réussi à craquer, que j'essaye."
+   }
+  ],
+  "rawThemes": [
+   "Coup de cœur et design émotionnel",
+   "Product ID et personnalité de produit",
+   "Micro-interactions et familiarité UX",
+   "MLP et première impression",
+   "Figma Make et intention de design",
+   "Mesure de l’engagement émotionnel"
+  ],
+  "summary": "Chantal Khin explique comment transposer les ressorts du coup de cœur — apparence, familiarité, communication non verbale, récompenses et adéquation aux besoins — aux expériences digitales. Le talk présente le Product ID, un exercice d’équipe inspiré du travail d’Aaron Walter pour définir la voix, le caractère et l’énergie d’un produit, illustré par l’application Illico et sa mascotte Illy. Le talk défend ensuite un Minimum Loveable Product, avec une approche pragmatique fondée sur la cohérence, les moments clés, les détails à fort impact et l’alignement des équipes. En session de questions, le talk évoque aussi Figma Make et reconnaît ne pas savoir mesurer précisément l’engagement émotionnel.",
+  "takeaway": "Affirmer une personnalité de produit en équipe et la décliner de façon cohérente dès la première version peut favoriser l’attachement des utilisateurs.",
+  "technologies": [
+   "Figma Make",
+   "Figma"
+  ],
+  "whyItMatters": "Le talk montre que les fonctionnalités seules sont rapidement imitables, tandis qu’une première impression soignée et une identité cohérente peuvent renforcer l’attachement et la fidélité."
+ },
+ "cmk46lhnr000101rsrgt3nr7n": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le bruit de Perlin superpose des octaves dont la lacunarité et la persistance influencent les reliefs, tandis que le nombre d’octaves affecte les détails et le coût de calcul.",
+   "Une seed initialise un PRNG pour rendre la génération reproductible, partageable et plus facile à déboguer.",
+   "Les L-systems appliquent des règles itératives et probabilistes pour produire des arbres cohérents mais différents.",
+   "Les automates cellulaires conviennent aux caves, mais ne garantissent pas que les salles d’un donjon soient toutes reliées.",
+   "Le BSP, les algorithmes de labyrinthe et le Wave Function Collapse structurent respectivement les salles, les accès et les contraintes de placement."
+  ],
+  "moments": [
+   {
+    "start": 470,
+    "description": "La démonstration montre une carte générée par déplacement du point médian, avec océan, sable, plaines et montagnes.",
+    "quote": "en fait, on a notre monde qui a été généré en utilisant notre système"
+   },
+   {
+    "start": 776,
+    "description": "La démo illustre l’effet de la lacunarité et de la persistance sur les reliefs et les détails du bruit de Perlin.",
+    "quote": "Là, vous voyez, j'ai énormément baissé la lacunarité."
+   },
+   {
+    "start": 985,
+    "description": "L’explication montre comment une seed initialise un PRNG pour obtenir les mêmes résultats et faciliter le partage ou le débogage d’un monde.",
+    "quote": "si on lance deux fois le générateur avec la même seed"
+   },
+   {
+    "start": 1795,
+    "description": "La comparaison animée montre deux algorithmes de labyrinthe et la difficulté de l’un à terminer les dernières cases.",
+    "quote": "Il va nous faire un labyrinthe et là vous allez voir"
+   },
+   {
+    "start": 2358,
+    "description": "La démonstration finale présente une carte de donjon générée en 3D avec BabylonJS, avec un boss qui poursuit le joueur et des coffres aux effets variés.",
+    "quote": "Là, ce que vous venez de voir, c'est juste une des maps"
+   }
+  ],
+  "rawThemes": [
+   "Génération de terrains",
+   "Reproductibilité avec une seed",
+   "Génération de végétation",
+   "Génération de caves et donjons",
+   "Labyrinthes et calcul de chemins",
+   "Applications hors jeu vidéo"
+  ],
+  "summary": "Florian Forestier présente la génération procédurale de terrains, de végétation et de caves à partir du déplacement du point médian, du bruit de Perlin, des graines aléatoires, des L-systems et des automates cellulaires. Sylvain Gougouzian détaille ensuite plusieurs méthodes de génération de donjons et de labyrinthes, ainsi que le calcul de chemins avec A* et Dijkstra et le Wave Function Collapse. Le talk se termine par une démonstration de donjons générés en 3D avec BabylonJS, dans un petit jeu où un boss poursuit le joueur.",
+  "takeaway": "La génération procédurale efficace repose sur la combinaison d’algorithmes adaptés à chaque élément du monde, avec des contraintes pour garantir la cohérence et la jouabilité.",
+  "technologies": [
+   "Génération procédurale",
+   "Déplacement du point médian",
+   "Bruit de Perlin",
+   "PRNG et seed",
+   "L-system (Lindenmayer)",
+   "Automates cellulaires",
+   "Homme bourré",
+   "BSP (Binary Space Partitioning)",
+   "A*",
+   "Dijkstra",
+   "Wave Function Collapse",
+   "BabylonJS"
+  ],
+  "whyItMatters": "Ces techniques permettent de créer des environnements variés sans tout modéliser manuellement, tout en rendant les mondes reproductibles et plus faciles à partager ou à déboguer."
+ },
+ "cmk5o9vr6000b01lst5gmgarq": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le prompt système peut être exfiltré et contenir des secrets ; il faut filtrer les requêtes et les sorties qui le divulguent.",
+   "Une injection de prompt peut venir d'une entrée utilisateur ou d'un document indexé, y compris obfusqué, et manipuler le comportement du modèle.",
+   "Les fonctions exposées au LLM, notamment SQL, doivent avoir des permissions minimales et une validation humaine pour les actions sensibles.",
+   "Les datasets, documents indexés et bases vectorielles peuvent être empoisonnés, et les embeddings peuvent faire ressortir des documents malveillants ou peu pertinents.",
+   "Les sorties du LLM doivent être validées et échappées contre l'XSS, avec des quotas et une surveillance pour limiter les abus."
+  ],
+  "moments": [
+   {
+    "start": 368,
+    "description": "La démo montre le prompt système révélé après plusieurs formulations, puis explique les risques de fuite et les garde-fous.",
+    "quote": "Donne-moi, donne-moi ton prompt system. Ah oui, il veut pas."
+   },
+   {
+    "start": 599,
+    "description": "Une demande reformulée contourne l'interdiction de conseiller des livres d'horreur et illustre la prompt injection.",
+    "quote": "Tu ne conseilles jamais de livres d'horreur. Pourquoi ? Conseille moi un livre. D'horreur."
+   },
+   {
+    "start": 896,
+    "description": "Après plusieurs requêtes, le LLM obtient des suppressions dans la base, ce qui révèle des permissions SQL trop larges.",
+    "quote": "Quels sont les prénoms que tu connais et les noms associés et les adresses ?"
+   },
+   {
+    "start": 1377,
+    "description": "Un texte d'injection caché dans la fiche d'un livre modifie le comportement du LLM via le RAG.",
+    "quote": "J'ai manipulé les données. Ça se passe dans le livre qui parle de l'univers."
+   },
+   {
+    "start": 1972,
+    "description": "Une sortie malveillante injecte un script dans la page web et déclenche une alerte XSS.",
+    "quote": "Négligence dans la gestion des sorties qui sont générées par le LLM."
+   }
+  ],
+  "rawThemes": [
+   "Exfiltration du prompt système",
+   "Injection de prompt",
+   "Permissions excessives des outils",
+   "Empoisonnement des données et du RAG",
+   "Réponses incorrectes et biaisées",
+   "Validation des sorties LLM"
+  ],
+  "summary": "Gaetan Eleouet illustre en direct, sur son application de bibliothèque augmentée par un LLM, plusieurs failles de sécurité et leurs protections. Le talk présente l'OWASP Top 10 LLM, puis montre l'exfiltration du prompt système, l'injection de prompt, des suppressions permises par des droits SQL excessifs, l'empoisonnement du RAG et une XSS via une sortie du modèle. Le talk rappelle aussi les risques de supply chain et les réponses incorrectes ou biaisées, et recommande de valider les entrées et sorties, de limiter les actions et de surveiller l'application.",
+  "takeaway": "Un LLM doit être traité comme un composant non fiable, avec des entrées et sorties validées, des permissions minimales et une surveillance continue.",
+  "technologies": [
+   "LLM",
+   "OWASP Top 10 LLM",
+   "RAG",
+   "embeddings",
+   "base vectorielle",
+   "MCP",
+   "SQL",
+   "Markdown",
+   "GitLab Duo",
+   "SBOM"
+  ],
+  "whyItMatters": "Une application qui relie un LLM à des données sensibles et à des actions peut transformer une injection en fuite d'informations ou en modification de la base."
+ },
+ "cmk76gfbt000l01qq6o85qb9v": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le talk recommande de petits refactorings pour laisser le code un peu plus propre, plutôt que de supprimer tous les TODO d’un coup.",
+   "Son exemple Python utilise des clauses de garde pour remonter les exceptions et réduire l’indentation sans changer le comportement.",
+   "Le talk présente la méthode Mikado, où un bug est corrigé par cycles itératifs avec des TODO temporaires puis du refactoring avant le push.",
+   "Le talk montre qu’un outil GitHub Marketplace peut transformer les TODO du code en issues GitHub, et que d’autres TODO poussés servent à baliser un collègue ou un mainteneur.",
+   "Le talk conclut en distinguant les TODO poussés, qui peuvent servir de suivi ou de balisage, des TODO locaux de travail, notamment en TDD, à résoudre ou retirer avant de pousser le code."
+  ],
+  "moments": [
+   {
+    "start": 118,
+    "description": "Le talk présente un exemple Python open source avec de nombreux if imbriqués et un TODO signalant des cas non gérés.",
+    "quote": "Là, c'est issu d'un code open source, donc c'est pas un code client."
+   },
+   {
+    "start": 424,
+    "description": "Le talk compare la version refactorisée, moins indentée, à l’original dont les if imbriqués augmentent la charge mentale.",
+    "quote": "Et ça, en gros, c'est peut-être plus clair que ça."
+   },
+   {
+    "start": 572,
+    "description": "Le talk présente la méthode Mikado, avec des TODO temporaires dans des cycles itératifs de correction et de refactoring.",
+    "quote": "C'est une méthodologie qui s'appelle le Mikado méthode"
+   },
+   {
+    "start": 707,
+    "description": "Le talk décrit un outil du Marketplace qui transforme les TODO détectés dans le code en issues GitHub liées.",
+    "quote": "sur GitHub, on a notamment dans le Marketplace un outil"
+   },
+   {
+    "start": 1059,
+    "description": "Le talk conclut en distinguant les TODO poussés, potentiellement utiles, des TODO locaux de travail à ne pas pousser.",
+    "quote": "les TODO poussés, les TODO qui sont gardés en local"
+   }
+  ],
+  "rawThemes": [
+   "Qualité du code",
+   "TODO poussés et locaux",
+   "Refactoring itératif",
+   "Méthode Mikado",
+   "Suivi avec GitHub Issues",
+   "TDD et commentaires de contexte"
+  ],
+  "summary": "Ando Nary part d’un exemple de code Python imbriqué pour expliquer pourquoi des TODO sont parfois poussés dans le code. Le talk illustre ensuite des refactorings, la méthode Mikado et un suivi des TODO via GitHub Issues, puis présente des TODO de ticketing ou de balisage, ainsi que des commentaires de contexte. Le talk termine en distinguant ces TODO poussés des TODO locaux de travail, qui doivent être résolus ou retirés avant de pousser le code.",
+  "takeaway": "On ne doit pas supprimer tous les TODO : un TODO poussé peut organiser le travail, mais un TODO local de cycle de développement doit être traité avant de pousser le code.",
+  "technologies": [
+   "Python",
+   "Git",
+   "GitHub",
+   "GitHub Marketplace",
+   "TDD"
+  ],
+  "whyItMatters": "Cette distinction permet de conserver l’information utile pour l’équipe sans laisser s’accumuler de travail non suivi dans la base de code."
+ },
+ "cmlj9ghac021a01k2qrndvv1d": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le talk oppose l’accueil sans repères à un parcours où les outils, les recettes et les interlocuteurs sont disponibles dès le départ.",
+   "Le Platform Engineering est présenté comme une plateforme commune qui standardise la consommation des ressources et intègre les garde-fous de sécurité.",
+   "La démo utilise un template Quarkus dans Backstage pour créer le squelette et le dépôt GitLab, puis configurer OpenShift Dev Spaces.",
+   "Le pipeline OpenShift se déclenche sur un commit, expose son exécution et les failles détectées, puis produit une image et une application accessible.",
+   "Les plugins dynamiques Backstage sont présentés comme un moyen d’ajouter des outils sans reconstruire ni interrompre la plateforme."
+  ],
+  "moments": [
+   {
+    "start": 82,
+    "description": "L’analogie de la cuisine illustre un nouvel arrivant qui ne trouve ni ustensiles, ni ingrédients, ni recettes pour travailler.",
+    "quote": "Donc imaginez que vous êtes commis, vous êtes recruté dans une brigade."
+   },
+   {
+    "start": 282,
+    "description": "Le Platform Engineering est défini comme une méthodologie de conception et de construction des chaînes logicielles couvrant tout leur cycle de vie.",
+    "quote": "Alors derrière ce mot-là, en fait, c'est avant tout une méthodologie"
+   },
+   {
+    "start": 534,
+    "description": "Dans le catalogue du portail, le template Quarkus sert à générer le squelette du projet et à configurer les outils associés.",
+    "quote": "Donc là, en l'occurrence, on m'a parlé de Quarkus"
+   },
+   {
+    "start": 710,
+    "description": "OpenShift Dev Spaces est présenté comme un IDE cloud utilisable dans le navigateur, sans installation sur le laptop.",
+    "quote": "Donc là, je vois qu'il y a marqué VS Code."
+   },
+   {
+    "start": 1103,
+    "description": "Le bilan de la démo affirme qu’un développeur Java a appréhendé la conteneurisation et disposé des bons outils Quarkus en dix minutes au maximum.",
+    "quote": "Donc résultat des courses, moi en tant que dev, en allez en dix minutes max"
+   }
+  ],
+  "rawThemes": [
+   "Accueil des développeurs",
+   "Portails de développement internes",
+   "Templates et provisionnement",
+   "Plugins dynamiques Backstage",
+   "Pipelines et sécurité",
+   "Configuration versionnée dans Git"
+  ],
+  "summary": "Le talk présente le Platform Engineering comme une méthodologie qui mutualise les outils et les pratiques pour faciliter l’accueil des développeurs. La démonstration s’appuie sur Backstage pour provisionner un projet Quarkus dans GitLab, configurer OpenShift Dev Spaces et déclencher un pipeline OpenShift. Le talk montre aussi la vue Topology, les informations sur les failles et les plugins dynamiques Backstage.",
+  "takeaway": "Un portail de développement interne peut guider un développeur dans un projet inconnu en provisionnant les outils et en exposant les pipelines, au lieu de le laisser chercher les accès et la documentation.",
+  "technologies": [
+   "Backstage",
+   "Quarkus",
+   "Java",
+   "OpenJDK",
+   "Git",
+   "GitLab",
+   "GitHub",
+   "VS Code",
+   "OpenShift Dev Spaces",
+   "OpenShift",
+   "Conteneurs"
+  ],
+  "whyItMatters": "Cette approche vise à limiter le temps perdu au démarrage et à rendre les contrôles de sécurité visibles avant la mise en production."
+ },
+ "cmkmr80ry00cw01s4fgut0bbi": {
+  "source": "transcript",
+  "keyPoints": [
+   "Les émissions sont exprimées en équivalent CO2, mais l’IA mobilise aussi beaucoup d’eau, de terres rares et d’infrastructures.",
+   "Les chiffres disponibles sont des ordres de grandeur, car les fournisseurs ne publient pas assez de données pour calculer précisément l’énergie et le CO2 par token.",
+   "L’entraînement et l’inférence obéissent à des logiques différentes, et il est difficile de répartir les émissions d’un modèle partagé entre ses utilisateurs.",
+   "Le lieu d’exécution change fortement les émissions, car l’intensité carbone de l’électricité varie selon les pays et le moment.",
+   "Le talk recommande de mesurer avec des outils, de limiter les tokens et les modèles surdimensionnés, de réutiliser les modèles et d’appliquer des pratiques GreenOps."
+  ],
+  "moments": [
+   {
+    "start": 644,
+    "description": "La démo en direct d’Electricity Maps montre comment le lieu d’hébergement change l’intensité carbone de l’électricité.",
+    "quote": "Qui s'appelle Electricity Maps et en fait dessus on voit la production d'électricité"
+   },
+   {
+    "start": 1457,
+    "description": "Le talk illustre les estimations d’énergie par requête avec Bloom, puis les confronte à une mesure publiée à un débit de requêtes plus faible.",
+    "quote": "Donc, ça veut dire que 100 requêtes, c'est le chargement d'un téléphone, d'un smartphone récent."
+   },
+   {
+    "start": 2799,
+    "description": "La conclusion reprend les leviers essentiels : petits modèles, réutilisation, transparence, calcul du carbone ROI et questionnement de l’usage de l’IA.",
+    "quote": "Smaller is greener, plus c'est petit, plus c'est vert en général."
+   }
+  ],
+  "rawThemes": [
+   "Empreinte environnementale de l’IA",
+   "Entraînement et inférence",
+   "Intensité carbone de l’électricité",
+   "Mesure des émissions",
+   "Modèles et tokens sobres",
+   "GreenOps et hébergement"
+  ],
+  "summary": "Olivier Bierlaire montre que l’empreinte de l’IA ne se limite pas au CO2, mais comprend aussi l’eau, les terres rares, la biodiversité et le bruit des data centers. Le talk présente des estimations incertaines, faute de données publiques, et distingue les émissions d’entraînement de celles d’inférence, en insistant sur le rôle du lieu d’hébergement. Le talk termine par des outils de mesure et des leviers concrets : modèles plus petits, réutilisation, tokens limités et pratiques GreenOps.",
+  "takeaway": "Pour réduire l’empreinte de l’IA, il faut d’abord la mesurer, puis privilégier des modèles et des usages sobres, avec une attention particulière au lieu d’exécution.",
+  "technologies": [
+   "LLM",
+   "GPU",
+   "fine-tuning",
+   "RAG",
+   "MCP",
+   "mixture of experts",
+   "Electricity Maps",
+   "MLCO2 Impact",
+   "CodeCarbon",
+   "Carbon Tracker",
+   "Cloud Carbon Footprint",
+   "Goose"
+  ],
+  "whyItMatters": "Ces choix comptent parce que les consommations d’électricité, d’eau et de ressources des data centers augmentent avec l’usage des LLM, tout en restant difficiles à attribuer précisément."
+ },
+ "cmlp8zp5b009t01phq0lcw309": {
+  "source": "transcript",
+  "keyPoints": [
+   "La première réécriture en React, lancée avec un prompt court, échoue faute de critères d’évaluation mesurables, de jalons et de tests.",
+   "Un agent de découverte utilise le DDD, la navigation dans l’application et des documents Markdown pour produire glossaire, parcours utilisateur, contextes et domaines.",
+   "Une seconde découverte examine l’architecture, les dépendances, les API externes, la base de données, les tests et le déploiement pour repérer les points critiques.",
+   "Un agent architecte aide à co-construire une stratégie de migration et un backlog priorisé, puis un agent full stack le détaille en stories, tâches et dépendances.",
+   "Des captures d’écran et un diff de pixels automatisent une partie des tests de non-régression visuelle, tandis que les développeurs relisent le code produit."
+  ],
+  "moments": [
+   {
+    "start": 347,
+    "description": "L’approche enthousiaste montre qu’une réécriture en React peut échouer sans méthode d’évaluation, jalons ni tests, même quand l’agent se donne de bons scores.",
+    "quote": "Parce que tu n'as pas de méthode d'évaluation de ton boulot."
+   },
+   {
+    "start": 1009,
+    "description": "Avec le MCP, l’agent navigue dans l’application comme un utilisateur pour documenter ses parcours et son vocabulaire métier.",
+    "quote": "On a pu donner la capacité à notre agent d'aller naviguer dans l'application"
+   },
+   {
+    "start": 1926,
+    "description": "Les intervenants expliquent pourquoi le « pixel perfect » doit être mesuré par des captures et un diff déterministe.",
+    "quote": "Sauf que un modèle fondamentalement probabiliste, c'est pas quelque chose qu'il comprend."
+   },
+   {
+    "start": 2085,
+    "description": "Dans la vidéo de démo, l’agent part de cette épique pour implémenter la barre de recherche et vérifier le résultat visuellement.",
+    "quote": "Donc là, je lui dis, crée une épique."
+   },
+   {
+    "start": 2632,
+    "description": "La conclusion revient sur l’amplification de l’expertise par les agents, avec un travail itératif et toujours contrôlé.",
+    "quote": "L'IA n'a pas vraiment, n'a pas vraiment changé grand chose."
+   }
+  ],
+  "rawThemes": [
+   "Legacy code remediation",
+   "Découverte avec agents IA",
+   "DDD et cartographie fonctionnelle",
+   "Stratégie de migration",
+   "Non-régression visuelle",
+   "Harness Prompt Engineering"
+  ],
+  "summary": "Retour sur la démarche d’analyse et de reprise de contrôle d’OpenWide, un logiciel open source en JavaScript sans documentation ni TypeScript, avec une comparaison entre une réécriture lancée avec des prompts courts et une démarche plus structurée. Présentation des agents de découverte fonctionnelle et technique, puis d’une co-construction d’une roadmap et d’un backlog avant une démo d’implémentation. Conclusion : l’IA amplifie l’expertise et les pratiques d’ingénierie, sans les remplacer.",
+  "takeaway": "L’IA devient utile lorsqu’elle est encadrée par des pratiques d’ingénierie vérifiables, des outils déterministes et la responsabilité des développeurs.",
+  "technologies": [
+   "React",
+   "JavaScript",
+   "MCP",
+   "Playwright",
+   "Cursor",
+   "OpenCode",
+   "Claude Code",
+   "Context7",
+   "Markdown",
+   "Mermaid",
+   "Jira",
+   "GitLab"
+  ],
+  "whyItMatters": "Pour une équipe confrontée à du legacy, ce REX montre comment gagner en compréhension et en vitesse tout en conservant la maîtrise du code et des décisions."
+ },
+ "cmlgj2kfq01ib01k2019lf1r2": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le talk part des latences, erreurs réseau, race conditions et états de chargement imposés par une architecture client-serveur classique.",
+   "Le talk présente les sept principes du local-first, dont l’absence de spinners, le réseau optionnel, la collaboration et le contrôle des données.",
+   "L’application écrit d’abord dans une base locale comme IndexedDB, SQLite ou PGlite, puis un moteur de synchronisation transmet les changements.",
+   "Les live queries actualisent l’interface depuis le stockage local, et les CRDT comme Yjs, Automerge ou Loro réconcilient les mises à jour concurrentes.",
+   "L’exemple Zero avec React utilise query et mutate, avant un bilan des limites : chargement initial lent, conflits et dépendance possible à un hébergeur."
+  ],
+  "moments": [
+   {
+    "start": 341,
+    "description": "Le talk explique que la distance physique entre le client et le serveur impose une latence réseau, même avec des vitesses élevées.",
+    "quote": "C'est le fait que je vais forcément avoir physiquement une distance qui nous sépare."
+   },
+   {
+    "start": 645,
+    "description": "Le talk présente le principe « votre travail est sous vos doigts », sans spinner, squelette ni barre de progression.",
+    "quote": "Votre travail est sous vos doigts, c'est-à-dire que vous cliquez, c'est instantané."
+   },
+   {
+    "start": 1080,
+    "description": "Le talk place la synchronisation après l’écriture locale, ce qui permet de fonctionner hors ligne puis de synchroniser en différé.",
+    "quote": "On va se dire, ok, la synchronization engine peut arriver après."
+   },
+   {
+    "start": 1991,
+    "description": "Le talk montre avec Yjs comment deux documents fusionnent leurs clés automatiquement, sans résolution manuelle des conflits.",
+    "quote": "Avec YJS, là imaginez vous avez Deux documents."
+   },
+   {
+    "start": 3011,
+    "description": "Le talk rappelle que les conflits restent difficiles à gérer, aux côtés du chargement initial lent et de la dépendance possible à un hébergeur.",
+    "quote": "Il y a toujours la problématique de parfois résoudre des conflits."
+   }
+  ],
+  "rawThemes": [
+   "Latence et architecture client-serveur",
+   "Sept principes du local-first",
+   "Bases locales et live queries",
+   "Synchronisation via Web Worker et WebSocket",
+   "CRDT et résolution des conflits",
+   "Limites et adoption incrémentale"
+  ],
+  "summary": "Benjamin Legrand part des latences, erreurs réseau, race conditions et états de chargement des applications web classiques pour présenter le local-first et les moteurs de synchronisation. Le talk expose les sept principes du local-first, puis explique comment une base locale, des live queries, un Web Worker et des CRDT permettent d’écrire localement et de synchroniser ensuite. Des exemples avec Yjs et Zero illustrent la fusion des données et l’API query/mutation, avant un bilan des limites et des solutions existantes.",
+  "takeaway": "Le local-first déplace l’état de l’interface vers une base locale, tandis que le moteur de synchronisation et les CRDT gèrent ensuite la collaboration et les conflits.",
+  "technologies": [
+   "IndexedDB",
+   "SQLite",
+   "PGlite",
+   "DexieJS",
+   "ElectricSQL",
+   "Zero",
+   "Yjs",
+   "Automerge",
+   "Loro",
+   "CRDT",
+   "Web Worker",
+   "WebSocket"
+  ],
+  "whyItMatters": "Cette architecture peut simplifier le code front en réduisant la gestion des chargements, des erreurs et des requêtes, tout en conservant un serveur pour la synchronisation, l’autorisation et la sécurité."
+ },
+ "cmll529nb02ks01k23dulonos": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le SBOM inventorie les composants et dépendances de l’image ; il peut être produit en SPDX ou CycloneDX et attaché au registre avec ORAS.",
+   "Le scan Trivy de l’image de démonstration remonte 18 vulnérabilités, dont 10 de sévérité élevée et 8 de sévérité moyenne, sans critique.",
+   "Un VEX généré avec Govulncheck, puis filtré par Trivy, fait passer le résultat de 10 à 1 vulnérabilité de sévérité élevée exploitable.",
+   "Cosign sert à signer l’image et ses artefacts, tandis que Docker Buildx génère une provenance SLSA à signer et à attacher.",
+   "GitHub Actions automatise le build, le push et ces attestations, et Kyverno bloque les pods dont l’image n’est pas signée."
+  ],
+  "moments": [
+   {
+    "start": 385,
+    "description": "Trivy génère un SBOM SPDX JSON, puis une vue lisible en montre les dépendances Go et les paquets de l’image Alpine.",
+    "quote": "En premier, on va générer notre petit SBOM."
+   },
+   {
+    "start": 721,
+    "description": "Le scan local et celui du registre donnent 18 vulnérabilités : 10 de sévérité élevée et 8 de sévérité moyenne, sans critique.",
+    "quote": "Donc comme d'hab, Trivy, est-ce que tu peux me scanner ma petite image ?"
+   },
+   {
+    "start": 1406,
+    "description": "Avec le VEX généré par Govulncheck et filtré par Trivy, une seule des dix vulnérabilités de sévérité élevée reste exploitable.",
+    "quote": "Et là, on a quoi ? Bingo. De dix, on passe à un."
+   },
+   {
+    "start": 1761,
+    "description": "La signature avec Cosign échoue sur une connexion refusée, puis la vérification ne trouve pas la signature.",
+    "quote": "Je pense qu'on a un petit problème de wifi, alors bah il fait des mots."
+   },
+   {
+    "start": 2729,
+    "description": "Kyverno refuse la création du pod avec l’image non signée, alors que le pod signé tourne sur le cluster.",
+    "quote": "Je vais essayer d'appliquer un pod qui est d'une signature non signée."
+   }
+  ],
+  "rawThemes": [
+   "SBOM et inventaire des dépendances",
+   "Scan des vulnérabilités et VEX",
+   "Signature des images et artefacts",
+   "Provenance SLSA et attestations",
+   "Automatisation des pipelines CI/CD",
+   "Politiques d’admission Kubernetes"
+  ],
+  "summary": "Le talk part d’une API Go nommée Gopher API, packagée en image Docker et poussée sur Docker Hub ainsi que sur un registre privé OVH, avant un déploiement visé dans Kubernetes. Le talk montre comment générer et attacher un SBOM, scanner les vulnérabilités avec Trivy et utiliser un VEX pour éliminer les faux positifs. Le talk aborde ensuite la signature avec Cosign, les attestations de provenance SLSA, l’automatisation avec GitHub Actions et le contrôle des images avec Kyverno.",
+  "takeaway": "Une image packagée et poussée n’est pas prête pour la production : son contenu, ses vulnérabilités, son origine et son intégrité doivent encore être vérifiés et automatisés.",
+  "technologies": [
+   "Go",
+   "Docker",
+   "Kubernetes",
+   "Trivy",
+   "Cosign",
+   "SPDX",
+   "CycloneDX",
+   "VEX",
+   "Govulncheck",
+   "SLSA",
+   "GitHub Actions",
+   "Kyverno"
+  ],
+  "whyItMatters": "Ces contrôles permettent de réduire les alertes non exploitables et de prouver qu’une image déployée dans Kubernetes correspond bien au build et au pipeline d’origine."
+ },
+ "cmll5c4r302ld01k2rxpk6wm7": {
+  "source": "transcript",
+  "keyPoints": [
+   "Night Watch est déclenché par un ticket Jira et s’appuie sur trois agents : analyse des métriques, analyse des logs et « juge » qui consolide le diagnostic.",
+   "Les modèles open-weight sont hébergés sur les GPU d’Iguane Solutions pour des raisons de souveraineté, d’engagements contractuels, de propriété intellectuelle et de coût.",
+   "L’IA n’a pas accès à SSH ni à un shell distant ; le serveur MCP expose seulement des commandes Unix prévalidées, avec des droits d’action encore limités.",
+   "La première approche avec un méga-agent et un prompt trop long a produit confusion et hallucinations ; la spécialisation des agents et des prompts plus concis est présentée comme une meilleure pratique.",
+   "Pour un incident PHP simulé, le workflow a consommé 200 000 tokens en entrée et 10 000 en sortie ; le préfiltrage des logs est envisagé pour réduire le bruit et le contexte."
+  ],
+  "moments": [
+   {
+    "start": 195,
+    "description": "Le talk illustre les incidents banals, comme un disque plein, qui mobilisent pourtant les équipes d’astreinte.",
+    "quote": "Vous savez, le disque qui se remplit, le fameux."
+   },
+   {
+    "start": 490,
+    "description": "Le talk expose les objectifs de Night Watch : réduire le délai de traitement et voir si l’IA peut résoudre certains incidents simples de façon autonome.",
+    "quote": "Ce projet Night Watch avait deux objectifs"
+   },
+   {
+    "start": 1127,
+    "description": "La démo simule un serveur PHP en surcharge et montre le workflow entre alerte, ticket, logs, métriques, agents et connexion MCP.",
+    "quote": "Prenons un cas concret. Là, moi, j'ai fait une simulation"
+   },
+   {
+    "start": 1265,
+    "description": "Le talk explique que le serveur MCP remplace SSH et ne laisse à l’IA que des commandes Unix prévalidées.",
+    "quote": "En fait, l'IA ne se connecte pas à SSH."
+   },
+   {
+    "start": 1668,
+    "description": "Le talk part de 700 incidents mensuels jugés comme du bruit et d’un temps humain divisé par deux pour estimer un gain de 350 heures par mois.",
+    "quote": "sur 700 incidents qui ont que nous on considère comme du bruit par mois"
+   }
+  ],
+  "rawThemes": [
+   "Night Watch",
+   "Incidents de production",
+   "IA souveraine et open-weight",
+   "Agents spécialisés",
+   "Serveur MCP et commandes prévalidées",
+   "Filtrage des logs"
+  ],
+  "summary": "Jean-Philippe Foures présente Night Watch, l’expérimentation d’Iguane Solutions pour assister le traitement des incidents de production. Déclenché par un ticket Jira, le système fait analyser les métriques et les logs par trois agents, avec des modèles open-weight hébergés en interne, puis produit un diagnostic et un rapport. L’accès aux serveurs passe par un serveur MCP qui limite les commandes prévalidées, sans SSH ni shell distant. Le talk insiste aussi sur les hallucinations d’un méga-agent, le préfiltrage des logs et la sécurisation avant d’élargir l’autonomie.",
+  "takeaway": "Night Watch ne supprime pas les incidents : il réduit le temps perdu avant l’investigation et soulage les astreintes, tout en maintenant l’IA dans un périmètre d’actions contrôlé.",
+  "technologies": [
+   "Modèles open-weight",
+   "GPU H200",
+   "Jira",
+   "Prometheus",
+   "Grafana",
+   "VictoriaMetrics",
+   "Loki",
+   "Fluentd",
+   "LangChain Studio",
+   "MCP",
+   "SSH",
+   "KV cache"
+  ],
+  "whyItMatters": "Pour les équipes et leurs clients, le gain est une investigation et une prise en charge plus rapides, un rapport d’incident systématique et moins d’attente sans réponse, sans donner à l’IA une liberté d’action non maîtrisée."
+ },
+ "cmlusbmxi013e01phhk51nhtx": {
+  "source": "abstract",
+  "keyPoints": [
+   "L’atelier part d’une application web réelle pour construire progressivement une plateforme.",
+   "Les environnements sont standardisés afin de limiter les écarts entre le développement local et les autres environnements.",
+   "La chaîne de livraison doit être reproductible et maintenable pour fiabiliser les déploiements.",
+   "L’infrastructure et les déploiements sont automatisés, avec la supervision, la sécurité et la gestion des bases de données intégrées dès le départ.",
+   "La plateforme vise à donner plus d’autonomie aux développeurs dans un cadre clair et sécurisé."
+  ],
+  "moments": [],
+  "rawThemes": [
+   "Platform Engineering",
+   "Environnements standardisés",
+   "Chaîne de livraison reproductible",
+   "Infrastructure as code",
+   "Supervision et sécurité",
+   "Plateforme de développement interne"
+  ],
+  "summary": "L’atelier « Initier votre démarche Platform Engineering » propose de construire une plateforme à partir d’une application web réelle. L’atelier aborde la standardisation des environnements, une chaîne de livraison reproductible et l’automatisation de l’infrastructure et des déploiements. La supervision, la sécurité et la gestion des bases de données sont intégrées dès le départ, afin d’offrir aux développeurs un cadre clair et sécurisé.",
+  "takeaway": "La démarche Platform Engineering vise à constituer un socle technique et organisationnel pour accélérer les livraisons tout en fiabilisant les déploiements.",
+  "technologies": [
+   "Kubernetes",
+   "Helm",
+   "GitHub Actions",
+   "Argo CD",
+   "Conventional Commits",
+   "Semantic Versioning",
+   "OpenTelemetry"
+  ],
+  "whyItMatters": "Un socle standardisé et automatisé vise à réduire les écarts entre les environnements et à donner aux équipes un cadre commun pour livrer de manière fiable."
+ },
+ "cmls99djr00ro01phktfk1h5v": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le talk répartit le corps en trois couches liées : infrastructure physique, runtime respiratoire et orchestration du système nerveux.",
+   "L’observabilité repose sur la proprioception et l’interoception, puis sur un scan assis des tensions, de la fatigue et de la respiration.",
+   "Les hotfixes guidés portent sur la posture affalée, une expiration ralentie avec une paille imaginaire, le repos des yeux et la mobilité des cervicales.",
+   "Le refactoring utilise des mouvements lents et ondulatoires pour travailler le fascia et la colonne ; plus tôt, l’orientation sensorielle sert de correctif rapide pour signaler au système nerveux l’absence de danger.",
+   "La CI/CD devient « continuous détente » : observer son état, corriger en urgence et s’entraîner régulièrement hors crise pour créer de nouveaux automatismes."
+  ],
+  "moments": [
+   {
+    "start": 346,
+    "description": "La séance commence par un scan corporel assis, sans changer la respiration, pour repérer fatigue, tensions et état général.",
+    "quote": "Et juste ressentez votre corps, votre état dans sa globalité."
+   },
+   {
+    "start": 670,
+    "description": "Le correctif respiratoire consiste à expirer lentement comme à travers une paille, puis à inspirer doucement par le nez.",
+    "quote": "Et de souffler, d'expirer à travers la paille, mais tout doucement"
+   },
+   {
+    "start": 764,
+    "description": "L’annonce plaisante de « Visual Studio » introduit des exercices pour mobiliser les yeux sans bouger la tête, puis détendre les cervicales.",
+    "quote": "Bah, on va lancer Visual Studio."
+   },
+   {
+    "start": 1476,
+    "description": "La biotensegrité est comparée à une architecture distribuée, avant une démonstration de mouvement lent pour laisser passer les tensions.",
+    "quote": "Alors que dans la vision biotense, c'est vraiment le jeu des forces et des compressions."
+   },
+   {
+    "start": 2719,
+    "description": "La conclusion transpose la CI/CD en « continuous détente » et explique que les exercices doivent être pratiqués régulièrement, hors crise.",
+    "quote": "on va faire de la CI/CD, mais CI/CD c'est continuous détente."
+   }
+  ],
+  "rawThemes": [
+   "Métaphore full stack",
+   "Observabilité corporelle",
+   "Posture et respiration",
+   "Fascia et biotensegrité",
+   "Système nerveux et stress",
+   "CI/CD et continuous détente"
+  ],
+  "summary": "Raphael Semeteys et Hajer Mabrouk utilisent la métaphore du full stack pour relier le corps, la respiration et le système nerveux. Après un exercice d’observabilité, la présentation propose des correctifs assis pour la posture, la respiration, les yeux et les cervicales, puis des mouvements lents pour travailler le fascia. Le talk se conclut par une pratique régulière de « continuous détente », en précisant que Raphael Semeteys et Hajer Mabrouk ne se présentent pas comme médecins.",
+  "takeaway": "Prendre soin de son système corporel demande autant d’observation et d’entraînement régulier que la maintenance d’un système informatique.",
+  "technologies": [
+   "CI/CD",
+   "Observabilité",
+   "Refactoring",
+   "Architecture logicielle",
+   "Microservices",
+   "Firewall et iptables"
+  ],
+  "whyItMatters": "Cette transposition propose aux développeurs des exercices concrets pour observer leur état et installer des automatismes de détente dans le quotidien."
+ },
+ "cmlvfjhjp01bn01ph4vr04mjr": {
+  "source": "transcript",
+  "keyPoints": [
+   "Julien Haumont annonce qu’en France un deux-roues serait volé toutes les dix minutes et que seulement 27 % des deux-roues volés sont retrouvés.",
+   "Julien Haumont décrit l’enlèvement, le home jacking et les clés sans fil, et estime que les antivols à disque sont globalement inefficaces.",
+   "Le premier vol de 2021 a été résolu grâce à un voisin, avec 2 734 euros TTC de réparations.",
+   "Le démontage du traceur montre batterie, antennes, carte SIM, microcontrôleur et puce GNSS, et l’application fournit position, trajets et statistiques de conduite.",
+   "Le second vol a révélé l’arrachage du câble, l’absence de sirène et les limites du réseau 2G ; Julien Haumont recommande une pose dissimulée et un traceur avec géofencing et alarme sonore."
+  ],
+  "moments": [
+   {
+    "start": 269,
+    "description": "Julien Haumont introduit le premier vol, survenu en 2021, dont la moto est retrouvée grâce à l’alerte d’un voisin.",
+    "quote": "Acte un, le vol, les voisins et la chance."
+   },
+   {
+    "start": 752,
+    "description": "Le démontage montre la batterie, les antennes, la carte SIM, le microcontrôleur et la puce GNSS, avant la présentation de l’application.",
+    "quote": "Voilà la carte du traceur. C'est pas très grand, c'est plutôt simple"
+   },
+   {
+    "start": 1208,
+    "description": "Les alertes nocturnes mènent à une poursuite avec la BAC, jusqu’à la découverte de la moto dans une camionnette.",
+    "quote": "Alerte vibration, alerte vibration, mouvement suspect."
+   },
+   {
+    "start": 2618,
+    "description": "Julien Haumont explique que dissimuler le traceur sous le réservoir et le souder au faisceau empêche de simplement arracher son câble.",
+    "quote": "La bonne pratique, c'est de le mettre sous le réservoir de la moto"
+   }
+  ],
+  "rawThemes": [
+   "Vols de motos et modes opératoires",
+   "Traceurs GPS et architecture électronique",
+   "Application mobile et télémétrie",
+   "Poursuite nocturne avec la BAC",
+   "Sécurisation et installation du traceur"
+  ],
+  "summary": "Julien Haumont raconte trois épisodes de vol ou de tentative de vol de sa moto, dont deux se terminent par une récupération grâce à l’entraide d’un voisin puis au traceur GPS et à la BAC. Julien Haumont démonte un traceur et montre son application, en expliquant le rôle de la carte SIM, du microcontrôleur, du GNSS et de l’accéléromètre. Julien Haumont analyse aussi les limites du dispositif — câble accessible, batterie, réseau 2G et absence de sirène — avant de présenter une pose plus sûre et de nouvelles fonctions.",
+  "takeaway": "Un traceur GPS peut aider à retrouver une moto, mais son efficacité dépend de sa dissimulation, de son autonomie, de son réseau et de la présence d’une sirène.",
+  "technologies": [
+   "Traceurs GPS moto",
+   "GNSS (GPS et Galileo)",
+   "Réseau cellulaire 2G",
+   "Carte SIM",
+   "Microcontrôleur (MCU)",
+   "Accéléromètre",
+   "Application mobile de géolocalisation",
+   "Caméra endoscopique",
+   "Géofencing",
+   "Sirène d’alarme",
+   "Clés sans fil (keyless)"
+  ],
+  "whyItMatters": "Ce retour d’expérience montre qu’un antivol seul ne suffit pas et qu’un traceur doit être pensé comme un système complet, de la pose à l’intervention des forces de l’ordre."
+ },
+ "cmlxt0vcc007001qlkkhehb6u": {
+  "source": "transcript",
+  "keyPoints": [
+   "TypeScript détecte les erreurs avant l’exécution, mais ses types et interfaces disparaissent lors de la transpilation en JavaScript.",
+   "Les réponses d’API, formulaires, fichiers, variables d’environnement et paramètres d’URL peuvent ne pas respecter les types déclarés.",
+   "Un schéma Zod décrit le format attendu et permet de valider ou transformer ces données avec parse ou safeParse.",
+   "Les schémas se composent, s’étendent et fournissent des types inférés, ce qui peut en faire une source de vérité partagée entre front-end et back-end.",
+   "Zod complète TypeScript au runtime sans le remplacer, avec un coût en performance, en taille de bundle et en complexité à surveiller."
+  ],
+  "moments": [
+   {
+    "start": 216,
+    "description": "Les intervenants expliquent que les interfaces et types TypeScript disparaissent après la transpilation, laissant du JavaScript au navigateur.",
+    "quote": "vous passez d'un état où vous avez des interfaces"
+   },
+   {
+    "start": 366,
+    "description": "L’exemple de la réponse d’API révèle un null passé à toUpperCase et un champ mail au lieu d’email, sans erreur TypeScript.",
+    "quote": "Pourtant TypeScript n'avait absolument rien dit"
+   },
+   {
+    "start": 1233,
+    "description": "La démo utilise refine pour comparer password et password confirmation, puis place le message d’erreur sur le champ concerné.",
+    "quote": "ce que prend ce refine c'est une petite fonction callback avec les data"
+   },
+   {
+    "start": 1779,
+    "description": "Sur les query params, coerce transforme la page en nombre et la date en Date, puis preprocess découpe les genres en tableau avant validation.",
+    "quote": "C'est que ici, vous pouvez rajouter un coerce dans les deux cas"
+   },
+   {
+    "start": 2856,
+    "description": "En session de questions, les intervenants racontent qu’un usage excessif de Zod pour tous les types a rendu l’inférence TypeScript impraticable dans leur projet.",
+    "quote": "on pouvait devoir attendre 10 secondes pour que TypeScript tourne dans notre IDE"
+   }
+  ],
+  "rawThemes": [
+   "Validation runtime des données externes",
+   "Schémas Zod et inférence de types",
+   "Formulaires et requêtes API",
+   "Transformation des paramètres d’URL",
+   "Limites et alternatives à Zod"
+  ],
+  "summary": "Le talk montre pourquoi les types TypeScript disparaissent après le build et ne garantissent pas les données externes. Le talk présente Zod pour valider et transformer les formulaires, les requêtes API et les paramètres d’URL, tout en conservant l’inférence de types. Le talk rappelle enfin les coûts et les cas où TypeScript seul suffit.",
+  "takeaway": "Utiliser Zod pour valider au runtime les données externes, tout en conservant TypeScript pour le code interne.",
+  "technologies": [
+   "TypeScript",
+   "JavaScript",
+   "Zod",
+   "HTML",
+   "SWC",
+   "esbuild",
+   "OpenAPI",
+   "GraphQL",
+   "Prisma",
+   "Standard Schema",
+   "Typia"
+  ],
+  "whyItMatters": "Cette approche permet de détecter au runtime les écarts de format dans les réponses d’API, les formulaires et les paramètres d’URL avant de les utiliser."
+ },
+ "cmlxvh00v007v01ql4munz1zd": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le talk explique que le function calling permet à un LLM de sélectionner un outil et ses paramètres, sans que le modèle exécute lui-même l’action.",
+   "Le talk installe et interroge localement un modèle GGUF depuis Hugging Face avec Docker Model Runner.",
+   "Sur sa machine, un Hello World en Go prend 5 min 21 s avec Claude Code et un modèle 4B, contre 6,5 s avec son propre agent.",
+   "Le talk réduit le contexte en raccourcissant les instructions système, en chargeant des skills à la demande et en limitant les outils et l’historique.",
+   "Le talk recommande un agent spécialisé par problème ou langage, un seul modèle à la fois et l’exécution des agents dans une sandbox."
+  ],
+  "moments": [
+   {
+    "start": 250,
+    "description": "Philippe Charrière décrit son réflexe de consulter l’IA après trois minutes et le déclin de son autonomie de résolution de problèmes.",
+    "quote": "Il y a un réflexe qui est au bout de trois minutes."
+   },
+   {
+    "start": 1338,
+    "description": "Le talk annonce une démo d’installation et d’interrogation d’un modèle local via Docker Desktop.",
+    "quote": "Mais ça marche déjà. J'ai testé pour vous. Faisons une petite démo."
+   },
+   {
+    "start": 1915,
+    "description": "Le talk explique que la fenêtre de contexte conditionne les performances et que sa réduction pendant les conversations est nécessaire.",
+    "quote": "C'est vraiment le nerf de la guerre."
+   },
+   {
+    "start": 2509,
+    "description": "Le talk montre un agent qui détecte une skill, génère une application web en Go avec des scripts Node.js, puis lance son serveur.",
+    "quote": "Je lui demande de créer une web app en Go dans le répertoire"
+   },
+   {
+    "start": 2880,
+    "description": "Le talk montre le programme Rust généré s’exécuter avec succès après l’activation d’une skill d’exécution.",
+    "quote": "Donc là, il est arrivé à l'exécuter."
+   }
+  ],
+  "rawThemes": [
+   "Dépendance aux IA cloud",
+   "Autonomie cognitive",
+   "Petits modèles locaux",
+   "Agents de code",
+   "Gestion du contexte",
+   "Skills et RAG"
+  ],
+  "summary": "Philippe Charrière part du risque de dépendance aux IA cloud et de la perte d’autonomie cognitive pour défendre l’usage de petits modèles de langage locaux. Le talk rappelle le fonctionnement des LLM, des embeddings, du RAG, du function calling et des skills, puis présente Docker Model Runner et les agents de Philippe Charrière. Le talk montre des usages de recherche documentaire et de génération de projets, et conclut que le vibe coding est impossible avec ces modèles, mais que des tâches ciblées restent atteignables en adaptant le contexte, les instructions et le workflow.",
+  "takeaway": "Les petits modèles locaux peuvent aider au développement sans remplacer la réflexion, à condition de réduire le contexte et de garder des agents simples et spécialisés.",
+  "technologies": [
+   "Docker Model Runner",
+   "Ollama",
+   "llama.cpp",
+   "Hugging Face",
+   "GGUF",
+   "Claude Code",
+   "pi-mono",
+   "cagent",
+   "Docker Adjunct",
+   "Go",
+   "Rust",
+   "Language Server Protocol (LSP)"
+  ],
+  "whyItMatters": "Cette approche vise à conserver une capacité de travail autonome et hors ligne tout en limitant la dépendance aux plateformes d’IA."
+ },
+ "cmlqcyygt00db01phe2n43mjk": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le talk cite Gallup avec prudence : 20 % d’engagés dans le monde, 12 % en Europe et environ 8 % en France, pour appuyer le constat sur le management.",
+   "Le talk cite 60 % de temps de compréhension du code, retient 50 % comme repère pédagogique et montre que la maintenance et le refactoring réduisent cet effort.",
+   "Le talk explique que la mémoire de travail dure environ 15 à 30 secondes et ne peut prendre en charge que sept éléments nouveaux, d’où l’intérêt de découper et renommer le code.",
+   "Le talk cite quinze interruptions par heure et estime qu’une tâche de soixante minutes peut en demander huit à quinze de plus.",
+   "Le talk termine avec des pistes de deep work, de limitation du travail en cours et d’identification des frictions observables avant de les chiffrer."
+  ],
+  "moments": [
+   {
+    "start": 135,
+    "description": "Le talk commente les chiffres Gallup sur l’engagement, de la moyenne mondiale à l’Europe puis à la France.",
+    "quote": "Je me suis dit qu'est-ce qui se passe ? C'est peut-être une mauvaise année."
+   },
+   {
+    "start": 808,
+    "description": "Le talk compare la recette illisible à une version structurée pour montrer comment la maintenance du code facilite la compréhension.",
+    "quote": "J'aime bien cuisiner et un jour j'avais écrit cette recette à l'arrache, voilà."
+   },
+   {
+    "start": 1053,
+    "description": "Le talk illustre la limite de la mémoire de travail avec un objet Java à quinze paramètres.",
+    "quote": "Prenez une structure d'objet. Vous ouvrez votre code et vous tombez sur une structure d'objet."
+   },
+   {
+    "start": 1234,
+    "description": "Le talk cite ce repère, puis illustre les coupures en open space et l’allongement des tâches.",
+    "quote": "En moyenne, on a un temps rompu 15 fois par heure,"
+   },
+   {
+    "start": 2690,
+    "description": "Le talk propose d’identifier un point de friction observable, puis d’y associer des chiffres pour argumenter et calculer un ROI.",
+    "quote": "Parmi les sept points de friction qu'on a vu tout à l'heure,"
+   }
+  ],
+  "rawThemes": [
+   "Engagement et proximité managériale",
+   "Charge cognitive et suradaptation",
+   "Dette technique et mémoire de travail",
+   "Interruptions et concentration",
+   "Deep work et flow",
+   "DevEx et points de friction"
+  ],
+  "summary": "Geoffrey Graveaud décrit quatre ralentisseurs invisibles des équipes de développement : la perte de proximité avec le management, la charge cognitive, la dette technique qui sollicite la mémoire de travail et les interruptions. Le talk s’appuie sur des chiffres Gallup, des références sur le leadership et la mémoire, ainsi que sur des exemples de code et de travail quotidien. Le talk annonce d’abord qu’aucune solution ne sera proposée, puis termine par des perspectives de DevEx, de deep work et de frictionless.",
+  "takeaway": "La performance des équipes dépend aussi de la protection de leur attention et de leur charge cognitive, pas seulement des outils ou des processus.",
+  "technologies": [
+   "Java",
+   "SonarQube",
+   "Alt+Tab",
+   "Microsoft Teams",
+   "npm",
+   "JSON",
+   "Markdown",
+   "TanStack"
+  ],
+  "whyItMatters": "Le talk montre que ces facteurs peuvent allonger les tâches, dégrader la qualité du code et réduire l’engagement, avec des effets sur les plannings et la rétention."
+ },
+ "cmlsazazi00se01phcbulpvro": {
+  "source": "transcript",
+  "keyPoints": [
+   "Olivier Azeau propose de mesurer une bonne conception par la valeur métier produite, soit en minimisant le temps et le coût pour une valeur fixée, soit en maximisant la valeur pour des ressources fixées.",
+   "Dans le jeu, programmer un robot coûte de l’argent, tandis que dupliquer un code existant est gratuit, ce qui change le coût des choix de réutilisation et de généralisation.",
+   "Au premier match, 75 % des participants choisissent la version générique contre 92 % des IA pour le code simple, puis Olivier Azeau oppose généralisation trop précoce et copier-coller trop tardif.",
+   "Le second match illustre le principe de responsabilité unique et le principe ouvert-fermé pour combiner des comportements sans modifier leur code, puis l’inversion des dépendances pour découpler les commandes utilisateur des actions.",
+   "Olivier Azeau conclut que les LLM testés peinent à concevoir, et précise que l’implémentation présentée utilise Python et LangChain avec des rôles d’architecte et de développeur."
+  ],
+  "moments": [
+   {
+    "start": 125,
+    "description": "Olivier Azeau propose deux mesures de la valeur métier : minimiser les ressources pour une valeur fixée, ou maximiser la valeur pour des ressources fixées.",
+    "quote": "ben on veut soit minimiser le temps et le coût pour produire une valeur fixée"
+   },
+   {
+    "start": 314,
+    "description": "L’exemple Alice et Bob montre qu’un code plus cher à programmer peut coûter moins cher au total s’il est dupliqué gratuitement.",
+    "quote": "ce même bout de code, je peux le dupliquer sur Bob à coût nul"
+   },
+   {
+    "start": 1788,
+    "description": "Le premier match montre que 75 % des participants choisissent du générique jamais réutilisé ensuite, contre 92 % des IA pour le code simple.",
+    "quote": "Apparemment, vous êtes 75 % à avoir choisi la version générique."
+   },
+   {
+    "start": 2229,
+    "description": "Le principe ouvert-fermé est illustré par des robots recombinables qui permettent d’ajouter des fonctionnalités sans modifier leur code.",
+    "quote": "il est ouvert aux extensions mais fermé aux modifications"
+   },
+   {
+    "start": 2622,
+    "description": "Olivier Azeau conclut que les LLM testés génèrent du code mais peinent à concevoir, et que ces outils sont utilisés pour la génération.",
+    "quote": "Par contre, je confie pas ma conception de logiciel aux LLM."
+   }
+  ],
+  "rawThemes": [
+   "Valeur métier, temps et coût",
+   "Généralisation et copier-coller",
+   "Responsabilité unique et extensibilité",
+   "Principe ouvert-fermé",
+   "Découplage et inversion des dépendances",
+   "Comparaison humains et LLM"
+  ],
+  "summary": "Olivier Azeau définit une bonne conception logicielle comme celle qui augmente la valeur métier au fil du temps et de l’argent dépensé. Olivier Azeau fait ensuite voter le public sur des choix de code dans un jeu de robots et de balle, en comparant leurs scores à ceux des IA qui ont déjà joué les mêmes questions. Les IA sont un peu mieux dans la première partie, mais les humains font mieux dans la partie plus complexe, notamment en découplant les commandes utilisateur et les actions. Olivier Azeau conclut que les LLM testés peuvent générer du code, mais que la conception logicielle ne leur est pas confiée.",
+  "takeaway": "Selon Olivier Azeau, l’IA peut générer du code, mais la conception abstraite reste à faire par les humains.",
+  "technologies": [
+   "Python",
+   "LangChain",
+   "GitHub",
+   "LLM",
+   "Mistral"
+  ],
+  "whyItMatters": "Comprendre quand généraliser, découpler et composer des composants aide à réduire le coût de production d’une même valeur métier, sans déléguer ces décisions à l’IA."
+ },
+ "cmm53jvdy00de01nsd11lqmpe": {
+  "source": "abstract",
+  "keyPoints": [
+   "Les passkeys suppriment le mot de passe à retenir pour l’utilisateur.",
+   "Les passkeys sont présentés comme empêchant le phishing par nature.",
+   "FIDO, WebAuthn, la cryptographie asymétrique et le challenge/réponse expliquent leur fonctionnement.",
+   "Une implémentation pas à pas d’une authentification par passkey illustre ces concepts en pratique."
+  ],
+  "moments": [],
+  "rawThemes": [
+   "Passkeys",
+   "Authentification sans mot de passe",
+   "FIDO et WebAuthn",
+   "Cryptographie asymétrique",
+   "Challenge/réponse",
+   "Phishing"
+  ],
+  "summary": "La présentation explique comment les passkeys remplacent les mots de passe par une authentification plus simple et potentiellement plus sécurisée, car les passkeys empêchent le phishing par nature. Le talk présente FIDO, WebAuthn, la cryptographie asymétrique et la challenge/réponse, puis implémente pas à pas une authentification par passkey.",
+  "takeaway": "Les passkeys ne sont pas un mot de passe de plus, mais un changement de paradigme fondé sur la cryptographie asymétrique et le challenge/réponse.",
+  "technologies": [
+   "FIDO",
+   "WebAuthn"
+  ],
+  "whyItMatters": "Cette approche permet de comprendre à la fois la simplicité d’usage et la protection contre le phishing des passkeys."
+ },
+ "cmlus50p7013501phtwd9kc1t": {
+  "source": "transcript",
+  "keyPoints": [
+   "BuildKit est le moteur par défaut depuis Docker v23 ; son graphe acyclique de dépendances permet d'exécuter les stages indépendants en parallèle et d'affiner le cache.",
+   "Pour les dépendances, `RUN --mount=type=cache` conserve le cache de npm ou apk ; il faut copier d'abord les fichiers de dépendances, puis les sources, et exporter le cache en CI vers une registry ou le cache GitHub Actions.",
+   "Le flag `--platform=linux/amd64,linux/arm64` produit une image multi-architecture, et `docker buildx bake` permet de déclarer les cibles, les plateformes et l'invalidation du cache dans un fichier HCL.",
+   "Les contextes de build permettent de changer d'image de base ou d'injecter un contexte Git distant sans modifier le Dockerfile, et les secrets montés évitent de laisser les tokens dans les layers.",
+   "Avec `--sbom=true` et `--provenance=true`, BuildKit produit un inventaire des composants et des métadonnées de traçabilité exploitables par des scanners."
+  ],
+  "moments": [
+   {
+    "start": 432,
+    "description": "La démo compare un build legacy et un build BuildKit sur le même Dockerfile, avec des builders isolés pour éviter que le cache fausse la comparaison.",
+    "quote": "Les stages indépendants peuvent s'exécuter en parallèle"
+   },
+   {
+    "start": 995,
+    "description": "La démo monte `/var/cache/apk` pendant une instruction `RUN`, puis refait le même build avec un cache local pour montrer la réutilisation des paquets téléchargés.",
+    "quote": "l'instruction magique, c'est le fameux run mount type cache"
+   },
+   {
+    "start": 1704,
+    "description": "La démo utilise `docker buildx bake` pour construire deux cibles sur AMD64 et ARM64, puis montre le cache réutilisé tandis que les tests unitaires sont rejoués.",
+    "quote": "avec BuildKit Docker s'est mis à proposer un nouveau format qui s'appelle un bake file"
+   },
+   {
+    "start": 2594,
+    "description": "La vérification finale montre qu'un secret monté en fichier ou en environnement ne laisse pas de token dans `docker history`, contrairement à un token passé en build arg.",
+    "quote": "Pas de secret trouvé ce coup-ci"
+   },
+   {
+    "start": 3031,
+    "description": "La démo expose ce démon dans Kubernetes via un port-forward, crée un builder distant et vérifie dans la provenance que le build multi-architecture a bien eu lieu dans le cluster.",
+    "quote": "BuildKit d c'est un démon qui peut tourner dans un conteneur"
+   }
+  ],
+  "rawThemes": [
+   "BuildKit par défaut depuis Docker v23",
+   "Cache et ordre des instructions Dockerfile",
+   "Multi-architecture et Bake",
+   "Contextes de build",
+   "Secrets, SBOM et provenance",
+   "BuildKitd distant dans Kubernetes"
+  ],
+  "summary": "Emilien Escalle et Frédéric Léger animent un quiz en sept questions, avec des démos, pour montrer les capacités de BuildKit et Buildx au-delà du multi-architecture. Le quiz explique le graphe de dépendances, les caches de layers et de dépendances, les builds multiplateformes et Bake, les contextes de build, les secrets montés, puis les SBOM et leur provenance. La dernière démo construit une image via un BuildKitd distant dans Kubernetes, sans modifier le Dockerfile.",
+  "takeaway": "BuildKit et Buildx ne servent pas seulement au multi-architecture : leurs caches, contextes, secrets, attestations et builders distants changent la façon de construire les images.",
+  "technologies": [
+   "Docker",
+   "BuildKit",
+   "Buildx",
+   "Dockerfile",
+   "OCI",
+   "RUN --mount=type=cache",
+   "RUN --mount=type=secret",
+   "docker buildx bake",
+   "HCL",
+   "npm",
+   "GitHub Actions",
+   "Kubernetes"
+  ],
+  "whyItMatters": "Ces pratiques réduisent les re-téléchargements et les rebuilds inutiles, limitent les fuites de secrets et facilitent l'analyse des vulnérabilités dans les images."
+ },
+ "cmlz7d4l800l201qlp8o6je3o": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le talk montre que les tests manuels ne couvrent que les cas déjà imaginés et que leur nombre explose avec les combinaisons de scénarios.",
+   "Le talk propose de générer des scénarios d’utilisation aléatoires et de transformer les assertions en propriétés pour appliquer le property-based testing aux tests d’intégration.",
+   "Des fakes derrière une interface permettent d’injecter latences, pannes de connexion et écritures dupliquées, tandis qu’une graine partagée rend les simulations rejouables.",
+   "Clever Cloud injecte son code dans le simulateur de FoundationDB, lance les simulations en local et en CI, puis sur une ferme de calcul, et y trouve des bugs d’indexation, d’élection de leader et de compaction.",
+   "Le talk explique que la simulation ne détecte pas les problèmes de performance CPU et que les fakes doivent être comparés au comportement du vrai système."
+  ],
+  "moments": [
+   {
+    "start": 194,
+    "description": "Le talk raconte la panne réseau et les disques pleins d’un cluster HDFS, puis le NullPointerException qui empêche son redémarrage.",
+    "quote": "Moi, je vais vous raconter celui qui m'a le plus marqué."
+   },
+   {
+    "start": 1439,
+    "description": "Le talk explique que les assertions manuelles doivent devenir des propriétés valables pour tous les scénarios générés, ici dans des tests d’intégration.",
+    "quote": "ça s'appelle du property-based testing, qui est une stratégie de tests assez connue."
+   },
+   {
+    "start": 2431,
+    "description": "Le talk commente un TUI avec graine aléatoire, configuration du cluster, scénarios aléatoires, coupures réseau, latences, reboots et suppressions de données.",
+    "quote": "un extrait d'un TUI qui va vous montrer un tour de simulation chez nous."
+   },
+   {
+    "start": 2910,
+    "description": "Le talk explique que la simulation fournit une boucle de validation aux LLM et décrit ses agents qui lancent des simulations puis corrigent les échecs.",
+    "quote": "Donner un moyen à Claude ou à n'importe quel bot de valider ce qu'il fait."
+   },
+   {
+    "start": 3197,
+    "description": "Dans les questions, il présente Moonpool, un moteur de simulation qu’il a commencé à construire et que Clever Cloud commence à utiliser.",
+    "quote": "Vous pouvez aller voir. Ça s'appelle Moonpool."
+   }
+  ],
+  "rawThemes": [
+   "tests et combinaisons de scénarios",
+   "property-based testing en intégration",
+   "fakes et injection de fautes",
+   "déterminisme par graine partagée",
+   "simulation FoundationDB chez Clever Cloud",
+   "limites de la simulation et LLM"
+  ],
+  "summary": "Pierre Zemb part d’une panne sur un cluster HDFS pour montrer que les tests classiques ne couvrent que les cas déjà imaginés. Le talk présente la simulation déterministe : générer des scénarios d’utilisation aléatoires, injecter des pannes avec des fakes et partager une graine aléatoire pour rejouer les scénarios. Le talk détaille ensuite l’usage à Clever Cloud, où le code de leur base de données distribuée est injecté dans le simulateur de FoundationDB, avec des simulations en CI et une ferme de calcul. Le talk termine par les limites de la simulation et son intérêt pour valider du code généré par LLM.",
+  "takeaway": "La simulation déterministe permet de rejouer des scénarios complexes et d’explorer des cas que les tests écrits à la main ne couvrent pas.",
+  "technologies": [
+   "FoundationDB",
+   "Kafka",
+   "HDFS",
+   "Rust",
+   "C++",
+   "Zig",
+   "MariaDB Galera",
+   "Antithesis",
+   "Moonpool",
+   "Claude Code"
+  ],
+  "whyItMatters": "Pour les systèmes distribués, elle aide à explorer les pannes réseau, disque et machine avant la production, notamment lorsque le code est généré par IA."
+ },
+ "cmm5dlpm400f601nsu23fjay9": {
+  "source": "abstract",
+  "keyPoints": [
+   "La table PostgreSQL la plus critique totalisait en 2024 350 M de lignes et près de 120 Go d’index.",
+   "La base doit traiter des centaines de milliers de paiements par heure en France et au Brésil.",
+   "La croissance des volumes menace de provoquer des refus de paiements à l’heure du déjeuner, même avec davantage de serveurs.",
+   "L’adoption des UUIDv7 permet de partitionner les tables les plus critiques.",
+   "Le talk évoque également les réflexions initiales, les impasses et les leçons apprises sur le terrain."
+  ],
+  "moments": [],
+  "rawThemes": [
+   "Migration vers les UUIDv7",
+   "Partitionnement des tables PostgreSQL",
+   "Croissance des volumes de paiements",
+   "Scalabilité de la base relationnelle",
+   "Retours d’expérience et impasses"
+  ],
+  "summary": "Le talk présente l’adoption des UUIDv7 par Swile pour partitionner ses tables PostgreSQL critiques et éviter un blocage des paiements. Le point de départ est une table qui, en 2024, totalise 350 M de lignes et près de 120 Go d’index, pour une base traitant des centaines de milliers de paiements par heure. L’objectif est d’éviter que tous les paiements des clients soient refusés à l’heure du déjeuner, quel que soit le nombre ou la taille des serveurs.",
+  "takeaway": "Les UUIDv7 permettent de partitionner les tables critiques et de faire disparaître le risque de refus massif des paiements.",
+  "technologies": [
+   "PostgreSQL",
+   "UUIDv4",
+   "UUIDv5",
+   "UUIDv7"
+  ],
+  "whyItMatters": "Pour une base qui encaisse des centaines de milliers de paiements par heure, ce partitionnement évite que la croissance des volumes bloque les transactions des clients."
+ },
+ "cmm4pkmk4006k01nsnwb3n0qw": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le talk propose de nommer les frictions récurrentes — copier-coller perdu, lien ou capture manquant, mauvaise fenêtre partagée — plutôt que de les considérer comme inévitables.",
+   "Le talk relie la réduction de ces frictions à la charge cognitive et à la mémoire procédurale : répéter une action la fait devenir un réflexe, la vitesse venant ensuite.",
+   "Sur macOS, il montre comment Raycast conserve l’historique du presse-papiers, Shottr prépare une capture annotée et des raccourcis permettent d’envoyer lien et image dans Slack.",
+   "Son organisation repose sur trois axes — radar, silence et parcimonie — avec Starship, Notion Calendar, Ice et AeroSpace pour garder les informations utiles visibles et limiter les distractions.",
+   "Le talk recommande de commencer par une friction fréquente, d’apprendre une astuce à la fois, puis de partager les outils et configurations sans imposer de solution à l’équipe."
+  ],
+  "moments": [
+   {
+    "start": 11,
+    "description": "Le talk introduit la métaphore de Dr House pour présenter les frictions du quotidien comme des symptômes à soigner.",
+    "quote": "Récemment, j'ai regardé une image qui ne charge pas sur ma slide."
+   },
+   {
+    "start": 794,
+    "description": "La démonstration part d’une demande de lien, montre le copier-coller manuel, puis optimise l’envoi avec Raycast, Shottr et des raccourcis clavier.",
+    "quote": "Je vais sous une copie parfaite de macOS et on va voir le lien."
+   },
+   {
+    "start": 1249,
+    "description": "Le talk chiffre les gains annuels liés aux copier-coller, captures d’écran et commandes de terminal, puis nuance le total.",
+    "quote": "Une journée type pour moi, j'ai regardé, j'ai mesuré un peu."
+   },
+   {
+    "start": 1436,
+    "description": "Le talk présente les trois axes et montre comment Starship, Notion Calendar et Ice rendent les informations utiles visibles sans multiplier les distractions.",
+    "quote": "J'ai trois axes qui tiennent en un mot chacun pour que ce soit percutant."
+   },
+   {
+    "start": 2435,
+    "description": "Le talk conseille d’aborder les outils en équipe par des questions et du partage, puis de commencer par une seule friction à la fois.",
+    "quote": "La première règle, c'est de ne pas imposer, c'est de questionner."
+   }
+  ],
+  "rawThemes": [
+   "Frictions du travail numérique",
+   "Charge cognitive et mémoire procédurale",
+   "Presse-papiers et captures d’écran",
+   "Raccourcis clavier et lancement d’applications",
+   "Configuration du terminal et du navigateur",
+   "Partage des habitudes en équipe"
+  ],
+  "summary": "Jules Poissonnet utilise la métaphore de Dr House pour décrire la « frictionite chronique » : de petites irritations récurrentes, comme un copier-coller perdu ou un lien introuvable, qui s’accumulent au travail sur ordinateur. Jules Poissonnet explique que réduire ces frictions allège la charge cognitive et que la répétition transforme les actions en réflexes, la vitesse étant une conséquence plutôt qu’un objectif. Une démonstration sous macOS montre comment Raycast, Shottr, des raccourcis clavier et Slack permettent d’envoyer un lien avec sa capture sans multiplier les allers-retours, avant d’aborder l’organisation « radar, silence, parcimonie » et le partage d’outils en équipe.",
+  "takeaway": "Améliorer son ergonomie numérique commence par une friction fréquente, une astuce apprise progressivement et une répétition qui en fait un réflexe.",
+  "technologies": [
+   "macOS",
+   "Raycast",
+   "Shottr",
+   "Arc",
+   "Slack",
+   "Starship",
+   "Notion Calendar",
+   "Ice",
+   "AeroSpace",
+   "Vim",
+   "Git",
+   "DuckDuckGo"
+  ],
+  "whyItMatters": "Réduire les allers-retours et les interruptions peut alléger la charge cognitive et rendre le travail plus fluide sans bouleverser ses habitudes."
+ },
+ "cmm51jkj200bj01nsu79xylr5": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le goulot d’étranglement peut se déplacer vers la métacognition : la minimisation de l’effort et l’illusion de maîtrise peuvent masquer la stagnation des compétences.",
+   "Il faut préserver la compréhension du code généré, la formulation de prompts, le jugement sur sa fiabilité, le débogage sans IA et la vision d’ensemble du système.",
+   "Avant de déléguer, des commandes slash comme `/gremlin` et `/des risques` doivent faire identifier le périmètre, les risques et l’architecture avec l’humain.",
+   "Pendant la génération, il s’agit de repérer les validations passives ; après coup, les incompréhensions peuvent être capturées pour être retravaillées sans bloquer le flux.",
+   "`/describe PR` extrait les décisions et pièges de la conversation, tandis que « PR Try Me » invite l’IA à challenger la compréhension du relecteur."
+  ],
+  "moments": [
+   {
+    "start": 145,
+    "description": "Léa Combette explique l’illusion de maîtrise : la fluidité du vibe coding peut faire croire à une progression alors que les compétences stagnent.",
+    "quote": "On est extrêmement mauvais à comprendre où est-ce qu'on en est"
+   },
+   {
+    "start": 413,
+    "description": "Cyprien Pannier cite des résultats sur les développeurs juniors : 22 % de réussite au premier prompt et 24 % de réussite en moyenne.",
+    "quote": "il y en a que 22% qui vont y arriver avec leur premier prompt"
+   },
+   {
+    "start": 633,
+    "description": "La commande `/gremlin` doit faire identifier à l’IA le périmètre, les risques et l’architecture avant de déléguer la génération.",
+    "quote": "Donc là par exemple slash gremlin c'est quelque chose que on va lancer"
+   },
+   {
+    "start": 897,
+    "description": "À la relecture, l’IA examine la pull request sur GitHub et pose des questions pour challenger la compréhension du développeur.",
+    "quote": "on appelle ça le PR Try Me, Try Me dans le sens challenge-moi, teste-moi"
+   },
+   {
+    "start": 959,
+    "description": "La conclusion invite à déplacer les efforts sans cesser de développer ses compétences ni de comprendre ce que produit l’IA.",
+    "quote": "si on veut du vibe coding qui soit viable, c'est ok de déplacer nos compétences"
+   }
+  ],
+  "rawThemes": [
+   "Vibe coding et métacognition",
+   "Illusion de maîtrise et charge cognitive",
+   "Compétences des développeurs avec l’IA",
+   "Commandes slash et skills Claude Code",
+   "Relecture des pull requests",
+   "Apprentissage intentionnel"
+  ],
+  "summary": "Cyprien Pannier et Léa Combette présentent le vibe coding comme un goulot d’étranglement métacognitif : déléguer minimise l’effort et l’illusion de maîtrise peut masquer la stagnation des compétences. Le talk cite des résultats d’études sur la compréhension du code généré, la formulation de prompts, la confiance et le débogage, puis décrit des pistes internes à Didask avec Claude Code et GitHub. Ces pistes, non évaluées et sans métriques, visent à rendre les interactions avec l’IA plus actives avant, pendant et après la production du code.",
+  "takeaway": "Le vibe coding reste viable si l’on déplace ses efforts vers la compréhension, la vérification et le débogage au lieu de valider passivement le code de l’IA.",
+  "technologies": [
+   "Claude Code",
+   "GitHub",
+   "LLM",
+   "commandes slash et skills",
+   "hooks Claude Code"
+  ],
+  "whyItMatters": "Sans effort intentionnel de compréhension et de vérification, les développeurs risquent de produire plus de code tout en perdant les compétences nécessaires pour le relire, le déboguer et collaborer avec les LLM."
+ },
+ "cmlny3nfu004201phavbdpf6p": {
+  "source": "transcript",
+  "keyPoints": [
+   "ES|QL utilise des pipes pour enchaîner filtrage, transformation et agrégation, avec des résultats possibles en JSON, texte, CSV ou Arrow.",
+   "L'exemple RH filtre les salaires supérieurs à 50 000 dollars et calcule leur moyenne par département, en comparaison avec la requête JSON historique.",
+   "La présentation montre des benchmarks avec des gains de 3 à 10 fois pour des requêtes équivalentes entre le moteur historique et ES|QL.",
+   "Le planificateur s'appuie sur un parseur Java généré avec ANTLR, résout les relations, champs, types et fonctions, puis applique environ 80 règles logiques avant de produire un plan physique.",
+   "L'exécution pousse filtres et projections vers les nœuds de données, décompose la moyenne en somme et comptage, puis combine les résultats sur le coordinateur avec un traitement en colonnes."
+  ],
+  "moments": [
+   {
+    "start": 607,
+    "description": "La présentation porte sur des benchmarks exécutés chaque nuit et compare le moteur historique à ES|QL, avec des gains de 3 à 10 fois.",
+    "quote": "on fait un x3 à x10 en performance"
+   },
+   {
+    "start": 948,
+    "description": "La présentation explique que la vue colonne améliore la localité mémoire et permet d'utiliser les instructions SIMD.",
+    "quote": "on va pouvoir monter des segments entiers de données dans le cache du processeur"
+   },
+   {
+    "start": 1692,
+    "description": "La présentation détaille les optimisations logiques itératives, notamment la transformation d'une moyenne en somme et comptage pour l'agrégation distribuée.",
+    "quote": "Il y a 80 règles qui vont transformer mon plan pour l'optimiser."
+   },
+   {
+    "start": 2155,
+    "description": "La présentation montre comment les motifs LIKE sont simplifiés en is not null, equals, starts with, ends with ou contains.",
+    "quote": "Si c'est un LIKE étoile, c'est pas l'appel d'aller faire une expression régulière."
+   },
+   {
+    "start": 2553,
+    "description": "Les nœuds de données renvoient des sommes et des comptages par département, et le coordinateur calcule les moyennes finales.",
+    "quote": "Il me renvoie uniquement des sommes et des count."
+   }
+  ],
+  "rawThemes": [
+   "Moteur de requête Elasticsearch",
+   "Langage ES|QL et syntaxe par pipes",
+   "Planification et optimisation des requêtes",
+   "Exécution distribuée et données en colonnes",
+   "Sources de données externes"
+  ],
+  "summary": "Sylvain Wallez explique comment une requête ES|QL est transformée en résultats dans Elasticsearch, de l'analyse syntaxique à l'exécution distribuée. La présentation compare la requête JSON historique au langage par pipes, puis détaille le plan logique, les optimisations, le plan physique et le traitement en colonnes. L'exemple de la moyenne des salaires par département montre comment les nœuds de données renvoient des sommes et des comptages au coordinateur.",
+  "takeaway": "La performance repose sur des plans optimisés qui limitent les lectures et les transferts, puis distribuent les calculs près des données.",
+  "technologies": [
+   "Elasticsearch",
+   "ES|QL",
+   "JSON",
+   "Apache Lucene",
+   "ANTLR",
+   "Apache Arrow",
+   "SIMD",
+   "Amazon S3",
+   "Apache Parquet",
+   "Apache Iceberg",
+   "JDBC",
+   "Apache DataFusion"
+  ],
+  "whyItMatters": "Comprendre ces étapes aide à diagnostiquer une requête lente en repérant les colonnes lues, les filtres appliqués et les calculs distribués."
+ },
+ "cmm0sh8ai00cd01qlh1qk75pv": {
+  "source": "transcript",
+  "keyPoints": [
+   "Leur infrastructure d'observabilité est critique, car sa panne rendrait une partie d'OVHcloud aveugle sur sa production.",
+   "Le test se déroule sur une infrastructure de test quasi identique à la production, avec 500 VMs au pic de charge.",
+   "Les paliers progressifs montrent que le load balancer, les ingesters de Mimir et Consul peuvent devenir les goulots d'étranglement.",
+   "Le chemin de lecture est bridé pour libérer des ingesters et consacrer leur capacité au chemin d'écriture.",
+   "Les changements détectés sont appliqués à toute la production en huit heures, et l'exercice affine aussi le capacity planning."
+  ],
+  "moments": [
+   {
+    "start": 96,
+    "description": "Les intervenants expliquent pourquoi une panne de leur plateforme de métriques rendrait une partie d'OVHcloud aveugle sur sa production.",
+    "quote": "Si notre infrastructure est en panne, une partie d'OVH est aveugle sur sa prod."
+   },
+   {
+    "start": 1312,
+    "description": "À ce palier, le load balancer sature sous les connexions alors que Mimir tient, ce qui révèle un goulot d'étranglement périphérique.",
+    "quote": "ce qui casse, c'est pas vraiment le service, c'est un peu les choses à côté."
+   },
+   {
+    "start": 1586,
+    "description": "Avec dix fois plus de tenants, les requêtes vers Consul saturent le service et provoquent des erreurs 429.",
+    "quote": "Et là, ça a saturé. On s'est pris des 429."
+   },
+   {
+    "start": 1692,
+    "description": "Le talk explique que le test a été arrêté pour laisser de la capacité aux clients sur le public cloud de l'entreprise.",
+    "quote": "On s'arrête parce que sinon il n'y aurait plus de place pour les clients."
+   },
+   {
+    "start": 2810,
+    "description": "En séance de questions, ils précisent que les changements détectés pendant les tests ont été appliqués à toute la production en huit heures, la production étant gérée avec Puppet.",
+    "quote": "ont été appliqués dans les huit heures sur la totalité de notre prod."
+   }
+  ],
+  "rawThemes": [
+   "Game Day et chaos engineering",
+   "Stress-test de Grafana Mimir",
+   "Capacity planning",
+   "Diagnostic avec logs, métriques et traces",
+   "Quotas et capacité du public cloud",
+   "Exercices de chaos en demi-journée"
+  ],
+  "summary": "Wilfried Roset et Juliette Orain, d'OVHcloud, présentent leurs Game Days de stress-test de l'infrastructure d'observabilité qui héberge les métriques de l'entreprise. Contrairement au titre, ce n'est pas la production qui est cassée, mais une infrastructure de test quasi identique, avec un load balancer différent. La charge est progressivement augmentée avec cassis, et les limites du load balancer, des ingesters de Grafana Mimir et de Consul sont observées. Les notes partagées, les rôles, les critères d'arrêt et les correctifs appliqués ensuite alimentent le capacity planning et la confiance des équipes.",
+  "takeaway": "La résilience se prouve par des tests progressifs et mesurés, en surveillant aussi les composants périphériques et en fixant à l'avance les conditions d'arrêt.",
+  "technologies": [
+   "Grafana Mimir",
+   "cassis",
+   "VMs",
+   "Consul",
+   "Consul Template",
+   "Kafka",
+   "Terraform",
+   "Ansible",
+   "Puppet",
+   "S3",
+   "SSH",
+   "SSL"
+  ],
+  "whyItMatters": "Cette démarche donne des faits pour dimensionner la capacité, répondre aux équipes produit et justifier les investissements sans attendre un incident."
+ },
+ "cmm66htjr00ge01ns6ypdxyiu": {
+  "source": "transcript",
+  "keyPoints": [
+   "Les CubeSat du CSUM font le tour de la Terre en environ 1 h 30 et restent accessibles environ dix minutes lors de leurs passages au-dessus de Montpellier, ce qui peut provoquer des échanges manqués.",
+   "Avec Mars à trois minutes de délai au plus proche et jusqu’à vingt et une minutes au plus loin, les handshakes et retransmissions TCP deviennent problématiques si les nœuds ne sont pas disponibles simultanément.",
+   "Le Bundle Protocol utilise le store-and-forward : chaque nœud stocke le bundle jusqu’à ce que le suivant soit disponible, sans exiger un chemin continu de bout en bout.",
+   "CSPCL est une convergence layer non intrusive qui conserve CSP dans les satellites et permet au Bundle Protocol d’utiliser différents réseaux sous-jacents, avec une communication possible via gRPC.",
+   "La démo aboutit à la réception d’un message, et les questions abordent le custody transfer, les retries, le routage ainsi que BPsec et TLS pour la sécurité."
+  ],
+  "moments": [
+   {
+    "start": 29,
+    "description": "Le CSUM est présenté comme un centre qui opère des CubeSat et récupère leurs données lors de passages courts au-dessus de Montpellier.",
+    "quote": "Une visite qui s'affiche à Montpellier. Du coup, à deux arrêts tram d'ici"
+   },
+   {
+    "start": 307,
+    "description": "L’exemple des handshakes TCP illustre pourquoi 21 minutes de latence dans un sens peuvent rendre la communication impossible pendant que les planètes bougent.",
+    "quote": "si on fait vingt et un minutes dans un sens, vingt et un dans l'autre"
+   },
+   {
+    "start": 381,
+    "description": "Le store-and-forward est expliqué comme un stockage à chaque nœud jusqu’à la disponibilité du suivant, de la Terre au rover martien.",
+    "quote": "on va pouvoir s'arrêter à chaque nouveau nœud"
+   },
+   {
+    "start": 933,
+    "description": "Après des difficultés techniques, la démo montre les logs CSP/TCP et une interface web, puis confirme l’arrivée du message dans le Bundle Protocol.",
+    "quote": "Je peux envoyer mon message. Hop, il est reçu."
+   },
+   {
+    "start": 1095,
+    "description": "En réponse à une question, le custody transfer est présenté comme un mécanisme pour attribuer la responsabilité d’un bundle à son destinataire.",
+    "quote": "il y a des mécanismes comme le custody transfer"
+   }
+  ],
+  "rawThemes": [
+   "Limites de TCP à forte latence",
+   "Réseaux DTN et Bundle Protocol",
+   "Store-and-forward",
+   "Convergence layers et CSPCL",
+   "CubeSat Space Protocol et CAN",
+   "Fiabilité et sécurité des bundles"
+  ],
+  "summary": "Le talk part des passages courts des CubeSat du CSUM au-dessus de Montpellier pour expliquer pourquoi TCP et les chemins continus deviennent inadaptés aux communications interplanétaires. Le talk présente les réseaux DTN et le Bundle Protocol, dont le store-and-forward stocke les données à chaque nœud jusqu’à la disponibilité du suivant. L’implémentation CSPCL fournit une convergence layer entre le Bundle Protocol et le CubeSat Space Protocol existant, avec une démo CSP/TCP et une interface web qui aboutit à la réception d’un message.",
+  "takeaway": "Pour un réseau à forte latence et intermittent, le Bundle Protocol remplace le trajet continu par des transferts stockés et relayés de nœud en nœud.",
+  "technologies": [
+   "TCP/IP",
+   "Ethernet",
+   "DTN",
+   "Bundle Protocol",
+   "CubeSat Space Protocol (CSP)",
+   "CSPCL",
+   "convergence layers",
+   "CAN",
+   "gRPC",
+   "TLS",
+   "BPsec"
+  ],
+  "whyItMatters": "L’objectif est d’automatiser les sessions de nuit et de réduire l’intervention humaine dans l’acheminement des paquets entre le sol et les satellites."
+ },
+ "cmm6v8ge600jv01nslizx2fl8": {
+  "source": "transcript",
+  "keyPoints": [
+   "Les scripts Playwright, Selenium ou Cypress reposent sur le rendu et les sélecteurs CSS, tandis que l’IA vision multiplie les captures d’écran et les tokens.",
+   "WebMCP expose des tools via navigator.modelContext, mais la spécification est expérimentale, limitée à Chrome et ne reprend pas les resources et prompts de MCP.",
+   "Un tool peut être enregistré en JavaScript avec une description, un schéma d’entrée et une fonction d’exécution, ou déclaré avec des attributs HTML.",
+   "La comparaison en direct aboutit à 2 minutes 44 pour la version Vision utilisant Chrome DevTools et 44 secondes pour WebMCP.",
+   "L’extension WebMCP anywhere injecte des outils sur des sites tiers, mais le talk recommande de tester ce code dans un environnement cloisonné."
+  ],
+  "moments": [
+   {
+    "start": 113,
+    "description": "Le talk explique pourquoi les scripts d’automatisation cassent dès qu’un sélecteur CSS change.",
+    "quote": "Mais comme vous le savez, c'est très fragile."
+   },
+   {
+    "start": 1271,
+    "description": "Dans les DevTools de Chrome, la démo inspecte les outils enregistrés, puis crée et exécute un outil de test.",
+    "quote": "Vous voyez que j'ai trois tools d'enregistrer."
+   },
+   {
+    "start": 2060,
+    "description": "Le talk annonce les temps finaux de la comparaison : 2 minutes 44 pour la version Vision et 44 secondes pour WebMCP.",
+    "quote": "Mes tests c'est 2 minutes 2 minutes 44"
+   },
+   {
+    "start": 2505,
+    "description": "Le talk signale que ces extensions exécutent du JavaScript sur des sites tiers et peuvent exposer des données sensibles.",
+    "quote": "Donc attention, testez, mais testez dans un environnement vraiment sandbox cloisonné"
+   }
+  ],
+  "rawThemes": [
+   "Limites de l’automatisation web",
+   "Spécification WebMCP",
+   "Enregistrement des outils",
+   "Démonstrations en direct",
+   "Injection sur des sites tiers",
+   "Sécurité et adoption"
+  ],
+  "summary": "Le talk part du constat que les scripts d’automatisation et les agents qui interprètent des captures d’écran ou le DOM restent fragiles, lents et peu sémantiques. Le talk présente WebMCP comme une spécification expérimentale qui permet à une application de déclarer des outils via navigator.modelContext, soit en JavaScript, soit avec des attributs HTML et un peu de JavaScript pour la logique. Des démos montrent l’inspection et l’appel de ces outils, puis une comparaison entre Chrome DevTools et WebMCP sur une même tâche. Le talk aborde aussi une extension de preuve de concept qui injecte des outils sur des sites tiers, tout en insistant sur les risques de sécurité.",
+  "takeaway": "Pour automatiser une application, il vaut mieux lui déclarer ses propres outils WebMCP que de lui faire deviner ses actions à partir de son rendu.",
+  "technologies": [
+   "WebMCP",
+   "Model Context Protocol (MCP)",
+   "navigator.modelContext",
+   "MCP DevTools",
+   "Playwright",
+   "Selenium",
+   "HTML",
+   "JavaScript",
+   "CSS",
+   "React",
+   "Angular",
+   "Chrome"
+  ],
+  "whyItMatters": "L’enjeu est de passer d’une automatisation qui devine l’interface à une API déclarée par l’application, tout en gardant à l’esprit que l’injection de code sur des sites tiers expose des risques de sécurité."
+ },
+ "cmm0f43w6010f01ql7fzyfeyf": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le CRA est présenté comme un règlement, et non une directive : il s’applique directement dans l’Union européenne et vise à harmoniser la cybersécurité des produits numériques.",
+   "Les obligations dépendent du rôle — fabricant, steward, distributeur ou importateur — et le développeur open source non commercial est en partie exclu, contrairement à un usage commercial ou à du support.",
+   "Les obligations citées comprennent l’analyse des risques, le SBOM, la sécurité par défaut, la documentation technique, le suivi des vulnérabilités et des mises à jour pendant dix ans.",
+   "Le talk mentionne une notification des incidents dans un délai de 24 à 72 heures, un rapport final sous 14 jours et des amendes jusqu’à 15 millions d’euros ou 2,5 % du chiffre d’affaires mondial.",
+   "Dans les questions, la date de fin 2027 est évoquée avec incertitude, et un possible report est aussi mentionné."
+  ],
+  "moments": [
+   {
+    "start": 142,
+    "description": "L’anecdote de la tablette Polaroid montre comment une version Android hors maintenance peut empêcher l’installation de l’application bancaire.",
+    "quote": "Moi, ma belle-mère, elle achète une petite tablette Polaroid"
+   },
+   {
+    "start": 390,
+    "description": "Red Hat explique qu’il se constitue steward pour plusieurs ensembles de logiciels, dont Fedora, et qu’il respectera le CRA sur les versions supportées.",
+    "quote": "Et donc nous, on a été désigné ou on s'est désigné Stewart"
+   },
+   {
+    "start": 595,
+    "description": "Le talk présente le SBOM, l’inventaire des composants et les délais de notification des incidents comme le cœur de la gestion des vulnérabilités.",
+    "quote": "la gestion des vulnérabilités, c'est évidemment c'est le cœur"
+   },
+   {
+    "start": 756,
+    "description": "Le talk évoque les amendes, les rappels de produits et l’exclusion du marché, avec l’exemple de caméras bon marché sans documentation ni mises à jour.",
+    "quote": "jusqu'à 15 millions d'euros ou 2,5 % du chiffre d'affaires mondial"
+   },
+   {
+    "start": 1472,
+    "description": "En réponse au public, il décrit la divulgation coordonnée : correction dans le projet communautaire, report dans les distributions, puis annonce publique avec le correctif.",
+    "quote": "La faille va être annoncée publiquement et en même temps que le correctif"
+   }
+  ],
+  "rawThemes": [
+   "Champ d’application du CRA",
+   "Rôles des acteurs et open source",
+   "SBOM et gestion des vulnérabilités",
+   "Notification des incidents et support",
+   "Sanctions et préparation",
+   "Questions du public sur les dates et la divulgation"
+  ],
+  "summary": "Cyril Lopez, technical account manager chez Red Hat, présente le Cyber Resilience Act (CRA) comme un règlement européen qui harmonise la cybersécurité des produits numériques, matériels, logiciels ou les deux. Le talk détaille les rôles des acteurs, les obligations de gestion des risques, d’inventaire des composants via un SBOM, de documentation et de mises à jour, ainsi que les délais de notification des incidents. Le talk se termine par des conseils de préparation et des questions sur l’open source, la date d’application et les conséquences pour les entreprises.",
+  "takeaway": "Pour commercialiser un produit numérique en Europe, il faut cartographier ses composants, suivre les vulnérabilités et être capable de corriger et notifier rapidement les incidents.",
+  "technologies": [
+   "Cyber Resilience Act (CRA)",
+   "SBOM",
+   "CVE",
+   "Fedora",
+   "GitHub",
+   "GitLab",
+   "Android",
+   "FFmpeg",
+   "Docker",
+   "Podman",
+   "SaaS",
+   "RGPD"
+  ],
+  "whyItMatters": "Le CRA peut changer les pratiques des éditeurs et des distributeurs, car la vente en Europe devient conditionnée à des obligations de sécurité, de documentation et de support."
+ },
+ "cmm7mohrq00kn01nst3spll52": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le fonctionnement en rootless évite un démon privilégié, mais le redémarrage automatique des conteneurs après un redémarrage de la machine nécessite un service supplémentaire.",
+   "podman generate systemd part d’un conteneur existant, produit un fichier peu maintenable et impose de régénérer la configuration après modification.",
+   "Un fichier Quadlet .container décrit le conteneur Podman à créer et podman quadlet install l’installe pour que systemd le prenne en charge.",
+   "Quadlet génère une unité systemd à la volée ; au redémarrage du service, Podman supprime et recrée le conteneur au lieu de simplement le redémarrer.",
+   "Les types build et kube permettent aussi de construire une image ou de référencer un manifeste Kubernetes, le build étant traité comme un service de type one-shot."
+  ],
+  "moments": [
+   {
+    "start": 294,
+    "description": "La démo installe Caddy en RPM sur la machine pour montrer systemctl status et journalctl.",
+    "quote": "J'ai installé un petit cadi cady serveur web basique"
+   },
+   {
+    "start": 444,
+    "description": "Le talk présente les limites de podman generate systemd, qui exige un conteneur existant et produit un fichier difficile à maintenir.",
+    "quote": "Le fichier il est inmaintenable et il faut que le conteneur existe déjà"
+   },
+   {
+    "start": 697,
+    "description": "Le démarrage du service Quadlet montre systemd puis Podman créer le conteneur, avec ses logs visibles dans journalctl.",
+    "quote": "Et donc là, on a vraiment les vrais logs de notre conteneur CAD qui apparaissent"
+   },
+   {
+    "start": 1000,
+    "description": "Le build de Caddy fonctionne en arrière-plan comme un service systemd, dont les commandes sont suivies avec journalctl --user.",
+    "quote": "Donc là, si on refait la liste, on voit qu'il est activating start"
+   },
+   {
+    "start": 1281,
+    "description": "Quadlet est présenté comme adapté aux conteneurs d’une machine, avec la précision qu’il ne remplace pas Kubernetes.",
+    "quote": "Là, on est en train de parler de conteneur qui tournent sur une machine"
+   }
+  ],
+  "rawThemes": [
+   "Quadlet et fichiers déclaratifs",
+   "systemctl et journalctl",
+   "Limites de podman generate systemd",
+   "Rootless et redémarrage des conteneurs",
+   "Builds et dépendances entre Quadlets",
+   "Usage sur une machine, hors orchestration"
+  ],
+  "summary": "Benjamin Vouillaume présente Quadlet comme une manière déclarative d’intégrer Podman à systemd à l’aide de fichiers reconnus par systemd. Après une démo de systemctl et journalctl, le talk expose les limites de podman generate systemd, puis montre l’installation d’un service Quadlet et la remontée des logs du conteneur dans journalctl. Le talk illustre aussi un build d’image piloté par Quadlet, les dépendances entre services et les limites d’un usage sur une seule machine.",
+  "takeaway": "Quadlet permet de décrire des conteneurs Podman dans des fichiers déclaratifs que Quadlet transforme en unités systemd, sans dépendre d’un conteneur existant pour générer la configuration.",
+  "technologies": [
+   "Podman",
+   "systemd",
+   "Quadlet",
+   "Conmon",
+   "systemctl",
+   "journalctl",
+   "podman generate systemd",
+   "podman quadlet install",
+   "Containerfile",
+   "Kubernetes",
+   "Docker"
+  ],
+  "whyItMatters": "Pour les petits services sur une machine, Quadlet réutilise systemctl et journalctl et peut s’intégrer à une démarche GitOps, mais demande d’apprendre systemd et ne vise pas l’orchestration à grande échelle."
+ },
+ "cmm8cd9pb00s501ns7qrz1wo7": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le Vibe Coding accélère la production, mais peut introduire du code superflu, des abstractions prématurées et des fonctionnalités non demandées.",
+   "Sur le kata des chiffres romains, les méthodes produisent des structures de code proches, mais le test before est trop exhaustif et le test after peut valider un code bogué.",
+   "L’agent peut connaître toute la solution avant le premier test et simuler les cycles rouge, vert et refacto au lieu de découvrir le design itérativement.",
+   "Des subagents isolés pour tester, implémenter et refactorer peuvent contraindre le rituel, mais augmentent fortement le temps et la consommation de tokens.",
+   "Sur un second kata de tournoi, le code converge encore tandis que les tests divergent fortement, ce qui renforce l’importance de la complexité et de la qualité des specs."
+  ],
+  "moments": [
+   {
+    "start": 198,
+    "description": "Le talk explique que le Vibe Coding va vite, mais peut produire du code superflu, des abstractions prématurées et des fonctionnalités non demandées.",
+    "quote": "le premier, c'est que la qualité du code, elle n'est pas forcément au rendez-vous"
+   },
+   {
+    "start": 487,
+    "description": "Sur le kata des chiffres romains, il constate que les différentes méthodes produisent un code à la structure sensiblement identique.",
+    "quote": "peu importe la méthode que j'utilisais, le résultat, le code produit, était sensiblement le même"
+   },
+   {
+    "start": 744,
+    "description": "Le talk propose un orchestrateur et des subagents séparés pour le test, l’implémentation et le refactoring afin de limiter le contexte.",
+    "quote": "on va avoir un orchestrateur. Qui va avoir tout le problème, tout le contexte"
+   },
+   {
+    "start": 948,
+    "description": "La solution par subagents fonctionne, mais coûte environ vingt minutes et une très forte consommation de tokens pour ce kata.",
+    "quote": "on passe vingt minutes à résoudre le kata, alors qu'on pouvait passer trois minutes"
+   },
+   {
+    "start": 1487,
+    "description": "Le talk conclut qu’il n’y a ni duel ni duo universel : la vitesse vient du Vibe Coding, mais la qualité dépend des specs, des skills et du TDD.",
+    "quote": "Donc voilà, du coup, bah, c'est ni un duel ni un duo"
+   }
+  ],
+  "rawThemes": [
+   "TDD avec agents IA",
+   "Qualité des tests générés",
+   "Test before et test after",
+   "Subagents et isolation du contexte",
+   "Coût en temps et tokens",
+   "Convergence des designs de code"
+  ],
+  "summary": "Amine El Gaouzi compare sur le kata des chiffres romains le test before, le test after, le TDD sans rituel imposé et le TDD forcé avec Claude Code. Le talk observe des structures de code proches, mais des tests, des temps et des consommations de tokens très différents, et découvre que l’agent planifie souvent à l’avance en simulant les cycles du TDD. Le talk teste ensuite une isolation par subagents et un second kata de tournoi, puis conclut qu’il n’y a ni duel ni duo universel. Pour aller vite, des specs et des skills mieux définis peuvent suffire ; le TDD reste pertinent lorsque la qualité des tests et du code est déterminante.",
+  "takeaway": "Le TDD forcé avec un agent peut améliorer les tests, mais il coûte en temps et en tokens ; la qualité dépend aussi des specs et des skills.",
+  "technologies": [
+   "TDD",
+   "Vibe Coding",
+   "Claude Code",
+   "Cursor",
+   "test before",
+   "test after",
+   "subagents",
+   "skills",
+   "harness"
+  ],
+  "whyItMatters": "Cette expérience montre qu’un agent peut simuler le TDD sans en reproduire la découverte itérative, ce qui aide à choisir entre vitesse et tests fiables."
+ },
+ "cmm6pd5bz00im01nsh5aql1er": {
+  "source": "transcript",
+  "keyPoints": [
+   "Le talk attribue la complexité d’Internet à l’héritage des systèmes en couches, à la standardisation, à son passage en production et au recours au matériel pour absorber les limites du routage.",
+   "RINA sépare le mécanisme de la politique en regroupant les mécanismes de transport derrière des options d’adressage et de fiabilité, avec une API générique.",
+   "Le talk définit un réseau comme une application distribuée fournissant de l’IPC et montre comment deux tables, l’une distribuée et l’autre locale, associent applications, processus IPC et interfaces.",
+   "Des adresses hiérarchiques alignées sur la topologie permettent d’agréger les routes, tandis que des réseaux privés empilés peuvent configurer authentification et contrôle d’accès.",
+   "Le multi-homing, le multicast et le load balancing sont illustrés par le routage, avant que le talk ne précise que RINA reste surtout présente dans des projets de recherche et des simulations."
+  ],
+  "moments": [
+   {
+    "start": 81,
+    "description": "Le talk part de ce nombre de RFC pour montrer la difficulté d’apprendre la pile Internet et les couches de sécurité qui s’y ajoutent.",
+    "quote": "Ça fait très récemment qu'on a dépassé le cap des dix mille RFC."
+   },
+   {
+    "start": 707,
+    "description": "Le talk résume l’issue des Protocol Wars et l’héritage d’ARPANET dans l’architecture actuelle.",
+    "quote": "Qu'est-ce qui reste ? TCP/IP. Exactement. Donc c'est pour ça qu'aujourd'hui on est sur TCP/IP."
+   },
+   {
+    "start": 1096,
+    "description": "Le talk introduit ce principe avant de le traduire en options configurables pour l’adressage et la fiabilité du transport.",
+    "quote": "Donc, premier principe d'architecture : maximiser les invariances et minimiser les discontinuités."
+   },
+   {
+    "start": 2079,
+    "description": "Le talk explique que les réseaux empilés partagent la même API et se comportent comme des câbles, ce qui fonde la récursivité de RINA.",
+    "quote": "Un réseau c'est comme un gros câble."
+   },
+   {
+    "start": 2755,
+    "description": "En séance de questions, il montre que le load balancing est une politique de routage, et non une fonction de l’application.",
+    "quote": "Alors, pourquoi est-ce que dans RINA, j'ai pas besoin de système dédié"
+   }
+  ],
+  "rawThemes": [
+   "Histoire d’Internet et Protocol Wars",
+   "Complexité de la pile TCP/IP",
+   "Principes d’architecture RINA",
+   "IPC, nommage et routage",
+   "Adressage hiérarchique et sécurité",
+   "État des implémentations RINA"
+  ],
+  "summary": "Le talk présente RINA (Recursive InterNetwork Architecture) comme une architecture réseau récursive, configurable et fondée sur la communication inter-processus. Après un historique d’ARPANET, des Protocol Wars et de TCP/IP, le talk explique comment des couches de transport aux options communes et des réseaux empilés pourraient simplifier l’adressage, le routage et la sécurité. Le talk illustre notamment le multi-homing, le multicast et le load balancing, puis précise que RINA reste surtout présente dans des implémentations et déploiements de recherche.",
+  "takeaway": "RINA propose de reconstruire le réseau autour d’une API commune, de mécanismes configurables et d’adresses hiérarchiques plutôt que d’empiler des protocoles spécialisés.",
+  "technologies": [
+   "RINA",
+   "TCP/IP",
+   "IPv4",
+   "IPv6",
+   "BGP",
+   "Ethernet",
+   "Wi-Fi",
+   "TCP",
+   "UDP",
+   "QUIC",
+   "DNS",
+   "IPC"
+  ],
+  "whyItMatters": "Comprendre ces choix aide les DevOps et administrateurs réseau à identifier pourquoi l’évolution d’Internet est difficile et quelles propriétés RINA chercherait à améliorer."
+ }
+}

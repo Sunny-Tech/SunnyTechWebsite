@@ -1,0 +1,630 @@
+[
+ [
+  11,
+  "Récemment, j'ai regardé une image qui ne charge pas sur ma slide. J'ai regardé Doctor House. Doctor House, c'est cool. Et aujourd'hui, on va faire une petite session dans laquelle je vais vous énoncer quelques frictions que vous avez peut-être déjà entendues dans un open space, et on va voir si vous arrivez à reconnaître la maladie comme un épisode de Doctor House."
+ ],
+ [
+  30,
+  "Et après, on va voir si vous allez pouvoir trouver comment on va la soigner et en fait la astuce si vous avez été très attentif sur la slide que j'ai montrée une demi seconde. C'est que c'est vous le docteur et c'est vous le patient."
+ ],
+ [
+  45,
+  "On commence tout de suite par la liste des symptômes que vous avez peut-être déjà entendu dans un open space. Ça concerne pas forcément les devs. Moi, j'ai un background de développeur, mais j'en reparlerai. J'ai perdu mon copier-coller. Vous l'avez peut-être entendu. C'est souvent accompagné d'un soupir."
+ ],
+ [
+  60,
+  "D'un. On sait qu'on va faire un aller-retour. Ah ah, c'est quoi que j'avais copié ? Oh là là, j'ai fait le login, le mot de passe d'un côté, un petit peu Un petit peu de tension dans l'open space. Il n'a pas forcément besoin de le verbaliser, mais il a besoin de le dire pour se faire du bien."
+ ],
+ [
+  75,
+  "Amince. J'ai pas mis le lien dans le message qui va avec la paire A. Il y a pas le lien dans le message. Typiquement. Ah, tu peux vérifier sur le lien du dashboard ou non juste sur le dashboard que le pic il est bizarre ou on a une alerte ?"
+ ],
+ [
+  90,
+  "Quelle alerte ? Quel dashboard ? Mets le lien, pitié. Oups. J'avais pas vu. J'avais une réunion. Mince, je suis en retard et c'est souvent accompagné d'un sprint. Ça, vous le voyez en open space, avec le PC sous le bras, la tasse à café encore chaude de l'autre côté. Ah mince, faut mes clés pour ouvrir la porte."
+ ],
+ [
+  105,
+  "Bref, c'est un enfer. Elle est où la fenêtre que je dois partager pour ceux qui travaillent avec des collègues à distance qui galèrent à partager la bonne fenêtre, le bon écran, Harry size. Voilà. Si vous commencez à voir un pattern, on peut être amis en sortant. Si vous ne le voyez pas, j'espère qu'on sera amis en sortant."
+ ],
+ [
+  122,
+  "Vous êtes plus que moi. Attends, je vais me l'envoyer par message pour le retenir. Ça, c'est un classique. Ça, c'est un petit problème. Le mot message, en général, c'est pas la destination de vous qu'il faut l'envoyer. Ça vient avec des choses un petit peu plus rares."
+ ],
+ [
+  137,
+  "On a, oui, ça va me prendre vingt secondes, mais là, je suis en plein dans autre chose. Je vais pas m'interrompre. Vingt secondes, j'ai pas le temps. J'ai pas vingt secondes dans une journée. J'ai aussi, je prends mes notes dans un brouillon de mail. Là, on n'est plus par message. On a sorti une application complète. On a sorti un grand Gmail."
+ ],
+ [
+  153,
+  "Pour écrire dans un brouillon des notes structurées, parce que c'est pratique. Le mot pratique me fait mal, j'espère qu'il vous fera mal en sortant de cette salle. Ça fait dix ans que je fais comme ça, ça vient avec. C'est-à-dire, j'espère qu'il y en a dans la salle pour que vous puissiez vous projeter."
+ ],
+ [
+  168,
+  "J'espère que vous n'êtes pas trop nombreux, parce que j'ai peur de vous. Ça fait dix ans que je fais ça. On verra qu'il y a quelque chose d'autre qui est derrière. On ne dirait jamais. Ça fait dix ans que je fais ça. J'ai accepté que c'était relou, mais on dit bon, ça me prendrait trop de temps à changer. Mais ça, on verra."
+ ],
+ [
+  183,
+  "C'est pas très grave. Je parle de maladies, de Doctor House, de... Je vais employer des termes de médical. Vous n'êtes pas malade, enfin je ne vous maudis pas, c'est pas une malédiction. Il y a rien de grave, ça pourrait être mieux."
+ ],
+ [
+  199,
+  "On va essayer de voir comment on améliore, mais on y va petit à petit. On se détend. Je parle surtout pour moi. Alors, on commence par le nom. Je suis quelqu'un d'égocentrique, donc j'ai décidé de donner un nom. J'ai appelé ça la DXIT chronique parce que ça sonne super bien et parce qu'en fait, je vous en parlais tout à l'heure, je viens d'un passé de développeur."
+ ],
+ [
+  221,
+  "Il y a une notion en développement qui s'appelle la DX, donc c'est la Developer Experience. L'idée, c'est de dire, moi, quand je fais mon travail de développeur, j'ai des frictions, j'ai une expérience à faire ça, et le but, c'est d'avoir une bonne expérience."
+ ],
+ [
+  237,
+  "Et la DX, c'est ce concept-là. Le hit D'un point de vue médical, ça veut dire une inflammation, un échauffement. Donc, c'est que j'ai des petits problèmes sur cette expérience chronique. Ça veut dire que on peut pas guérir en fait de cette maladie."
+ ],
+ [
+  252,
+  "On la traite, on en traite les symptômes, mais c'est quelque chose qui va nous suivre. Quand j'ai commencé à préparer Stolc, j'ai commencé à en parler autour de moi pour savoir si j'étais tout seul à avoir l'impression qu'on me partageait jamais la bonne fenêtre ou d'entendre tout le temps. J'ai perdu mon copié-collé. Je vous remets pas les slides. Et en fait, je me suis rendu compte que C'était plus large que juste le développement."
+ ],
+ [
+  270,
+  "Ça touche globalement tous les gens qui travaillent sur un ordinateur, mais en fait, ça touche globalement tous les gens. J'ai donc décidé d'appeler ça la frictionite chronique parce qu'en fait, c'est un ensemble de frictions dans votre journée qui va créer des échauffements."
+ ],
+ [
+  285,
+  "C'est pas l'échauffement de la friction, mais ça a pas beaucoup de sens. Mais je trouvais que ça sonnait bien, et donc en en parlant autour de moi, j'ai Une discussion avec un infirmier de bloc qui m'a dit ah ben. C'est marrant."
+ ],
+ [
+  300,
+  "J'ai un peu les mêmes problèmes. J'ai des frictions dans mon quotidien. Nous, dans le bloc, en fonction de quelle école on a faite, on prépare de manière différente. Et des fois, on fait des absurdités. On va mettre la poubelle à l'opposé de la salle, de là où on va salir des compresses."
+ ],
+ [
+  317,
+  "Et donc, on se trimbale avec les compresses sales dans les mains dans la salle d'opération. Enfin, je pensais que médical, c'était un lieu où on aurait réfléchi à mettre la poubelle à côté de là où on salit des choses. C'est peut-être qu'ils sont inspirés de mes colocataires qui cuisinent et qui se sont dit ah tiens je vais mettre ma planche découpée loin des légumes que je coupe loin de la poubelle loin du compost."
+ ],
+ [
+  338,
+  "On voit que là c'est de la frictionite. Là Gordon Ramsay il le dit presque il dit c'est de la frictionite chronique. Peut-être une question que vous pouvez vous poser c'est pourquoi on a envie de traiter ça. Bon bah si vous êtes venu me voir j'espère que c'est pas juste parce qu'il y a la clim mais parce que vous avez vous vos propres raisons surtout Si vous arrivez à travailler en l'état, ça ne vous empêche pas de travailler."
+ ],
+ [
+  363,
+  "Donc moi je vais essayer d'apporter deux éléments de réponse. Le premier c'est la charge Cognitive load. La charge Cognitive load, c'est en un schéma un petit peu compliqué. J'ai un QR code. Si vous voulez prendre le temps de le scanner, vous pouvez le faire maintenant. Sinon, je vous donnerai le répertoire avec les slides."
+ ],
+ [
+  378,
+  "La charge Cognitive load, c'est ce qui vous permet de retenir deux informations en même temps ou plus pour comprendre un concept. Dans le dev, c'est un Pardon, j'ai pas précisé, c'est un article lié sur le dev. En gros, l'idée, c'est que pour comprendre le bleu, une notion bleue, vous devez comprendre une notion jaune qui est importante pour comprendre la notion bleue."
+ ],
+ [
+  399,
+  "Pour comprendre la jaune, vous devez comprendre le corail, le pourpre, le rose et le fuchsia. Et après, de quoi on partait, je ne sais plus. Oh, je suis fatigué, faut que j'aille prendre une pause. C'est là où on a pu les 20 secondes pour traiter une interruption."
+ ],
+ [
+  414,
+  "Donc, la charge mentale, c'est en fait cette capacité à Enfin, du coup, oui, c'est ça, la capacité en parallèle à avoir des tâches en même temps qui fonctionnent dans notre cerveau. J'ai parlé de Dr House. Légalement, je suis obligé de vous montrer un diagramme intelligent et diardément intelligent."
+ ],
+ [
+  429,
+  "Donc, je vais dire le mot cortex préfrontal parce que c'est la zone dans laquelle votre charge Cognitive load fonctionne et votre mémoire de travail. Donc, en fait, la petite voix qui vous dit : Ah, donc, j'ai plus d'oignons à mettre. Est-ce que si je mets de l'échalote, ça fonctionne ?"
+ ],
+ [
+  444,
+  "Cette réflexion, elle se fait dans cette partie du cerveau. C'est cette partie en fait qui vous sert au quotidien pour vos tâches à comprendre des choses et à les mémoriser dans la mémoire à court terme. Et moi, la zone qui m'intéresse en fait, elle va être juste deux zones plus loin."
+ ],
+ [
+  460,
+  "Ça va être le cortex moteur. C'est la zone qui vous permet de faire vos lacets le matin. Pour le matin, vous le faites le soir si vous voulez. L'idée, c'est que vous pouvez discuter en faisant vos lacets parce que vous ne pensez pas à faire l'oreille du lapin, tourner autour de l'arbre, faire la deuxième boucle serrée."
+ ],
+ [
+  476,
+  "Vous l'avez tellement répété ce mouvement qu'en fait il a changé de zone, il a déménagé et maintenant vous faites volasser. L'idée c'est que aujourd'hui vous faites volasser c'est très bien, vos chaussures sont serrées, je m'en fous."
+ ],
+ [
+  491,
+  "En fait, vous pouvez le faire dans votre travail. Vous pouvez répéter des actions et des Workflow optimization, ce que je vais appeler enlever de la friction en fait, tellement que vous allez pouvoir oublier des tâches de votre quotidien au point que vous allez discuter. En même temps, de retrouver votre copier-coller."
+ ],
+ [
+  508,
+  "Discuter en même temps de partager la bonne fenêtre. Discuter en même temps que mettre le bon lien au bon endroit. Et voilà, j'ai eu mon quota de diagrammes. Ah, j'avais des flèches. Donc ça, si vous avez suivi, c'est la flèche qui suit la flèche du cortex préfrontal."
+ ],
+ [
+  524,
+  "Et donc j'ai une flèche pour le cortex moteur. Bien joué. Alors, la deuxième raison pour laquelle on a peut-être envie, j'ai pas lancé mon chrono. La deuxième raison pour laquelle on a peut-être envie d'améliorer son expérience du quotidien et donc de faire ses lacets de manière plus rapidement quand on travaille, bref, remettez les mots comme vous voulez, c'est la vitesse parce qu'on a envie d'aller vite."
+ ],
+ [
+  552,
+  "En vrai, non, on n'a pas envie d'aller vite. On a envie d'être fluide. Parce que la raison qui fait qu'un mouvement même d'athlète va être impressionnant, c'est pas tellement qu'il va être rapide. C'est qu'il va avoir la capacité de le faire sans y réfléchir, qu'il va le répéter, et c'est la répétition qui va faire en sorte que il va pouvoir accélérer."
+ ],
+ [
+  572,
+  "En fait, la vitesse c'est pas tellement un but qu'il faut se fixer. Ma recommandation c'est de le voir comme une conséquence. Il faut pas se dire demain je vais augmenter ma productivité. Il faut se dire demain j'aurai moins investi d'efforts pour être aussi rapide. Voilà, c'est un petit peu une réflexion de Fleymard, mais l'avantage c'est que la mémoire procédurale, donc c'est Ce qui vit dans le cortex moteur, je vous montre un diagramme que vous avez retenu par cœur, et c'est là que vivent vos réflexes, pardon."
+ ],
+ [
+  601,
+  "Et ce concept-là marche par répétition. C'est parce que vous avez fait, voilà, c'est parce que vous avez ouvert des portes en répétant l'action que maintenant c'est intégré comme un réflexe. Donc, si demain vous voulez changer une habitude pour améliorer un point de votre quotidien, c'est la répétition, l'itération et l'analyse de vos échecs avec la correction qui va faire que ça va rentrer dans votre mémoire procédurale."
+ ],
+ [
+  625,
+  "Comment on fait ça ? Voilà, bête rationnelle, on commence par ce que vous faites le plus souvent. J'espère que votre métier n'est pas forcément de faire vos lacets toute la journée. Une façon rationnelle de voir ce que vous pouvez investir comme temps, c'est encore un diagramme très compliqué."
+ ],
+ [
+  641,
+  "J'ai menti, il n'y avait pas que le cerveau. Ça, c'est un XKCD. Donc, c'est un petit, un petit comic qui a un article qui est un tableau qui permet de savoir combien de temps peut se permettre, pardon, d'investir sur une tâche pour économiser du temps."
+ ],
+ [
+  662,
+  "Je m'explique. Un exemple de lecture, c'est de se dire : Tiens, je fais une tâche cinq fois par jour. Je suis capable d'économiser cinq secondes dessus. Eh ben, je peux investir douze heures pour aller chercher ces trente ou cinq secondes."
+ ],
+ [
+  678,
+  "Je ne sais plus ce que j'ai dit. Trente secondes. J'ai dit cinq. Vous suivez ? Parce que sur cinq ans, en fait, je vais pouvoir amortir le temps que j'ai investi. Bon, l'idée, c'est qu'il y a des tâches. Qu'on fait beaucoup beaucoup plus que cinq fois par jour et il y a des temps qu'on peut gagner beaucoup beaucoup plus et en fait très vite on peut se permettre de passer deux jours dans un fichier de config ou deux jours à chercher de la doc parce que si ça nous fait gagner du temps sur beaucoup de fréquences bah en fait juste ça vaut le coup mathématiquement."
+ ],
+ [
+  706,
+  "Les trois choses avec lesquelles je veux que vous repartiez déjà je veux que vous repartiez hydrater je fais une pause fraîcheur. Trois choses que je vois dans mon bureau qui ont tendance un petit peu à me déshydrater, c'est les copier coller."
+ ],
+ [
+  726,
+  "Je vous en parlais, c'était mon introduction. Je vais présenter ce qu'on peut faire avec un copier coller, pardon, parce que c'est très utile et c'est très cool, mais on peut on peut céder à faire des copier coller."
+ ],
+ [
+  741,
+  "Les captures d'écran. Je suis quelqu'un de très visuel. Dans mon parcours de développement, j'ai commencé par le front. J'aime les interfaces, j'aime les triangles qui tournent dans un navigateur. Donc, quand vous me demandez de l'aide en entreprise pour dire ah tiens dans le dashboard dont je parlais tout à l'heure, il y a un pic."
+ ],
+ [
+  756,
+  "J'aime bien le voir plutôt juste de le lire. Et je pense que c'est quelque chose qui est même au-delà du dev transposable. Et changer de fenêtre. Changer de fenêtre, vous le faites. Normalement, si vous avez plus de si vous avez moins pardon de douze écrans, à un moment vous êtes obligé de switcher entre un navigateur."
+ ],
+ [
+  776,
+  "Votre messagerie, votre IDE préférée, votre WhatsApp, Discord, que sais-je ? Changer de fenêtre, ça, c'est quelque chose que vous faites beaucoup, beaucoup, beaucoup, et qui vous prend beaucoup, beaucoup de temps et de charge. J'ai, attendez, alors, attendez, j'ai un message."
+ ],
+ [
+  794,
+  "Arthur Godard, c'est mon chef. Il me faut le lien du dashboard de ce matin. 13h45, ça commence à daté. 44. Alors. Je vais sous une copie parfaite de macOS et on va voir le lien."
+ ],
+ [
+  810,
+  "Normalement, je l'ai ouvert ce matin. Donc, il faut que j'ouvre mon navigateur. C'est quoi mon navigateur ? Ah, si, j'ai changé. En fait, j'ai choisi Arc parce que c'est un navigateur cool. Du coup, l'icône, je la reconnais plus, mais elle est là. Et je l'ai entourée en rouge, en petit, en bas là."
+ ],
+ [
+  825,
+  "C'est presque voulu que ce soit petit. Donc, je l'ouvre. Ouh, le dashboard, il est là. Donc, c'est cool. Je vais juste pouvoir le copier. Je vais le sélectionner avec mon trackpad. Et là, tous mes troubles musculo-squelettiques vont se réveiller quand je vais voir vraiment les doigts faire comme ça."
+ ],
+ [
+  843,
+  "Et ça va être vraiment une douleur pour moi à regarder. Après, je vais voir une deuxième douleur parce que on va faire le menu incroyable qui est le menu contextuel. Je vais copier. Là, faut que j'ouvre Slack. Pour ceux qui connaissent pas l'icône, bah voilà, elle est là."
+ ],
+ [
+  858,
+  "J'ouvre Slack. C'était qui qui m'avait envoyé un message, Arthur Godard ? Ok, il est là. Je clique. Et je colle, hop, j'envoie. Wouh, ça nous a pris moins d'un quart d'heure. C'est cool pour envoyer un lien."
+ ],
+ [
+  874,
+  "Je trouve que c'est une perf. On peut améliorer plein de choses. Je vais vous présenter les trois outils d'avant. Comment on pourrait faire un peu mieux ? En commençant par le copier-coller. Je vais mettre le nom en bas à gauche des outils que je présente. Évidemment, il faut absolument pas être solutionniste."
+ ],
+ [
+  890,
+  "Je suis sous Mac OS. Si vous êtes pas sous Mac OS, peut-être qu'ils n'existent pas. Il y a évidemment des alternatives qui existent. Je suis juste là pour vous présenter le principe. On va passer. Dans un premier temps, de faire un copier-coller, à utiliser un presse-papier. Un presse-papier, ça veut dire qu'on a un tas."
+ ],
+ [
+  906,
+  "Le copier-coller, classiquement, on copie une information qu'on envoie dans une autre. Un presse-papier, on peut avoir la notion d'avoir de l'historique. Là, ce qu'on voit, c'est réellement mes trente derniers jours. Enfin, il y a un scroll, hein, mais c'est mes trente derniers jours de copier-coller."
+ ],
+ [
+  921,
+  "Donc, ce que ça veut dire, c'est que ça me permet une nouvelle façon de travailler. Demain, en utilisant ça, vous pouvez copier le lien d'un article, son titre. Et une capture d'écran et tout collé au même endroit sans faire des allers-retours. Vous vous souvenez le j'ai perdu mon copier-coller ?"
+ ],
+ [
+  937,
+  "Là vous l'avez perdu il y a plus de trente jours donc bon vous le faites exprès. La deuxième chose que vous pouvez faire un petit peu mieux, c'est faire des screenshots. Il y a une différence notable entre montrer le graphique, juste le pic du graphique, et montrer tout le contexte et rajouter une flèche, rajouter du texte."
+ ],
+ [
+  956,
+  "En fait vous allez illustrer ce que vous voulez montrer. Shotter sur Mac est un outil très cool qui vous permet de choisir aussi où finir votre screenshot. Est-ce que vous voulez qu'il finisse sur votre bureau ? Parce que ça, pareil, c'est un enfer. J'ai une collègue qui est presque une blague et qui a tous ses screenshots sur les dix-sept dernières années sur son bureau."
+ ],
+ [
+  975,
+  "Je l'aime bien, mais c'est dur. Avec ça, vous pouvez directement décider juste de le copier. Et vu que si vous avez bien installé d'abord un presse-papiers, vous pouvez avoir dans votre liste de ce que vous avez copié à la fois L'information que vous voulez donner et son illustration."
+ ],
+ [
+  993,
+  "Changer de fenêtre aussi. Ça, ça me fait un peu mal quand je vois le commande tab. C'est hypnotisant, c'est cool, hein. Mais, bah, c'est long. Moi, en fait, quand j'ai envie d'ouvrir Slack, j'ai envie d'ouvrir Slack."
+ ],
+ [
+  1008,
+  "J'ai pas envie de passer sur tous mes icônes de, je me souviens pas de ce que c'est, c'est écrit trop petit, pour savoir que j'ai envie d'ouvrir ma messagerie pour répondre à mon boss. Il y a des outils qui s'appellent des launchers. Je représenterai Cast. Je en reparlerai. Je ne fais pas de pub, je ne touche pas d'argent pour vous en parler."
+ ],
+ [
+  1024,
+  "Mais c'est un outil qui est cool parce qu'il embarque aussi un launcher d'app qui permet également d'assigner des raccourcis clavier aux applications que vous voulez lancer. Ce qui veut dire que demain, je peux faire. Là, c'est Option S. C'est pas mon vrai raccourci, mais c'est à titre illustratif pour ouvrir Slack."
+ ],
+ [
+  1041,
+  "Si on fait un petit flashback sur mon boss qui me met la pression parce qu'il me dit : « Tu n'auras pas d'augmentation si tu es nul. » Il me dit pas ça, c'est quelqu'un de très cool. Il m'a autorisé à utiliser son visage et son nom dans une phrase, donc bref. Je m'entends bien avec, je crois."
+ ],
+ [
+  1058,
+  "J'ouvre mon navigateur pour lui envoyer le lien. Là, à ce moment-là, ce qui peut se passer, c'est que je le fais les yeux fermés. C'est-à-dire que un raccourci clavier, ça peut devenir faire ses lacets. J'ai pas besoin de regarder mes chaussures une fois que j'ai les deux lacets dans les mains. Une fois que j'ai les doigts sur mon clavier, je peux fermer les yeux et ouvrir mon navigateur."
+ ],
+ [
+  1077,
+  "On peut utiliser Option B. Puisque c'est pas un raccourci qui est utilisé classiquement ailleurs et que B ça veut dire browser, non ça c'est le frère, mais c'est un exemple. Encore une fois, on peut paramétrer. Je peux aller copier le lien sans me faire des troubles musculo-squelettiques ou commander une souris ergonomique."
+ ],
+ [
+  1098,
+  "Il y a classiquement des raccourcis ou alors ça se configure avec un petit Commande Shift C. On copie directement le lien de la page sur laquelle on est. Je sais que ça marche sur Arc. Désolé si ça marche pas dans votre navigateur préféré. Donc là, je l'ai dans mon presse-papier."
+ ],
+ [
+  1113,
+  "Mon presse-papier est cool et je vais. Il est tellement cool que je vais me permettre de rajouter une information. Je vais rajouter un petit screenshot. Hop, un autre raccourci clavier. Ben, maman, vous allez me dire, oui, mais ça fait beaucoup. On y va petit à petit. On les apprend un par un les raccourcis claviers."
+ ],
+ [
+  1128,
+  "J'allais reparler des lasers. J'en parle trop. Mais vous n'avez pas appris à faire vos lasers en même temps que à être autonome pour déployer un cluster Kubernetes. Enfin, on y va étape par étape. On fait un screenshot. On dit, bah, je vais pas en avoir besoin longtemps de ce screenshot. Je veux juste le copier."
+ ],
+ [
+  1143,
+  "Hop, je mets une petite flèche. Je suis sur A, A pour Arrow, qui permet de faire une flèche dans Miro, dans Chatter, dans TLDR, dans plein. En fait, les raccourcis clavier, quand ils sont classiques, ce qui est cool, c'est que ça se compose."
+ ],
+ [
+  1158,
+  "Ça devient de moins en moins cher d'apprendre une nouvelle technologie et d'apprendre des nouveaux raccourcis clavier, parce qu'en fait, ils sont souvent les mêmes. Une fois que j'ai fait ça. Je le copie. J'ai passé deux slides avec mon gros doigt. Je le copie avec voilà copie."
+ ],
+ [
+  1174,
+  "J'ouvre Slack. J'ai pas cherché l'icône, vous voyez que j'ai pas interagié avec ma barre en bas avec option S par exemple. Je ne regarde pas mon écran. Donc comment je vais cliquer sur Arthur Godard ? Eh ben vous faites Commande T. Vous avez compris le principe. Il y a des raccourcis clavier pour tout faire, c'est trop bien."
+ ],
+ [
+  1190,
+  "Je commence à taper G A U D parce que personne d'autre dans la boîte s'appelle comme ça. J'appuie sur Entrée. Je suis toujours pas ouvert les yeux. Et là, il y a un tour de magie. s'appelle le coller en séquence quand vous avez un gestionnaire de presse papier c'est une fonctionnalité cool ça vous permet de faire un raccourci un petit peu moche mais c'est un super coller en gros qui vous permet de coller le dernier élément de votre presse papier et si vous rappelez l'avant dernier et l'avant avant dernier et donc ce qui est très cool c'est qu'en fait moi je pense à super coller super coller et bam j'ai deux informations sans avoir fait d'allers-retours je lui envoie et là il est content parce que en une seule Itération et moi en un seul aller-retour."
+ ],
+ [
+  1231,
+  "J'ai pas beaucoup ouvert les yeux, j'ai pas fait de troubles musculo-squelettiques à scroller dans tous les sens, changer de workspace et tout. Et lui en plus, il a un screenshot du dashboard pour vérifier que c'est bien ça qu'il cherche. Donc, ça veut dire que je suis rapide, je suis bon, j'aurai mon augmentation."
+ ],
+ [
+  1249,
+  "J'espère. On va faire des maths également puisque dans mon CFP j'ai dit que je ferai un calcul. Donc, je vais afficher des chiffres pour ceux qui n'aiment pas les maths. Je reviendrai vers vous plus tard. Une journée type pour moi, j'ai regardé, j'ai mesuré un peu. Je fais une cinquantaine de copier-coller."
+ ],
+ [
+  1264,
+  "Je fais cinq captures d'écran en moyenne. Des fois c'est beaucoup plus, des fois c'est beaucoup moins. Et je j'exécute une centaine de commandes dans mon Terminal. Donc on va voir un petit peu les temps qu'on peut gagner. Attention suite de calculs. Je fais encore accéléré. Petite pause fraîcheur."
+ ],
+ [
+  1279,
+  "50 fois cinq, c'est 50 copier-coller que vous faites, cinq secondes que vous pouvez gagner à Pas perdre votre copier-coller. Ça fait deux heures quarante sept par an. Si vous avez réussi à le faire de tête, vous êtes chaud."
+ ],
+ [
+  1295,
+  "Vous pouvez gagner jusqu'à dix secondes sur une capture d'écran parce que probablement que vous ne la faites pas parce qu'elle vous prend du temps. Donc, si vous le faites, vous gagnez du temps et vous apportez de l'information. Donc, vous faites gagner du temps vous parce que ça vous prend moins de temps et votre interlocuteur parce qu'il comprend tout de suite de quoi vous parlez."
+ ],
+ [
+  1310,
+  "Ça fait une heure vingt-trois par an. Si vous aviez la bonne réponse, il n'y a rien à gagner. Calmez-vous. Je fais cent commandes dans mon Terminal. Je peux gagner jusqu'à trois secondes avec des techniques que je donnerai un peu plus tard. Ça fait beaucoup, ça fait quatre heures dix par an."
+ ],
+ [
+  1327,
+  "En plus de ça, il y a des choses qui sont moins mesurables, mais on a une fluidité qui est grandement allégée. Elle est au max en fait de ce qu'elle peut être. Pardon, c'est la charge Cognitive load qui va être allégée. Donc le total, si vous avez suivi, ça fait voilà, ça fait une semaine en fait de travail de gain."
+ ],
+ [
+  1344,
+  "Évidemment, ce calcul c'est que en ressenti. Ça fait pas du tout une semaine, ça fait une journée en vrai. Sur un an, je ne compte pas les heures que j'ai passées à essayer de configurer mes outils et d'y passer du temps, mais mon discours ne m'engage pas."
+ ],
+ [
+  1359,
+  "C'est une très bonne occasion pour me présenter. Si vous voulez me poursuivre en justice pour ce calcul mathématique, je m'appelle Jules Poissonet. Donc moi, je suis au milieu là. C'est pas à droite, c'est mon ancien tuteur, et je suis développeur chez Bedrock Streaming."
+ ],
+ [
+  1375,
+  "Pour ceux qui ne connaissent pas Bedrock Streaming, C'est une plateforme de streaming. Vous êtes chaud. Pardon, je suis stressé, je parle beaucoup, mais j'ai le micro. On est une plateforme qui fournit, on fait du B to B to C, de quoi diffuser du contenu et derrière, par exemple, M six."
+ ],
+ [
+  1396,
+  "Si vous regardez la Coupe du Monde sur m six point fr, c'est notre plateforme qui fournit de quoi déposer les assets de M six et de les distribuer. Bref. On est une ancienne filiale de M6 et on fait pareil dans d'autres pays."
+ ],
+ [
+  1412,
+  "Voilà. Ça c'était pour Bedrock. Moi ce que je fais à Bedrock, je fais en ce moment beaucoup de DX. Donc en fait, mes clients ne sont pas les utilisateurs de la plateforme, ça va directement mes collègues. C'est-à-dire que moi j'essaye de fournir une suite d'outils qui sont agréables à utiliser pour lesquels mes collègues vont moins galérer à développer et donc fournir."
+ ],
+ [
+  1436,
+  "eux en retour plus de valeur aux utilisateurs donc c'est de là que viennent les frictions j'essaye de réduire les frictions que mes collègues ont pour développer et je me suis dit ah mais même pas mes collègues ils ont des frictions aussi là normalement vous êtes ouais oh Jules on a une question et toi Jules comment tu fais dans ton quotidien parce que vous avez appris mon prénom c'est une citation de vous aujourd'hui maintenant donc je vous donnais ma ma recette secrète J'ai trois axes qui tiennent en un mot chacun pour que ce soit percutant."
+ ],
+ [
+  1469,
+  "J'ai lu ça sur LinkedIn. Le premier, c'est radar. Dans radar, je vais regrouper toutes les informations dont j'ai besoin dans mon champ de vision. Je vais creuser, mais l'idée, c'est vraiment que une information, je ne dois pas la chercher, je dois savoir où elle est avant de la chercher."
+ ],
+ [
+  1488,
+  "Ça va me permettre de développer des réflexes quand j'ai besoin de l'heure, quand j'ai besoin de savoir dans quelle version je suis pour tel logiciel ou de savoir quand est-ce que je dois courir en réunion. Le silence. Je suis quelqu'un qui est facilement distrait par autre chose, donc j'ai besoin d'avoir le minimum d'informations superficielles ailleurs."
+ ],
+ [
+  1512,
+  "Et la parcimonie, c'est un joli mot. Ça veut dire la définition, je crois, c'est économie minutieuse. Ça veut dire que j'ai la flemme, en fait. En fait, une recette quand elle me dit je dois mettre une pincée de sel. Je mets une pincée de sel. Si elle me dit, faut mettre quatre grains de sel, je mets quatre grains de sel."
+ ],
+ [
+  1529,
+  "J'essaye pas de fournir plus d'effort que nécessaire. Et on va voir même, attention teaser, que je fais moins d'effort que nécessaire. Mais ça, je vous en reparle dans quatre slides. Le radar, c'est avoir la bonne info sans la chercher."
+ ],
+ [
+  1544,
+  "Attention, animation hypnotisante. C'est inspiré de l'aviation. Les aviateurs, non, je m'inspire de l'aviation. Qui suis-je ? Avoir une interface avec toutes les informations, c'est notamment utilisé dans l'aviation pour savoir à quelle altitude on est."
+ ],
+ [
+  1560,
+  "On ne va pas créer une application altitude pour que le pilote, pendant qu'il comment conduit son avion de chasse, il démarre, il déverrouille son téléphone pour savoir à quelle altitude il est. Il en a besoin au moment où il conduit. Donc, il faut que l'information soit sous ses yeux. Ça, je le traduis comment ?"
+ ],
+ [
+  1576,
+  "J'essaie de parler aux gens qui sont dev et pas dev. Juste que je me représente à qui je cible, à main levée, qui est dev. Oh mais vous êtes presque tous des devs. Je suis désolé pour les autres. Je vous fais pas lever la main, mais vous êtes pas beaucoup. Et dans l'autre salle, voilà, je les vois pas."
+ ],
+ [
+  1595,
+  "Pardon, je suis stressé. Du coup, c'est moi qui le micro, donc vous subissez. Donc pour les devs, j'utilise ce qu'on appelle un prompt. Donc ça va regrouper toutes les informations que j'ai dans mon Terminal. J'aime bien travailler dans mon Terminal parce que c'est là où j'ai le moins de distraction, où je peux faire le plus de choses."
+ ],
+ [
+  1611,
+  "Depuis là, ça Tous naviguent au clavier, c'est très bien. Et un prompt comme Starship, il y en a qui connaissent peut-être Powerlevel Tenkay, il y en a qui connaissent des folies. Ça me permet d'avoir le dossier dans lequel je travaille. Est-ce que je suis en train de pousser sur master et je vais casser la prod ?"
+ ],
+ [
+  1629,
+  "Est-ce que je suis dans le bon workspace Terraform et je vais casser la prod ? Est-ce que j'ai la bonne version de Node et ça va jusqu'à casser mon dev ? C'est très utile et ça se configure. Au-delà d'avoir quelque chose de clair en main, vous pouvez aller vraiment loin. Dans la configuration de cet outil-là, et pour mes confrères quand même qui ne font pas de développement, je ne vous déteste pas."
+ ],
+ [
+  1651,
+  "Vous pouvez adapter les infos que dont vous avez besoin. Par exemple, ici, j'ai la prochaine réunion importante que j'ai. Enfin, ma réunion s'appelle réunion importante, c'est un mauvais exemple, mais j'ai rarement besoin de savoir l'heure qu'il est."
+ ],
+ [
+  1667,
+  "J'ai plutôt dans ma journée, j'ai plus souvent envie de savoir est-ce que j'ai le temps de commencer quelque chose. Avant ma prochaine deadline et savoir que j'ai une réunion pas à 15h37 parce qu'en fait je sais pas quelle heure il est ça me demande de regarder l'heure et de calculer mais de savoir que j'ai trois minutes avant la prochaine réunion et ben ça j'ai besoin de le savoir assez souvent j'ai besoin de le savoir tout le temps et de pas chercher l'information surtout donc ça j'utilise Notion Calendard pour ceux qui aiment pas Notion il y en a peut-être faut pas être frileux avant c'était un truc qui s'appelait Cron Calendard Et qui a été racheté par Notion, mais c'est pensé par les devs pour les devs."
+ ],
+ [
+  1704,
+  "Du coup, il y a de la navigation clavier, il y a de la navigation clavier, et il y a notamment ce petit widget qui permet, en haut de mon écran, de toujours savoir où est-ce qu'il faut que je cours en réunion. Et en un raccourci clavier, je peux rejoindre le meet si c'est associé à un meet."
+ ],
+ [
+  1721,
+  "Donc je peux arriver pile poil à l'heure et dire, je savais qu'il y avait une réunion, alors que j'ai juste vu 40 secondes avant. La météo aussi, je fais du vélo, vous vous en foutez, mais C'est important de savoir si je vais prendre la pluie ou pas. J'ai pas constamment envie de la voir, mais quand je veux la météo, il me la faut, donc je vais juste swiper sur le côté de mon trackpad."
+ ],
+ [
+  1740,
+  "C'est la seule fois de la journée où je m'autorise à l'utiliser. Ça m'affiche la météo. Je peux savoir si il faut que je me prépare à prendre la pluie ou pas. Le silence. Petite pause fraîcheur."
+ ],
+ [
+  1756,
+  "Ça peut être long. Ça va être réduire le parasitage. Vous le savez peut-être parce que c'est dans un film que les gens aiment bien, donc c'est vrai. Notre vision est basée sur le mouvement, c'est-à-dire qu'il y a une image qui s'affiche, il y a une notification qui s'affiche, on tourne les yeux, hop, on est perdu."
+ ],
+ [
+  1773,
+  "Bon, vu que mon attention se réduit à peu près 40 secondes sans que je sois distrait, j'essaie de le réduire le plus possible. Et je vous conseille aussi un de mes cauchemars sous macOS parce qu'il y en a pas mal, ça va être la menu bar."
+ ],
+ [
+  1790,
+  "C'est souvent quelque chose que je regarde quand je suis désolé de vous contaminer avec ça. Quand je vais en conférence, je regarde un peu ce qu'il y a en haut de la menu bar quand il y a quelqu'un qui fait du live coding. Et ça, ça m'angoisse, hein. Ça, de voir qu'il y a 47. Mais ça, c'est la mienne, en fait. Ça, c'est ma menubar et elle m'angoisse."
+ ],
+ [
+  1806,
+  "Et en fait, j'ai installé juste une application qui s'appelle Ice. C'est bête comme chou. Ça me permet juste de cacher les applications que je ne veux pas, et elle s'affiche que quand je mets ma souris dessus. Je sens que ça fait pas l'unanimité, mais je le vois dans dans vos yeux."
+ ],
+ [
+  1823,
+  "Enfin, je le vois pas justement. Mais mais voilà, ça existe. J'utilise cette pratique aussi quand je code. Ça aussi, c'est quelque chose que j'essaye de tenir, c'est d'avoir le moins de choses que j'utilise pas, parce qu'en fait, c'est de l'espace perdu et c'est potentiellement quelque chose qui existe et auquel je pense, qui est dans ma vision périphérique, mais qui n'a pas de raison d'exister."
+ ],
+ [
+  1847,
+  "Et donc, au lieu de coder comme ça, attention, je code comme ça. Woo ! Ça fait la même une intimité que tout à l'heure. Je sens que je vous perds. On va dire que c'est la digestion, mais attention quand même. Pour ce qui est de changer des fenêtres, c'est dur à démontrer parce que je ne vais pas changer de fenêtre devant vous juste pour vous montrer que je peux changer des fenêtres devant vous."
+ ],
+ [
+  1868,
+  "J'utilise un outil qui s'appelle AeroSpace, qui a un nom bien plus joli que son ancêtre qui s'appelle i3. Il y a des gens qui utilisent i3 dans la salle pour montrer à mes collègues qui sont en rang devant de dire : \"Oh, wow ! Toute la rangée du fond\". En fait, j'ai des collègues juste là qui croient que personne n'utilise ça, et l'autre salle pourra jamais vérifier."
+ ],
+ [
+  1886,
+  "Donc Avec un raccourci clavier, l'idée, c'est ce que je vous disais tout à l'heure, c'est de pouvoir ouvrir ma messagerie, c'est de pouvoir ouvrir mon navigateur. Si je change mon navigateur, je mets le même raccourci, donc en fait, j'ouvre toujours mon navigateur. J'ai pas besoin de savoir qui s'appelle Arc, Chrome, Dia."
+ ],
+ [
+  1901,
+  "En fait, je m'en fous, je veux un navigateur, j'ouvre mon navigateur. Et aujourd'hui, c'est devenu un réflexe, ce qui veut dire que c'est pas un mensonge quand je vous dis que je peux envoyer un message. Je l'ai eu fermé, je vais pas le démo parce que j'ai trop peur de vous et de rater, mais je pourrais. Faut me croire."
+ ],
+ [
+  1917,
+  "Pour le côté intellectuel, il faut que je cite un auteur antique. Marc Aurèle, d'en penser pour moi-même, a dit : va toujours par le chemin le plus court et le chemin le plus court est le tracé par la nature. Voilà."
+ ],
+ [
+  1932,
+  "Si vous voulez retenir quelque chose et que vous vous en foutez de la déexit, vous pouvez retenir ça. Mais j'ai discuté avec Claude parce qu'on est en 2026 et Claude il a dit : en vrai, c'est pas ça qui voulait dire. Ce qui voulait dire, c'est le chemin le plus court, c'est l'utilisation du clavier."
+ ],
+ [
+  1947,
+  "Encore une fois, mon discours est non contractuel et ma source c'est Claude. Ça m'amène à mon troisième axe, qui est l'économie d'énergie et l'économie minutieuse des gestes que je vais faire pour faire des actions."
+ ],
+ [
+  1963,
+  "En un mot, en six moins de souris, plus de clavier. Je choisis mes applications parce que je peux naviguer au clavier dedans. Je navigue au clavier parce que ça me permet de pas avoir besoin d'avoir une confirmation visuelle pour savoir que mon action est bonne et je navigue au clavier parce que les raccourcis se recoupent sur notion calendrier quand je veux espionner mon collègue pour savoir quand est-ce qu'il sort de réunion pour pouvoir l'attraper lui dire oh j'ai un truc avec toi à voir on va boire un café alors que j'ai une vraie question à lui poser mais je la pâtre avec de la caféine j'appuie sur C pour créer un événement et c'est la même chose quand j'écris des mails j'utilise Park pour créer un mail"
+ ],
+ [
+  2003,
+  "c'est comme Créer un événement, c'est la même touche. Donc, ça facilite les chemins que j'ai. En fait, je dis juste, je suis dans un événement. Enfin, je suis dans mon calendrier. Je veux créer un événement, c'est c'est. Je suis dans mes mails. Je veux créer un mail, c'est c'est. Bon, voilà. Ça me permet d'être quelqu'un de très simple psychologiquement."
+ ],
+ [
+  2022,
+  "Faire mieux et faire moins, et l'inverse aussi. Dans mon Terminal, ça se traduit par le fait que je ne tape jamais deux fois une commande. Je tape La première fois une commande où je dis écho, il est beaucoup trop tard pour coder."
+ ],
+ [
+  2037,
+  "J'ai pas mis l'heure, mais il était vraiment beaucoup trop tard pour écrire ça. Et quand je recommence une commande, ça choisit la dernière que j'ai tapée qui a le même début. Donc ça fait que à ce moment-là j'ai de l'auto-suggestion sur ce que j'utilise."
+ ],
+ [
+  2052,
+  "C'est des plugins qui vont exister dans votre bashrc. J'ai pas mis les noms, mais je vous donnerai une astuce plus tard pour pouvoir l'espionner ma config. Bref. Je tape moins. Il y a des commandes, par exemple des commandes Git."
+ ],
+ [
+  2071,
+  "Je vais dire affreux, le mot est évidemment beaucoup trop exagéré, mais Git Remote Origin Slash Dollar Parenthèse parce que j'ai envie d'être cool et je dis Git Main Branch comme ça, ça marche sur Main et sur Master. Bref, c'est long, donc je tape quelques lettres."
+ ],
+ [
+  2088,
+  "Et l'astuce, c'est de dire si j'ai envie de le voir dans mon historique, comme on a vu juste avant. J'étends mes alias comme ça. Quand j'appuie sur espace, je passe de cinq lettres. à la vraie commande. Et quand je travaille avec quelqu'un, bah ça lui permet de voir que je suis en train de faire un Ebase et pas que je suis en train de faire Groboam."
+ ],
+ [
+  2105,
+  "C'est quand même plutôt utile. Pardon, j'ai bu dans mon micro, ça doit être affreux pour l'autre salle. Quelque chose qui est transposable si vous faites autre chose que du développement et tapez dans un Terminal dans votre journée, ça va être de créer ce qu'on appelle des snippets."
+ ],
+ [
+  2123,
+  "Donc, c'est-à-dire, je vais taper Une recommandation de Recas que je suis, c'est de préfixer par point d'exclamation et je tape point d'exclamation email et ça m'écrit vraiment mon email. Donc ça remplace mon texte par mon adresse mail. Voilà, vous avez compris."
+ ],
+ [
+  2139,
+  "Je le fais aussi pour des caractères spéciaux. J'ai aucune touche sur mon clavier qui fait le petit emoji commande. Donc je fais pardon point d'exclamation cmd et ça m'écrit le commande. J'ai envie de vous faire une démo, mais j'ai pas préparée."
+ ],
+ [
+  2154,
+  "Normalement, je peux le faire les yeux fermés. J'ouvre mes notes et si je tape email, j'ai mon email. Je peux même zoomer. Je vois pas ce que je fais, mais le courrier. Ok, je dézoome. Let's go. Ça me sert aussi, mais ça faut pas dire à mon manager quand je suis en retard."
+ ],
+ [
+  2170,
+  "J'écris retard et ça m'est. Bonjour, veuillez m'excuser suite à un imprévu. J'aurai un peu de retard. J'espère être là pour 14h48, sachant que cette heure-là, en fait, c'est un Play Soldier dynamique, c'est-à-dire que si je retape ça dans deux minutes, l'heure se sera mise à jour. Je me prévois toujours dix minutes de marge."
+ ],
+ [
+  2187,
+  "Voilà. Ça s'enregistre. J'ai le même principe quand je travaille dans un navigateur. Parfois, j'ai envie d'avoir une information qui vient d'une source que je choisis. Par exemple, ça peut être Wikipédia. Je veux savoir la charge Cognitive load, comment ça marche."
+ ],
+ [
+  2202,
+  "Quoi ? Il y a trois types de charge Cognitive load ? Waouh ! Il faut que j'aille lire ça sur Wikipédia. Je veux pas aller sur Twitter pour savoir ce que c'est la charge Cognitive load. Je vais finir malade, sinon. Et pour ça, quand je tape une recherche dans mon URL, je préfixe par point d'exclamation W, j'atterris sur Wikipédia, ou alors je préfixe par point d'exclamation YT, j'atterris sur YouTube."
+ ],
+ [
+  2225,
+  "Et ça, ça me permet d'éviter de passer par Google où je clique sur YouTube. Allez sur la barre de recherche, vous avez compris. Je ne vais pas refaire la même mot huit fois, mais c'est un concept qui vient de DuckDuckGo. Ils ont ça déjà dans leur moteur de recherche et c'est très cool."
+ ],
+ [
+  2242,
+  "Et vous pouvez installer ce même mécanisme dans tous vos navigateurs. C'est quelque chose qui s'appelle Unduck. Je l'ai écrit quelque part sur la slide en blanc sur blanc. Il va falloir me croire. Workflow optimization, c'est un iceberg. C'est pour ça que je le projette pas, mais il faut."
+ ],
+ [
+  2260,
+  "Allez doucement. Ça peut aller très très loin. Il y a ce qu'on voit faire un copier-coller. La première fois qu'on fait Ctrl+C pour faire un copier-coller, on se sent cool. Et puis après, on fait une capture d'écran. Et puis après, on descend et on lance des applications."
+ ],
+ [
+  2276,
+  "Et puis après, on installe i3 que vous connaissez super bien le rendu fond. On se souvient. Et après, on descend dans les abysses. On passe en qwerty parce que les raccourcis sont plus faciles en qwerty. Et puis On se rend compte qu'en fait on écrit en français, donc en fait on n'utilise pas Querty, on utilise une version de Querty qui s'appelle Querty La Fayette."
+ ],
+ [
+  2295,
+  "C'est un vrai truc, allez voir, c'est trop bien. Et puis du coup on peut passer sous Vim parce qu'on est passé en Querty, et là après on est cool parce qu'avant on disait oui mais ils en font trop à être sous Vim, mais maintenant on peut dire maintenant c'est moi je suis sous Vim. Voilà. Et après il y a forcément des trucs d'aliens qui recompilent des bundles, qui disent non je vais installer Linux quand même sur ma machine."
+ ],
+ [
+  2314,
+  "Je te jure assez Linux, ça marche trop bien. Ils ont une doc sur. Non mais quand on vous dit ça marche, en fait, bref. Comment on trouve les outils, ça c'est super important. La raison pour laquelle j'ai pas listé tous les outils, c'est qu'en fait c'est une démarche qui doit venir de vous parce que tout le monde est différent."
+ ],
+ [
+  2330,
+  "Donc vous avez des besoins différents, des appétences différentes. Vous aimez peut-être pas forcément taper sur votre clavier. En même temps que moi, j'ai vu votre réaction quand j'ai parlé de cacher des icônes. Je sais qu'on est différent. Et la première étape, ça va être de nommer votre friction, de dire ah ceci me saoule."
+ ],
+ [
+  2348,
+  "Il y a peut-être pas toujours, vous connaissez pas toutes les frictions que vous avez, vous avez peut-être pas toujours confiance que conscience pardon que ça gratte, mais ça peut gratter. Ensuite, on va faire le pari que quelqu'un a le même problème que vous, pas forcément de cacher des icônes, mais sûrement que quelqu'un a déjà pensé à résoudre cette friction et il y a potentiellement un outil ou une façon d'utiliser un outil qui permet déjà de répondre à votre besoin."
+ ],
+ [
+  2374,
+  "L'étape d'après, évidemment, c'est d'aller chercher un outil et en fait. l'étape que je ne nomme pas parce qu'elle est oubliée mais en vrai c'est surtout parce que c'est la plus dure c'est de prendre une nouvelle habitude c'est super dur c'est un processus qui demande à réapprendre des choses c'est comme si vous ne vous n'êtes pas russeophone et vous voulez apprendre le russe il faut réapprendre l'alphabet On a l'impression que c'est immense, mais c'est quand même un petit peu rigolo."
+ ],
+ [
+  2398,
+  "On se voit progresser, ça nous fait gagner du temps. Je vais devoir accélérer et remettre un mot compliqué. La vaccination thérapeutique, c'est quoi ? La vaccination thérapeutique, c'est de dire on va implémenter un environnement dans lequel la maladie va être traitée."
+ ],
+ [
+  2417,
+  "Et je vais vous présenter des habitudes qu'une équipe au sein d'une boîte peut prendre pour éviter que les frictions se répètent. Et se tirer tous vers le haut. Une équipe qui soigne, c'est important. Faites surtout un bon environnement parce que vous travaillez sûrement avec des gens qui vous ressemblent un peu, puisque vous êtes au moins dans la même entreprise."
+ ],
+ [
+  2435,
+  "Donc vous avez peut-être le même SSO, les mêmes password managers, les mêmes contraintes, et donc vous avez peut-être les mêmes solutions pour répondre à ces frictions que vous pouvez avoir. La première règle, c'est de ne pas imposer, c'est de questionner."
+ ],
+ [
+  2451,
+  "Au lieu de dire Ah, tu dois utiliser VIM. Parce que c'est vraiment le meilleur éditeur de code de la planète. Ça c'est la meilleure façon de braquer des gens. J'ai vu. Pour ceux qui connaissent les Git Worktrees, y en a qui connaissent pas. Ok."
+ ],
+ [
+  2467,
+  "Eh ben, j'ai une doc à vous déconseiller dans ma boîte. C'est une fonctionnalité qui permet d'avoir deux versions du repo sur deux branches différentes, en gros, et de bosser en parallèle dessus. C'est très cool. Il y a une documentation qui a été écrite dans ma longue carrière de De boîte qui a tellement fait peur aux devs que les gens ont cru que c'était une fonctionnalité affreuse."
+ ],
+ [
+  2489,
+  "Ça mettait plus de temps à lire la vraie doc que la doc raccourcie de la personne qui a dit faut utiliser ça comme ça. Donc c'est vraiment mauvais de faire ça. À la place, on va questionner. On va dire, t'as déjà utilisé les worktrees ? Tu connais ? Non ? Bah moi j'ai utilisé un peu, j'ai fait ça."
+ ],
+ [
+  2506,
+  "Et enfin voilà, il faut une approche ouverte quoi. On n'a pas les réponses. Le but c'est d'avoir des curieux et des curieuses. Qui viennent poser des questions et dire ah y a un outil que tu utilises là pour faire des captures d'écran c'était très cool et tout c'était quoi et bam on fait de alors c'est pas l'immunité collective je voulais rajouter un terme médical j'en ai pas trouvé mais voilà en fait on se contamine avec des bonnes habitudes l'idée pour ça c'est de faire découvrir aux autres donc le partage c'est très cool si vous êtes là je pense que vous avez un petit peu la culture d'apprendre des choses si je suis là c'est que j'ai un peu la culture de parler Donc, ce qui est important, c'est de dire qu'on ne sait pas toujours qu'on a des"
+ ],
+ [
+  2547,
+  "frictions. Vous ne saviez peut-être pas que vous étiez nul en copier-coller. Bon, maintenant vous le savez. Est-ce que ça veut dire que vous serez meilleur ? C'est votre problème. Pour ça, je conseille des listes. Il y a les listes sur GitHub. Il y a les listes awesome qui regroupent tout un tas d'outils et de ressources sur un sujet spécifique."
+ ],
+ [
+  2565,
+  "Spécifique, ça ne veut pas forcément dire lié au dev ou aux DevFront ou à la DX ou à m6.fr, mais ça va des outils de CLI jusqu'aux meilleurs livres de fantasy. Donc il y a vraiment tout, et le fait de voir une liste, c'est on va tomber sur des trucs et se dire ah mais je savais pas qu'on pouvait faire ça, je m'étais jamais posé la question."
+ ],
+ [
+  2583,
+  "Bref, je parle de Recast une fois de plus, je ne suis toujours pas payé, mais Recast est un outil qui va nous permettre d'installer des extensions pour, par exemple, moi j'écoute de la musique, j'ai installé l'extension Spotify et ça me permet de gérer Spotify au clavier. Je pourrais le faire pour gérer mes fenêtres au clavier parce qu'il y a une extension pour gérer ces fenêtres."
+ ],
+ [
+  2600,
+  "Bref, on partage, on partage ses trouvailles, on partage ses outils, on partage ses petites pépites, on partage des articles qui sont cool sur ah tiens la charge Cognitive load, on en parle et on dit qu'il faut écrire du code simple pour simplement le lire."
+ ],
+ [
+  2615,
+  "Eh ben cool, c'est quoi l'article ? Ne le garde pas pour toi. Truc encore mieux, c'est de partager vos canots de veille, c'est-à-dire que un article qui est bien, c'est cool. Partagez comment vous l'avez trouvé, ça permet de maintenir une culture de la veille qui est cool. Malheureusement, j'ai une mauvaise nouvelle, il n'y a pas de doctolib qui existe pour prendre rendez-vous, pour faire une consultation, pour améliorer votre quotidien."
+ ],
+ [
+  2638,
+  "Donc, si vous avez eu un emploi du temps qui ressemble à ça, j'ai une petite technique que j'ai volée d'une chef qui me donnait des conseils, qui s'appelle la compression du temps. L'idée, c'est la deuxième merveille de cette planète après l'eau, c'est la machine à café."
+ ],
+ [
+  2654,
+  "Ça, ça va vous aider à gagner du temps parce que vous allez croiser des gens qui ont creusé pendant trois heures un outil ou une façon de faire, qui vont vous raconter le temps que votre café coule, comment vous pouvez l'intégrer dans votre quotidien. Ou alors, buvez des cafés. L'idée pour répondre à : ça fait dix ans que je fais comme ça."
+ ],
+ [
+  2671,
+  "Il faut se mettre à la place de la personne qui le dit et entendre. Changer me coûterait plus cher que ce que ça me rapporte. Donc, il faut fournir du clé en main. Désolé, je vais le répéter, mais c'est pour ça que je conseille Recast. C'est parce que ça fonctionne quand vous l'installez."
+ ],
+ [
+  2686,
+  "Donc, vous avez déjà de quoi continuer. Et je conseille des outils comme Recast. Je ne conseille pas que ça. Pour partager la connaissance, ce qui est cool, c'est documenter sa config ou de documenter ses astuces. Vous pouvez faire du Markdown parce que c'est cool."
+ ],
+ [
+  2702,
+  "Un agent peut le lire, un agent peut vous aider à choisir des outils. Mais si vous voulez concurrencer le vieux dev qui versionne sur un repo les dot files, vous pouvez lui apprendre un nouvel outil qui s'appelle chez moi. Le nom est français cocorico, et c'est un outil qui va permettre de structurer un petit peu comment on versionne de la config."
+ ],
+ [
+  2722,
+  "Vous pouvez mettre n'importe quel fichier dedans. C'est très cool. Allez voir chez moi. Petite pause fraîcheur. On y va petit à petit. J'ai lu un article qui n'a rien du tout à voir avec le dev, dont le titre est : Est-ce que c'est assez bien ?"
+ ],
+ [
+  2741,
+  "En fait, c'est la mauvaise question. On a un adage qui dit : Le mieux est l'ennemi du bien. On y va marche par marche, on s'améliore, on respire. La semaine prochaine, j'ai Quelques recommandations pour vous, c'est une prescription médicale."
+ ],
+ [
+  2758,
+  "Si j'avais été docteur, en tout cas, ça l'aurait été. En attendant que mon ordi démarre la semaine prochaine, je demande : Ah, tu utilises un presse-papiers ? À la machine à café, vous allez évoquer, donc j'évoquerai aussi la friction et la charge Cognitive load en choisissant parmi radar, silence et parcimonie, parce qu'en plus les titres sont cool."
+ ],
+ [
+  2784,
+  "Je prévois la prochaine friction que j'enlève, et surtout je demande autour de moi, et si vos outils faisaient un peu plus pour vous. Merci beaucoup de m'avoir écouté. Sur votre gauche, sur la gauche, il y a le lien de mes slides dans un état, voilà."
+ ],
+ [
+  2813,
+  "Je mets au propre, mais j'ai un peu paniqué dans le train hier, donc tout n'est pas push. Mais d'ici demain, ce sera propre. Et à droite, c'est le QR code de feedback. Faites-moi du feedback, que ce soit bien ou nul. Voilà."
+ ],
+ [
+  2830,
+  "Combien de temps j'ai ? J'ai trente secondes pour les questions. Ça suffit. Alors, la première question que vous allez me poser, c'est quoi recast ? Rekaz, c'est une application Mac OS, c'est des extensions, c'est un presse-papiers, c'est trop bien. Je mets deux QR codes et je vous laisse pas le temps de le scanner."
+ ],
+ [
+  2845,
+  "La deuxième question, c'est pourquoi c'est que du Mac OS, c'est nul. En fait, je parle que de ce que je connais et de ce que j'utilisais. Désolé pour ceux qui utilisent Vim. Voilà, et je remets les QR codes et j'arrête de vous embêter."
+ ],
+ [
+  2860,
+  "Je disparais pas. Si vous avez des questions, voilà. Non, je disais que je voulais pas de questions. Merci. Merci à vous."
+ ]
+]

@@ -1,0 +1,566 @@
+[
+ [
+  11,
+  "Parler de génération procédurale dans le monde du jeu vidéo, et on va du coup aborder ça un petit peu ensemble pendant 50 minutes. Je me présente, je m'appelle Florian, en règle générale les gens m'appellent Flo et j'aime bien puisque du coup ça m'évite d'avoir i e n i e n t i a n t à la fin."
+ ],
+ [
+  26,
+  "Donc voilà, au moins personne se pose la question sur la bonne orthographe de mon prénom. Je suis consultant pour une société qui s'appelle Zenika et je viens de Clermont-Ferrand, donc je fais un petit trajet en train pour venir jusqu'ici, plutôt sympathique. Et je suis du coup accompagné de Goose."
+ ],
+ [
+  41,
+  "Oui, donc c'est là un Gooseien. On connaît plutôt son nom de Goose sur Internet. Les confs, toi. Donc je suis aussi consultant à Clermont-Ferrand. J'habite plutôt vers Lyon, mais. Je préfère le dernier à Lyon."
+ ],
+ [
+  56,
+  "Et puis, c'est cool de faire stock avec vous. Ça fait un moment que j'en avais envie. Et donc, ben, on va vous parler donc des donjons."
+ ],
+ [
+  71,
+  "Que jeunes aventurières et aventuriers. Et merci de m'avoir invité parce que du coup c'est ma première à Sony Tech et c'est une super conférence. En effet, c'est vrai que c'est nouveau pour toi. Moi, j'avais été déjà venu l'année dernière, c'était vraiment trop bien. Donc. Par contre, là, je vois qu'il y a Gudalfe le vieux qui arrive et je pense qu'il n'est pas là pour le talk."
+ ],
+ [
+  90,
+  "Bonjour. Tes papiers, s'il vous plaît. Tu les as pas sur toi, Goose ? J'arrive, j'arrive parce qu'il est bizarre quand même. C'est pas nous, c'est l'organe."
+ ],
+ [
+  106,
+  "Hop. Le pied est parti. C'est pas nous. Ah."
+ ],
+ [
+  126,
+  "On admire la résilience. Bon, Goose s'est fait embarquer par la police aux frontières de Sonytech. Il va falloir qu'on aille le chercher, et pour aller le chercher, il va falloir qu'on parcourt un monde dangereux et hostile jusque à l'accueil de Sonytech."
+ ],
+ [
+  143,
+  "Et du coup, on va traverser un monde, et ce monde, il est généré procéduralement. Et en fait, on génère depuis quasiment toujours dans l'histoire du jeu vidéo. On génère pour deux raisons. majeur la première c'est avoir une nouvelle expérience à chaque lancement ça ça a été quelque chose qu'on a vu dès le départ dans le monde du jeu vidéo puisque les premières générations procédurales pour avoir une nouvelle expérience de jeu à chaque fois qu'on lance une partie ça date de Binary Apple Manor ça date de soixante dix huit et le but en fait c'était d'aller explorer des petits donjons qui du coup étaient générés à chaque fois qu'on démarrait un nouveau jeu bon la partie donjon on n'y est pas encore là on est en train d'explorer des monts donc on"
+ ],
+ [
+  183,
+  "va passer assez vite dessus Et quelques années plus tard, il y a eu un jeu vraiment majeur, fondateur, qui s'appelle Rogue et qui a donné son nom à tout un sous-genre du jeu vidéo, le roguelike. Le roguelike, c'est un jeu qui a une boucle de gameplay qui est assez simple, qui va être assez punitive."
+ ],
+ [
+  202,
+  "Et le but du jeu, c'est de réussir à aller de plus en plus loin dans le jeu au fur et à mesure qu'on fait des parties, puisqu'on va gagner des skills, on va gagner de l'équipement qui va être persistant et qui va rester entre les parties. Et tout le but du jeu. C'est du coup de pouvoir relancer dix fois, cent fois, mille fois la même boucle de gameplay, en ayant toujours à chaque fois des variations pour pas finir par s'ennuyer."
+ ],
+ [
+  221,
+  "Parce que si à chaque fois qu'on relance le donjon, c'est le même donjon qui génère, c'est le même monde qui génère, bon, ça va être sympa, mais on va très vite arrêter le jeu. Dans les jeux plus récents qui s'en servent également pour des environnements un petit peu fermés, il y a FTL (Faster Than Light) qui est sorti en 2012. Et là, en fait, le but de FTL avec la génération procédurale, c'est de générer un réseau de galaxies différent."
+ ],
+ [
+  241,
+  "Donc à chaque fois que vous allez démarrer le jeu, vous ne savez pas dans quel ordre vont être les secteurs qui sont neutres, les secteurs qui sont stylés, les secteurs qui sont qui sont en violet, donc j'ai perdu le nom nébuleux. Donc voilà un petit peu pour la génération de donjons, et là le but vraiment est très simple, la même boucle de gameplay, la plus simple possible qu'on va répéter à l'envi."
+ ],
+ [
+  260,
+  "Mais on s'en sert également pour générer depuis maintenant une bonne décennie des mondes extérieurs, tout simplement pour garantir aux joueurs un monde ouvert, les fameuses open world. Vu que c'est un monde ouvert, on est incapable d'aller le générer, d'aller le créer manuellement pièce par pièce, et du coup le but du jeu, ça va être d'utiliser des algorithmes pour aller faire cette génération."
+ ],
+ [
+  280,
+  "L'exemple le plus courant que tout le monde connaît, c'est Minecraft. Ça a été un des précurseurs, ça a été un des jeux qui a prouvé qu'on pouvait faire de la génération quasiment infinie. Le but de Minecraft, très simple, on a un monde qui se génère, un monde rempli de cubes, et on va devoir l'explorer, on va pouvoir aller Farmer des monstres pour obtenir des loot spécifiques, on va pouvoir construire sa maison, à peu près modifier ce qu'on veut sur le terrain, à pouvoir aller explorer et on va pouvoir faire ça sur des millions et des millions de cubes."
+ ],
+ [
+  310,
+  "On va pouvoir se déplacer à l'infini sur notre monde. On a également deux, trois petits autres jeux qui sont sortis et qui ont ce même principe-là. Don't Starve que j'aime beaucoup, qui est globalement un Minecraft ultra énervé sur la survie. Donc là c'est pareil, Don't Starve. Chaque fois que vous lancez une partie, vous allez avoir un monde différent, une map différente, des emplacements d'objets, etc."
+ ],
+ [
+  330,
+  "Et puis en un peu plus récent, on a aussi Valheim qui est sorti en 2021. Et là, le but du jeu, c'est à peu près le même : c'est de la survie, avec des mécaniques de gameplay de jeux qui sont différentes. Et à chaque fois que vous lancez une nouvelle partie de Valheim, vous avez une nouvelle une nouvelle carte et une nouvelle expérience, du coup, tout en gardant les mêmes expériences de gameplay."
+ ],
+ [
+  349,
+  "Et du coup, pour générer ces mondes-là, on a plein d'algorithmes qui existent. Et le premier algorithme, le plus ancien de tous, c'est l'algorithme du déplacement du point médian. Et en fait, le principe, il est assez simple. C'est qu'on a juste ici une carte. Alors oui, c'est quatre carrés noirs sur un fond blanc, mais ouvrez vos chakras, c'est une carte de jeu vidéo."
+ ],
+ [
+  368,
+  "Et on va prendre les quatre points, les, on va prendre les quatre coins de notre carte, et on va leur donner des valeurs aléatoires. S'il y a des personnes qui sont daltoniennes, je suis désolé. C'est le seul passage où ça fait un très fort usage des couleurs."
+ ],
+ [
+  383,
+  "Donc en haut à gauche, on va lui donner un, on va lui donner une valeur un. Donc ça va être Par exemple, un niveau très très bas. Ensuite, là-bas, en haut à droite, on va être sur du 7-8, donc on va être plus sur un haut dénivelé, et ainsi de suite. Et une fois qu'on a ces quatre points-là sur les quatre coins, on va calculer les points au milieu de ces droites."
+ ],
+ [
+  403,
+  "Et pour faire ça, on va juste prendre la médiane entre les deux points qui le composent, et on va rajouter de l'aléatoire. Donc on pourra dire, ah, là, admettons ici, on a un et un six, ça va être soit trois, soit quatre, soit cinq. Donc ça va pas être une valeur absolue, on va laisser un petit peu aléatoire pour avoir tout simplement de la génération de cartes qui ne soit pas non plus complètement homogène, puisque si on ne mettait pas aléatoire, en fait, on aurait juste une très jolie, on aurait juste une très jolie pente sur l'intégralité de notre carte, pas très intéressant."
+ ],
+ [
+  429,
+  "Donc là, on fait en sorte à lui rajouter un petit peu d'aléatoire. Et ensuite, on calcule le point du centre. Donc là, c'est la moyenne des quatre points qu'on vient de calculer avec une fois de plus de l'aléatoire. Et ensuite, on va redécouper notre carte. et on va recalculer les mêmes points les points du milieu et on va redécouper et ainsi de suite et on va faire ça jusqu'à avoir pixel par pixel une carte de jeu complète générée grâce à cet algorithme là dans la pratique ça donne ce truc là et là du coup il va falloir que je m'amuse un tout petit peu avec les générations pour tomber sur quelque chose d'assez intéressant tac hop ouais là ici c'est pas mal alors je sais"
+ ],
+ [
+  470,
+  "pas si vous le verrez beaucoup sur le pro jeu ouais ici Donc là, en fait, on a notre monde qui a été généré en utilisant notre système. On prend nos quatre points sur le sur le carré, ainsi de suite. Et on a un monde qui ressemble à quelque chose. Là, on peut voir, on a un océan. Ensuite, on a un petit banc de sable."
+ ],
+ [
+  485,
+  "On a des plaines, des montagnes, etc. Il y a quand même une petite limite avec cet algorithme-là, c'est que étant donné qu'on est en train de calculer des lignes et des valeurs moyennes sur des lignes, on va pouvoir avoir des des cassures nettes, en fait, des glitches qui ne sont pas censés exister."
+ ],
+ [
+  502,
+  "Là, par exemple, vous l'avez. En fait, le bâton de Gandalf m'aurait été très utile. Est-ce que il est allumé ? Oui. Là, juste ici, là, vous avez une espèce de petit truc blanc. C'est pas un glitch du vidéoprojecteur. C'est vraiment un artefact en fait sur la génération. C'est une de nos lignes en fait qui s'est générée avec un ensemble de valeurs qui était plus haute que le reste, tout simplement, puisque nos points vont influer les nouveaux points."
+ ],
+ [
+  522,
+  "Les points déjà calculés vont influer les nouveaux points, et on va du coup avoir ce genre de glitch complètement horizontaux ou complètement verticaux. En vertical, on en a pas là. mais on pourra avoir exactement la même chose en verticale. Donc, on a quand même des petites limitations, on a des impuretés sur la carte, on a quelque chose de pas très réaliste qui apparaît."
+ ],
+ [
+  539,
+  "Il existe des variantes de cet algorithme-là qui permettent de supprimer en grande partie ces petites incohérences, ces petites incohérences. Mais les gens ont ensuite trouvé d'autres algorithmes et on va du coup parler maintenant de l'algorithme le plus connu de tous, c'est l'algorithme de Perlin."
+ ],
+ [
+  558,
+  "Et du coup, on va parler un petit peu de un petit peu de de bruit de perles. Pour les gens qui ont un peu plus de trente ans, ce truc-là, vous voyez à peu près ce que c'est. C'est votre télé quand l'antenne radio arrive à rien capter. Alors moi, j'ai moins de trente ans, mais j'ai un du cantal, donc je suis un joker. Je fais plus vingt sur mon âge et ça marche quand même."
+ ],
+ [
+  573,
+  "Donc j'ai le droit de faire la blague. Et du coup, ce truc-là, en fait, globalement, vous, c'est pas de l'aléatoire complet en fait. Ça correspond à ce que l'antenne arrive à capter, donc notamment du fond diffus cosmologique. Bon, ça a pas trop nous servir pour aujourd'hui, mais dans l'idée, on va quand même utiliser quelque chose assez similaire."
+ ],
+ [
+  591,
+  "En fait, le bruit, le bruit de Perlin, ça va être un bruit qu'on va structurer. Donc, on va obtenir de manière mathématique, et on va pouvoir empiler des bruits de Perlin pour aller rajouter. Ajouter de la précision au fur et à mesure. À la base, le bruit de Perlin, ça a été créé pour faire des textures."
+ ],
+ [
+  606,
+  "Donc, ça n'a pas du tout été créé pour faire des cartes. On s'est vite rendu compte après que ça marchait super bien. À la base, le bruit de Perlin, ça a été fait pour générer de manière procédurale des textures pour le film Tron qui est sorti en 82. En fait, dans ce film-là, vous avez plein de textures qui ont été générées automatiquement par Perlin."
+ ],
+ [
+  624,
+  "Et on s'est rendu compte après que ça marchait super bien. Donc, on l'a gardé. Sachez qu'il existe plusieurs variantes. Du bruit de Perlin en fonction de ce que vous voulez faire. Donc il y a du value noise, il y a du gradient noise, c'est l'original, c'est ce qu'on va voir aujourd'hui. Il y a du simple x, il y a du salt noise."
+ ],
+ [
+  639,
+  "C'est des changements assez techniques dans la manière dont est généré le truc. Et comme je ne suis pas mathématicien, ne me posez pas trop de questions sur cette partie-là parce que je ne pourrai pas vous répondre de manière ultra détaillée. Donc on a quand même quelques variantes qui existent. Globalement, le bruit de Perlin, quand on va le mettre en pratique, ça va donner ce petit truc-là."
+ ],
+ [
+  657,
+  "Alors, juste avant de vous expliquer ce qu'on est en train de voir, je vais juste faire une petite animation. Et là, du coup, ici, vous voyez un bruit de Perlin qui est en train de se qui est en train de se générer. Globalement, le bruit de Perlin, c'est assez simple. On prend notre espace qu'on va diviser en grille."
+ ],
+ [
+  674,
+  "Donc, au final, comme notre déplacement de point médian auparavant, et on va donner à chaque point de la grille un vecteur aléatoire. Donc, un vecteur, c'est un objet mathématique. C'est une direction et une intensité. Globalement. Donc en fait nos points vont tous avoir envie de se vont tous avoir envie d'aller se balader ailleurs sur notre carte avec plus ou moins de force, plus ou moins d'intensité et c'est ce qui va nous permettre d'obtenir ce bruit là."
+ ],
+ [
+  696,
+  "Et on va du coup avoir tous ces vecteurs là et on va calculer le produit scalaire. Donc on va aller additionner, multiplier ces vecteurs là entre eux pour obtenir ce résultat et ça va nous donner un bruit de perle. Et pour ajouter des détails, on va du coup on va superposer des bruits de perle."
+ ],
+ [
+  711,
+  "Donc c'est pour ça que là quand j'anime, vous avez un premier bruit de perle qui génère, puis vous en avez un deuxième qui vient se placer. au dessus un troisième encore au dessus et on va s'en servir en fait pour affiner le résultat c'est ce que vous voyez au fur et à mesure qui apparaît en fait on part sur quelque chose de très vague voilà qui ressemble à pas grand chose et petit à petit on va venir affiner du coup les formes et ça nous permet d'obtenir un résultat à peu près intéressant et utilisable pour faire de la carto on a deux paramètres du coup pour jouer un petit peu sur ce qui est capable de faire le bruit de perlin la première ça va être la fréquence qu'on appelle aussi la lacunarité c'est le petit paramètre qu'on a juste là c'est ce qui va définir la taille de nos vecteurs donc"
+ ],
+ [
+  752,
+  "globalement si je prends une très grosse lacunarité hop vous pouvez voir qu'en fait on a quelque chose avec énormément de variations en permanence c'est pas spécialement ce qu'on atteint quand on veut générer une carte sauf si vous voulez vraiment des montagnes qui ne font pas de sens dans la vraie vie auquel cas ça marche et globalement en fait la lacunarité elle est intéressante parce que c'est ce qui va donner l'impulsion à nos points d'allure."
+ ],
+ [
+  776,
+  "Donc, plus on va avoir une lacunarité faible, moins on va avoir de grosses variations de terrain. Là, vous voyez, j'ai énormément baissé la lacunarité. Au final, maintenant, j'ai des choses qui se dessinent de manière un peu plus nette. J'ai un lac, un vrai lac. Après, j'ai une petite plaine, j'ai des montagnes, et ainsi de suite. Donc, en jouant sur la lacunarité, on va pouvoir donner plus ou moins d'intensité entre guillemets à notre carte."
+ ],
+ [
+  795,
+  "Et ensuite, on a un deuxième paramètre, c'est l'amplitude, la persistance. Alors, je vais me remettre sur une lacunarité classique. Voilà. Un petit peu moins quand même, voilà. Et ensuite, la persistance, du coup, c'est ce qui permet de donner de l'importance à notre nouveau bruit de perlin par rapport à l'ancien."
+ ],
+ [
+  812,
+  "Et ça, c'est super important puisque le but de notre bruit de perlin, c'est d'aller superposer plusieurs bruits, ce qu'on appelle des octaves, pour obtenir de plus en plus de détails. Plus la persistance est élevée, plus mes anciens octaves, donc mes anciens bruits de perlin, n'ont pas d'importance."
+ ],
+ [
+  830,
+  "Tout simplement parce qu'en fait le nouveau écrase quasiment complètement l'ancien. Alors c'est pas de la superposition des calques, 10% de 10% d'opacité, c'est un tout petit peu plus complexe. Je ne vais pas rentrer dans le détail, sinon Gouz aura pas le temps de faire sa partie tout à l'heure. Mais l'idée vraiment de la persistance, c'est de se dire plus je mets une persistance élevée, moins mes bruits d'avant importent."
+ ],
+ [
+  850,
+  "Et du coup, moins mes bruits d'avant importent, plus je vais avoir des valeurs qui vont être complètement aléatoires parce que j'ai mes vecteurs qui sont en train de faire n'importe quoi en fait. Et du coup, j'ai vraiment quelque chose qui se rapproche de l'aléatoire complet. Donc là, je mets une persistance très forte. Ça signifie que mes anciens bruits de perles n'ont quasiment pas été calculés."
+ ],
+ [
+  865,
+  "Vous pouvez voir que c'est comme tout à l'heure, j'ai quelque chose qui n'a pas grand qui n'a pas grand sens en fait. Si je baisse la persistance, que je la mets vraiment au minimum, là, on va voir qu'au contraire, j'ai vraiment plus beaucoup de détails, parce qu'en fait, mes nouveaux bruits n'ont aucune importance par rapport à la première génération. Donc, ils ne vont pour ainsi dire rien affiner du tout."
+ ],
+ [
+  882,
+  "Et en jouant du coup avec ces deux paramètres-là, ce qui est génial, c'est qu'on va être capable d'aller générer des environnements radicalement différents. On va être capable d'aller faire des montagnes, on va être capable d'aller faire des grandes plaines, des steppes. On va être capable vraiment de faire des choses assez intéressantes. Minecraft fait un usage très intensif du bruit de perlin au quotidien dans Dans sa génération de monde."
+ ],
+ [
+  901,
+  "Et enfin, le dernier paramètre, mais qui du coup est un petit peu moins important parce que je vous l'ai expliqué auparavant, c'est le nombre d'octaves. Plus vous augmentez le nombre d'octaves, plus vous allez avoir du détail, par contre, plus votre génération va être lente, tout simplement, puisque c'est une génération de vecteurs aléatoires, puis tous les produits scalaires de tous ces vecteurs-là qu'on va réappliquer par-dessus."
+ ],
+ [
+  920,
+  "Donc, plus on met d'octaves, plus on va avoir du détail. Par contre, le détail va avoir un coût en termes de calcul. Donc, c'est pareil, ça va être une question d'aller trouver le juste milieu. sur notre sur notre génération. Bon jusque là c'est plutôt bien."
+ ],
+ [
+  935,
+  "On a réussi à à peu près à générer un monde avec deux algorithmes qu'on vient de voir le déplacement de points médians et notre bruit de Berlin. Par contre le souci c'est que mes mondes sont complètement aléatoires, ce qui signifie que si je trouve un monde génial dans Minecraft je peux pas vous le partager."
+ ],
+ [
+  951,
+  "Donc vous ne pourrez pas démarrer le même monde que moi. Il va falloir que je zip mon monde et que je vous l'envoie. Ça va être un petit peu relou. Et le deuxième problème, c'est que quand on fait du jeu vidéo, on a souvent, surtout avec de la génération aléatoire, des bugs un peu bizarres qui apparaissent sur des cas qu'on n'a pas anticipés."
+ ],
+ [
+  966,
+  "Là, l'utilisateur, il nous dit juste : \"J'ai lancé une génération aléatoire et ça a tout pété partout. C'est pas super pratique.\" Donc, en fait, on va utiliser ce qu'on appelle du PRNG, donc du pseudo random number generator. Et le but de ce truc-là, c'est qu'en fait, on va initialiser notre générateur de nombres avec une seed, donc avec une graine."
+ ],
+ [
+  985,
+  "C'est une chaîne de caractères aléatoire. Quand vous êtes dans Minecraft, si vous faites F3 dans votre Minecraft, vous verrez la seed qui a été utilisée pour générer votre monde. Et cette seed va permettre d'initialiser notre algorithme de génération de nombres aléatoires. Et ça va avoir pour effet de, du coup, rendre l'aléatoire prévisible, puisque si on lance deux fois le générateur avec la même seed, on aura les mêmes résultats, la même suite de chiffres qui sera tirée au fur et à mesure et dans le même ordre."
+ ],
+ [
+  1010,
+  "Donc, c'est quand même assez pratique. Et si je reprends encore Minecraft, désolé, je fais beaucoup de comparaisons à ce jeu-là, mais Parfait pour le talk. Si on reprend Minecraft, en fait, quand vous générez un monde aléatoire, ce qu'il fait, c'est qu'il génère une seed aléatoire, et ensuite il file cette seed au générateur, et à partir de là, c'est le générateur qui du coup n'est pas aléatoire, qui va vous générer tous les nombres qui servent ensuite à générer notre monde."
+ ],
+ [
+  1031,
+  "Donc c'est super pratique, tout simplement, puisque ça nous permet d'avoir notre monde qui maintenant est reproductible. Donc si l'utilisateur a un bug, il peut envoyer la seed, et nous ça nous permet de relancer avec les outils de débogue, comprendre ce qui se passe lors de la génération du monde, et ainsi de suite. Et ça nous permet aussi de partager notre carte avec des amis sans avoir besoin de leur donner ce qu'on a fait nous dans le monde."
+ ],
+ [
+  1051,
+  "Ils peuvent relancer un monde vierge pour après aller s'amuser. Bon, c'est plutôt sympa. On vient de générer un monde, une carte. On a vu comment faire pour que cette génération soit reproductible, même si on laisse pas mal de chance au hasard. Par contre, notre monde il est complètement vide."
+ ],
+ [
+  1066,
+  "Donc, on aimerait bien pouvoir le peupler. Parce que si vous avez déjà joué Minecraft, dans Minecraft il y a des plantes, il y a des arbres, il y a des caves. Donc des générations naturelles, ça serait bien de pouvoir le faire. Et du coup, pour ça, on va avoir bon l'approche, la bonne vieille approche à l'ancienne."
+ ],
+ [
+  1083,
+  "Je suis passé un petit peu trop vite, avec un petit peu d'aléatoire et des règles, on va pouvoir lui faire créer de nombreuses choses. Par exemple, un bloc de pierre a 0,05 % de chance de devenir un bloc de diamant s'il est entre la couche 11 et la couche 16. On va lancer ce truc-là, on prend tous nos blocs de pierre et puis bon bah une chance sur sur 2000."
+ ],
+ [
+  1103,
+  "Je vous ai dit que j'avais pas fait de maths. Je crois que c'est deux mille, mais désolé, c'est pas le cas. Il a une chance de devenir un bloc de diamant. Et ensuite, on va pouvoir lui rajouter d'autres règles, de dire, par exemple, si le bloc est entouré par un autre bloc de diamant, bon, ben là, il aura vingt-huit pour cent de chance de devenir un bloc de diamant. Donc, ça va nous permettre, en fait, d'aller faire pas mal de générations assez intéressantes pour aller placer des plantes de manière aléatoire, pour aller créer des gisements, ce genre de choses."
+ ],
+ [
+  1125,
+  "Donc ça, ça marche plutôt bien pour ce genre de choses. Pour les plantes, on a un système qui est assez puissant qui s'appelle le L-system donc le L est pour Lindenmayer c'est le nom de la personne qui a inventé cet algorithme là en 68 donc ça commence à remonter un petit peu quand même et le but de L-system c'est de pouvoir faire de la génération avec des règles prédéfinies c'est super intéressant quand on veut générer des plantes qui ont notamment une cohérence un arbre voilà un peuplier j'aimerais que mon peuplier soit réaliste mais je sais qu'en fait mon peuplier va avoir une structure particulière et j'aimerais bien qu'elle soit reproduite Donc pour ça, on a le L système."
+ ],
+ [
+  1164,
+  "Le L système, pour résumer assez rapidement, on démarre avec un axiome. Donc notre axiome c'est notre système au départ. C'est notre fonctionnement au départ. Donc là, on va juste dire f, et on va voir à quoi correspond cela juste après. Et ensuite, on va rajouter une règle qui va déterminer l'évolution de notre de notre point de départ."
+ ],
+ [
+  1181,
+  "Donc là, notre règle c'est ce truc là. Et là, ça signifie en fait notre f va devenir f crochet plus f. Donc ça veut dire que j'ai créé une branche qui part à gauche. Mon crochet se referme, donc je reviens sur ma branche principale F, donc je refais une deuxième tige droite crochet moins F, donc j'ai avoir une branche qui part à droite."
+ ],
+ [
+  1199,
+  "Mon crochet se referme. Et F à nouveau, donc on en fait une troisième tige, et ainsi de suite. Et en fait, en itérant à plusieurs reprises, on va pouvoir du coup générer des arbres qui vont toujours respecter cette manière-là. On peut bien évidemment, pour avoir un peu de réalisme, parce que là, si on applique ça cinq tours, on va voir notre arbre en fait juste il va s'étirer comme ça, mais ça a pas spécialement de sens."
+ ],
+ [
+  1220,
+  "On peut mettre plusieurs règles avec des propriétés qui leur sont propres. Donc de dire en fait, dans 30% des cas, ça va devenir ce machin-là. Dans 30% des cas, ça va devenir une autre règle. Et dans 20% des cas, ça va devenir une autre règle, et dans 20% des cas, ça va devenir encore une autre règle. Donc, ça nous permet de quand même rajouter un petit peu d'aléatoire et d'avoir des arbres qui sont tous différents, mais basés sur la même règle."
+ ],
+ [
+  1239,
+  "Et on va du coup itérer sur plusieurs fois. Donc, ça ressemble à ça d'un point de vue génération. Donc, hop, là, je suis sur l'axiome qui a été présenté juste avant. Donc, on peut voir qu'à en fait, à la fin de ma première itération, j'ai appliqué une fois ma règle, on retrouve bien ce que je vous ai dit juste avant."
+ ],
+ [
+  1254,
+  "Donc, mon premier F qui est juste là, c'est ma barre ici. Ensuite j'ai mon crochet f ici, puis j'ai à nouveau mon f la deuxième barre là, ensuite j'ai mon moins f la barre ici, et j'ai mon f final là."
+ ],
+ [
+  1269,
+  "Si j'iter deux fois, on va pas le faire en entier à chaque fois sur toutes les itérations, je vous promets, sinon ça va être long. Hop, on peut voir qu'en fait ici on a reproduit la même structure et qu'on retrouve bien ici notre même notre même fonctionnement. On a bien la première barre à gauche, deuxième barre à droite et troisième barre."
+ ],
+ [
+  1284,
+  "Et si on s'amuse à regarder la structure globale ici, on va retrouver le même résultat. Donc en itérant à plusieurs reprises, on va pouvoir obtenir des arbres qui vont respecter certaines certaines règles. Donc on peut s'amuser après à faire des arbres ramifiés, une heure de choses. Et on peut mettre de la probabilité multiple."
+ ],
+ [
+  1300,
+  "Donc là c'est ce que j'ai mis juste ici. Et là du coup si je génère, j'aurai à chaque fois des résultats différents. Et pourtant mes arbres respectent tous le même ensemble de cohérence. Donc ça c'est super intéressant. Ça nous permet de créer de la végétation qui est réaliste et qui ressemble à quelque chose. Et ça permet notamment, je vais prendre un autre jeu qui est Red Dead Redemption 2."
+ ],
+ [
+  1317,
+  "Parce que j'étais assis sortant pas longtemps dans Rockstar, on est plutôt dans l'actualité, dans Red Dead Redemption 2, heureusement qu'ils n'ont pas fait toutes les brossailles à la main, parce que sinon ils auraient passé 150 ans à tout modéliser. Donc ils ont utilisé notamment duel système pour faire des choses qui soient cohérentes, réalistes, mais sans se prendre la tête à tout faire manuellement."
+ ],
+ [
+  1333,
+  "Bon, on a vu pour la végétation. Maintenant la dernière partie qui nous reste, c'est les caves. Et là du coup pour les caves, on a un algorithme qui est super vieux et qui fonctionne très bien, c'est le step CA. J'ai même pas retrouvé la date. La première date à laquelle ce truc-là a été a été théorisé, donc ça date il y a quand même un petit bout de temps."
+ ],
+ [
+  1350,
+  "Et en fait, l'idée, c'est de se dire, si j'ai plus de cinq blocs autour de moi qui sont du qui sont des murs, je deviens un mur. Sinon, je deviens du vide. Et on va itérer à plusieurs reprises, ce qui va nous permettre en fait d'obtenir des formations de cavités à peu près naturelles. On va pouvoir jouer sur le seuil de naissance."
+ ],
+ [
+  1366,
+  "Donc là, je vous ai dit, si j'ai cinq blocs de murs, je deviens un mur. En fait, ça peut être quatre, ça peut être six, en fonction de ce qu'on veut faire, et le nombre d'itérations. Et ça va nous permettre d'avoir Des résultats assez différents. Donc là, on peut voir, hop, au fur et à mesure des itérations, on peut voir nos grottes qui vont se dessiner et qui vont se créer au fur et à mesure."
+ ],
+ [
+  1384,
+  "Par contre, on a un problème, et ça, quand on aura retrouvé Gouj, j'espère qu'il pourra vous aider un petit peu là-dessus. On a un problème, c'est que, hop, tac, je vais le faire avec ça. Ça va plutôt bien fonctionner. Ah ouais, non, là, c'est un petit peu compliqué quand même. J'aimerais bien avoir, voilà."
+ ],
+ [
+  1400,
+  "On a un problème majeur avec cet algorithme-là. C'est que les salles ne sont pas obligées de toutes s'interconnecter entre elles. Donc quand vous êtes en train de faire des caves, ça fonctionne bien, parce qu'on n'a pas besoin que toutes les caves se connectent, c'est pas du tout un problème. Par contre, si vous êtes en train de créer un donjon, c'est un algorithme absolument terrible pour faire un donjon."
+ ],
+ [
+  1418,
+  "Donc voilà, ça fonctionne bien par contre pour des caves. Là, on peut voir, on a des choses qui sont quand même assez assez cohérentes et qui fonctionnent plutôt bien. Bon, et ben je pense que là, on n'est pas trop mal pour construire notre monde, pour aller tenter d'aller retrouver Goose, parce que si on regroupe Tout ce qu'on vient de faire ensemble, que je prends mon bruit de perlin, mon step ca, du lindermayer system, du placement aléatoire, ben j'obtiens en fait ce truc là."
+ ],
+ [
+  1442,
+  "Donc là on peut voir que j'ai bien mes arbres qui sont générés. Alors j'en ai une partie c'est du fixe et puis les arbres qui sont un peu plus gros c'est du lindermayer system. J'ai bien mon terrain, ma topologie. Les carrés jaunes c'est des fleurs. Désolé, j'avais pas envie de me modéliser une fleur en 3D en srjs, donc j'ai mis un carré jaune, ça fait tout pareil."
+ ],
+ [
+  1459,
+  "Et on a bien, ici quand on regarde un petit peu la tranche, on a bien. On a bien des caves. Alors, ouais, ça se voit peut-être pas ouf sur sur le projet, mais en tout cas, on a bien des caves qui parcourent notre notre terrain. Donc là, on vient de réussir à générer l'équivalent d'un chunk dans Minecraft."
+ ],
+ [
+  1476,
+  "Et maintenant, lorsque l'utilisateur va se déplacer, eh bien, en fonction de la direction vers laquelle il va aller, on va générer un deuxième chunk, puis un troisième, puis un quatrième, puis un cinquième, et ainsi de suite. Et du coup, on est plutôt content. On a réussi à faire un monde qui est cohérent. Sachez qu'il existe plein d'autres algorithmes de génération qu'on n'aborde pas aujourd'hui soit parce que c'est des maths beaucoup trop énervés pour que je puisse les comprendre soit parce que sinon il nous aurait fallu quatre heures trente de Plus, on peut notamment avoir des algorithmes qui permettent de simuler de l'érosion et des mouvements de terrain."
+ ],
+ [
+  1505,
+  "Ça, c'est très utilisé notamment dans des bureaux d'études techniques. Donc là, on sort un petit peu du domaine du jeu vidéo. Je crois qu'il y a également dans Stipe, qui est un jeu qui était sorti il y a quelques années, fait par Ubisoft, où il y avait des simulations d'avalanches réalistes. Donc voilà, sachez qu'on peut modéliser ce genre de choses."
+ ],
+ [
+  1520,
+  "Ça fonctionne pas trop mal. On a également des algorithmes qui permettent de prendre des continents que vous avez générés et de les transformer en îles. C'est super pratique. Si vous avez un monde, typiquement, si vous voulez faire un jeu basé sur Aquaworld, c'est bien d'avoir des îles plutôt que des grands continents, et ainsi de suite."
+ ],
+ [
+  1535,
+  "Donc, vraiment, des algorithmes de génération, il en existe plein pour faire des tonnes de choses différentes. Et si ça vous intéresse, n'hésitez pas à la regarder parce que sur la génération de mondes, il y a un paquet de trucs intéressants. Et je crois que c'est bon. Gandoule, faire amener notre."
+ ],
+ [
+  1551,
+  "Bon, parfait. Merci beaucoup. Oui. Oui. Tu vas faire. Il a déjà eu mal. À toi."
+ ],
+ [
+  1568,
+  "Ça c'est l'animation tout à l'heure, c'était le boom en fait. T'es un peu d'avance. Bon, maintenant que Flo vous avez montré comment arriver aux donjons à travers le monde, ben on va on va essayer de expliquer comment on génère des donjons pour arriver au cachot pour aller chercher Flo en fait. Donc comment on fait des donjons ?"
+ ],
+ [
+  1584,
+  "Il existe plusieurs méthodes. La première méthode, c'est assez simple. On va voir Roger au PMU et puis on lui demande de rentrer chez lui après avoir bu quelques pintes. C'est un peu compliqué. En fait, tout à l'heure quand Flo présentait l'histoire des caves, j'ai cru qu'il allait vous parler de ça et qu'il parlait de ma partie."
+ ],
+ [
+  1600,
+  "Le principe de l'homme bourré, en fait, c'est un algo très simple où on est sûr et certain que toutes les salles sont atteignables parce qu'en fait, c'est une personne qui a fait tout le chemin. En fait, donc, on définit une zone cible du donjon. Et puis on lui dit vas-y, je veux en gros que là plus de 54% de la feuille soit complétée par des caves."
+ ],
+ [
+  1621,
+  "Donc j'ai pas toutes les c'est complété, mais on peut après ça c'est cool, ça va générer des caves. Mais bon les donjons un peu comme ça, ça fait pas vraiment de donjon quoi. Les donjons. Ouais, c'est bon."
+ ],
+ [
+  1636,
+  "Ouais, plus des couloirs. Et donc pour ça, on va faire ce qu'on appelle le biais directionnel. C'est-à-dire qu'en fait, lorsqu'il va se déplacer, il peut se souvenir de quel mouvement il vient de faire. Et donc en mettant un biais directionnel, on va jouer un peu sur l'aléatoire, lui disant, bah en fait, t'essaye de conserver ton déplacement."
+ ],
+ [
+  1652,
+  "T'as une chance là sur 58%, donc t'as plus d'une chance sur deux de conserver ce déplacement-là. Et donc on arrive à des donjons un peu plus linéaires sur certains couloirs et des salles un peu plus carrées. En gros, si je monte jusqu'à 73%, hop, on a vraiment des longs couloirs, des salles, etc., qui sont générés correctement."
+ ],
+ [
+  1672,
+  "Donc l'homme bourré, c'est vraiment l'algo le plus simple pour faire des caves ou des donjons avec des très grandes salles. Hop. Cet algorithme a été utilisé dans un jeu qui s'appelle Cave of Cud, qui date de 2015."
+ ],
+ [
+  1689,
+  "C'est un roguelike. J'y ai pas joué, je suis désolé. Autre algo qui existe, c'est le Dolonnais et arbre couvant de poids minimum. Suia, c'est l'inverse de l'homme bourré. C'est vraiment le plus compliqué. L'idée, c'est de dire bon, on veut différents types de salles."
+ ],
+ [
+  1705,
+  "On veut des petites ou des grandes. On va faire d'abord une première étape qui est la triangulisation. Donc, c'est-à-dire que les salles, on va les disposer aléatoirement sur sur la feuille, et puis on va essayer de les relier. Sauf que pour les relier, on veut pas que les chemins se croisent."
+ ],
+ [
+  1721,
+  "On croise jamais les effluves. Donc, résultat, on va faire les différents, on va les relier entre eux, et puis après, on va faire ce qu'on appelle l'arbre minimal. L'arbre minimal, c'est-à-dire, c'est le chemin unique où qui relie toutes les salles où toutes les salles sont reliées possiblement."
+ ],
+ [
+  1741,
+  "À ça, on va rajouter des cycles. Les cycles, en fait, ça va être rajouter des couloirs en plus entre les salles pour éviter que ça soit un long couloir comme Final Fantasy XIII. Donc, en faisant ça, en faisant plusieurs algos, etc., plusieurs itérations, on va arriver à des donjons qui sont tous joignables avec des couloirs qui vont faire de la pendance, etc."
+ ],
+ [
+  1765,
+  "Mais quand même assez complexe parce qu'il faut calculer les chemins avec qui se croisent pas, etc. Cette méthode-là a été utilisée dans un jeu qui s'appelle Hunters of Gondern, qui est sorti en 2016, qui est aussi un rogue. Il y a un autre algo."
+ ],
+ [
+  1780,
+  "Qui s'appelle l'algorithme de Wilson et Dowsbroder. En fait, c'est deux algo différents. Il y en a un qui est très performant au début, c'est le al Dowsbroder. Broder. Et par contre, ça va être très compliqué à la fin de de finir de résoudre."
+ ],
+ [
+  1795,
+  "À tandis que Wilson, lui, c'est l'inverse. Au début, c'est assez simple et très rapide. Ouais, c'est ça, b rapide au départ, mais lent. Et Wilson, c'est l'inverse. En fait, l'idée, c'est de parcourir un chemin. Et une fois qu'on fait une boucle, en aléatoire un peu comme dans l'homme bourré sauf que si on a fait la boucle ben on enlève cette boucle là on conserve le chemin et là où on était arrivé eh ben on refait le même principe donc on va faire plein d'itérations bon illustration ça sera plus rapide quand même si je vous prends l'algo de Althusser donc Il va nous faire un labyrinthe et là vous allez voir qu'il va galérer pour finir de faire les derniers petits points."
+ ],
+ [
+  1831,
+  "Ça va être un petit peu long à trouver parce qu'il va parcourir aléatoirement. Donc là, il a fait quand même 6 864 cases en fait de parcours. Si je prends l'algorithme de Wilson, qui lui en fait l'idée c'est de nettoyer justement ces systèmes de boucles."
+ ],
+ [
+  1847,
+  "Hop, regénérer. Donc on lui dit à Wilson, par contre, il est obligé de Pour savoir où est-ce qu'on était déjà passé, de lui donner une case, une autre case aléatoire, une de départ et une dire bon bah celle-là c'est là ton point d'arrivée potentiel. Hop et donc là on voit qu'il galère un peu au début, par contre à la fin hyper rapide quoi."
+ ],
+ [
+  1866,
+  "Et donc pour il y en a qui se sont dit bah ça serait trop bien si on associait les deux parce que comme ça ça irait beaucoup plus vite. Et en effet pour générer là ils ont parcouru seulement 1500 Il ne le sent pas, et donc ces deux algos sont super utiles lorsqu'on veut faire des labyrinthes."
+ ],
+ [
+  1883,
+  "Les labyrinthes sont tous accessibles d'un point A à un point B, donc on peut faire un algo de sortie, entrée-sortie, c'est super pratique cet algo. Tous les jeux de labyrinthes utilisent ce genre d'algo-là."
+ ],
+ [
+  1899,
+  "Après, je vais vous parler d'un autre algo qui est vraiment celui que j'utilise quand je fais du jeu de rôle, quand en AMJ on n'a pas forcément d'ordinateur sous la main, en fait. Donc, on prend une feuille de papier et on va faire d'abord ce qu'on appelle du binary space partitioning. En gros, c'est juste je découpe la feuille en deux et on fait plein d'itérations, ce qui me permet d'avoir là, par exemple, si je fais quatre itérations, j'ai huit petites cases dans lesquelles potentiellement je peux mettre des salles."
+ ],
+ [
+  1925,
+  "Une fois que j'ai séparé ma feuille en plein de plein de parties, eh bien, je vais mettre des salles de taille aléatoire dans chacune de ces parties-là. Donc, on peut avoir des petites salles, des grandes salles, des longues, vraiment un peu tout."
+ ],
+ [
+  1940,
+  "Une fois qu'on a ça, eh bien, on va créer des couloirs pour rejoindre ces salles-là. Donc, horizontalement, et on regarde à chaque fois que ça soit la case d'à côté qui puisse être joignable."
+ ],
+ [
+  1956,
+  "Donc là, par exemple, si je vais sur qui est celle-ci. Je ne vais pas pouvoir aller sur cette case-là parce qu'il n'y a pas de salle directement. En fait, je peux regarder entre le delta vertical et le delta horizontal."
+ ],
+ [
+  1972,
+  "Et donc, ça me donne un longjon avec, certes, il n'y a pas tous les couloirs. Les couloirs, on peut les améliorer en faisant des colorants. Elle, on peut faire aussi des cycles pour ajouter des couloirs si on fait, comme dans l'algo qu'on a vu tout à l'heure de donner."
+ ],
+ [
+  1992,
+  "Et donc, ce genre de calcul a été fait dans un petit jeu qui n'est pas très connu, qui s'appelle Diablo, en fait, beaucoup quand j'étais ado, voire même plus qu'ado. Et cependant, vous avez vu dans les algos, si les salles sont pas joignables entre elles, on peut se retrouver avec des salles isolées."
+ ],
+ [
+  2013,
+  "Et si on a, par exemple, une entrée du donjon et un trésor ou le boss du donjon à atteindre, eh bien, on va faire un algo qui s'appelle l'algo de Astar. En fait, Astar, c'est l'algo qui est utilisé dans vos GPS pour trouver le chemin le plus rapide entre deux points."
+ ],
+ [
+  2029,
+  "C'est pas forcément le plus efficace parce que lui, il va se baser sur la rapidité de calcul, contrairement à Dextra qui lui va donner forcément le plus efficace ou Distra si vous le prononcez comme c'est écrit. Mais par contre, il est très long à calculer parce qu'il va calculer toutes les probabilités."
+ ],
+ [
+  2045,
+  "Donc là, si je modifie un peu le terrain pour y arriver, ouais, c'est bon. Donc l'algorithme Star, lui, son but, c'est, ben, je vais calculer les distances que je viens de parcourir plus une distance probable à vol d'oiseau en case pour aller à mon arrivée."
+ ],
+ [
+  2062,
+  "Et ça évite de calculer toutes les probabilités de tout ce qui va être derrière. Et donc, on va gagner en efficacité de calcul. Donc là, en fait, on voit que il va calculer progressivement le parcours. C'est bon, oui, il arrivera à trouver."
+ ],
+ [
+  2078,
+  "Et là, il va donner après le chemin le plus rapide. Donc là, ça nous permet avec ces algos-là de dire, par exemple, si on a un boss qui doit suivre le joueur, eh bien, comme le joueur se déplace, on lui fait calculer à Star, c'est hyper rapide à calculer, et le boss recalculent son itinéraire en fonction de ça."
+ ],
+ [
+  2098,
+  "Donc si je le prends sur l'exemple, on voit qu'il va remplir les cases, mais il va pas aller derrière en fait d'extra. Lui, il aurait rempli tout le premier carré en haut à gauche. Donc il va, il lance toutes les probabilités et à chaque fois il prend le poids le plus faible pour reprendre le calcul du parcours et donc là il va trouver finalement le chemin le plus rapide qui est entre en passant par les salles en haut."
+ ],
+ [
+  2124,
+  "Voilà. Tout à l'heure, Flo vous a parlé d'un truc avec les diamants. Dans les propriétés de, en fait, c'est ce qu'on appelle du wave function collapse. En français, c'est la réduction du paquet d'ondes."
+ ],
+ [
+  2142,
+  "Vous expliquez ce que c'était, mais c'est bon. En fait, la définition, si on prend la définition Wikipédia, la réduction du paquet d'ondes, c'est un concept de la mécanique quantique selon lequel après une mesure, en gros, si je prends un exemple du dé."
+ ],
+ [
+  2159,
+  "Souvent, on fait des jeux de rôle, on fait beaucoup de lancer de dés. Souvent, on n'a pas envie de faire des échecs critiques. Et ben, en fait, avec le wave function collapse, c'est vous prenez la valeur du dés au moment où vous le regardez. En fait, en mécanique quantique, une cellule, en fait, elle est à plusieurs états possibles."
+ ],
+ [
+  2178,
+  "Et en fait, on va en choisir un qui nous arrange au début, et puis après, on va faire du travail dessus. Le dés, c'est ça. En fait, en gros, je vois le dés qui roule, je vois que j'ai un vingt. Est-ce parfait ? On va dire que j'ai eu vingt. et puis finalement quand il s'arrête il a oh mais c'est pas grave un wavefront collapse on va dire je prends le bain bon si je vous fais plus simple en fait ça je pense que vous connaissez tous je suis vieux moi donc les sudoku j'adore ça l'été donc si j'en génère un nouveau j'en cherche un qui m'intéresse bien ouais celui-là il y a deux cases donc le sudoku le principe c'est que dans une le carré il est découpé en neuf carrés donc dans un carré je dois avoir forcément un deux trois quatre cinq six sept huit neuf donc là j'ai pas de deux, de deux ou de sept."
+ ],
+ [
+  2223,
+  "Ici, c'est pareil, j'ai un deux ou un sept. Donc, et ensuite, ce qu'on fait, c'est qu'on regarde les cases, les colonnes et les lignes de où on se trouve. Donc là, ici, j'ai un sept. Donc, ça veut dire que ici, forcément, ça sera donc un deux. Et ici, ça sera forcément un sept."
+ ],
+ [
+  2239,
+  "Le wave function collapse, c'est exactement ça, ce qu'on vient de faire comme raisonnement. En gros, ce que j'ai fait. Le principe, c'est que je regarde l'analogie, c'est le monde des possibles. Je regarde toutes mes cases de mon sudoku, et puis elles ont toutes, elles ont plein d'états possibles."
+ ],
+ [
+  2255,
+  "C'est-à-dire que là, tout à l'heure, on en avait une qui était avec un deux ou un sept, mais d'autres cases à côté qui avaient plus de possibilités. En fait, je vais regarder après l'entropie. L'entropie, je vais chercher ma case la plus facile à résoudre. Là, j'avais que deux valeurs possibles, ça m'intéresse. Et ensuite, je regarderai après. On va toujours commencer par le plus simple."
+ ],
+ [
+  2271,
+  "L'offensive de collapse, c'est ça. C'est-à-dire qu'on va prendre, on va regarder tout ce qui existe, on va prendre une case. Et puis après on va faire un effondrement, c'est-à-dire qu'on va prendre une décision et en fonction des contraintes qu'il y a autour. Là, ce que disait tout à l'heure Flo par rapport au diamant, c'est que il y a plus de probabilité d'avoir un diamant à côté s'il y a déjà eu un, quoi, s'il y en a déjà un à côté en fait."
+ ],
+ [
+  2291,
+  "Et pareil, s'il se trouve, par exemple, la plus de x positions de du premier diamant, ben en fait, là, ça réduit. Donc en fait, l'effondrement, c'est ça, c'est qu'on va prendre une décision sur une cellule, on va faire appliquer les contraintes et après En fait, on fait la propagation, c'est-à-dire l'effet domino."
+ ],
+ [
+  2308,
+  "On va prendre la case d'à côté, on va appliquer les contraintes, savoir son entropie, etc., ainsi de suite. C'est très pratique, en fait, pour faire du chaos organisé. En fait, typiquement, le wavefunction collapse, je m'en sers dans les donjons pour générer les différentes salles."
+ ],
+ [
+  2325,
+  "Par exemple, un coffre, il va être sur une salle où il y a du carrelage de bonne qualité, plutôt que sur du plancher tout pourri, en fait. On peut faire ce genre de calcul, en fait. C'est très utilisé dans Bad North, en fait un autre jeu aussi assez connu."
+ ],
+ [
+  2342,
+  "Et donc là, normalement, si je suis à bonne touche, ça nous permet de générer plein de donjons différemment. Ouais, ils se ressemblent un peu, mais voilà, on a quand même ils sont assez différents entre les donjons."
+ ],
+ [
+  2358,
+  "Donc, grâce à ça, on peut faire de la génération en 3D avec BabylonJS, par exemple. Là, ce que vous venez de voir, c'est juste une des maps qui avait été générée et générée en 3D aussi automatiquement. Là, c'est un petit jeu que j'avais fait qui où on a un boss qui nous rejoint, donc c'est pour ça qu'on a utilisé Astar."
+ ],
+ [
+  2375,
+  "Et les coffres donnent des bonus ou des malus, en fait. Soit il ralentit le boss, soit il accélère, soit il le téléporte. Et le but du jeu, c'est de trouver la sortie avant de se faire capturer par le boss qui est Tadam, le voilà."
+ ],
+ [
+  2393,
+  "Donc, si vous voulez jouer à ce jeu, pas en 3D, mais en 2D pour les téléphones, c'est plus simple. Vous pouvez scanner le code. Il apparaîtra en fin de en fin de talk et slash."
+ ],
+ [
+  2408,
+  "Merci d'être venu me chercher parce que il voulait vraiment pas me lâcher. J'avais billet et du coup je pouvais pas passer le. Rien, rien. Merci, merci. Pas le brasser ni rien. Enfin. Ouais. Bon allez, on s'en va. Merci pour tout et puis bon, on a aussi le regard donc c'est cool."
+ ],
+ [
+  2424,
+  "Merci à lui quand même pour avoir joué le jeu. Merci à vous. Merci beaucoup. Merci François. Merci beaucoup. On a, je pense, cinq minutes pour les questions, non, c'est ça ?"
+ ],
+ [
+  2439,
+  "C'est bon, tu peux quitter. Il va être trop chaud, sinon. Un énorme merci. Cinq minutes de questions, ça ou pas ? Ouais. Ouais."
+ ],
+ [
+  2470,
+  "Oui, alors du coup la question pour pour la capta, dans les années 80-90, on utilisait également de la génération à base de fractales pour notamment la génération de plantes, etc. Est-ce que ça existe encore ? Ça existe encore parce que les algorithmes sont quand même encore assez pertinents pour l'usage."
+ ],
+ [
+  2490,
+  "Après, c'est vrai que maintenant pour les plantes, on a vraiment beaucoup de systèmes quand on veut quelque chose de réaliste. C'est quand même un algo qui est très utilisé. Le déplacement de point médian, en réalité, quand on regarde un petit peu derrière sur le fonctionnement, c'est également de la fractale. Donc, on s'en sert encore, mais c'est vrai que maintenant, on s'en sert quand même un petit peu moins vu qu'on a d'autres algorithmes, notamment Perlin et le système qui, pour le coup, ont vraiment pris beaucoup plus de place."
+ ],
+ [
+  2513,
+  "Mais oui, oui, on en trouve encore. Ouais. Alors, pour la capte, est-ce qu'il y a d'autres applications que le jeu vidéo pour les générations de mondes aléatoires ?"
+ ],
+ [
+  2536,
+  "Ça va dépendre de la partie. Sur la partie génération de mondes, tu vas en avoir notamment, je l'ai évoqué rapidement tout à l'heure, surtout ce qui va être bureau d'études techniques, bureau d'analyse des risques. Pour la simulation. Voilà, pour de la simulation. Donc, notamment de la simulation de risques d'éboulement de terrain lors de lors de chantiers, ce genre de choses, tu vas en trouver."
+ ],
+ [
+  2557,
+  "Par exemple sur les puisque j'ai mon père qui a travaillé dessus pendant un petit bout de temps quand on est sur le point d'ouvrir une carrière de minerai il y a des études qui sont faites pour notamment connaître la résistance des la résistance des matériaux qui sont à l'intérieur et de simuler des éboulements dans le cas où on se plante sur la résistance en fait de pouvoir estimer un petit peu les impacts sur l'environnement les mouvements de terrain qui seraient associés ainsi de suite donc tu peux en trouver mais la majorité des usages je pense reste quand même pour les jeux vidéo Et pour la génération de donjons par contre, je pense pas."
+ ],
+ [
+  2591,
+  "Ouais, je pense que non, c'est sur le monde ouvert. Ouais. Ouais. Alors du coup, la question, ouais, La la question du coup, c'est comment, en fait, on fait pour que notre cid ensuite donne toujours le même les les mêmes résultats."
+ ],
+ [
+  2616,
+  "En fait. En informatique, de manière globale, l'aléatoire vrai, le vrai aléatoire, n'existe pas. C'est un véritable problème quand on fait notamment de la génération de certificats, quand on commence à bosser sur des trucs un petit peu plus énervés de la preuve de divulgation nulle de connaissance, ce genre de choses."
+ ],
+ [
+  2637,
+  "Il y a des gens, notamment chez Claude Flair, qui utilisent des lampalaves, qui les filment H24 pour aller tenter de faire du véritable aléatoire là-dessus. Et ils sont en train de se rendre compte que ça a des limitations en fait. Donc même sur ça, ils sont pas tout à fait sereins sur en fait que ce soit vraiment aléatoire. Et du coup en fait là le but du truc, c'est de se dire ma seed en fait elle vient initialiser mon générateur de nombres aléatoires."
+ ],
+ [
+  2657,
+  "Et ensuite ton générateur en fait il va juste aller calculer des dérivations de chiffres à partir de cette seed. Donc il va aller faire des modulo, des soustractions, des additions, etc. Mais comme il va tout le temps effectuer les mêmes actions à partir du premier chiffre initial de départ, toute la suite d'exécution logique elle sera tout le temps dans le Dans certains langages, en fait, t'es obligé d'initier une graine en fait au départ pour l'aléatoire parce que sinon t'as l'aléatoire est toujours le même en fait quoi."
+ ],
+ [
+  2682,
+  "C'était le cas, je crois, parce qu'à un temps en Java avant le Math.random quand tu faisais new random je crois il te générait. Il y a des vieux langages que je faisais quand j'étais petit. Mais je crois que ça remonte à Java 7. J'en ai fait parce que j'ai un du Cantal mais hormis ça. T'as découvert le net ou pas au Cantal ?"
+ ],
+ [
+  2698,
+  "Ça a été compliqué. L'arrivée à Clermont a été une révolution pour moi, mais on en parlera un autre jour. Est-ce qu'il y a une autre question ? S'il n'y a plus de questions, on vous remercie. C'est dur ce créneau juste après le repas."
+ ],
+ [
+  2715,
+  "Et bonne continuation, Sonytek."
+ ]
+]

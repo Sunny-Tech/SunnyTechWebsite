@@ -1,0 +1,126 @@
+---
+import type { ExplorerTalk } from '../../explorer/program'
+import type { TalkAnalysis } from '../../explorer/types'
+import { getTalks, getTranscript } from '../../explorer/data'
+import { timeLabel } from '../../explorer/text'
+import Grid from '../ui-elements/Grid.astro'
+import TalkCard from './TalkCard.astro'
+import TalkReplay from './TalkReplay.astro'
+import ThemeList from './ThemeList.astro'
+
+interface Props {
+    talk: ExplorerTalk
+    analysis: TalkAnalysis
+}
+
+const { talk, analysis } = Astro.props
+const { videoId } = talk
+const transcript = await getTranscript(talk.id)
+const talks = await getTalks()
+const related = talk.related.flatMap(({ id, reason }) => {
+    const other = talks.find((candidate) => candidate.id === id)
+    return other ? [{ talk: other, reason }] : []
+})
+---
+
+<div class="insights">
+    {
+        videoId && (
+            <TalkReplay videoId={videoId} title={talk.title} poster={talk.teaserImageUrl} moments={analysis.moments} />
+        )
+    }
+
+    <section>
+        <h2>En bref</h2>
+        <p class="fs1">{analysis.takeaway}</p>
+        <p>{analysis.summary}</p>
+        <ul>{analysis.keyPoints.map((point) => <li>{point}</li>)}</ul>
+        <ThemeList themes={talk.themes} />
+        <p class="notice">
+            {
+                analysis.source === 'transcript'
+                    ? 'Résumé généré par IA à partir de la transcription du talk. Il peut contenir des erreurs.'
+                    : 'Ce talk n’a pas de replay. Résumé généré par IA à partir de la description du programme.'
+            }
+        </p>
+    </section>
+
+    <section>
+        <h2>Description du programme</h2>
+        <slot />
+    </section>
+
+    {
+        transcript.length > 0 && (
+            <details>
+                <summary>Lire la transcription</summary>
+                <p class="notice">Sous-titres automatiques : des mots peuvent être mal reconnus.</p>
+                {transcript.map(([start, text]) => (
+                    <p class="line">
+                        <a href={`https://www.youtube.com/watch?v=${videoId}&t=${start}s`} data-seek={start}>
+                            {timeLabel(start)}
+                        </a>
+                        <span>{text}</span>
+                    </p>
+                ))}
+            </details>
+        )
+    }
+
+    <section>
+        <h2>À voir ensuite</h2>
+        <Grid space="var(--s0)" min="17rem">
+            {related.map(({ talk: other, reason }) => <TalkCard talk={other} note={reason} />)}
+        </Grid>
+    </section>
+</div>
+
+<style>
+    .insights {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s3);
+    }
+
+    section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s0);
+    }
+
+    section > p,
+    section > ul {
+        max-width: 75ch;
+    }
+
+    section > ul {
+        display: grid;
+        gap: var(--s-2);
+        padding-left: 1.25rem;
+    }
+
+    .notice {
+        color: var(--text-subtle);
+        font-size: 0.875rem;
+    }
+
+    summary {
+        width: fit-content;
+        color: var(--brand-solid);
+        font-size: var(--fs1);
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .line {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 75ch);
+        margin-top: var(--s-1);
+
+        a {
+            color: var(--brand-solid);
+            font-variant-numeric: tabular-nums;
+            text-decoration: none;
+        }
+    }
+</style>

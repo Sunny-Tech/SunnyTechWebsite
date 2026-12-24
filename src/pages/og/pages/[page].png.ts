@@ -8,7 +8,7 @@ import {
     writeOgCache,
 } from '../../../og/render'
 import { pageTemplate } from '../../../og/templates'
-import { EVENT } from '../../../og/event'
+import { EVENT, PROGRAM_EDITION } from '../../../og/event'
 
 type PageSpec = {
     title: string
@@ -26,6 +26,11 @@ const PAGES: Record<string, PageSpec> = {
         eyebrow: 'Programme',
         title: 'Speakers',
         description: `Découvrez les conférencier·e·s de l'édition ${EVENT.year}.`,
+    },
+    explorer: {
+        eyebrow: 'Replays',
+        title: `Explorer les talks ${PROGRAM_EDITION.year}`,
+        description: 'Cherchez dans ce qui a été dit sur scène et lancez le replay au bon moment.',
     },
     schedule: {
         eyebrow: 'Programme',

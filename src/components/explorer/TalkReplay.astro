@@ -1,0 +1,158 @@
+---
+import type { Moment } from '../../explorer/types'
+import { timeLabel } from '../../explorer/text'
+
+interface Props {
+    videoId: string
+    title: string
+    poster?: string | null
+    moments: Moment[]
+}
+
+const { videoId, title, poster, moments } = Astro.props
+const watchUrl = (start: number) => `https://www.youtube.com/watch?v=${videoId}&t=${start}s`
+---
+
+<talk-replay id="replay" data-video={videoId} data-title={title}>
+    <div class="screen">
+        {poster && <img src={poster} alt="" loading="lazy" />}
+        <a class="play" href={watchUrl(0)} data-seek="0">▶&#xFE0E; Lancer le replay</a>
+    </div>
+    <div class="moments">
+        <h2>Les moments clés</h2>
+        <ol>
+            {
+                moments.map(({ start, description }) => (
+                    <li>
+                        <a href={watchUrl(start)} data-seek={start}>
+                            <span>{timeLabel(start)}</span>
+                            {description}
+                        </a>
+                    </li>
+                ))
+            }
+        </ol>
+    </div>
+</talk-replay>
+
+<script>
+    import { timeLabel } from '../../explorer/text'
+
+    class TalkReplay extends HTMLElement {
+        private controller = new AbortController()
+
+        connectedCallback() {
+            const start = Number.parseInt(new URLSearchParams(location.search).get('t') ?? '', 10)
+            const play = this.querySelector<HTMLAnchorElement>('.play')!
+            if (start > 0) {
+                play.dataset.seek = String(start)
+                play.textContent = `▶\uFE0E Lancer le replay à ${timeLabel(start)}`
+            }
+            document.addEventListener(
+                'click',
+                (event) => {
+                    const link = (event.target as Element).closest<HTMLElement>('[data-seek]')
+                    if (!link || event.metaKey || event.ctrlKey) return
+                    event.preventDefault()
+                    this.play(Number(link.dataset.seek))
+                },
+                { signal: this.controller.signal, capture: true }
+            )
+        }
+
+        disconnectedCallback() {
+            this.controller.abort()
+        }
+
+        private play(start: number) {
+            const player = document.createElement('iframe')
+            player.src = `https://www.youtube-nocookie.com/embed/${this.dataset.video}?autoplay=1&start=${start}`
+            player.title = `Replay : ${this.dataset.title}`
+            player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+            // The site sends "same-origin", which YouTube refuses to play without a referrer.
+            player.referrerPolicy = 'strict-origin-when-cross-origin'
+            this.querySelector('.screen')!.replaceChildren(player)
+            this.scrollIntoView({ block: 'start', behavior: 'smooth' })
+        }
+    }
+
+    customElements.define('talk-replay', TalkReplay)
+</script>
+
+<style is:global>
+    talk-replay {
+        display: grid;
+        gap: var(--s1);
+        scroll-margin-top: 5rem;
+
+        @media (min-width: 960px) {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        }
+
+        .screen {
+            position: relative;
+            display: grid;
+            place-items: end center;
+            align-self: start;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            background-color: var(--grey-5);
+
+            img,
+            iframe {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+                object-fit: cover;
+            }
+        }
+
+        .play {
+            position: relative;
+            margin-bottom: var(--s0);
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--border-radius);
+            background-color: var(--brand-solid);
+            color: var(--brand-contrast);
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover {
+                background-color: var(--brand-solid-hover);
+            }
+        }
+
+        .moments {
+            display: grid;
+            gap: var(--s-1);
+            align-content: start;
+        }
+
+        ol {
+            display: grid;
+            gap: var(--s-2);
+            padding: 0;
+            list-style: none;
+        }
+
+        li a {
+            display: grid;
+            grid-template-columns: 4rem 1fr;
+            color: var(--text);
+            text-decoration: none;
+
+            &:hover {
+                background-color: var(--component);
+            }
+
+            span {
+                color: var(--brand-solid);
+                font-weight: 600;
+                font-variant-numeric: tabular-nums;
+            }
+        }
+    }
+</style>

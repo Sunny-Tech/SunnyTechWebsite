@@ -1,0 +1,634 @@
+[
+ [
+  11,
+  "Je vais vous parler d'un sujet qui me tient un peu à cœur autour des container runtime de Kubernetes. L'objectif de cette conférence c'est de vous faire découvrir ce que c'est, aussi le fait que ça existe depuis un petit moment maintenant et que peu de gens l'utilisent. Comment on peut l'utiliser et si je suis pas trop bavard et si les yeux de la démo sont avec moi, j'ai une petite démo qui est préfète et je vous montrerai un peu différents différents modes d'installation."
+ ],
+ [
+  36,
+  "Très très rapidement, qui je suis. Je m'appelle Rachid RBAC. Ça vous le savez. Je suis indépendant. Ça fait plus de vingt ans que je bosse. J'ai trois sujets de prédilection en ce moment. La partie FSCOps, ça c'est plutôt entre guillemets mes racines. La partie observabilité. Et puis un peu comme tout le monde, je me suis mis à lier pas côté modèle, data science, data science, mais vraiment côté plateforme."
+ ],
+ [
+  56,
+  "Comment est-ce qu'on peut héberger des modèles et des agents ? Comment est-ce qu'on peut faire en sorte que tout ça fonctionne de façon de façon sécurisée et au grand hasard ? Le sujet du jour est directement lié à ça."
+ ],
+ [
+  71,
+  "Avant de démarrer, qui était au Climate Native Days, au Climate Native Montpellier, pardon, je vais y arriver jeudi dernier. Ok. Bon, j'ai bien fait de retravailler."
+ ],
+ [
+  87,
+  "Qui n'a jamais entendu parler des container runtime ? Ok. Pour démarrer, ce qu'il faut savoir, c'est qu'aujourd'hui, quand vous déployez un vcluster Kubernetes, donc par défaut Kubernetes est un orchestrateur qui sait piloter plein de choses."
+ ],
+ [
+  106,
+  "Par défaut, on lui fait piloter des conteneurs. Il faut savoir qu'on peut lui faire piloter autre chose, de la machine virtuelle notamment. On peut aussi lui faire piloter du bare metal. En gros, tout ce qui a la capacité de s'interfacer avec le control plane d'un vcluster Kubernetes peut être piloté. C'est un peu l'idée. Aujourd'hui, quand on va déployer un vcluster Kubernetes, on va déployer du coup, par défaut, un runtime de conteneur."
+ ],
+ [
+  127,
+  "Qui a pour mission de faire tourner vos conteneurs dans vos pods. Ce runtime de conteneur aujourd'hui, il y en a plein qui existent, c'est l'objectif de cette conférence-là. Aujourd'hui, il y en a deux qui sont vraiment très, très, très massivement déployés. Containerd, vous le trouvez dans Kubernetes vanilla et puis la grande majorité des distributions."
+ ],
+ [
+  144,
+  "Et si vous allez côté OpenShift, OKD et donc le monde Red Hat, là vous allez trouver Crio. Les deux sont, les deux sont vraiment très, très, très répandus. On a juste un petit problème sur ces sur ces technos-là."
+ ],
+ [
+  159,
+  "Le premier point, tous les conteneurs qui vont tourner sur votre vcluster Kubernetes ou sur les nœuds de votre vcluster Kubernetes vont tous être pilotés par le même noyau. En gros, on va partager l'ensemble des ressources du noyau du système qui se trouve en dessous, et c'est celui-ci qui va être à disposition de l'ensemble des de l'ensemble des conteneurs."
+ ],
+ [
+  176,
+  "Ce qui apporte un problème un tout petit peu délicat, c'est qu'en quelle compromission, il y en a eu plein. Vous avez peut-être suivi ce qui s'est passé en début d'année autour de copyfile, runtimeclasses. Il y en a un nouveau qui est arrivé il y a quelques semaines, je crois, qui s'appelle encore Dotty quelque chose. On a pas mal de failles comme ça qui commencent à arriver et qui montrent des faiblesses au niveau du noyau."
+ ],
+ [
+  193,
+  "Et pour une partie d'entre elles, ces faiblesses du noyau peuvent être exploitées. Du coup, à partir d'un conteneur. Du coup, l'idée, c'est de voir un quels sont les container runtimeclasses qui existent, entre, enfin, au-delà de Containerd et Crio, quel est leur intérêt."
+ ],
+ [
+  212,
+  "Est-ce que je peux les utiliser ? Oui, non, et dans quel contexte certains ont plus d'intérêt que les container runtimeclasses par défaut, et surtout dans quelle mesure je vais pouvoir les déployer et apporter potentiellement plus de sécurité que ce que j'ai aujourd'hui."
+ ],
+ [
+  227,
+  "Petit disclaimer, je suis pas en train de dire que containers D ou crioo sont pas sécurisés. C'est pas ce que je suis en train de dire. C'est simplement que en fonction des use cases que vous allez avoir, potentiellement, il y a des runtimeclasses qui vont plus se prêter à votre besoin que ceux qui sont par défaut. Sauf que ça vous demande un de savoir qu'ils existent, c'est un peu l'objectif de cette conférence, et puis deux de découvrir comment est-ce que comment est-ce qu'on peut les déployer, les piloter."
+ ],
+ [
+  250,
+  "Dans le cadre d'un projet que j'avais il y a quelques temps encore, une des questions qu'on s'est posées, c'était est-ce qu'on est en capacité d'avoir l'ensemble de ces runtimeclasses de containers tous ensemble sur les mêmes machines ?"
+ ],
+ [
+  266,
+  "Par défaut, ce qu'on voit souvent, c'est des node pools qui sont créés. Donc, vous avez le node pool par défaut, Containerd Crio, et puis vous allez avoir un node pool pour les autres containers runtime, chacun pour un container runtime différent. Ce que je vais vous montrer, ou du moins ce que je vais essayer de vous montrer ici, c'est justement le fait que un, on peut le faire."
+ ],
+ [
+  284,
+  "Donc, on peut avoir l'ensemble de sur runtime sur les mêmes machines d'un vcluster Kubernetes sans dédier des node pools, et vous expliquer aussi leur architecture interne, les avantages et les inconvénients. Et puis on parlera un petit peu aussi MCO. Pour voir dans quelle mesure ce type de mise en place dans une architecture globale peut avoir un impact côté maintien en condition opérationnelle de vos plateformes."
+ ],
+ [
+  308,
+  "Comment ça fonctionne ? En réalité, c'est très très simple. La Kubernetes fournit depuis très longtemps, depuis la 1.20, ce qu'on appelle une runtimeclasses, une définition qui permet de dire à Kubernetes pour ce runtime, pour ce workload-là, pour ces conteneurs-là ou ces applications-là, je vais te faire utiliser Un autre runtime que celui qui est là par défaut."
+ ],
+ [
+  329,
+  "La runtimeclasses est là pour ça. Elle est déjà définie et elle vous permet du coup de choisir, en fonction de ce qui a été préparé en amont, lequel vous voulez utiliser. Il y a quelques petites subtilités, notamment le fait qu'en fonction des runtimeclasses que vous allez utiliser, certains vont avoir besoin de, comment dire, de consommer des ressources pour leur fonctionnement à eux, au-delà du service que vous avez déployé dans le conteneur."
+ ],
+ [
+  354,
+  "Et c'est là où vous avez justement les fonctions d'Overhead qui sont là pour ça, pour permettre de considérer cette utilisation-là en disant, bah, par exemple pour Gvisor ou pour Kata Container, je vous en reparlerai après, on a besoin de réserver une, comment dire, une portion de ressources, c'est plus mémoire supplémentaire, juste pour que ce runtimeclasses, qui n'est pas celui par défaut, puisse fonctionner correctement."
+ ],
+ [
+  381,
+  "Petit point assez important dans le déploiement : il y a des règles qui va falloir respecter quand vous allez créer ou quand vous allez piloter vos runtimeclasses sur votre vcluster Kubernetes. Sur la partie du scheduling notamment, il va falloir faire attention à ce que les labels que vous allez positionner soient bien utilisés."
+ ],
+ [
+  401,
+  "Au niveau de la sélection des nœuds, donc quand vous allez dire par exemple ce runtimeclasses, je veux qu'il soit installé sur le nœud A et je veux que mon pod MySQL Ou WordPress ou Engine X ou ce que vous voulez soit déployé sur ce même pod. Il va falloir faire en sorte qu'à la sélection du nœud et les labels de sélection du nœud que vous avez puissent bien coïncider au niveau de ce qui est placé au niveau du nœud et au niveau de la sélection des labels que vous allez faire dans la runtimeclasses."
+ ],
+ [
+  428,
+  "Si vous le faites pas, il n'y a pas de déploiement. Ça, c'est le premier point sur lequel il faut faire attention. Le deuxième, d'un point de vue scheduling, là, on va aller comment dire. On va aller ajouter les différents labels qui sont qui vont être utilisés."
+ ],
+ [
+  444,
+  "Et c'est là, pareil, où il va falloir faire attention de façon à s'assurer que le pod puisse aller s'installer au bon endroit. L'overhead, c'est quoi ? C'est une fonction de la runtimeclasses vous permettre de dire, attention, je vous l'ai dit tout à l'heure, pour ce runtimeclasses, on a besoin de ressources supplémentaires."
+ ],
+ [
+  462,
+  "Si vous le faites pas, le pool de ressources que vous allez allouer au pod va être mis à disposition pour le service et le runtime, typiquement si c'est une segbot ou si c'est du kvm. Quel est le risque ?"
+ ],
+ [
+  478,
+  "Il y en a deux. Vous faites des réservations trop fortes, vous allez gâcher de la ressource. Vous faites pas de réservation du tout et du coup vous risquez l'OOM. Pourquoi ? Puisque la quantité de ressources que vous allez louer va devoir être partagée et si votre application ou votre service a besoin de l'ensemble des ressources que vous avez partagées et que vous n'avez pas fixé ces configurations là Votre runtime va consommer une partie, vous finissez en runown."
+ ],
+ [
+  503,
+  "En soi, dans Kubernetes, c'est pas, enfin, c'est pas gênant. Ça peut ne pas être gênant dans le sens où quand vous êtes sur des applications stateless, tout va être redéployé et normalement tout doit fonctionner. Mais ça reste tout de même un arrêt de service et il y a quand même un risque derrière sur la stabilité de l'application."
+ ],
+ [
+  521,
+  "Comment ça se passe ? Très simplement, vous faites Un apply du déploiement de votre application, vous allez du coup choisir la runtimeclasses que vous voulez, Gvisor, Kata, QEMU, puis il y en a d'autres, je vous en reparlerai après. Tout ça va passer par un contrôleur d'admission qui lui va vérifier que effectivement tout ce que vous avez demandé respecte bien les différents prérequis."
+ ],
+ [
+  540,
+  "Et si tout ça est bien fait, ça passe au skeeduler et le skeeduler vous met à disposition de ressources sur une machine, crée le pod et puis votre application se déploie dedans. Si je descends un peu plus dans le détail, c'est ce que vous avez ici. À la fin, une fois que le scheduler, enfin à la fin du chemin, le scheduler va passer ça au Kubernetes."
+ ],
+ [
+  558,
+  "Kubernetes va passer ça à ContainorDy ou Crio, si vous êtes côté OpenShift, ou si vous êtes côté Kubernetes vanilla. Et c'est là en fait où la sélection de ce fameux runtimeclasses faire. Petit point important là-dessus : par défaut, un pod qui n'arrive pas à se scheduler sur une machine, Kubernetes va essayer de le rescheduler potentiellement ailleurs."
+ ],
+ [
+  582,
+  "Et c'est son mode de fonctionnement par défaut. C'est aussi pour ça qu'on l'aime bien. C'est justement ces fonctions de self healing. Là, dans notre cas ici, c'est un tout petit peu différent. Si la runtimeclasses que vous avez choisie est mal construite ou qu'elle n'existe pas, vous avez fait une typo ou autre, là, il n'y a pas de scheduling."
+ ],
+ [
+  599,
+  "Le pod se redéployera pas. Vous aurez un joli petit message qui vous dira fait le créer de sandbox et votre votre pod restera en état. Pourquoi est-ce que c'est important ? Souvent, on ferme les yeux sur du rescheduling qui est fait automatiquement par Kubernetes en se disant : « Mon application elle est deadless, c'est pas grave, elle va aller se redéployer quelque part, je m'en occupe pas, ça va bien se passer. » Là, c'est pas du tout le cas."
+ ],
+ [
+  620,
+  "Elle va pas se déployer du tout, et on attendra une opération manuelle de votre part pour que ça se redéploye correctement. Si je descends encore un peu plus, comment ça se passe ? Depuis, alors côté ContainerD, je vais prendre ceci comme exemple pour l'instant parce que c'est celui qui est plus utilisé."
+ ],
+ [
+  638,
+  "ContainerD depuis la version 2.0 offre une architecture de plugins. L'idée, c'est quoi ? C'est d'utiliser ce fameux ContainerD comme un proxy ou routeur vers l'ensemble des runtimeclasses que vous voulez utiliser. Pour faire simple, vous lui dites rien, il va utiliser RunC, le sien, celui par lequel, celui avec lequel il vient, comment dire, préinstaller."
+ ],
+ [
+  663,
+  "Si vous lui donnez une autre configuration, en fonction de la compatibilité de cette configuration, je vais revenir juste après. Là, il va router. Ok, tu me demandes pas d'utiliser RunC, je veux que j'utilise par exemple Gvisor de chez Google ou Kata Container. Je vais router vers le runtime que je suis à choisi et c'est à lui que je vais déléguer du coup la gestion de ton application ou de ton service."
+ ],
+ [
+  685,
+  "En dessous, du coup, comment ça se passe ? C'est le petit schéma que vous avez là. Je sais pas si ça, non, ça marche pas. Le layer intermédiaire, c'est l'interface chim qui est là, qui a évolué du coup en v2 avec la montée de version de Containerd. C'est elle qui vous permet d'avoir cette architecture de plugin."
+ ],
+ [
+  700,
+  "En gros, ce qu'on va faire, non tu ok bon c'est pas grave, elle déconne mais c'est pas grave. En gros, ce qu'on va faire, c'est que au niveau de Containerd lui-même, sur le filesystem de la machine On va aller poser, on va aller poser un ou plusieurs fichiers de configuration en fonction du runtimeclasses utiliser."
+ ],
+ [
+  723,
+  "Le premier, c'est un exemple que vous avez ici. Il va permettre en fait de renseigner, de renseigner quand il y a une ordi, de lui dire attention, je vais rajouter un runtime autre que Runsi. Voilà son handler. Le handler, c'est le un peu l'équivalent des pipes sous Linux."
+ ],
+ [
+  741,
+  "C'est une façon de dire quand je vais utiliser Gvisor. Pour toi, Gvisor, c'est cette configuration-là et cette configuration-là, c'est ceux ou ces binaires-là qu'il faut utiliser. Une fois que vous avez posé du coup votre fichier de configuration, pardon, je vais y arriver."
+ ],
+ [
+  758,
+  "En fonction des cas, il va falloir du coup poser les binaires au bon endroit et donner la configuration exacte du vendor. Ici, l'exemple que vous avez ici, il est fait d'un côté avec Containor 10, celui qui est le plus utilisé. Et de l'autre avec Crio côté côté OpenShift, Red Hat, Fedora."
+ ],
+ [
+  776,
+  "Petit point d'attention là-dessus côté containerd. Il y a un reload à faire. En gros, vous installez un nouveau runtime. Une fois que ce runtime est installé avec le fichier de configuration, les binaires et puis tout ce qui va bien, il faut faire un petit rechargement de containerd de façon à ce qu'ils reprennent en main l'ensemble de ces configurations."
+ ],
+ [
+  795,
+  "Et ça, c'est quelque chose qu'on n'a pas besoin de faire côté Crio. C'est une des petites différences. C'est Pas forcément gênant. Un restart de Containerd n'est pas un arrêt d'épode. C'est jusqu'à un moment, on va demander à Containerd en fait de redémarrer, de reprendre sa configuration pour savoir qu'il y a d'autres runtimeclasses qui ont été déployés."
+ ],
+ [
+  813,
+  "Et effectivement, on a passé côté côté Crio. Elle veut pas la souris. C'est pas grave. Je vais le faire comme ça. Si je descends encore un peu plus bas. Tout à gauche, j'ai ma définition de Pod. Vous voyez ici que j'ai ma runtimeclasses qui est définie et dans la runtimeclasses, j'ai défini mon handler."
+ ],
+ [
+  833,
+  "Pas touché. Pas ma faute, j'ai rien fait. Bon, les aléas du direct, ça va aller."
+ ],
+ [
+  859,
+  "Peut-être l'entrée de l'écran, non ? Je sais pas si l'écran est bon. Peut-être que l'écran est actif, non ?"
+ ],
+ [
+  874,
+  "Je pense. Ok, c'est pas grave."
+ ],
+ [
+  892,
+  "Côté timing, on est bien. C'est pas grave. Pour l'instant. On va faire des claquettes. C'est pas grave."
+ ],
+ [
+  907,
+  "Enfin, c'est pas grave. Non, j'allais dire, tiens, je vais passer à la démo, mais en fait, non, j'ai pas d'écran. C'est un peu dommage. On va se le faire en live là sur cette petite intro. Est-ce qu'il y a des choses sur lesquelles vous voulez que je revienne le temps que ça se remette en place ? Ouais."
+ ],
+ [
+  928,
+  "Le film, en fait, c'est une interface d'API. C'est une interface d'API qui est mise à disposition, et pour chacun des containers runtime que tu vas utiliser, il y a un binaire spécifique qui va venir avec ce container runtime, qui va permettre de s'interfacer avec avec ce endpoint d'API pour permettre à Containerd de piloter ton runtime."
+ ],
+ [
+  950,
+  "Donc en gros, t'as Containerd, Containerd, l'API, le shim, ton ton runtime. Et si je vais du côté Crio, t'as Crio ton interface le runtime."
+ ],
+ [
+  965,
+  "La partie shim n'existe pas. Ouais. Alors il y en a plein. Il y a des questions de sécurité, il y a des questions de coûts aussi, puisque du coup ça t'évite de dédier des nodes pools spécifiquement pour un runtime."
+ ],
+ [
+  985,
+  "Il y a des questions de densité. éviter de démultiplier en fait les nodes pools et donc d'avoir des vcluster qui sont absolument énormes avec tout un tas de trucs et essayer au maximum d'avoir quelque chose qui va vraiment te permettre de faire cohabiter dans un même environnement de type d'infrastructure des applications classiques un site web institutionnel ou des pages statiques, quand même quelque chose de très sensible."
+ ],
+ [
+  1013,
+  "Et l'idée c'est d'essayer de répondre le plus possible à un panel entre guillemets de réglementation ou de besoins en termes de sécurité, d'isolation, de contrôle d'accès, sans devoir à chaque fois dédier des ressources complètes, parce que bah forcément au bout d'un moment ça a un coût et il y a aussi un compte maintenance."
+ ],
+ [
+  1035,
+  "Typiquement un vcluster où t'as cinq nœuds, enfin ouais on va dire cinq nœuds par défaut. Quand tu vas faire des mises à jour, par exemple, ou quand tu vas devoir intervenir sur chacun des nœuds, parce qu'au moins il y a des besoins, le file system il faut le mettre à jour, il y a des rechargements, t'as pas le même impact sur un vcluster de cinq nœuds qu'un vcluster de trente."
+ ],
+ [
+  1054,
+  "Ta phase de mise à jour, forcément, va se retrouver décuplée. Plus t'as de nœuds, plus t'as de chances aussi qu'il y en ait un dans le lot qui fasse des trucs pas drôles, enfin, ainsi de suite. Donc l'idée, c'est vraiment d'essayer de trouver un compromis entre j'ai qu'un seul vcluster et jusqu'où je peux aller."
+ ],
+ [
+  1071,
+  "Dans la réponse à différents besoins en termes de réglementation et donc faire cohabiter mes applications. On verra, on verra que c'est pas parfait. Il y a des choses sur lesquelles il faut pas forcément y aller, mais c'est un peu l'objectif du sujet."
+ ],
+ [
+  1091,
+  "Pas d'autres questions ? Une petite comme ça, là, le temps que. Attends, je prends celle-là et vas-y."
+ ],
+ [
+  1111,
+  "Dans le sens axe d'ailleurs, vraiment pas. Non, et il y a même certains runtime qui peuvent avoir l'effet inverse. En gros, l'idée du runtime, c'est de dire mon conteneur."
+ ],
+ [
+  1133,
+  "Ou ma micro VM, on y reviendra après, va être géré par autre chose que le composant qui est là par défaut. Et donc dans ce fait, je vais pouvoir avoir des notions d'isolation qui sont plus ou moins fortes, mais des contraintes aussi qui vont venir avec, qui sont plus ou moins fortes."
+ ],
+ [
+  1149,
+  "Pour certains runtimeclasses, en fonction de la charge que tu vas avoir sur ton application, il y a un, comment je vais dire ça ? Il y a un overhead, en gros. Qui va arriver et qui peut avoir un coût non négligeable sur la performance de ton application."
+ ],
+ [
+  1164,
+  "La plupart du temps, c'est réellement transparent, mais il y a des cas comme ça. J'essaie de pas trop faire de de spoil comme ça, ça laisse le temps à l'équipe de se remettre en phase. Mais il y a des cas comme ça où vraiment, à très forte charge, tu peux sentir l'overhead et peut dire ouais, ok, j'ai effectivement gagné en CQ en isolation, c'est chouette."
+ ],
+ [
+  1183,
+  "Bon. Contre là, à forte charge, je suis en train de me prendre deux-trois secondes de latence que j'avais pas avant, et pour mon application, c'est dérangeant. Donc c'est là où effectivement il y a un aspect. Donc malheureusement, non, ça facilite pas, ça peut masquer, on y reviendra après, mais ça n'optimise pas la perf."
+ ],
+ [
+  1204,
+  "Je vais le dire comme ça."
+ ],
+ [
+  1220,
+  "Alors pour moi, il n'y a pas de formule magique en tant que tel. Enfin, il y a plusieurs paramètres à prendre en compte : la taille des équipes, la taille des infrastructures que tu dois piloter. Les contraintes que tu peux avoir sur des opérations qui sont censées être régulières, des mises à jour, du patch, toute la partie observabilité, des contraintes en termes de réglementation qui peuvent imposer certains contrôles ou certains niveaux d'isolation en fonction de ce que tu peux de ce que tu peux avoir à faire tourner, et puis quelque part quand même en bout de chaîne, il y a quand même l'aspect budget qui peut rentrer en compte, mais"
+ ],
+ [
+  1265,
+  "Je réfléchis pour essayer de pas trop, comment dire, pas trop diffuser non plus d'infos, mais citer sur des vcluster Kubernetes qu'on t'a mis à disposition et que les vcluster sont très très gros pour tout un tas de bonnes raisons."
+ ],
+ [
+  1282,
+  "Bah, t'as peut-être pas forcément envie d'aller dédier ce vcluster pour un besoin bien spécifique parce qu'en fait t'as tellement de ressources à côté que tu sais pas quoi en faire. Et c'est là où justement ce jeu des runtimeclasses peut être intéressant de dire bah ok, en fait. J'ai d'autres applications qui sont plus sensibles, qui demandent un peu plus d'isolation, et il y a des runtimeclasses qui peuvent me permettre de le faire."
+ ],
+ [
+  1301,
+  "Donc, je vais essayer en fait de consolider un peu tout ça. Ce que je montre par ici, je vois que c'est revenu. Merci beaucoup, les garçons. Ce que je montre pas dans cette conférence-là, c'est qu'au-delà des runtimeclasses, je l'ai dit un petit peu tout à l'heure, tu peux monter sur de la VM."
+ ],
+ [
+  1316,
+  "Dans Kubernetes, tu peux faire monter de la VM. Donc, à l'extrême, si je vais jusqu'au bout du délire. Tu pourrais faire des vcluster Kubernetes qui font poper des VM. Dans les VM, tu fais des vcluster Kubernetes qui sont au dessus du premier, et puis au dessus tu mettes RunTime."
+ ],
+ [
+  1334,
+  "Enfin bref. Après, le pendant de tout ça, c'est la MCO. Et plus tu empiles les couches, et plus il y a un moment où tu as des problèmes de latence réseau, d'accès au stockage, de performance, de machin. Et donc, pour répondre à la question, malheureusement, j'ai pas de formule magique."
+ ],
+ [
+  1349,
+  "C'est juste, c'est un ensemble en fait de questions, un moment à se poser en fonction de type d'application qu'on va vouloir faire tourner dans un Dans un environnement existant, et voir dans quelle mesure on peut essayer d'allier la souplesse de l'infrastructure avec des coûts maîtrisés. Et quand je parle de coûts, il n'y a pas que le coût matériel, il y a aussi le coût humain en termes de gestion et de maintenance."
+ ],
+ [
+  1375,
+  "Oui, pas de souci. J'étais juste parti pour du coup pour revenir au sujet. Donc on en était là, justement sur cette partie-là. Concrètement sur le nœud, je vous l'ai dit tout à l'heure, on va poser nos fichiers."
+ ],
+ [
+  1390,
+  "À chacun de ces fichiers, on va associer un handler. Donc ici, dans le cadre de Containerd, le handler pour Gvisor, c'est run-sc et vous le voyez ici. Et c'est là, en fait, au niveau de ce handler-là, qu'on va les positionner où se trouvent les binaires dont il a besoin."
+ ],
+ [
+  1405,
+  "Binaire sur le file system, sur le file system du nœud, pas d'un conteneur. On est vraiment sur la machine. Et puis du coup derrière, une fois que vous avez positionné l'ensemble des l'ensemble des informations, c'est à la charge du scheduler d'aller faire son boulot et puis du coup d'aller normalement déployer déployer l'application qui va bien."
+ ],
+ [
+  1426,
+  "Maza peut marche toujours pas, mais c'est pas grave. Je crois pas. Non, c'est pas. Pour un faire un petit résumé vite fait, deux trois petits pièges sur lesquels il faut faire gaffe. Quand vous allez sur les notes sélecteurs, c'est de l'ajout. C'est-à-dire que le node sélecteur que vous allez positionner au niveau du, enfin le node, les labels du node, je vais y arriver, que vous allez positionner sur les deux, sur les nœuds, doivent être absolument en phase avec ceux que vous allez positionner sur votre runtime."
+ ],
+ [
+  1452,
+  "Si vous n'avez pas les deux, ça ne marche pas. L'override, je vous en ai parlé tout à l'heure. Pourquoi il est important ? Encore une fois, si vous ne placez pas cet override au niveau de la runtimeclasses Vous avez des risques d'OM en fonction des applications que vous allez faire tourner dans vos conteneurs."
+ ],
+ [
+  1469,
+  "Faire gaffe. Et spoiler alerte, quand vous avez un OM sur une application, le dernier truc qu'on regarde, c'est quel est le runtime utilisé. On va plutôt chercher. Ah, elle fait quoi, l'appli, et pourquoi, et machin. Et puis il y a potentiellement quelqu'un qui lui a vu l'infrastructure surmontée, qui va venir derrière, qui fait. Regardez la runtimeclasses, si tu avais bien positionné les valeurs."
+ ],
+ [
+  1486,
+  "Donc c'est des choses comme ça, il faut faire attention. Et je vous l'ai dit tout à l'heure, pour clôturer un peu ce premier volet. Si vous n'avez pas de handler, enfin si le handler que vous avez positionné n'est pas le bon, ou si vous pensez que ça a été déployé sur la machine sur laquelle vous voulez faire tourner votre conteneur, ça n'a pas été fait."
+ ],
+ [
+  1503,
+  "La Kubernetes vous offrira pas de self healing, il vous dira stop, j'arrête là et à toi de jouer. Et pareil, c'est des choses sur lesquelles il faut faire attention. Du coup, qu'est-ce que je peux faire en termes de runtime ? Je vous ai dit tout à l'heure, il y en a plein, j'en ai pris certains ici, mais il y en a plein d'autres."
+ ],
+ [
+  1521,
+  "Run six, run ici, c'est, je pense qu'ils l'ont fait exprès. Run six, c'est Containerd six, run, c'est Crio. Voilà. Sixbox, c'est un projet dont j'entends pas beaucoup parler et c'est plutôt sympa."
+ ],
+ [
+  1538,
+  "Donc du coup, c'est un projet open source. En tout cas, aujourd'hui, il y avait une solution enterprise, mais depuis le rachat par Docker, je crois que la solution enterprise n'a pas repris. L'idée de Sixbox, pour en parler très très rapidement, c'est un autre runtime qu'on peut utiliser, et c'était d'essayer de trouver le meilleur compromis entre le conteneur et la VM, avoir quelque chose qui offre pratiquement l'isolation de la VM."
+ ],
+ [
+  1561,
+  "Avec la rapidité du conteneur. Gvisor, c'est celui qui est utilisé et utilisable chez Google, complètement développé chez eux. Kata Container, c'est le projet de micro VM qui est piloté dans un vcluster Kubernetes."
+ ],
+ [
+  1578,
+  "Et l'idée, c'est quoi ? C'est d'avoir votre conteneur qui tourne en tant qu'application contenurisée classique, piloté par une VM. On verra après que l'aspect VM de Kata Container, on a différentes possibilités. Et si vous voulez vraiment aller sur des trucs ultra légers du edge ou du serverless, on peut utiliser le runtime."
+ ],
+ [
+  1599,
+  "Enfin, on peut utiliser les runtimeclasses. On a plusieurs dans la famille des WebAssembly. Et là, en gros, c'est une application de type wasm que vous allez déployer et qui va démarrer quasi instantanément. Je dis quasi instantanément. Je fais un petit spoiler alert sur la suite. La petite démo que j'avais prévue pour WebAssembly, elle n'est pas instantanée."
+ ],
+ [
+  1614,
+  "Elle met deux minutes. Ça là, typiquement, je vais le mettre de côté. On ne l'verra pas. Vous ferez comme si vous l'aviez vu et qu'elle avait bien marché, mais c'est pareil. Sur la partie S Q, on en a parlé tout à l'heure justement pendant nos petits pendant nos petits accrocs, le petit slide qui est là est vraiment là pour vous donner un peu le voilà quelle solution je peux utiliser en fonction de la criticité que je vais avoir d'un point de vue S Q."
+ ],
+ [
+  1639,
+  "Encore une fois, j'insiste lourdement, je ne dis pas ici que Run C, C Run ne sont pas sécurisés. Je dis juste qu'aujourd'hui, c'est des runtimeclasses natifs qui vont vous offrir aujourd'hui Le meilleur compromis performance sécurité. Après, plus vous allez monter sur de la sécu, plus il y a une taxe quelque part que vous allez devoir payer, un overhead, soit en termes de ressources, soit en termes de complexité, soit en termes d'implémentation."
+ ],
+ [
+  1662,
+  "Et c'est là où on va monter, on va monter petit à petit. Et c'est là où j'aurais pu rajouter derrière Kata Container, Kubernetes pour la gestion de la VM. Pourquoi j'ai pas mis Kubernetes ? Kubernetes n'est pas un runtime, c'est vraiment une installation particulière à côté de Des runtimes Kubernetes, mais qui offre, pour moi en tout cas, le bout complet."
+ ],
+ [
+  1686,
+  "En résumé, un peu ce que je viens de vous dire : vous avez confiance si c'est Run, vous voulez faire du Docker in Docker, du systemd ou des trucs un peu borderline, si ce box peut être un bon un bon compromis. Dès que vous touchez sur des applications où vous êtes pas très très sûr de ce que ça fait, la Sandbox de Gvisor peut être pas mal."
+ ],
+ [
+  1706,
+  "Si vous avez des besoins de microVM ou que vous voulez aller vers du confidential computing, autre notion dont on pourra reparler puisque je l'ai un peu, je l'ai sorti de cette configuration là, le projet Kata Container est un est un bon client. L'idée du confidential computing, pour en parler 30 secondes, c'est la possibilité d'utiliser des enclaves matérielles qui vont être gérées au niveau du processeur et qui vont vous permettre d'avoir des espaces qui sont qui sont sécurisés, chiffrés."
+ ],
+ [
+  1732,
+  "Pour faire simple. Tout ce que je vous raconte ici, on cherche à sécuriser l'infrastructure qui est en dessous. Le confidential computing, lui, a pour mission de sécuriser l'environnement d'exécution de l'application. Et normalement, je passe un peu les détails."
+ ],
+ [
+  1747,
+  "Normalement, l'idée du confidential computing, si vous n'avez pas la clé privée, vous pouvez rien faire. Vous pouvez pas accéder à l'espace mémoire de la machine, vous pouvez pas faire. Je sais pas combien de temps il me reste du coup, mais juste On va, c'est pas grave, on va y aller."
+ ],
+ [
+  1765,
+  "C'est pas grave, on va gérer, ça arrive. Sixbox, du coup, je vous en ai parlé. Ok, on va gérer, pas de souci. Sixbox, je vous en ai parlé juste avant, mais ce petit slide du coup va permettre de remettre un peu le sujet. On est toujours dans le monde du pod, on est toujours dans le monde de Kubernetes, sauf que là, on veut utiliser un autre runtime, qui est le runtime de Sixbox, et c'est lui qui va nous permettre de faire tourner des choses que normalement on devrait pas faire tourner dans un conteneur."
+ ],
+ [
+  1788,
+  "systemd, par exemple, pour ne citer que lui. Faire du Docker in Docker sans être des potes qui ont un mode privilégié, ce que normalement vous n'êtes pas censé avoir dans vcluster Kubernetes et ainsi de suite. L'idée, encore une fois, pour passer très rapidement là-dessus, c'est d'essayer de trouver le meilleur compromis entre la flexibilité et la rapidité des conteneurs."
+ ],
+ [
+  1808,
+  "Et la sécurité qu'on peut avoir avec une VM, et c'est là où Sysbox essaye de faire un petit compromis sympa. Très rapidement, quelques cas d'utilisation pour de la CI, pour du Dev, et pour des applications legacy."
+ ],
+ [
+  1824,
+  "Attention, pour les applications legacy, on reste dans le monde du conteneur. Donc, quand vous êtes vraiment sur des applications très très legacy, je vais le dire comme ça, qui ne supportent pas d'être containerisés, là typiquement Sysbox n'est pas le bon client."
+ ],
+ [
+  1841,
+  "En dessous, comment ça se passe ? Conté Nordy tout en haut, enfin Conté Nordy Cryo, le runtime. Vous avez tout un tas de virtual file systems qui vont se mettre en place, puisqu'on est dans un environnement semi-clo et tout en bas, vous avez votre votre conteneur qui tourne."
+ ],
+ [
+  1857,
+  "Et c'est là où vous pouvez vous amuser à faire des trucs que normalement vous êtes pas censé faire. L'intérêt de Sysbox, je finis dessus. Le dash dash privilege dans les conteneurs, c'est à proscrire. Je pense qu'on le sait à peu près tous ici. La raison est simple, c'est que vous donnez accès à toutes les ressources de l'hôte. au conteneur que vous faites tourner ce que normalement on n'est pas censé faire il y a des cas où normalement on serait obligé de le faire et c'est là où si box devient intéressant il vous permet de donner vraiment des droits très évolués à l'application sans rentrer dans ces travers là sans devoir faire des montages un peu étranges sur le file system ou ce genre de choses pour parler rapidement de Gvisor je vous en ai un petit peu parlé tout à l'heure mais là on va se remettre un peu dans le dans le lot l'idée de Gvisor ici c'est de"
+ ],
+ [
+  1898,
+  "créer une sandbox L'idée, c'est quoi, derrière cette box, c'est de vous donner un noyau réécrit en Go dans le dans le user namespaces, son userland. Pourquoi on va faire ça ? Enfin, quel est l'intérêt de faire ça ? L'idée, c'est d'aller filtrer tous les appels qui sont faits par l'application, tous les appels système, les fameux syscalls, dont vous avez peut-être déjà entendu parler, et d'aller comme ça filtrer l'ensemble des appels et faire en sorte qu'il n'y en a que certains qui ont déjà été choisis, sélectionnés, qui passent au niveau du système, et tout le reste va être géré."
+ ],
+ [
+  1931,
+  "Au niveau de Sentry et de Gofer, notamment, enfin Sentry Gofer pour la partie accès et la partie fichiers et Netstack, je ne suis pas trompé pour la partie réseau. Donc l'idée c'est quoi ? Je crée une sandbox dans cette sandbox, je mets un noyau derrière ce noyau, je mets mon application et j'ai tout un tas de systèmes de filtrage et de contrôle d'accès qui vont me permettre en fait de m'assurer que à aucun moment l'application que je fais tourner dans cette sandbox n'a un accès direct Avec les ressources du file système qui est en dessous ou du système qui se trouve en dessous, tout va être filtré par des systèmes intermédiaires."
+ ],
+ [
+  1966,
+  "Si vous devez l'installer à la main sur une machine, ça s'est fait sous Ubuntu, mais ça marche sur n'importe quel n'importe quel système Linux, Linux, Unix. Bah du coup, il va falloir installer un package qui ici est Renci, faire la configuration dont je vous ai parlé tout à l'heure, et puis du coup, ben on retombe dans ce point de vue tout à l'heure, créer la runtimeclasses qui va avec, faire la définition de la runtime."
+ ],
+ [
+  1988,
+  "Associer la runtime au pod et puis du coup pouvoir démarrer le pod qui se trouve derrière. Un peu plus dans le détail, vous l'avez ici, votre application je trouve tout en haut sur la partie sur la partie plateforme donc vraiment sur la partie filtrage de l'ensemble de CIC School, c'est là où on peut jouer."
+ ],
+ [
+  2005,
+  "Si vous êtes dans le monde virtuel, vous allez pouvoir faire du Cistrap. Si vous êtes sur du bar métal pur, ça fonctionne aussi. Vous allez pouvoir utiliser KVM. La partie centry ici, c'est là où va se trouver le noyau en userland, et c'est là où on va gérer les accès réseau, encore une fois filtrés, et les accès dans le filesystem, eux aussi filtrés, pour s'assurer que, in fine, ce qui redescend au niveau du noyau et donc de la machine qui se trouve en dessous n'est que ce qui est réellement nécessaire et ne peut pas être géré dans la sandbox."
+ ],
+ [
+  2039,
+  "Je n'arrête pas de vous parler de Kata depuis tout à l'heure, aussi parce que c'est un projet que je trouve absolument génial pour tout un tas de raisons. L'idée de Kata, c'est d'avoir une vraie VM, ouais, on va dire ça, une vraie VM qui pilote un conteneur, et donc cette fois-ci, d'aller, ouais, merci, d'aller plus loin que ce que fait notamment Sysbox, et d'avoir cette fois-ci vraiment le meilleur des deux mondes."
+ ],
+ [
+  2062,
+  "J'ai la légèreté des conteneurs et j'ai l'isolation de la VM. Très rapidement, je vois l'heure qui tourne aussi. L'idée c'est quoi ? J'ai une micro VM, j'ai un conteneur qui tourne, j'ai cette fois-ci toujours pareil un noyau invité puisque je suis dans le monde de la VM."
+ ],
+ [
+  2078,
+  "J'ai QEMU qui est l'hyperviseur par défaut, mais il y en a d'autres. Vous pouvez utiliser Firecracker ou Cloud Gvisor, et il y en a même d'autres qui sont supportés. Pareil, en fonction de vos besoins. Et en dessous, au niveau du système, il va vous falloir du coup QVM d'installer, et cela où on va utiliser toutes les fonctions de virtualisation du système."
+ ],
+ [
+  2098,
+  "Je mets volontairement de côté parce que je pense que c'est assez largement, comment dire, aujourd'hui répandu. Quand vous allez vouloir utiliser du Kata VM, il vous faut les fonctions de virtualisation matérielle, voire si vous voulez faire ça dans une machine virtuelle, parce que ça marche, il va vous falloir les fonctions de nested virtualisation."
+ ],
+ [
+  2116,
+  "Si vous les avez pas, il faut regarder. En gros, ce qu'on va regarder au niveau des processeurs, dans le monde AMD, dans le monde Intel, j'ai oublié le nom dans le monde AMD, mais on va regarder l'existence des instructions VTX et VTD. Si elles sont là, vous êtes bien. Si vous en manquez une des deux, allez voir un peu la doc, il y a peut-être des trucs que vous pourrez pas faire."
+ ],
+ [
+  2137,
+  "L'idée ici, c'est quoi ? En fait, en fonction de ce que vous allez faire, vous allez choisir vraiment lequel vous convient le mieux à votre besoin. La partie QEMU, on est vraiment sur quelque chose de complet. On est vraiment sur une VM et l'intérêt, c'est qu'on peut profiter vraiment des fonctions de la VM. On peut aller attacher, par exemple, un GPU à cette VM et donc donner un accès direct au GPU au conteneur."
+ ],
+ [
+  2156,
+  "Et puis en fonction, si vous voulez quelque chose qui est vraiment léger, pour le coup, Firecracker est un bon compromis et on commence à se rapprocher un peu du serverless. Rapidement sur le dernier, puisque je vais essayer de garder cinq minutes pour une petite démo."
+ ],
+ [
+  2172,
+  "WebAssembly, je vous en ai parlé tout à l'heure. Là, l'idée, on sort du monde du conteneur. On est toujours dans le monde de Kubernetes et des containers runtime, sauf que ce qu'on va faire tourner dedans, c'est pas des conteneurs, c'est des applications compilées WebAssembly. L'idée ici, c'est quoi ?"
+ ],
+ [
+  2188,
+  "Là, c'est vraiment d'aller chercher de la perf pure. Aller chercher quelque chose qui est très léger et qui démarre quasi flash instantané. Pour du serveurless ou pour des applications qui, comment dire ? Ont besoin de faire des rotations de service assez rapides, c'est parfait."
+ ],
+ [
+  2204,
+  "Vous balancez comme ça vos services en WebAssembly et en moins de deux secondes, tout a démarré, ça marche tout seul. Concrètement, en dessous, comment ça se passe ? On retrouve Kubernetes, le container runtime et ContainerD, toujours pareil. Et vous remarquez que cette fois-ci, on a une autre interface shim qui apparaît et un autre container runtimeclasses est dédié à WebAssembly, toujours pareil."
+ ],
+ [
+  2227,
+  "Dans le cadre de ContainerD, quel que soit le Container Runtime que vous voulez utiliser, il vous faut cette interface shim qui existe, qui va aller s'interfaceer avec les API de ContainerD. Si vous l'avez pas, ça marche pas. Je vous l'ai dit tout à l'heure, rapidos, WebAssembly, on n'est pas dans les conteneurs Linux."
+ ],
+ [
+  2244,
+  "Du coup, c'est pratique parce qu'il y a tout un tas de choses qu'on est obligé de faire dans les conteneurs dont on n'a pas besoin, les namespaces, les cgroups, ce genre de choses, on n'a pas besoin. Il n'y a pas besoin de faire de partage du système autant ou autre. On est vraiment dans quelque chose qui est clos. Le pendant. Qui est un peu moins drôle."
+ ],
+ [
+  2259,
+  "Par contre, c'est que par défaut, ce que vous allez faire tourner en WebAssembly n'a accès à rien. Et là où RunC, enfin côté container d'ordi, on vous offre un ensemble d'accès de ressources qui sont là par défaut, CPU, RAM, réseau, disque, j'en passe et des meilleurs. Là, côté WebAssembly, typiquement, si vous voulez des accès file système, il faut les demander."
+ ],
+ [
+  2277,
+  "Si vous voulez des accès réseau, il faut les demander. Par défaut, vous avez rien, et ça va être à vous comme ça d'ajouter. Donc, on est dans le list privilege, ça c'est pratique. Et on est encore une fois sur quelque chose qui, normalement, en théorie, moi ma démo, elle met pas une demi seconde, elle met plutôt deux minutes à démarrer, mais je vous passe ça de côté, est quasi, est censé démarrer quasiment instantanément."
+ ],
+ [
+  2302,
+  "Toujours pareil, comment ça se marche ? On retombe toujours sur la même mécanique. J'ai ma configuration, j'ai mon endeuleur, et j'ai ma définition de pote qui marche derrière. Et du coup, ce fameux WebAssembly ici, je peux utiliser cette fois-ci une image qui a été containerisée. Et qui ne contient pas un environnement d'exécution d'un conteneur classique, mais qui va contenir que votre votre binaire WebAssembly qui va bien derrière."
+ ],
+ [
+  2327,
+  "Je vais essayer de faire très vite sur je vois l'heure qui tourne. Il y a un point dont je vous l'assistez beaucoup quand on va parler de sécurité et de gouvernance. Peut-être que l'ensemble de ces runtime que vous allez déployer sur vos machines, vous ne voulez pas les mettre à disposition de tout le monde. Vous allez peut-être pouvoir vouloir autoriser certaines équipes."
+ ],
+ [
+  2344,
+  "Ou certains clients, si vous êtes dans l'hébergement, à accéder à certains de ces runtimeclasses et pas aux autres. Pour faire ça, vous pouvez pas le faire avec des RBAC. Il va falloir les faire avec des policies Iverno, enfin Iverno ou équivalent. Et en gros, l'idée, c'est que quand vous allez placer vos policies Iverno sur un namespaces, vous allez pouvoir dire dans ce namespaces, je n'autorise l'utilisation que de ce singulier ou pluriel runtime en question."
+ ],
+ [
+  2369,
+  "Est-ce que ça a un intérêt ? Ça dépend des cas. Mais ça peut être une autre façon de dire, je laisse entre guillemets une certaine flexibilité en fonction de la criticité d'application, voire à l'opposé. Merci. Je fais en sorte que les applications dites sensibles ne soient jamais démarrées avec containerd."
+ ],
+ [
+  2387,
+  "Et je peux du coup forcer dans un namespaces défini l'utilisation, par exemple, de Kata Containers. Et dire cette application, je veux qu'elle tourne dans une micro VM. Je veux absolument que ce soit ça. Et toute personne qui fait autre chose que Kata Containers se fera refuser le démarrage du pod."
+ ],
+ [
+  2405,
+  "Si j'enpile, ça donne ça. J'ai mon notebook, celui que vous avez tout à droite là-bas. J'ai la partie admission avec la partie du coup Kubernetes qui va faire les différents contrôles. Et en dessous, j'ai tout déployé sur la même machine. Du coup, sur cette machine-là, j'ai tout à disposition, et c'est à moi de décider si je donne l'accès ou pas."
+ ],
+ [
+  2424,
+  "Et encore une fois, en fonction de si je donne l'accès ou pas, bien faire attention à ce que les définitions et la gestion des ressources aient bien été prévues à l'avance. Toute cette partie-là, ce que je suis en train de vous expliquer ici, en général, elle est vraiment faite côté plateforme. C'est-à-dire que côté équipe de développement ou équipe produit ou autre, on va essayer de leur mettre à disposition un produit fini."
+ ],
+ [
+  2445,
+  "Et ils n'ont plus qu'à aller choisir le runtimeclasses bien et ça démarre tout seul. Je dis en principe, puisqu'il y a des fois où ça change un peu. L'AMCO, qu'est-ce que ça donne ? Bah, c'est pratique. J'ai un panel de solutions et je peux faire plein de trucs super sympas."
+ ],
+ [
+  2460,
+  "Vous êtes fou de GitOps, ça marche tout seul. On est dans du manifeste Kubernetes, on est dans le monde de Kubernetes. Il y a un truc que j'ai pas cité ici, c'est que certains de ces container runtimeclasses ne s'installent pas nativement dans kube. Il y a des adaptations à faire. Le côté pas drôle, plus vous augmentez le nombre de runtime, plus vous avez intérêt à faire en sorte que la doc elle soit bien écrite et bien bien spécifiée."
+ ],
+ [
+  2480,
+  "Il va falloir aussi former vos équipes à savoir piloter tout ça. Et bien évidemment, un runtimeclasses propres contraintes, et plus vous en avez sur la machine, plus vous risquez d'augmenter la complexité du débug, parce que du coup il va falloir forcément se poser les questions de ah ouais, attends cette appli elle fait quoi ? Elle fait du Kata, elle fait du Gvisor, et les logs je fais comment ?"
+ ],
+ [
+  2497,
+  "Donc il y a vraiment cette notion là. à garder en tête. Donc, je reviens un peu à ce qu'on disait tout à l'heure. C'est pratique, ça permet de consolider, de faire des choses vraiment sympas. Il y a un overhead, notamment humain, qui peut être non négligeable et qui à prendre en compte dans le coût total du projet."
+ ],
+ [
+  2512,
+  "Je vous dis pas que c'est infaisable et qu'il faut pas le faire, parce que je vais essayer de vous prouver qu'on peut. Mais voilà, faut faire attention. Petit bilan vite fait pour un petit rappel. Juste, alors je l'ai déjà dit, mais je reviens juste sur un petit truc dont j'ai pas suffisamment parlé. Si vous êtes vraiment dans des applications vraiment confidentielles, regardez la partie confidential computing."
+ ],
+ [
+  2532,
+  "Kata Containers, c'est la gérer. Là, on parle des coups côté machine, notamment, où on ne joue plus dans la même cour. Les coups sont un peu plus élevés, ça demande d'avoir des HSM à côté et autres. Mais si vraiment vous êtes sur des trucs ultra confidentiels, aujourd'hui, tout ce qui est vraiment très très très confidentiel, dans neuf cas sur dix, c'est du confidential computing qui est fait derrière."
+ ],
+ [
+  2552,
+  "Et on peut en faire côté Kubernetes. Je sais pas combien de temps il me reste, mais je vais essayer de faire une petite démo. Du coup, j'en parlais tout à l'heure pour ceux qui étaient arrivés un petit peu. J'ai préparé une petite démo. Je savais pas si j'avais à avoir les mains libres ou pas."
+ ],
+ [
+  2570,
+  "Donc, j'ai fait un ensemble de trucs. J'ai préparé un petit vcluster. Je vais juste vérifier. Je sais plus si je les ai déployés. En gros, j'ai juste préparé des petites commandes là qui m'installent en fait les les runtimeclasses sur les machines. Et vous remarquez qu'à chaque fois, je sais pas aller où ça pète."
+ ],
+ [
+  2585,
+  "À chaque fois, on va utiliser des manifestes Kubernetes classiques pour aller définir la runtimeclasses, et on va utiliser des fonctions qui vont permettre d'installer ce container runtime sur la machine. Si je vous montre Kata, c'est celui qui est assez intéressant."
+ ],
+ [
+  2600,
+  "Kata container, je vous ai dit, c'est de la micro VM. Le vrai intérêt du déploiement de Kata container dans un vcluster Kubernetes, c'est que eux, ils vous ont fait un package tout fait. C'est un DaemonSet qui démarre. Le projet, enfin le Le composant s'appelle Kata Deploy et là pour le coup il est vraiment intéressant parce qu'en fait il fait toute la démarche pour vous."
+ ],
+ [
+  2620,
+  "C'est un démon qui démarre en mode privilégié bien évidemment puisqu'il faut qu'il intervienne sur la machine qui est en dessous. Il va installer tout seul les runtimeclasses qui sont disponibles, il met les binaires au bon endroit, il met la configuration qui va bien et il redémarre votre énorme ordi. Et une fois que le démonsette a fini, il n'y a rien à faire."
+ ],
+ [
+  2637,
+  "Ce qui est super intéressant, c'est que du coup quand votre vcluster va par exemple s'auto scaler Toutes les nouvelles machines qui vont arriver, automatiquement, ce Daemonset va démarrer, se déployer et faire la configuration. Donc, vous avez plus la question de vous poser : est-ce que mon vcluster a bien Kata Container partout ?"
+ ],
+ [
+  2654,
+  "Si vous voulez utiliser partout Kata, déployez fait pour vous. J'ai mon petit, j'ai mon petit control plane qui démarre ici. Là, il a fait ma petite install et je vais juste."
+ ],
+ [
+  2672,
+  "On va passer au zoom parce que parce que voilà. Je vais juste démarrer une petite démo avec NGINX. En gros, la idée de la petite démo, c'est de vous montrer que je démarre plusieurs instances NGINX et que au-delà du nom qu'elles ont, runsi, Gvisor, Kata, elles tournent réellement chacune d'elles sur cette machine-là, qui est une machine distante qui se trouve chez OVH dans un vcluster Kubernetes qui est un kind."
+ ],
+ [
+  2695,
+  "Donc là, j'ai une VM chez OVH, je fais tourner un vcluster Kubernetes dans un conteneur Docker. Et dans ce conteneur de cœur, j'ai fait toute la config que vous avez. Un peu pour vous montrer aussi qu'on peut faire des trucs très très très rigolos. Et pour vous montrer que je raconte pas de bêtises, j'ai une petite fonction à test."
+ ],
+ [
+  2713,
+  "Et en fait, cette fonction, elle fait quoi ? Elle regarde l'ensemble des pods Linux qui sont là. Elle va les regarder, la définition de chacune des runtimeclasses qui sont là, et vérifier effectivement que cette runtimeclasses est bien associée un binaire. Donc là, c'est le cas ici. J'ai pas regardé. Ah bah, la partie, elle fait ploof."
+ ],
+ [
+  2729,
+  "C'est pas grave. Du coup, mon runtime, j'ai une runtimeclasses anon puisque c'est celle qui est par défaut. Gvisor, j'ai bien une runtimeclasses Gvisor. Et pour Kata ici, j'ai fait du Kata QEMU. Et si je regarde en dessous, vous remarquez que pour Runsi j'ai le noyau de la machine, pour Gvisor j'ai le sien, et pour Kata j'en ai encore un autre."
+ ],
+ [
+  2750,
+  "Donc je respecte bien ici ces différentes problématiques sur le fait d'avoir pour Gvisor et pour Kata des noyaux dédiés et qui du coup sont différents de celui que j'ai sur ma machine. Ça là j'aurais adoré vous la montrer, mais je l'ai pas fini, elle est cassée."
+ ],
+ [
+  2769,
+  "Si je fais un petit bench, l'idée du petit bench, c'est un petit script qui tourne et qui vérifie en fait l'overhead de chacun des runtimeclasses. Donc l'idée, c'est de vous montrer en fait le temps de démarrage des conteneurs avec chacun des runtimeclasses."
+ ],
+ [
+  2784,
+  "On remarque du coup le plus rapide ici, c'est Gvisor, le plus lent, c'est Kata. En même temps, c'est assez facile. Kata démarrant une micro VM basée sur QEMU, il faut qu'il fasse le boulot."
+ ],
+ [
+  2800,
+  "C'est à peu près ce que je voulais vous montrer comme petite démo. S'il y a des questions autres, c'est le bon moment. Et comme le disent les organisateurs, ils ont raison et moi je le demande aussi. Les feedbacks sont vraiment vraiment vraiment vraiment vraiment vraiment attendus. S'il vous plaît."
+ ],
+ [
+  2816,
+  "Donc n'hésitez pas à scanner, soit celui-là, soit celui qui est sur le programme, et à balancer tous les feedbacks que vous avez. Je prends tout, notamment puisque c'est une conf que je retravaille assez régulièrement et du coup ça me permet aussi de voir un peu. Voilà. Est-ce que les attentes ont été ont été remplies ? Est-ce qu'il y a des choses que peut-être j'aurais oubliées ainsi de suite ?"
+ ],
+ [
+  2834,
+  "Et on a, je crois, cinq minutes pour d'autres questions, donc c'est le moment. Vas-y. En fait, si tu veux vraiment le faire, il va falloir donner des droits privilégiés."
+ ],
+ [
+  2852,
+  "Et. Ah. La réponse complète serait, il y a des capabilities notamment sur Linux. T'es pas obligé de toutes les données et tu ne pourrais donner que celles qui sont nécessaires. La réalité du terrain, c'est qu'en fait, il y a très peu de gens qui veulent s'enquiquiner avec les capabilities Linux et qui font privilege."
+ ],
+ [
+  2873,
+  "Merci. Et le problème du privilege, c'est ce que je disais tout à l'heure, c'est que là, du coup, tu donnes littéralement accès à toutes les ressources du système au conteneur et c'est la boîte de Pandore qui est ouverte."
+ ],
+ [
+  2891,
+  "Avez-vous une question ? Sorti de ça, sorti de cette confe là. Sans juger la qualité de la confe. Qu'est-ce que vous avez envie de faire derrière ? Vous êtes plus en train de vous dire il est complètement fou et qu'ici nous en racontait."
+ ],
+ [
+  2909,
+  "Je vais mettre ça de côté, monsieur. Ou au contraire, allez essayer. Même si j'ai entendu essayer par là, du coup ça c'est."
+ ],
+ [
+  2926,
+  "Défini distribution cloud s'il te plaît. À partir du moment où tu peux interagir sur le file système pardon qui est en dessous, en théorie oui."
+ ],
+ [
+  2944,
+  "Après ça dépend comment le système aut est construit. Cité sur des Cité sur des microsystèmes qui ont été faits que pour piloter Kubernetes et un runtime défini, il en a un non. Tu veux pas. Donc après, en fonction, à voir, en fonction des besoins, mais on va dire que si le filesystem qui est en dessous ressemble peu ou prou à une distribution Linux classique et que tu peux descendre dessus, oui, à ce moment-là, tu peux le faire."
+ ],
+ [
+  2969,
+  "Le point un peu gênant, c'est un peu ce que je disais tout à l'heure, c'est que Kata Containers vous offre le tout kit qui fait tout tout seul automatiquement et ça, c'est pratique. La majorité des autres runtimeclasses sur lesquels moi j'ai travaillé quand j'ai préparé cette conf, en fait, file rien et c'est à toi d'aller construire tout le package."
+ ],
+ [
+  2986,
+  "Et c'est là où, à l'exception faite d'un truc, pardon, j'ai oublié. Côté OpenShift, tu peux le faire en utilisant le machine operator, qui lui a pour mission d'aller préparer tes noeuds. Et à lui, tu peux lui donner un ignition bien spécifique en lui disant sur ces machines-là, au moment où tu vas créer ces machines-là, n'oublie pas de rajouter ça, ça, ça, ça, ça, ça."
+ ],
+ [
+  3014,
+  "Ah, pardon, j'avais pas vu. Non, alors là c'est une pauvre VM, c'est un VPS tout vieux de, enfin un tout vieux VPS."
+ ],
+ [
+  3030,
+  "Et en fait, j'utilise le Kind, Kubernetes in Docker. Donc en gros, sur cette machine-là, je peux plus. Sur cette machine-là, ce qu'il faut voir, c'est qu'en fait, j'ai un conteneur Docker qui tourne. Et dans ce conteneur Docker, ah bah si, je peux peut-être vite faire."
+ ],
+ [
+  3045,
+  "En fait, j'ai ça. C'est une pauvre conteneur dans lequel j'ai tout fait dedans. Oui. Alors j'ai quelques limitations, bien évidemment. Mais on veut dire que là, dans le cadre de la dimo, ça suffisait pour le besoin."
+ ],
+ [
+  3060,
+  "Pour tester du Kata, ça marche. Très bonne question. J'en ai pas parlé. D'ailleurs, c'est moche. Sur ce type d'environnement, il y a un patch. Il y a un patch à faire. Je ne sais plus si je l'ai dans un coin, mais je ne crois pas, parce que j'ai trop paqueté mon truc."
+ ],
+ [
+  3086,
+  "Non, je ne l'ai pas là. Mais sous Kata, oui, il y a un petit patch. Je fais un Kata Cube virt, il y a un petit patch à passer. Sinon, il s'attend à se retrouver sur une machine qui est l'exécution de virtualisation. Et là, typiquement, moi sur mon VPS, je ne les ai pas. Mais pour de la démo pure, oui, tu peux le faire."
+ ],
+ [
+  3103,
+  "Avec plaisir."
+ ]
+]

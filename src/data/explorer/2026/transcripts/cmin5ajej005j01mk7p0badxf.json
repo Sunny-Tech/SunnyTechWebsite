@@ -1,0 +1,646 @@
+[
+ [
+  11,
+  "Et ben écoutez, on m'a tâché de vous réveiller, donc je vais faire ce que je peux. En général, a priori, ça fonctionne plutôt pas mal. Donc, voilà. Sinon, Camille, il va me taper derrière, donc je vais tout faire. Avant de commencer, déjà, je voudrais vous remercier d'être venu."
+ ],
+ [
+  26,
+  "Bien évidemment, je voudrais remercier les sponsors, sans qui rien de tout ça, encore une fois, ne serait possible. Et sur ce, bon, on va commencer par une question. Comme ça, je vais vous faire participer un peu. Ça va vous réveiller. Est-ce qu'il y a dans la salle des développeurs ou des développeuses Rust."
+ ],
+ [
+  43,
+  "Je m'excuse d'avance. Il y aura des approximations. Ce talk il est plutôt orienté effectivement vers les gens qui ont fait du dev, mais qui se posent des questions vis-à-vis de Rust. Comme moi aussi, je me suis posé des questions vis-à-vis de Rust. Et parce que mes premières interactions avec Rust, elles ont été quand même assez compliquées."
+ ],
+ [
+  62,
+  "Les première fois que j'en ai entendu parler, c'est pour Des histoires d'embarquer avec des puces, des gens qui soudent des machins. Moi, je suis à la base développeur web. Je fais la plupart du temps des applications CRUD avec des formulaires. Donc, je peux vous dire que ce genre de choses, ça m'a vite fait saigner du nez. Je me suis dit bon, a priori, c'est pas pour moi ce Structs."
+ ],
+ [
+  79,
+  "Il y a rarement des fois où j'ai essayé quand même, parce que bon, je suis un peu masochiste dans l'âme. Je me suis sallemment fait défoncer par le boroschecker. Donc Des expériences qui au début étaient assez compliquées et à chaque fois que je suis allé chercher de l'aide, quand on allait encore chercher de l'aide sur Stack Overflow, je tombais sur des trucs totalement cryptiques."
+ ],
+ [
+  100,
+  "J'avais l'impression que c'était des inscriptions kabbalistiques pour invoquer un démon mineur. Vraiment, première relation avec Rust très très compliquée. Et à chaque fois, en fait, j'étais un peu prostré parce que je suis pas venu ici pour souffrir en vrai, même si je suis masochiste."
+ ],
+ [
+  116,
+  "Mais il s'est passé un certain nombre de choses, un certain nombre de Découverte que je vais vous partager aujourd'hui, et je voudrais que, comme à Stéphane du passé, vous donniez à nouveau éventuellement sa chance à Rust. Bienvenue dans Rust pour des applications métiers."
+ ],
+ [
+  132,
+  "Alors, Rust pour des applications métiers, qu'est-ce que ça veut dire une application métiers ? Ben, en fait, quand on fait une application métiers, on va aller manipuler normalement de la modélisation métiers. Et la modélisation métiers dans notre super métier de développeurs et de développeuses, ça passe par des systèmes de type."
+ ],
+ [
+  149,
+  "Pour modéliser la réalité. Et c'est là que, quand j'ai commencé à creuser plutôt cette partie-là de Rust, c'est là que j'ai commencé à lever un petit peu plus les sourcils et me dire : ah, il se passe quand même des trucs intéressants. On va commencer avec un truc assez simple, puis après je montrerai un peu en difficulté, mais vous allez voir, ça va être très très progressif."
+ ],
+ [
+  168,
+  "On va partir d'un cas ultra classique qu'on rencontre constamment dans nos applications. Un Structs bête. On a, on crée des utilisateurs, donc on va avoir un type d'objet d'utilisateurs. Les utilisateurs La plupart du temps, ils ont un email, voilà. Donc, on va faire un string. Typiquement, moi, je fais du JavaScript."
+ ],
+ [
+  184,
+  "Je fais des trucs assez simples. Ça, cette tronche-là. Et puis après, je vais créer des fonctions. Et puis, bien évidemment, un email. Moi, j'ai un string. Moi, je suis habitué en JavaScript à mettre des guard clauses dans tous les sens parce que ça se trouve, il va manquer un arrobase dans mon email. Ça se trouve, il va y avoir des gens qui vont vouloir me mettre une ville dans mon email parce que ça, ça arrive."
+ ],
+ [
+  202,
+  "Voilà, on passe les trucs par référence. On ne sait pas trop ce qu'on fait. Les champs, des fois, ils sont extrêmement mal nommés. Et je me bats constamment tous les jours, même avec TypeScript, qui est mon linter préféré. Cela dit, je le dis en passant. Mais même, même, à chaque fois, je galère. Ce qui serait idéal en vrai dans mon métier à moi, qui galère que ce soit front ou back, c'est que toute cette logique-là, je l'encode directement dans mon système de type."
+ ],
+ [
+  227,
+  "Et là, c'est quoi ça ? J'ai créé un type qui s'appelle UserEmail. Ok. Et il est défini comment ce UserEmail ? Eh ben D'une manière assez simple, en fait, j'ai créé un Structs, donc un objet user email, qui contient à l'intérieur un string."
+ ],
+ [
+  244,
+  "J'ai créé une boîte qui s'appelle user email, et dans cette boîte il y a un string. Ok. Et là-dedans, qu'est-ce que je fais ? Je vais implémenter des méthodes, et ces méthodes, donc en l'occurrence, un parse, parce que je vais parser une chaîne de caractères. Je vais valider cette chaîne de caractères en utilisant une crate externe qui fait ça vachement mieux que moi, parce que écrire une regex pour les emails, non."
+ ],
+ [
+  264,
+  "Et ensuite, je vais renvoyer cette boîte. Si ça se passe bien, laissez de côté le OKER, on en parlera après. Je vais renvoyer ma boîte avec le string que j'ai pu valider comme étant une adresse email, ou alors je vais renvoyer une erreur parce que ça va pas du tout."
+ ],
+ [
+  279,
+  "J'ai encodé dans mon système de type la caractéristique Email de mon string, ok. Et puis après, comment on valide cette fonction ? Bon, on la valide tout simplement. Je passerai un peu plus de temps sur les tests après. On va en ad un module de tests qu'on peut faire, et puis on va tester."
+ ],
+ [
+  295,
+  "On va dire voilà, j'ai un email qui est une chaîne de caractères. Je veux la parser derrière, et je vais ah ben non, ça va pas bien se passer parce qu'il y a pas de at, donc je sais que il va renvoyer une erreur. Ou alors il manque le sujet parce que j'ai tout simplement un email qui n'a pas de sujet devant le domaine."
+ ],
+ [
+  310,
+  "Et ben ça va pas bien se passer non plus derrière. Je le redirai après, mais ça c'est extrêmement intéressant. Gardez-le peut-être dans un petit coin. Et l'avantage d'avoir une boîte sur laquelle j'ai écrit user email, c'est que si j'ai une autre boîte sur laquelle il y a marqué autre chose que user email, ça ne marche pas."
+ ],
+ [
+  327,
+  "Si jamais j'essaye de mettre directement un string dans mon user email, ça ne marche pas. On ne fait pas rentrer un rond dans un carré. De la même manière, si j'essaye de faire rentrer, comme j'ai fait sur la slide d'avant, j'essaye de faire rentrer quelque chose qui n'est pas user email, en l'occurrence une boîte Qui est marqué adresse dessus dans mon user email, ça marche pas."
+ ],
+ [
+  346,
+  "Il faut utiliser uniquement le new type qui est prévu. Ok ? Laissez de côté le point d'interrogation pour l'instant. Ça c'est pour commencer à vous acclimater un petit peu. Vous verrez après. Oui, moi je suis un mec simple. Un rond dans un carré, ça rentre pas, ça me va très bien. Et derrière ça, en fait, il y a une logique et notamment un article qui a été très très important pour moi, un article de Lexi Lambda qui s'appelle Parse Don't Validate."
+ ],
+ [
+  369,
+  "Et cet article-là, en fait, je vais vous le résumer. Il n'y a pas besoin. Si vous voulez, il y a le QR code là. Si vous avez votre téléphone de près, cet article-là, il dit en fait une chose très simple. Vous voulez, d'une manière générale, pour avoir le moins de problèmes possible, valider le plus tôt possible, parse donc, pour éviter d'avoir après, à chaque fois que vous manipulez quelque chose, à chaque fois vous reposez la question de ce que c'est."
+ ],
+ [
+  390,
+  "Validate, parse, non validate. Il y a un autre article qui a phrasé ça d'une manière différente, et j'aime bien en termes de pédagogie. Adressez les sujets de différentes manières, comme ça on apprend mieux. Il y a cet article de Ploët, Marc Zeman, qui est un blogueur extraordinaire en passant, et qui a conceptualisé un peu ce qu'on a appelé aussi le functional core, imperative shell."
+ ],
+ [
+  409,
+  "C'est le impuree sandwich. Vous avez une couche d'impureté en entrée et en sortie, et au milieu vous avez le monde merveilleux du verre. Désolé pour les daltoniens, mais vous avez le monde merveilleux pur où vous avez totalement modélisé votre logique métier. Il n'y a pas de garbage qui rentre, il n'y a pas, a priori, si vous avez bien fait votre taf, de garbage qui sort."
+ ],
+ [
+  428,
+  "Ok, et ça, bah ça, on peut utiliser un autre concept de Rust qui, pour le coup, m'a particulièrement bleufé, moi qui viens du JavaScript/TypeScript. C'est le Pattern Matching, quelque chose que j'essaye constamment de réinventer dans mes langages."
+ ],
+ [
+  443,
+  "Et quand j'ai vu comment ça se passe en Rust, là, j'ai commencé à être sacrément, sacrément intéressé. On va prendre un Structs bête qu'on fait tout le temps. Il arrive qu'il y ait des erreurs dans nos programmes. Je sais, c'est extrêmement rare, mais ça arrive. Ok ? On a un énorme et puis on a différentes manières de faire de faire planter un login."
+ ],
+ [
+  460,
+  "Voilà, il peut y avoir une erreur d'authentification, il peut y avoir une erreur au niveau du single signon, ou alors il peut y avoir une erreur, on ne sait pas. Voilà. Donc on a nos différentes boîtes, je vais les appeler comme ça, à l'intérieur de notre login error. Donc un login error, c'est soit une authentification error qui contient un string, soit une nécessaire error code qui contient un error code en U32, ou alors une erreur inconnue qui contient donc un string qui serait cette fameuse erreur."
+ ],
+ [
+  484,
+  "Et on va utiliser donc l'opérateur match. Et donc quand je commence à écrire match avec mon login erreur de mon paramètre, là le compilateur il me dit ah t'as Je peux même éventuellement te générer la link si t'en as envie."
+ ],
+ [
+  517,
+  "Vous savez qui aime ça ? Des LLM. Les LLM ils adorent ça, ils sont complètement dirigés, ils savent exactement où aller. Donc vous combinez ça avec un LCP serveur, ça trace du feu de dieu. Et les deuxième qui adorent ça, ben c'est nous en fait tout bêtement, parce que pour apprendre, pour savoir, pour débugger, ça va quand même vachement plus vite."
+ ],
+ [
+  536,
+  "Et donc en parlant du LSP, en parlant du LSP de reste, vous pouvez avec une des actions, l'occurrence film match armed Lui faire pré-générer automatiquement toutes les branches dont vous avez besoin. Donc sur un énorme arbitrairement complexe, par exemple, vous pouvez avoir votre Pattern Matching déjà pré-rapli."
+ ],
+ [
+  555,
+  "Toudou c'est vachement pratique. C'est en fait ça passe la compilation et si jamais ça arrive là, ça explose en vous disant bah ça serait bien de commencer à implémenter. Donc ça c'est super pratique parce que vous pouvez passer la compilation. C'est trop trop trop cool ça. Et puis après bah vous mettez la vraie implémentation pour plus tard. Donc là j'ai mes trois Toudou et quand ça passera dans les différentes branches, c'est là que je dirai, bah là, faut peut-être commencer à taffer et commencer à implémenter les choses."
+ ],
+ [
+  577,
+  "Ça déjà, c'est pas mal. En vrai, c'est déjà pas mal. Mais on peut aller plus loin parce qu'on peut être arbitrairement complexe dans le pattern machine. Parce que vous pouvez, en plus des différents bras de votre pattern machine, rajouter des guard clauses."
+ ],
+ [
+  593,
+  "Login erreur authentification erreur dans le cas où host contient en termes de chaîne de caractères le mot network le SSO error code avec un code d'erreur avec une guard call qui dit si c'est entre 42 et 1337 voilà j'ai encore du taf et je peux arbitrairement rentrer là-dedans mais là je me pose la question il dit quoi le compilateur dans ce cas-là le compilateur il est vachement intelligent il est vachement intelligent parce qu'il dit ah ouais mais en fait il y a des cas qui sont pas couverts il y a des cas qui sont pas couverts et ça serait bien que je que je puisse te générer en fait pour passer la compilation parce qu'il est toujours toujours en train de nous aider pour que tu puisses passer la aide de la compilation tu n'es pas exhaustif dans ton Pattern Matching c'est une obsession du compilateur que ça soit exhaustif je vais"
+ ],
+ [
+  634,
+  "prendre un cas concret il m'arrive de faire du game dev en Rust et on manipule donc des directions nord sud ouest est et on manipule aussi des coordonnées sur un plan je fais des jeux en 2D trop compliqué en 3D et j'ai une fonction je dis je vais déplacer le joueur et en fait J'ai mes coordonnées, j'ai ma direction, et je peux faire un Pattern Matching sur le couple entre les coordonnées et la direction."
+ ],
+ [
+  656,
+  "Ça commence à travailler là. Et je dis, si je suis à l'origine et que je me déplace dans n'importe quelle direction, c'est n'importe quoi, enfin tous les cas possibles là, donc nord, sud, ouest, est. Ok, je fais rien. Et si je suis en 13,10 et que je vais au sud, bah non, a priori, je mets un toutou."
+ ],
+ [
+  672,
+  "Ah bah non, il y a l'océan par là, faudrait que j'implimente quelque chose. Vous voyez le problème là ? Parce que si vous vous le voyez pas, il y en a un qui le voit en tout cas. C'est le compilateur. Il dit ah ouais mais attends mais là t'as fait un truc avec Traits dix mais les cas de un douze et de quatorze à un max ils sont pas traités."
+ ],
+ [
+  689,
+  "Vous commencez à voir la dinguerie là ? Il est capable en rentrant dans l'exhaustivité des types que vous avez mis à l'intérieur des boîtes que vous avez mis à l'intérieur des énum de vos types arbitrairement complexes d'aller vous choper par l'oreille et de vous dire il manque un cas et je peux te générer la ligne qui manque et qui permettrait de passer la haie."
+ ],
+ [
+  707,
+  "Vous savez qui adore ça ? Les mêmes. Et donc, infiné, vous rajoutez éventuellement un truc comme ça qui dit OK, bon ben dans tout le reste des cas, on verra plus tard. Ça, je l'aime bien parce qu'on l'appelle le but operator."
+ ],
+ [
+  724,
+  "T'es mon chouchou quand je fais des coordonnées. Donc, voyez, on a un grand système de boîtes et de comment on fait entrer les choses, comment on les nomme, etc. Et on va parler un peu plus des différentes boîtes de Rust. On va en parler de deux grandes, comme ça, ça va vous Donner un peu un aperçu de ce que c'est."
+ ],
+ [
+  739,
+  "Je n'ai aucune prétention à toutes vous les expliquer. Il y en a une serde. Et on va commencer, pour vous réveiller un peu, par un moment. Kaout. Qu'est-ce que la billion dollar mistake ? Vous le savez probablement déjà, mais je la refais quand même. Est-ce que c'est renommer EcmaScript en JavaScript parce que ça va mieux se vendre parce qu'il y a Java dedans ?"
+ ],
+ [
+  758,
+  "Est-ce que ce sont les mises à jour Windows qui arrivent toujours au pire moment quand on en a pas besoin ? Est-ce que c'est l'ajout des hooks dans React alors que les classes components c'était vachement bien ? Où est-ce que c'est l'ajout de null à Algol W ?"
+ ],
+ [
+  775,
+  "Bien évidemment, c'est bien l'ajout de null dans Algol W en 1965. Cette cochoncée de null qui permet de dire en fait on ne sait pas, on ne sait pas. Est-ce que c'est défini ? Est-ce que c'est pas défini ? Est-ce que ça a été passé ?"
+ ],
+ [
+  790,
+  "Est-ce que c'est vraiment une absence de valeur ou est-ce que c'est la valeur null ? C'est une catastrophe. Null, ça permet de faire rigoureusement n'importe quoi, de faire passer n'importe quoi pour n'importe quoi, un rond pour un carré sans aucun problème."
+ ],
+ [
+  806,
+  "Sauf que, ben, en Rust, on n'aime pas le doute. On veut que tout soit explicite. On veut que tout soit exhaustif. D'où option, qui est une boîte qui contient ce que vous voulez à l'intérieur, qui peut être soit le truc qui vous intéresse, à savoir un user, donc som user, ça se lit presque comme de l'anglais."
+ ],
+ [
+  824,
+  "Soit non, à savoir il n'y a pas de valeur. Le truc, c'est que vous allez donc vous trimbaler un option que vous allez devoir à chaque fois contrôler. Vous avez un truc qui peut être soit votre valeur, soit rien. Donc vous allez être obligé à chaque fois de le pattern matcher parce que sinon le compilateur il va vous dire mais non ça va pas, tu sais pas ce que c'est."
+ ],
+ [
+  843,
+  "Il y a des cas où ça va être ça, il y a des cas où ça va être non. Ok. Bon vous avez l'air chopatate. Deuxième caout. Quel est la deuxième billion dollar mistake ? Parce que la première, c'est facile, ouais, c'est null, tout ça, machin. J'ai vu un article. Mais c'est quoi la deuxième ? Est-ce que c'est vibe coder un pacemaker ?"
+ ],
+ [
+  861,
+  "Bien sûr. Est-ce que c'est ne pas boire lors du breakdance parce qu'il faisait méga chaud, il faisait 42 dans les salles, on avait mesuré. Ouais. Est-ce que ce sont les mises à jour Windows ? J'en ai gros contre les mises à jour Windows. Ou est-ce que c'est try catch, le contrôle flow exceptionnel ?"
+ ],
+ [
+  880,
+  "Bien sûr. Bien sûr, parce que le problème avec try catch, il est multiple en fait. Déjà, vous devez exécuter du code dans une branche parallèle de votre source. Voilà, les erreurs Erreurs. Ben, est-ce que des fois vous avez des erreurs qui sont techniques, mais est-ce que c'est des erreurs qui sont métiers ?"
+ ],
+ [
+  897,
+  "Qu'est-ce que vous en faites ? Est-ce que vous n'avez pas un catch technique, un catch métier ? Et je rajoute même pas les histoires de finally, parce que est-ce que du finally ça revient dans le code métier ou est-ce que ça reste dans le code technique de la branche dans laquelle vous étiez parti sur le côté ? C'est infernal, infernal. Et je rajoute joyeusement les histoires d'insynchronicité, parce que bien évidemment on aime bien quand c'est pas simple dans mon métier."
+ ],
+ [
+  917,
+  "Voilà. Donc, il y a des langages qui font de leur mieux. Voilà, qui essaye de dire on va traiter ça comme des valeurs et on est obligé de se taper à chaque fois des if err différentes nils pour voilà. Mais au moins c'est pas dans le bon sens. Zig qu'on a vu hier, que j'ai surtout découvert hier, très honnêtement, pareil, ils ont du sucre syntaxique sur try catch, mais ils le Traits comme étant une valeur."
+ ],
+ [
+  937,
+  "Et ça c'est méga cool. Ça me fait très plaisir de voir que les langages modernes, contemporains, je mets toujours des guillemets là-dessus, font attention à ce genre de choses. Ça c'est méga cool. En Rust. En Rust, non. En Rust, on aime bien quand c'est exhaustif. On aime bien savoir dans quelle boîte on est et dans quel univers on est, dans quelle rail on est, sur quelle branche de nos Pattern Matching on va se balader."
+ ],
+ [
+  959,
+  "Est-ce qu'on a des... Hop. Est-ce que ça se passe bien ? Est-ce que ça se passe bien ? Est-ce que ça se passe pas bien ? Donc, on a notre happy path qui est ok, que vous avez vu plutôt quand on parseait des chaînes de caractères. Et vous avez le cas où, ah ben non, là, on est dans le cas d'erreur. Et donc après, vous allez devoir gérer, encore une fois, Pattern Matching ou utiliser différents opérateurs."
+ ],
+ [
+  975,
+  "Je ne rentre pas trop là-dedans, mais en tout cas. Vous avez toujours la certitude d'avoir une valeur qui va être soit ça se passe bien, soit ça se passe pas bien. Si je reprends mon user email, c'est exactement ce que vous avez vu tout à l'heure. Ma fonction alors envoie un result, donc une boîte qui contient soit un user email, soit un message d'erreur."
+ ],
+ [
+  992,
+  "Vous voulez, j'ai été feignant, enfin c'est pas un type d'erreur, mais c'est une chaîne de caractères. Je valide mon email. Si ça se passe bien, je renvoie une boîte qui contient une boîte. En l'occurrence, je renvoie la boîte. Tout va bien avec dedans, ce qui nous intéresse, le user email. Et si ça se passe pas bien, et ben je renvoie Une erreur là, j'ai généré une chaîne de caractères à la volée et roule ma poule, ok ?"
+ ],
+ [
+  1013,
+  "Et result est une boîte qui contient deux cas possibles. Bah on peut pattern matcher, on peut pattern matcher et demander au LSP de nous générer les cas comme on l'a fait tout à l'heure quand on a fait du Pattern Matching. Et là on voit bien explicitement nos deux chemins possibles et on doit explicitement gérer Structs là, gérer chacun des cas quand ça se passe bien, quand ça se passe pas bien."
+ ],
+ [
+  1036,
+  "Puis après, bon, on met le code final, je valide mes credentials, et puis si ça se passe bien, je redirige vers le dashboard admin. Si ça se passe pas bien, je te fais manger une 401 et puis rentre chez toi, ok ? Et là, vous commencez à vous dire, attends, attends, ça fait beaucoup de matchs quand même. Fait beaucoup de matchs. On est obligé de passer un matchy à chaque fois ?"
+ ],
+ [
+  1051,
+  "C'est un peu lourd quand même. Ça a beau être explicite, ça a beau être puissant, c'est un peu lourd. Vous pouvez, si vous le voulez, ouvrir des boîtes, notamment un risol. Vous pouvez ouvrir un risol. Vous pouvez déballer un wrap, littéralement de l'anglais. Vous pouvez Déballez, puis vous dire : mais non, je suis sûr que dans tous les cas, je vais avoir une adresse locale parce que j'ai quand même beaucoup de ports ouverts, et donc je peux ouvrir la boîte et je peux récupérer le port."
+ ],
+ [
+  1073,
+  "Tout va bien, ok ? Mais le truc, c'est qu'il faut faire gaffe parce que si vous commencez à débaler une boîte et que vous n'avez pas un OK, mais vous avez une erreur à l'intérieur parce qu'il y a un truc qui s'est mal passé, ça va paniquer. Parce que là, le programme il dit : non, ben non, c'était censé bien se passer, t'étais sûr, tu m'as dit que je pouvais débaler, et là je déballe et je vois une erreur."
+ ],
+ [
+  1094,
+  "Le truc, c'est que Même les plus gros se font avoir. L'année dernière, vous êtes peut-être au courant de l'existence de cette entreprise qui s'appelle Cloudflare, petite boîte, petite PME, sympathique, juste qui gère 80% des plus gros sites du web."
+ ],
+ [
+  1109,
+  "Et ils ont réécrit un certain nombre de services en Rust. Puis, à un moment donné, quelque part, dans le fin fond d'un service, il y avait un unwrap. Et ça, ça a déclenché des paniques en cascade parce que ben, ils pensaient que c'était toujours vrai, qu'ils allaient pouvoir toujours concaténer leurs feature flags avec les noms, etc."
+ ],
+ [
+  1124,
+  "À un moment donné, il a dit \"n'est\", ça a explosé. Donc, ma recommandation, c'est oui, peut-être que c'est lourd le Pattern Matching, mais n'hésitez pas à vous en servir et ne gardez un verbe que pour le code de test. Ou là, vous pouvez à la limite vous permettre que ça explose parce que ce sont des tests."
+ ],
+ [
+  1139,
+  "Là, ça explose, ça n'a pas dit que le test est rouge, tout va bien. Voilà. Et donc ça, c'est vachement cool en fait quand on y réfléchit, parce que quand on veut gérer des erreurs dans notre métier, ben on peut utiliser deux crates très connus. Je vais revenir sur les crates après. Anyhow et Diserror. Anyhow et Diserror."
+ ],
+ [
+  1154,
+  "Moi, quand je vois ça du côté JavaScript, je suis extrêmement frustré parce que je me dis comment c'est possible que nous on n'est pas des trucs aussi extraordinaires. Anyhow, en fait, vous voulez créer une erreur. Nous, on va créer une erreur, sauf que nous, à chaque fois, c'est yolo, c'est comme en plus on undefined null, on ne sait jamais vraiment où on est."
+ ],
+ [
+  1169,
+  "Puis je vous parle pas des try catch. Non, non. Anyhow, vous pouvez directement créer en important la lib. Ça vous permet de rajouter directement du contexte quand vous exécutez du code. Et après, vous avez votre donc votre erreur qui peut éventuellement péter et ensuite quand vous utilisez le fameux point d'interrogation que je vous ai dit de garder en tête ça dit tout simplement si jamais cette opération-là elle plante tu génères une Erreur avec le contexte et puis ce message d'erreur là et tu la bubble up directement dans le réseau."
+ ],
+ [
+  1197,
+  "Tu la retournes directement. Vous n'avez pas à vous préoccuper en fait de la manière dont vous allez renvoyer les erreurs. Directement, vous pouvez brancher les trucs. C'est pour ça que souvent il y a des points d'interrogation qui se baladent dans le code Rust parce que au fur et à mesure vous allez créer explicitement ou implicitement vos erreurs. Ça c'est énervant."
+ ],
+ [
+  1213,
+  "Et si jamais vous avez des vraies erreurs, des vrais objets d'erreur avec des enums etc. Là vous pouvez utiliser `is_err`. `is_err` ça vous permet de créer des erreurs Quand vous faites vos énormes d'erreurs, vous dites bah voilà, je peux avoir une erreur de data store, ça peut être soit une erreur de déconnexion, ok, dans ce cas-là vous vous allez convertir une erreur d'un autre type dans votre type, vous allez dire bah oui j'ai une erreur parce que il y a des données qui sont redactées, parce que je ne peux pas les lire, etc."
+ ],
+ [
+  1236,
+  "Ok, mais là vous vous pouvez générer un message d'erreur à la volée qui tient compte de ce qui est à l'intérieur de la boîte, ça c'est turbo cool parce que c'est directement défini en déclaratif dans votre dans votre type, et vous pouvez avoir aussi des Des ensembles arbitrairement complexes, et là aussi aller chercher les différentes propriétés qui sont à l'intérieur de chacun des éléments de votre ensemble dans un seul objet avec une crate."
+ ],
+ [
+  1265,
+  "Pas mal, hein ? Moi j'aime bien tout. Et derrière ça, en fait, il y a un concept en Rust que je ne vais pas, je ne vais pas éviter. Il va falloir qu'on en discute un petit peu. C'est Un concept qui, au début, je me suis dit, c'est pas le même mot que d'habitude. J'ai peur. J'ai besoin d'un adulte."
+ ],
+ [
+  1281,
+  "Ce sont les Traits. Voilà. Alors en Rust, y a pas de classes. D'autres langages, y a des classes. Ils peuvent les garder, les classes. Parce que depuis que j'ai découvert les Traits, je me suis dit, ah oui, en fait, le polymorphisme et la composition, c'est vachement mieux que l'héritage. Ce que je veux dire par là."
+ ],
+ [
+  1296,
+  "Bah, on va prendre un cas tout bête. Ça nous arrive des fois de créer un peu une, une, ouais, une instance. Là, en l'occurrence, je vais un payment processor, un truc qui va gérer des paiements. Du front, j'ai des applications de e-commerce, ça m'arrive. On va faire un truc simple. Un paiement, c'est quelqu'un qui envoie du pognon à quelqu'un d'autre, et on va passer avec des emails."
+ ],
+ [
+  1313,
+  "Comme ça, ça va rester dans ce que vous connaissez. Et donc, mon payment processor, je vais définir un Traits, et je dis dans l'absolu, un payment processor, c'est censé avoir une méthode send payment avec un sender et un récipiendaire, et puis ça peut bien se passer ou pas bien se passer. Jusqu'ici, tout va bien, ça se lie quand même plutôt pas mal."
+ ],
+ [
+  1329,
+  "Ensuite, je vais implémenter mon payment processor, mon premier, puis après il y en aura peut-être d'autres. Et ben je vais tout simplement dire que je vais faire un objet PaymentProcessor. Et après je vais dire je vais implémenter les méthodes de PaymentProcessor pour mon objet. Voilà, je vais implémenter le Traits pour mon PaymentProcessor."
+ ],
+ [
+  1348,
+  "Puis là, comme d'habitude, je me dis ben le compilateur il en dit quoi ? Ben le compilateur il n'aime pas parce que j'ai pas encore commencé à bosser. Il me dit ah ben oui, j'ai testé l'exhaustivité du Traits de PaymentProcessor et pour l'instant bah t'as rien foutu et donc il manque des choses."
+ ],
+ [
+  1363,
+  "Je peux si tu veux. Je peux si tu veux t'aider avec ça. Vous pouvez après en utilisant le LSP lui dire bah écoute vas-y fais-toi plaisir génère-moi les missing members de mon Traits que j'ai pas encore implémenté et il vous génère directement pour toutes les méthodes là j'en ai qu'une mais vous imaginez bien que c'est arbitrairement complexe il me génère directement ça avec un joli petit todo que je peux que je peux agrémenter en attendant de de faire mon vrai taf histoire que ça passe la compilation voyez l'obsession à chaque fois De toujours passer la compilation, d'être exhaustif, ça c'est extrêmement important."
+ ],
+ [
+  1396,
+  "C'est pour ça que vous entendez souvent l'adage, et c'est pas un troll, quand ça compile, il y a de grandes chances que ça marche, mais dans tous les cas en fait, parce que il vous a tabassé avant en fait pour tous les cas possibles. Et donc, vous allez retrouver, vous allez retrouver des Traits dits standards dans dans la STL de Reuse, de la manière dont c'est fait."
+ ],
+ [
+  1414,
+  "Je vais reprendre mon cas tout à l'heure avec les login errors. On va faire un truc simple, juste avec deux deux possibilités, donc l'authentification error ou l'unexpected error de string différent et je regarde la doc et je me dis super fonction qui va m'aider à apprendre russe qui est dbg avec un point d'exclamation et donc je me dis bah j'aimerais bien voilà logger j'ai une variable je lui mets une erreur dedans et puis j'aimerais bien logger ce qu'il y a dedans quoi et là je me fais tabasser par le compilateur je commence à avoir l'habitude et il me dit bah non là ton ton ton type n'implémente pas le Traits ah bah oui j'ai pas fait le imple debug machin etc bon C'est un peu relou en fait de devoir implémenter des bugs pour tous les pour tous les types."
+ ],
+ [
+  1452,
+  "Sauf que ben il y en a qui ont déjà pensé à ça avant forcément. On peut dériver un Traits directement et automatiquement à partir du moment où dans l'arborescence des Traits, encore une fois, ça peut être arbitrairement complexe, et ben tous les autres types intermédiaires implémentent des bugs, comme erreur c'est des strings, on l'a vu, ils implémentent de base des bugs parce qu'ils ont quand même fait leur taf bah le fait de dériver des bugs j'ai directement des bugs pour mon type et donc là vous vous dites ok bah je dérive ça veut dire que j'ai automatiquement une implémentation un peu basique mais qu'est-ce que je veux si qu'est-ce que je fais si je veux avoir mon implémentation de débuge un truc avec des cause by cause by cause by là des trucs un petit peu sympas"
+ ],
+ [
+  1492,
+  "Personne nous en empêche en fait. Vous pouvez manuellement implémenter un Traits standard pour votre type. Vous pouvez utiliser donc le LSP pour vous dire bah vas-y génère-moi quand même déjà la méthode et puis je vais voir un petit peu comment ça se passe. Et puis après donc là vous voyez la méthode qui est générée directement par le LSP, ce qu'aurait été dérivé automatiquement."
+ ],
+ [
+  1510,
+  "Donc avec un Pattern Matching avec les deux éléments de mon de mon enum. Alors ça parait un peu cabalistique comme ça, mais c'est parce que c'est récursif. Il va il va vouloir rentrer à chaque fois pour dire je vais des bugs c'est à l'intérieur de la boîte et je l'ouvre et je vais les voir et puis voilà. Bon, là, en fait, ça se lit bien. Quand on a l'habitude, ça ne c'est pas trop un problème."
+ ],
+ [
+  1526,
+  "Et surtout, après, vous pouvez changer, mettre votre implémentation avec une petite boucle là, avec un petit while, et puis je vais ouvrir, aller à la source à chaque fois de mon de mon erreur pour faire un cause by cause by cause by. Et à la fin, quand vous faites votre DBG, vous avez bien exactement l'implémentation de la méthode debug que vous vouliez."
+ ],
+ [
+  1544,
+  "C'est cool, ça, non ? Mais là, j'arrête pas de parler de dériver, d'implémenter des Traits. En fait, ce qui serait encore plus bien Plus meilleur de mieux, ça serait qu'on n'est même pas les implémenter les Traits, parce que voilà, moi, si je peux m'éviter du taf, en vrai, c'est plutôt cool."
+ ],
+ [
+  1561,
+  "Arrive la blanquette implementation, qui n'a rien à voir avec la blanquette de veau. Je vais vous donner un exemple très très très concret. Typiquement, j'ai un Traits qui s'appelle loggable, donc je veux pouvoir avoir des trucs qui sont loggables. Donc j'attends à ce que il y ait une méthode log pour pouvoir faire .log, Structs."
+ ],
+ [
+  1579,
+  "J'ai un petit objet chat parce que j'aime bien les chats et les chats ils ont des noms, voilà, qui sont des strings. Très bien. Puis après j'ai ma fonction main et je vais dire bon ben je vais essayer de d'appeler cette méthode log. Hein ? J'ai rien fait pour l'instant. Ben oui, comme j'ai rien fait, ben j'ai une liste un deux trois et je veux faire log dessus."
+ ],
+ [
+  1594,
+  "Ben non, il faudrait que j'implimente loggable pour le type qui est concerné, à savoir les les oreilles. D'ailleurs j'ai pas fixé ça. Les oreilles de U64. Typiquement, si j'ai une chaîne de caractères Blanquette de veau et que je fais point log dessus, ben non, il faudrait que j'implimente le Traits loggable pour le type string."
+ ],
+ [
+  1609,
+  "Oh c'est relou quand même. J'ai un chat que je crée monstreux, la Mimouchka, qui c'est mon nom de mon chat. Et voilà, et j'appelle log dessus. Ben non, j'ai pas implémenté loggable pour quatre. C'est relou ça quand même. Hunter, impulter, forter, werter, deux points des bugs."
+ ],
+ [
+  1629,
+  "À partir du moment où mon type implémente des bugs, il implémentera automatiquement loggable. Il implémentera automatiquement le debug parce que je pars du principe donc comme une implémentation debug, je peux utiliser println pour l'afficher en mode debug, croyez-moi ça marche comme ça et et directement et donc ma méthode fonctionne et donc là j'ai aucune implémentation de loggable pour mes autres types, je peux directement faire sur mon v123.log là ça marche, je peux faire directement log sur un string là ça marche, je peux le faire sur mon 4 là ça marche parce que mon 4 implémente debug via derive encore une fois un fénelantisme maximal et donc automatiquement Parce que ces types-là implémentent Debug, soit directement, soit"
+ ],
+ [
+  1670,
+  "via derive, grâce à la blanche type implémenté chain, je n'ai même pas de question à me poser. Je mets une contrainte de type, mon type doit implémenter Debug, mais à partir du moment où il l'implémente, ça va marcher. J'ai une implémentation générique de type automatique avec une contrainte de type."
+ ],
+ [
+  1689,
+  "Comment ça chauffe là quand même ? Et en fait, des types, des Traits, etc., des boîtes comme ça, vous en avez plein. Vous en avez plein en Rust. On reviendra sur Drop, par exemple, après, qui est un peu mon chouchou. Parce qu'avec tous ces tous ces Traits là, tous ces types là, ben on va vouloir implémenter des applications métiers."
+ ],
+ [
+  1706,
+  "On va vouloir faire des trucs avec. On va aller modéliser nos fameux CRUD, formulaires, etc. Notre super, voilà, monde. On va à plein de conférences. On apprend des trucs comme l'architecture hexagonale. L'architecture hexagonale, c'est génial. Le Domain Driven Design, c'est génial. C'est des trucs. On te dit ah bah oui, voilà, faut détacher le modèle métier."
+ ],
+ [
+  1722,
+  "Il faut détacher de la technique. On va faire des adaptateurs, des ports, etc. Donc Je vous fais un primer sur l'architecture hexagonale. C'est relativement simple, c'est un hexagone. Et l'hexagone, en fait, en bordure, vous avez des ports et vous allez connecter des adaptateurs sur des ports. Typiquement, en input port, vous pouvez soit avoir une API REST ou vous pouvez avoir une CLI."
+ ],
+ [
+  1742,
+  "Voilà. Pareil côté input, vous pourriez avoir une GUI en parallèle de votre CLI. Et puis, en fait, il faut que ça respecte les contraintes des ports. Il faut que ça respecte les contraintes des ports. Donc, ça veut dire que les ports Vous pouvez les implémenter avec des Traits, parce que quand vous commencez à penser en Rust, vous commencez à vous dire ah bah oui c'est des Traits, je vais implémenter des contraintes et leur dire etc."
+ ],
+ [
+  1764,
+  "Eventuellement on peut faire de la blanket implementation. Mais en vrai de vrai, quand vous commencez à vous intéresser, c'est quoi une REST API, c'est quoi un CLI, c'est quoi une GUI, c'est quoi une base de données, c'est quoi une message queue, en vrai vous commencez à tout voir comme étant des Traits. Et oui, vous allez établir des contraintes entre différents domaines sur la base de contrats, de contraintes d'implémentation."
+ ],
+ [
+  1786,
+  "De Pattern Matching, etc. Et ça, c'est penser entré. Et ça, c'est ok, comme disent les jeunes. Vous pouvez Je vais avoir une fonction qui va définir donc ces types génériques en entrée, sont types en sortie, et établir des contraintes très claires Traits précises sur ces types en entrée."
+ ],
+ [
+  1801,
+  "Moi, mon f, il doit implémenter clone et debug. Mon type b, il doit implémenter display par chalec. Et à la fin, je peux utiliser ce genre de fonction parce que je sais que mes types vont satisfaire à ces contraintes-là quand je vais appeler la fonction. Et si c'est pas le cas, je me ferai tabasser par le compilateur qui me dira : on ne fait pas rentrer un rond dans un carré."
+ ],
+ [
+  1819,
+  "Pour un mec simple comme moi, c'est d'un confort extraordinaire. Et Infiné, je rappelle quand même que Rust est présenté comme un langage de programmation système. Infiné, vous pouvez faire du point free directement en partant de votre signature avec vos contraintes de type."
+ ],
+ [
+  1834,
+  "Je vais me pencher un petit peu. Voilà, avec vos contraintes de type, vous pouvez même faire du destructuring, mais je rentre pas là-dedans, c'est une autre dinguerie. Et donc Infiné, vous avez, je récupère le repository de mes auteurs, je crée mon auteur, je fais de l'await parce qu'elle est async. Quand il y a une erreur, je renvoie une API error. Et puis quand ça se passe bien, je récupère mon erreur, mon auteur et je renvoie une deux cents avec le non une deux cents en l'occurrence avec mon auteur c'est pas de la programmation système il y a pas un seul pointeur il y a pas une seule lifetime ça ça c'est du code que j'écris tous les jours et là cette fois je peux l'écrire enfin de manière sérieuse enfin de manière solide et après ce code là déjà il est quand même vachement patate mais ce code là après je"
+ ],
+ [
+  1874,
+  "vais aller le tabasser un petit peu je ferai je ferai un peu de tests histoire de voir si même au runtime parce que j'ai passé l'étape de la compilation On va commencer à tester. Alors, comment ça se passe au niveau des tests ? Bon, eh ben, au niveau des tests, il y a rien de bien méchant. J'ai fait une petite fonction adder qui ajoute deux nombres."
+ ],
+ [
+  1890,
+  "Jusqu'ici, tout va bien. D'ailleurs, vous remarquerez que j'ai une contrainte de type sur le fait que mes types soient add, parce que même les opérations fondamentales sont aussi des Traits en Rust. On peut faire des trucs assez sympas. Par exemple, multiplier des coordonnées entre elles dans un plan, et vous définissez après c'est quoi la multiplication."
+ ],
+ [
+  1906,
+  "De ça, ça c'est super cool. Et ensuite Vous avez vos tests, et là il y a un truc qui devrait vous surprendre. Les tests sont dans le même fichier que le code. Ça a l'air de rien comme ça, c'est génial. C'est génial parce que vous pouvez faire vos refacto relativement simplement, sans avoir à sauter d'un code à un autre."
+ ],
+ [
+  1925,
+  "Vous avez directement la visibilité, vous avez votre l'équivalent du JS Doc, la Rose Doc au-dessus, et vous avez votre votre code de test derrière. Ça c'est extrêmement puissant parce que vous êtes incité dans ce cas-là à chaque fois que vous créez une fonction, aussi petite soit-elle, à rajouter le test unitaire derrière. Et donc ça se lit très bien. Voyez votre test là, vous avez votre code là et ça se passe bien."
+ ],
+ [
+  1943,
+  "Vous faites un cargo test, vous avez votre résultat. Bah oui, d'un côté il y a trois, de l'autre côté il y a quatre, ça marche pas. Truc relativement classique. Ok ? On va s'attarder deux secondes là-dessus là, sur la doc. Parce que la doc que j'ai renseignée juste avant là, que j'ai que j'ai renseignée juste là, eh ben elle m'est accessible quand je vais dans mon code, relativement simplement."
+ ],
+ [
+  1964,
+  "Ça vous avez ça dans tous les IDE. Il faut savoir que les Structs C et E S, quand ils font leur doc de crate, vous en avez pour plusieurs pages ici, et vous allez vite comprendre pourquoi. Vous allez vite comprendre pourquoi parce que en fait, en Rust, toute la doc est à code."
+ ],
+ [
+  1979,
+  "Ça, c'est l'exemple de la doc de serde, dont je dirai beaucoup de louanges tout à l'heure. Et en fait, toute la doc qui est générée l'est à partir de ce qu'il y a dans le code. C'est-à-dire que vous pouvez lire le code, voir la doc, la modifier, si c'est votre crate, etc. Et toutes les annotations, tout ce que vous avez en triple slash Vous les retrouvez après dans Cargo doc, et tout simplement parce que vous avez une commande Cargo doc qui vous permet de générer."
+ ],
+ [
+  2002,
+  "Elle est là, Cargo doc. Elle permet de récupérer tout ce qu'il y a là-dedans et de générer cette espèce de mini page web. Donc c'est très opinionated forcément, mais l'avantage que soit très opinionated, ça devient très prédictible. Toutes les crates de Rust ont cette tronche de doc là, qui en plus vachement bien faite avec un petit moteur de recherche, des hyperliens, etc."
+ ],
+ [
+  2021,
+  "Donc des fois on s'y perd un peu quand c'est des trucs qui sont vraiment massifs. Mais en vrai, on s'y habitue très très facilement, quoi. Et je ne sais pas si vous vous rappelez, mais dans ma Rust doc tout à l'heure, il y avait un assert."
+ ],
+ [
+  2036,
+  "C'est testé par cargo test. Ça, c'est cool, ça. Ça, c'est cool parce que vous avez peut-être même pas besoin de tests unitaires si vous mettez suffisamment d'éléments dans votre doc. Donc votre doc décrit votre code et contrairement aux commentaires qui sont tous des mensonges par définition, parce qu'ils ne décrivent pas la réalité."
+ ],
+ [
+  2051,
+  "Ce qui décrit la réalité, c'est le code. Là, vous pouvez. Vous avez un commentaire actif qui va vous dire c'est bien, c'est pas bien. Donc vous ne faites pas que décrire vos invariances qui ne devraient pas varier dans votre code, vous les documentez automatiquement et vous les contrôlez automatiquement quand vous sortez du cadre, quand le code ne fait plus ce qu'il est censé faire."
+ ],
+ [
+  2078,
+  "Oui ? C'est Cargo Test qui va générer en fait l'équivalent du test unitaire qui est dans la doc et qui va l'exécuter. Ça c'est toi qui l'a écrit. Ça c'est toi qui l'a écrit, comme si ça avait été un test. Et effectivement, Cargo Test après va par ces simples. Pour l'exécuter."
+ ],
+ [
+  2094,
+  "Ouais. Et si jamais vous voulez des tests un peu plus élaborés, là aussi c'est un peu opinétide dans Rust. Vous faites un dossier tests au pluriel et là après vous pouvez définir vos fonctions de tests, vos voilà les set up, tear down, exactement ce qu'on retrouve. Mais c'est du Rust, donc vous allez avoir tout le compilateur qui arrive avec ses bottes en caoutchouc là pour vous taper à chaque fois que ça rentre pas."
+ ],
+ [
+  2114,
+  "Donc vous avez votre code de test qui est défini comme ça au niveau de vos tests d'intégration. Ça, ça se lit bien évidemment très très bien. Et puis après vous pouvez Vous pouvez partager des livres. Enfin, vous avez le droit de faire votre taf après derrière et vous partagez des choses entre votre code de thèse, votre code de prod, etc. Je vais vous donner un exemple."
+ ],
+ [
+  2129,
+  "Par exemple, au niveau des thèses d'intégration, qui est assez patate. Je vais vous parler de Wiremocks, ce qui me permettra de revenir sur un truc que je vous ai dit de garder en tête. Il y a un problème que moi j'ai régulièrement quand je fais des API. C'est l'Idempotence. C'est relou l'Idempotence."
+ ],
+ [
+  2144,
+  "C'est vraiment relou. L'Idempotence à tester, ça veut dire qu'il faut tester deux requêtes et est-ce que j'ai bien le même résultat. Eh ben. Là, si vous regardez, en fait, je déclare mon test. Donc, je dis, voilà, je vais spawner mon application, je vais créer un utilisateur dedans, je vais faire un truc là avec Mock, je vais créer un serveur de Mock qui va dire que quand on fait un post sur slash email, je vais répondre avec une 200."
+ ],
+ [
+  2163,
+  "Et puis j'ai ce expect one là. Et puis, bah, je vais le monter dans mon application. Et puis je vais faire mon login. Et puis je vais poster une requête. Puis je vais poster la même requête. Idempotence. Et là, j'ai pas d'assert. Il y a marqué assert made made at drop."
+ ],
+ [
+  2178,
+  "Et ouais, j'ai fait un dot expect. Ce qui se passe, c'est que dans ma closure, ce Pattern Matching, dans ma closure, donc dans l'exécution de ma fonction ou d'un bloc qui sera à l'intérieur, là j'ai une espèce de variable temporaire qui a été créée, mais que j'utilise pas parce que de toute façon j'ai monté sur le serveur le résultat de l'exécution de ça, je m'en fiche en fait."
+ ],
+ [
+  2196,
+  "Ça s'est monté quelque part sur mon sur mon application. À partir du moment où c'est détruit, il y a le Traits drop qui est automatiquement implémenté côté wiremocks, et quand il fait son drop Wiremocks se pose la question : combien j'ai reçu de requêtes sur mon post slash email ?"
+ ],
+ [
+  2212,
+  "Une ? Expect one. Ok. Deux, trois, zéro, moins cinquante, j'explose. Juste comme ça. J'ai pas eu à déclarer, j'ai pas eu à vraper, j'ai pas eu à initialiser au-delà de ce que j'ai absolument besoin dans mon code. Je veux faire un post sur slash email."
+ ],
+ [
+  2228,
+  "Je veux que tu répondes avec une deux cents parce que je veux peut-être faire un assert sur le code de retour. Je veux que tu ne reçoives qu'une seule requête et je veux que ça fonctionne avec mon application. Vous rendez compte de la puissance du truc en fait ? Structs de zinzin."
+ ],
+ [
+  2243,
+  "Et donc, quand j'ai commencé à creuser un peu les lieux comme Wire, Wiremocks, Serde, etc., je me suis dit je vais quand même en regarder, je vais aller regarder un petit peu tout ça. Et c'est là que je suis tombé amoureux de Rust, parce que l'écosystème d'où je viens, l'écosystème Web, NPM, etc., il est un peu éclaté au sol."
+ ],
+ [
+  2259,
+  "Celui-là, bah non, puisqu'en fait il y a tout ce que je vous ai dit avant. Il y a toute la solidité et la robustesse de Rust derrière. Et j'ai même pas parlé de la performance, etc. Je suis pas là pour parler performance. Moi, je fais du web. La requête a mis 500 millisecondes. En vrai, je suis relativement content."
+ ],
+ [
+  2274,
+  "Non, non, eux, ils font ça à la nano seconde. Mais c'est limite, même pas mon propos. Parce que en termes d'écosystème, vous avez des dingueries comme SQLX. Qui utilise un ORM dans la salle ? Eh bien, avec SQLX, je pense que vous allez fortement douter de l'utilité des ORM."
+ ],
+ [
+  2290,
+  "Parce que pourquoi on utilise des ORM ? On les utilise pour les migrations. Ça, SQLX, c'est le faire, les migrations de schéma. On les utilise aussi principalement pour être sûr qu'on va faire des requêtes qui soient un temps soit peu bien gaulées, parce que quand on doit stapper un SQL comme ça, c'est un peu compliqué. Bah voyez-vous, mesdames et messieurs, SQLX lit vos requêtes SQL, il les interprète, il va les fortement typés à la Rust."
+ ],
+ [
+  2311,
+  "Vous faites tourner un conteneur avec un PostgreSQL, enfin voilà, votre base de données préférée, vous la connectez, variable d'environnement, config, on s'en fout, ça tourne. SQLX va aller poser la question. Au conteneur, il dit cette requête-là, elle est bien. Pourquoi elle serait pas bien ? Et il va récupérer, il va dire ah ben non, mais là il y a une typo."
+ ],
+ [
+  2328,
+  "C'est pas statut qui s'appelle la colonne. À la compilation. Et voire même, même pas la compilation. C'est-à-dire que moi je suis encore dans mon IDE, donc il y a une compilation qui est faite, mais c'est Rust Analyzer effectivement qui est tout le temps en train de se poser des questions existentielles pour venir me savater la tronche et qui ne manque pas une occasion de venir me savater la tronche."
+ ],
+ [
+  2348,
+  "Et en vrai, j'accepte ça avec grand plaisir. Et c'est là où vous me dites ok bon là c'est un select stéphane ouais on va se calmer un petit peu quand même ben ouais sauf que j'arrête pas d'utiliser l'expression arbitrairement complexe alors après ça va être plus ou moins long mais là vous avez un select avec deux left outer join donc pas non plus extraordinaire mais il est capable de voilà de vous surligner le truc parce que à un moment donné il y a un truc là dedans je vous laisse le chercher pour le pour le plaisir qui il va pas ok et vous remarquerez que on garde cette espèce de mode de fonctionnement en point free voilà j'ai une fonction j'appelle une autre fonction en builder pattern là papa pape j'enchaîne mes commandes vous voyez pas de borrow checker ou de lifetime là c'est des fonctions qu'appelle des fonctions avec des types qu'on a construit"
+ ],
+ [
+  2389,
+  "et tout ça c'est à la compilation dans votre ide le plus tôt possible le chiffre le plus possible directement et donc vous en avez d'autres voilà serde c'est une dinguerie ça permet de faire la serialisation des serialisations je vais revenir rapidement après et vous avez terra qui permet de faire du templating j'en suis servi notamment pour faire du html notamment faire du fullstack Rust avec en front du htmlx et en bac du Rust si ça vous intéresse j'ai une autre conf là-dessus chrono pour tout ce qui est temps parce que bien évidemment on veut pas juste des u64 pour compter des secondes non on veut compter des millisecondes on veut compter des minutes On veut pouvoir ajouter des minutes avec des heures, vous voyez ce genre de calcul."
+ ],
+ [
+  2424,
+  "Tout ça, bien évidemment, fortement typé à la compilation, avec les coups de savate le plus tôt possible. Et donc j'ai vu les librairies. Après, je me suis dit, ils en sont où au niveau des frameworks ? Parce qu'ils ont l'air d'être dingos ces gens-là. Il y a deux trois, deux trois vénérables, notamment Axom, qui permettaient de faire un peu en Express Like, Coa, Fastify, ce genre de choses qu'on connaît nous dans l'écosystème web."
+ ],
+ [
+  2447,
+  "Eux, en fait, ils permettent de faire. Alors, Actix-web se verra mieux, mais grosso modo, c'est la même chose. Vous avez des handlers, etc. Et Axum, il a des dingues, comme par exemple, vous pouvez générer votre Open API avec un typage fort, avec les annotations qui vont bien, le plus tôt possible."
+ ],
+ [
+  2462,
+  "Et Actix-web, que je connais un peu mieux, en fait, vous pouvez faire des trucs assez sympas, ce qui va me permettre de dire du bien, encore une fois, de C# Voilà, j'ai un handler avec un post slash submit, un truc classique pour moi formulaire. Et là dessus, j'ai un Web JSON, j'ai un JSON. En fait, c'est une boîte JSON qui va dire OK dans le payload JSON que je reçois sur post slash summit, je dois avoir ça."
+ ],
+ [
+  2484,
+  "Il y a Serde qui veille, Serde qui va désérialiser le JSON. Si jamais j'ai pas ce qu'il faut, si jamais ça ne correspond pas au type, ça renvoie automatiquement une 400. Je n'ai même pas à me prendre la tête avec ça. Je n'ai même pas et le type, bien évidemment, peut-être arbitrairement complexe."
+ ],
+ [
+  2499,
+  "Voilà, ça c'est ce qu'on appelle les extracteurs. Ça marche super bien. Typiquement, moi j'ai fait mon propre extracteur. Il y a un Traits. Structs que vous pouvez implémenter pour votre extracteur, qui me permet de récupérer le cookie de session d'un utilisateur et d'avoir dans le cookie de session les différentes informations que j'attends."
+ ],
+ [
+  2514,
+  "Si j'ai pas ça, c'est 400 directs et c'est défini à un seul endroit. Et comme je fais une application full stack Rust qui envoie du HTML, j'ai défini mon type à un seul endroit pour le front et le bac. Vous imaginez la tétarchie de Zod que je serais obligé de faire pour faire ça ? Notamment quand on rajoute des fonctionnalités de Serde comme renommer du snake case en Pascal case."
+ ],
+ [
+  2534,
+  "Faire des opérations sur les champs, etc. Je pourrais faire une confontière sur Serde. C'est pour ça que je vais avancer parce que le temps file. Mais c'est pour vous donner une idée. À chaque fois, ils accélèrent et ils accélèrent tellement que, ben, maintenant, on a des frais morts de plus haut niveau, comme Diocsus. Diocsus, ça aussi, c'est une dinguerie. Ils se sont dit, ben, écoutez, vous savez quoi ?"
+ ],
+ [
+  2550,
+  "Nous, on va faire notre propre react avec des tables de blackjack et des doro boeufs. On va faire notre propre react avec, pareil, de la réactivité, une proque macro. Là aussi, je rentre pas. On peut faire des cons là-dessus. Qui va me permettre de directement générer mon pseudo HTML avec les règles de double data binding, etc."
+ ],
+ [
+  2566,
+  "De ce qu'on attend d'un React, d'un Angular, etc. Et Yuxus, c'est tellement une dinguerie. Vous avez le hot module reloading avec Subsecond. Vous avez l'isomorphisme en termes de cible parce que Rust, l'une des grandes forces, j'en ai pas parlé, c'est qu'on peut compiler pour n'importe quelle cible. Voilà."
+ ],
+ [
+  2581,
+  "On a parlé des endroits. Il y avait juste un mégadram. Vous voyez ce genre de truc ? Non, non. Vous pouvez aller très, très loin. Et puis on peut générer du wasm, etc. C'est fou quand vous commencez à creuser, ils sont dans le turfu, les gens. Moi, j'ai l'impression d'être un homme de cromagnon. Et si vous vous êtes plutôt Ruby on Rails, vous voyez les trucs un peu plus à l'ancienne, et je dis avec beaucoup de respect, qui sont en modèle vue contrôleur, vous avez loco."
+ ],
+ [
+  2602,
+  "Loco, c'est trop cool. Loco, c'est trop cool. Faire des applications CRUD avec des formulaires qui n'ont pas spécialement d'ambition de performance, vous avez la puissance de Rust en termes de compilation et de performance, avec le typage, les life cycles que vous aviez avec avec loco."
+ ],
+ [
+  2617,
+  "Voilà. Et si vous voulez plus loin, si ce que je vous ai dit là, tout ça, ça vous intéresse, que j'ai une recommandation : vous lisez ce livre, vous l'achetez, vous le lisez. Je l'ai fait, je l'ai fait moi de A à Z. C'est un livre de 600 pages, de zéro. Ça commence vraiment à zéro. Vous n'avez jamais écrit une seule ligne de Rust, vous n'avez même pas installé encore Rust."
+ ],
+ [
+  2636,
+  "Juste ça. Il part de ça et il vous emmène avec une application en production qui est capable de stocker des mots de passe, de faire de l'OIDC avec des tests d'intégration et un petit peu de front pour vous expliquer comment faire. Ça, c'est une vraie dinguerie. Si jamais vous voulez creuser un peu plus l'aspect mémoire, etc., tout en gardant une partie un peu typale, voilà, des types, la manière dont on les fait, il y a Learn Rust with entirely too many link lists."
+ ],
+ [
+  2660,
+  "Vous faites que des listes liées en utilisant les types là pour le coup un peu plus vénère comme Box, Rc. Vous commencez à toucher un peu la mémoire. Ça, c'est vachement cool. Et si jamais vous voulez creuser un peu plus, il y a tout un tas de pléthores de chaînes comme let_get_rusty qui Traits de ces sujets-là avec beaucoup de pédagogie. Vous en trouverez relativement facilement."
+ ],
+ [
+  2676,
+  "Je vous donnerai tous les liens à la fin. Ça, il n'y a pas de, il n'y a pas de lesard. Non, c'est vraiment une grande découverte pour moi parce que en fait, depuis, je fais du dev web en Rust et je m'efforce de faire du dev web en Rust et ça se passe quand même vachement mieux. Je m'appelle Stéphane Traits."
+ ],
+ [
+  2691,
+  "Je suis aussi connu sous le nom de Du permacoder sur les réseaux. J'ai fait beaucoup beaucoup trop de temps. J'en parlais hier dans les ERP en tant que directeur de projet. Et depuis, je fais du développement web en Rust. Et ça va vachement mieux pour ma santé mentale. Vachement mieux."
+ ],
+ [
+  2706,
+  "Vous pouvez me retrouver sur Twitch et YouTube. Voilà, je Structs cinq soirs par semaine. Et puis après, je mets des vidéos sur YouTube si jamais ça vous intéresse. Je voilà, je fais du Rust notamment. Je fais de l'advent of code en Rust. Donc ouais, je sais, je suis à la bourre. Merci. mais quand même voilà comme ça ça nous permet d'apprendre collectivement comment on peut progresser en Rust donc il y a d'autres sujets je fais aussi du game dev en Rust avec Bevy ça c'est super cool pour le coup puis en plus ça me permet d'apprendre davantage voilà ma petite actualité c'est que je suis en train de créer mon cabinet d'architecture donc pour aider les entreprises qui ne sont pas dans la tech à bénéficier de toutes ces accélérations parce qu'on a beau faire tout un tas de geekry entre nous et de dire beaucoup de bien du compilateur de Rust ça serait bien que toutes les entreprises qui n'ont pas"
+ ],
+ [
+  2747,
+  "forcément fait leur entrer dans le dans le numérique le fasse donc voilà c'est une initiative que j'ai lancée et on va commencer on va commencer à accélérer sur ce sujet là voilà je vais garder un peu de temps je vais passer un petit peu donc à gauche tous mes liens mon linktree etc et à droite les feedbacks ça me ferait extrêmement plaisir que vous en laissiez positif ou négatif défoulez-vous il n'y a pas de problème merci à vous d'avoir écouté on a un peu de temps pour les questions voilà merci Pardon."
+ ],
+ [
+  2784,
+  "Vas-y. Ok. Dioksu et Chrono."
+ ],
+ [
+  2811,
+  "Alors, ça peut être oui. Alors, ce qui peut être compliqué, je vais répéter la question. Est-ce que comment on peut faire pour arriver à être moqué efficacement ? En fait, les mocks rejoignent rejoignent, pardon. Une autre problématique qu'on peut avoir d'une manière générale, c'est comment qu'on fait pour utiliser ce que d'autres ont fait en Rust."
+ ],
+ [
+  2828,
+  "C'est là que les Traits sont extrêmement importants, et c'est là où j'ai effectivement il y a des haies qui sont difficiles à passer parce qu'il y a des Traits qui sont Arbitrairement complexe, comme je l'ai beaucoup répété, et arriver à se laisser guider, à comprendre quel Traits fait quoi et qu'est-ce qu'on doit implémenter, où est-ce qu'il y a de la blanquette implementation, ça peut être compliqué."
+ ],
+ [
+  2844,
+  "Mais à partir du moment où tu rentres un petit peu dans le truc, j'ai le sujet avec Bevy notamment, ou des fois le développement de jeux vidéo, ça fait saigner du nez. Et ben, il y a des fois en fait où quand on arrive à comprendre quelle est la logique derrière, quel est le domaine métier, qu'est-ce qu'on veut implémenter, c'est plus simple. C'est pas totalement une réponse à ta question, mais il y a pas d'autres d'autres réponses qui est que Il faut pas faire entrer un rond dans un carré en aucun moment."
+ ],
+ [
+  2865,
+  "Donc ça veut dire qu'il faut comprendre quelle forme on a en face. Ouais, voilà. En fait, c'est ça. C'est faut arriver à déterminer qu'est-ce que tu veux moquer. Si tu veux moquer toute la lib, là, je pense que ça va être compliqué. Mais il faut arriver à identifier les Traits pertinents."
+ ],
+ [
+  2880,
+  "Mais ça m'intéresse pour le coup qu'on puisse en parler davantage parce que c'est des cas que je cherche à plonger dedans. Sylvain. Ouais."
+ ],
+ [
+  2895,
+  "J'ai dû dire rapidement WebAssembly, mais oui. Je vais répéter. Donc effectivement, effectivement, est-ce que j'avais cité WebAssembly en termes de cible dans l'isomorphisme de Diocles ? Alors c'est pas que Diocles en fait. Rust a des cibles et gère très facilement ces cibles de compilation, quelles qu'elles soient."
+ ],
+ [
+  2913,
+  "Ce que j'ai dit, ça peut être des Structs ou ça peut être des trucs, voilà, ARM, AMD, des trucs plus ou moins exotiques. Et oui, oui. Et une des cibles notamment. C'est le Wasm et ça, ça marche très bien. Moi, je sais que j'avais fait ça pour le coup. Vous le retrouvez peut-être dans mon GitHub."
+ ],
+ [
+  2928,
+  "J'avais fait un petit jeu vidéo dans une fantasy console et la cible c'était du Wasm. Voilà. Oui. C'est une zero cost abstraction. C'est le terme utilisé en Rust."
+ ],
+ [
+  2943,
+  "Ils ont beaucoup ça, c'est-à-dire que c'est une abstraction qui est nécessaire pour toi en termes de développement, mais une fois la compilation passée, une fois l'écoude ça va de fait, il enlève tout. Il en a pas besoin lui. Puisque tout a été fait en amont. Ah oui, c'est vrai, je l'ai pas mentionné, mais oui, oui. D'un point de vue perf, c'est ça qui fait aussi l'intérêt de la perf de Rust."
+ ],
+ [
+  2958,
+  "C'est leur leur credo, c'est la perf de C et on va dire la puissance d'expression d'un, je parle à Haskell, au Camel, etc. J'arrive pas à me bouger, pardon. Autre question."
+ ],
+ [
+  2973,
+  "Là-haut. Alors, quels seraient les avantages de Rust par rapport à Java sur développement web, sachant que dans ce que j'ai montré, il y a pas mal de choses qui existent côté Java."
+ ],
+ [
+  2993,
+  "Il y a la perf, déjà d'une manière générale. Ça, j'insiste pas dessus, mais c'est vrai que voilà, vis-à-vis de la JVM pour arriver à une perf équivalente à celle de Rust, il faut quand même pas être moi, voilà, faut se lever de bonheur, je pense. Et en termes d'expressivité, moi, je pense que la composition des Traits, c'est un avantage indéniable."
+ ],
+ [
+  3010,
+  "La composition des trails et les blanket implementations, c'est un avantage indéniable que moi je retrouve pas quand je vais dans des écosystèmes Java, ou alors il faut que ça ait été vraiment très très bien fait en amont. C'est pas spécialement provocateur parce que je pense que tous les langages s'inspirent des uns des autres et on n'a pas le même Java qu'on avait maintenant qu'on avait il y a cinq ans."
+ ],
+ [
+  3027,
+  "Et je pense qu'il y a pas mal de fonctionnalités de Java, notamment au niveau des types, et ça progresse aussi pas mal, il me semble, au niveau du Pattern Matching de ce point de vue-là, parce que parce que des langages comme Rust existent, tout bêtement. Oui, j'ai pas parlé."
+ ],
+ [
+  3042,
+  "Oui, je parle de, on parlait Java, mais oui, effectivement, ce cas-là, ce cas-là a des, a une proximité avec Rust qui est plus élevée. Oui, je suis pas expert, mais j'imagine. Je reste prudent sur ce que je dis, mais je te, je te crois sur parole. Oui, ce cas-là. Oui, bien sûr."
+ ],
+ [
+  3065,
+  "C'est ça. Donc après peut-être les cibles effectivement de compilation, c'est à chaque fois il y a un prisme sur lequel sur lequel Rust ou les autres langages peuvent être peuvent être intéressants. Mais l'avantage c'est que Rust sur tous les aspects du spectre, à chaque fois il est quand même plutôt bien placé, même si les autres peuvent être un peu mieux sur un aspect en particulier."
+ ],
+ [
+  3082,
+  "Moi je trouve que d'une manière générale ça se complète bien. Et pour quelqu'un comme moi qui a pas forcément envie de passer d'un truc à un autre, l'avantage de Rust c'est que à limite ça satisfait grosso modo 80% de ce que je veux sur tous les aspects. Un peu plus, je trouve, vis-à-vis des des types."
+ ],
+ [
+  3098,
+  "Bon alors, ben merci à vous. Ça va ?"
+ ]
+]

@@ -1,0 +1,282 @@
+[
+ [
+  11,
+  "Bonjour à toutes et bonjour à tous et bienvenue à comprendre Kyverno de manière visuelle. Je m'appelle Oliva, je suis développeur backend chez OVH Cloud, spécialisé dans tout ce qui est conteneurs, infra, code et la développeur expérience. Et aujourd'hui, je vais essayer de vous expliquer Kyverno de manière visuelle en vingt minutes."
+ ],
+ [
+  29,
+  "Ok, on va essayer. Je promets rien. On est fatigués. Allez, c'est parti. Commençons par le commencement. Kyverno, c'est quoi ? Kyverno est un moteur de poétique Open source, Kubernetes natif. Bon, j'avoue, ça, ça nous avance pas du tout."
+ ],
+ [
+  44,
+  "Imaginez Kiano comme un magicien. Et en plus, alors c'est rigolo, j'ai fait les slides bien avant de connaître le thème, et je colle tout à fait, donc je suis contente. Donc, imaginez Kiano comme un magicien. De manière déclarative, notre magicien peut créer un tas de sorts sur nos ressources Kubernetes."
+ ],
+ [
+  60,
+  "Il peut approuver ou refuser la création de ressources. Il peut multiplier des ressources, donc ajouter des labels. Il Il peut générer de nouvelles ressources, par exemple créer un nouveau secret qu'on ait Spacey créé. Il peut automatiquement supprimer des ressources de manière périodique."
+ ],
+ [
+  78,
+  "On va voir tout ça après. Et il peut également vérifier les images et conteneurs. Par exemple, vérifier si l'image a une signature, que on utilise un SBOm, etc. Et comme vous pouvez le voir, il peut faire beaucoup de choses. C'est un magicien très puissant."
+ ],
+ [
+  94,
+  "Pour ce faire, nous allons écrire des politiques dans les manifestes YAML. Ce sont des formules magiques que Kyverno doit suivre. C'est un magicien. Kyverno s'est déployé avec plusieurs composants. Donc ainsi, après l'installation de Kyverno dans un Clusters Kubernetes, plusieurs pods vont fonctionner."
+ ],
+ [
+  112,
+  "Par exemple, pour le contrôleur d'admission, de background, de cleanup et de reports, il va y avoir aussi un moteur de politique qui est déployé et des webhooks. Donc Kyverno va modifier le fonctionnement interne d'un Clusters Kubernetes."
+ ],
+ [
+  127,
+  "Donc, on va voir concrètement qu'est-ce qui se passe. Voyons ce qui se passe lorsqu'on va demander à Kubernetes de créer un pod. Hey Kubernetes, est-ce que tu peux me créer un pod, s'il te plaît ? Alors oui, toujours dire s'il te plaît à Kubernetes, sinon il écoute pas toujours. Donc, on va lui demander."
+ ],
+ [
+  143,
+  "Tout d'abord, l'API server va recevoir la requête et va effectuer quelques vérifications. Il vérifie en premier l'identité de l'utilisateur. C'est l'étape d'authentification. Qui es-tu ? Ensuite, Il va vérifier si l'utilisateur a les droits suffisants."
+ ],
+ [
+  160,
+  "C'est l'étape d'autorisation à tous les droits. Si c'est ok, il envoie la demande à Kubernetes, à notre magicien, qui va vérifier s'il y a des politiques déployées sur le Clusters Kubernetes avec des règles qui sont appliquées sur ce nouveau pod."
+ ],
+ [
+  180,
+  "J'ai mis cette petite slide, j'ai mis en début et en fin de talk. En fait, attention, en fait. De manière historique, on devait déclarer les politiques. Donc, deux types de politiques, la Clusters policy et la Clusters cleanup policy, elles sont dépréciées et vont être supprimées en octobre."
+ ],
+ [
+  198,
+  "Donc, ça arrive très bientôt. Donc, dans les exemples qui vont suivre, je vais vous mettre des exemples qui fonctionnent avec les anciennes politiques ou avec les nouvelles. Mais attention, si vous commencez Kiano, vaut mieux vous mettre aux nouvelles, aux nouvelles types de politiques."
+ ],
+ [
+  215,
+  "Parce qu'ils vont le supprimer en octobre, c'est là. Ça va arriver très très bientôt. Allez. Donc maintenant, on va voir quelles sont les différentes règles et politiques. Kyverno a plusieurs types de règles : validate, mutate, generate, cleanup et verify images."
+ ],
+ [
+  234,
+  "Ce sont les cinq écoles de magie d'entre magiciens. Commençons par les règles de validate, de validation. La règle de validation Permet de bloquer la création ou la mise à jour de ressources pour assurer la conformité d'un Clusters Kubernetes."
+ ],
+ [
+  253,
+  "Concrètement, ce sont des décisions par oui ou par non. On approuve ou on approuve pas. Kyverno, imaginez ça comme Gandalf. Il permet ou pas l'application de manifest YAML ou de commandes Kubernetes dans le Clusters Kubernetes."
+ ],
+ [
+  270,
+  "Vous ne passerez pas. Et au lieu Ou en plus de bloquer la création de ressources, on peut, c'est possible de activer ce qu'on appelle le mode dry run ou le mode d'audit. À gauche, je vous ai mis l'ancien type de politique et à droite la nouvelle."
+ ],
+ [
+  288,
+  "Ce qui est cool avec la nouvelle type de policy, la nouvelle CRD, on peut du coup dire tu vas me faire en premier le mode d'audit. Donc ça bloque pas ma ressource, mais je vais générer, on va le voir juste après, des policy reports."
+ ],
+ [
+  303,
+  "Et vu que c'est une liste maintenant, la validation action, on peut aussi le dire en un, tu génères des rapports et en deux, tu me bloques les ressources qui vont pas. Ça maintenant, c'est possible avec le validation action qui est une liste et plus un champ."
+ ],
+ [
+  318,
+  "Donc, ce mode d'audit, il permet de produire des rapports de politique. Les policy reports en anglais. Dans quel cas on doit donc utiliser cette règle de validation ? Bah, par exemple, vous écrivez une liste pour exiger des ressources request et limite, toujours dans dans des ressources Kubernetes, pour exiger des probes, des sondes, pour interdire le tag."
+ ],
+ [
+  343,
+  "Les tests, par exemple dans une image, pour interdire l'usage de registres publics au profit de registres privés, pour refuser des volumes host past, etc. Donc ça, c'est vraiment un exemple de cas d'utilisation pour cette règle violated."
+ ],
+ [
+  360,
+  "Allez, donc maintenant je vais vous faire un exemple avec l'ancien type de poétique et un exemple avec le nouveau type. Voici une poétique de type Clusters poésie. J'ai créée et elle permet quoi ? de signaler les violations si le pod que l'on va créer après n'a pas de label enf."
+ ],
+ [
+  379,
+  "Donc en gros cette politique elle va s'activer quand on va créer un pod et comme elle est en mode audit on va juste générer des rapports et en bas, c'est pas ça on me dit de se retourner, en bas du coup ça va regarder quoi ? Est-ce que le pod il a ou pas un label enf ?"
+ ],
+ [
+  396,
+  "Et là la valeur on s'en fout. Et avec un nouveau type de politique Le nouveau, donc la Validating Policy. Je peux faire, par exemple, cette politique là que j'ai écrite, qui va bloquer les Deployment avec plus de cent réplicas."
+ ],
+ [
+  411,
+  "En gros, c'est quoi ? Je vais prendre un peu mon temps. Donc, c'est une politique. Elle s'appelle chaque Deployment de réplicas to height. Et en gros, elle va s'activer quand je vais créer ou mettre à jour un Deployment. Si le nombre de réplicas est supérieur à cent, alors un message sera affiché."
+ ],
+ [
+  430,
+  "Attention, le nombre de répliques est supérieur à 100. Ça, ça peut être vraiment une poétique que l'on peut mettre dans l'éclosseur Kubernetes. Alors 100, c'est peut-être un peu gros, ça dépend de vos entreprises et d'équipes. Ok, maintenant passons à la règle de mutation. Le mutate permet de modifier la ressource avant sa création."
+ ],
+ [
+  449,
+  "Donc concrètement, Kyverno, il peut ajouter, comme là, il peut ajouter un label, ou bien il peut modifier la configuration d'une ressource. Donc, il peut ajouter ou modifier, par exemple, la mémoire et CPU et request et limit d'un conteneur."
+ ],
+ [
+  467,
+  "Il peut également modifier des ressources existantes. Donc, en gros, la règle va s'appliquer non pas que à la création de nouvelles ressources, mais également aux ressources qui existent également. Ça se fera de manière asynchrone. Une information utile : la règle de mutation se produit avant la validation."
+ ],
+ [
+  487,
+  "Donc, la mutation de la ressource. Donc, les règles de validation ne doivent donc pas contredire les modifications effectuées par la réglementation. Donc, en un, la règle de mutation s'applique, et en deux, c'est la règle de validation."
+ ],
+ [
+  502,
+  "Attention, Kiwerdon, il ne peut pas modifier tous les champs. Par exemple, API version, kind, UID, name et namespace, il n'a pas les droits de le faire. Mais de règle générale, quand on crée des politiques, on ne va pas toucher à ces champs. Pourquoi ? Dans quel cas on va utiliser ?"
+ ],
+ [
+  518,
+  "On peut par exemple ajouter un conteneur Sycar de manière automatique pour du logging, pour ajouter comme j'ai fait des labels spécifiques, pour modifier les registres d'image du public vers du privé, du miroir, pour ajouter des Containerization, des anti-affinités, toutes les règles que l'on peut faire à la main et là avec un outil on va le faire de manière automatique sur tout le Clusters."
+ ],
+ [
+  545,
+  "Allez, donc du coup j'ai fait Un petit exemple avec l'ancien type de politique. C'est quoi ? C'est une règle qui s'appelle \"ad image pull secreta\" et qui permet d'ajouter le fameux \"image pull secreta\" sur des pods."
+ ],
+ [
+  560,
+  "Donc, si vous mettez en place ou déployez des pods avec qui font référence à des images qui ne sont pas dans un registre public, mais qui sont dans un registre privé, alors il faut ajouter ce fameux je vais le faire là, ce fameux \"image pull secreta\"."
+ ],
+ [
+  575,
+  "Et au lieu de le faire à la mano, surtout aux pods. Là, vous avez une règle qui va vous le faire de manière automatique. Bon, franchement, c'est puissant et sympa. Il y a un autre exemple que j'ai fait avec la nouvelle R&D mutating policy. On peut ajouter, par exemple, un label pour les nouveaux pods."
+ ],
+ [
+  593,
+  "Et grâce à ça, pour les pods existants. Donc, en gros, si on met en place cette règle sur un Clusters Kubernetes, ça va ajouter, c'est bête et méchant, ça va ajouter env exec pod sur tous vos pods existants, et également sur les nouveaux pods que vous allez créer."
+ ],
+ [
+  610,
+  "Voilà. Maintenant, on va parler de la règle de génération, la generate. La règle de génération permet de créer de nouvelles ressources avec un modèle défini dans une politique. La régénération permet également de créer une copie d'une ressource."
+ ],
+ [
+  627,
+  "Par exemple, ça c'est un truc que j'utilise très fréquemment. On peut créer une copie d'un secret, un secret existant. Lorsqu'un nouveau namespace va être créé, au lieu de créer ton secret partout, ça a copié l'existant et le met dans le nouveau secret."
+ ],
+ [
+  642,
+  "Franchement, j'utilise pas mal. Et du coup, ça va avec. Il peut également synchroniser en continu les ressources qu'il a générées. Donc en gros, par exemple. Là, je vous ai mis le petit exemple du secret. On va du coup créer un secret."
+ ],
+ [
+  658,
+  "On crée une fois sur un namespace default, et après, dès qu'on crée un nouveau namespace, ça va le cloner sur les nouveaux. Et en plus, si on supprime par inadvertance le nouveau secret dans un nouveau namespace, ça va synchroniser."
+ ],
+ [
+  674,
+  "Donc, ça remettra le secret avec les informations qui vont bien. Ça aussi, ça permet de s'éviter affaires. plein de choses à la mano dans ces Clusters, c'est bien sympa. Et là, je vous ai mis d'autres cas d'utilisation. Pourquoi ? Bah, pour créer, par exemple, des objets de type ressource quota ou limit range, créer des network Policies, éviter de faire la mano, créer des horizontale pods tout ce qu'elle heurte pour copier conneries un secret."
+ ],
+ [
+  702,
+  "Donc, j'ai mis deux exemples. Donc, par exemple, là, j'ai fait une Clusters policy qui permet de créer un limit range. C'est un exemple, mais en gros, quand vous créez votre politique, il suffit de mettre ici le template de l'objet qui va être mis dans, par exemple, dans un nouveau namespace."
+ ],
+ [
+  723,
+  "Quand on crée un nouvel namespace, il sera pas vide. Il aura les objets que l'on veut créer de manière automatique. Et un autre exemple avec la nouvelle generating policy, c'est ce que je vous ai dit. Ma politique a fait quoi ?"
+ ],
+ [
+  739,
+  "Elle va s'activer quand je vais créer un espace. Elle va copier le secret qui s'appelle OVH-Ruisselry-Cred, qui est dans le espace. Là, j'ai créé Test Kyverno, et ça va le copier de manière automatique."
+ ],
+ [
+  754,
+  "Donc, c'est pratique. Allez, passons maintenant aux règles CleanUp des nettoyages. La règle de nettoyage, ça va supprimer des ressources basées sur un calendrier, basé sur ce qu'on appelle un schedule, une programmation. Donc du coup, c'est basé sur le format cron."
+ ],
+ [
+  772,
+  "C'est un cron en fait qui va supprimer vos ressources dès que vous les programmez. Et du coup, ça permet quoi ? Ça permet de maintenir la conformité et l'hygiène d'un Clusters Kubernetes. Donc, grâce à cette règle, vous pouvez garder un Clusters Kubernetes propre et conforme."
+ ],
+ [
+  788,
+  "Et j'avoue, moi, pour moi, ça a été l'occasion de dessiner ce petit dessin que j'ai kiffé à faire. Un Kubernetes sous la douche, ça peut paraître chelou, mais du coup, j'ai l'image en tête. Moi, j'aime bien que mes Clusters soient propres. Du coup, bah, c'est le cas avec Kyverno."
+ ],
+ [
+  803,
+  "Oui, c'est chelou, chelou. Donc, un petit conseil, comme tout à l'heure, on peut utiliser le mode dry run ou le mode audit. Pour avant de supprimer, on regarde si la politique fonctionne. Ça vous, ça vous crée des des rapports."
+ ],
+ [
+  818,
+  "Vous lisez. Ok, le fonctionnement est bon. C'est ce que je veux faire. Vous désactivez le mode audit et ça va supprimer vraiment ce que vous voulez. Pourquoi ? Bah, par exemple, supprimer d'anciens pods, supprimer des pods qui ont été terminés ou échoués suite à un job, pour supprimer des ressources inutiles, les in-greets qu'on a dans tous les coins qui servent plus rien, etc."
+ ],
+ [
+  840,
+  "Ou pour supprimer d'anciens jobs plus vieux, par exemple, de sept jours. Donc un exemple avec l'ancien type de politique. Là, j'ai fait une petite politique qui sert à supprimer ce qu'on appelle les bare pods. Je ne sais pas si vous connaissiez. Un bare pod, je traduis par pod nu, et en fait, c'est un pod qui a été créé quand on applique une ressource du type pod."
+ ],
+ [
+  864,
+  "C'est pas un pod créé via un Deployment ou via un replica set ou un set tout le set. C'est un pod créé de manière manuelle. Donc là, je peux le supprimer. Et un autre exemple avec la nouvelle CRD. Grâce à cette CRD, je vais pouvoir, par exemple, supprimer de manière automatique les pods plus vieux d'une semaine."
+ ],
+ [
+  882,
+  "Et avec, par exemple, là, ils ont le label Sointech. Tous les pods qui sont plus vieux d'une semaine et les pauvres, ils ont le label Conférence Sointech, ils vont être supprimés de mon Clusters. Petite. Deux petits tips sur ce point-là. Plutôt que de faire des politiques, on peut faire directement un truc sympa."
+ ],
+ [
+  900,
+  "Avec ce label CleanUp Kyverno TTL, on peut lui ajouter un time to live pour dire, déjà tu me crées ce pod sur le Clusters, mais il est destiné à mourir dans quinze minutes. C'est sauvage, mais ça peut être sympa pour les tests."
+ ],
+ [
+  915,
+  "Vous déployez un pod et sa vocation, de toute façon, c'est de mourir. Là, au moins, vous lui Vous donner un label, il va mourir dans quinze minutes. Au lieu de faire le cleanup à la mano et de oublier, le pod il perdure quarante ans ou quarante jours."
+ ],
+ [
+  930,
+  "Et un autre truc, on peut également appliquer un petit label. Cela, c'est propagation Policies. Alors moi, plutôt que propagation Policies, dans ma tête, c'est plus le, on peut contrôler le cycle de mort d'un pod. Donc là, avec cette valeur, avec cette valeur foreground, je peux lui dire."
+ ],
+ [
+  950,
+  "D'abord, tu vas supprimer le Deployment qui a créé le pod, et après tu supprimes le pod. Voilà. Et la dernière règle, la règle Verify Images, est, bah, pour moi, cette règle, c'est le compagnon idéal de la sécurité de la software supply chain."
+ ],
+ [
+  966,
+  "Enfin, c'est dur à dire à chaque fois. Et en gros, ça sert à quoi ? Ça sert à autoriser, par exemple, uniquement les images de confiance. On peut également vérifier les signatures d'images. Est-ce que l'image utilisée par mon pod A des attestations, des provenances, des clés, des certificats."
+ ],
+ [
+  983,
+  "Là, c'est une ceinture. Est-ce qu'elle a justement les provenances, les stations, salsa, le esbom, tous les accessoires qui vont bien ? On peut également modifier, enlève le tag de l'image pour pas utiliser le tag, mais justement le chat, le h, vraiment savoir quelle image on va utiliser au cas où."
+ ],
+ [
+  1005,
+  "Et on peut, grâce à ça, garantir que les images sont vérifiées. Comme d'hab, on peut utiliser sur cette Policies le mode dry run et audit avant de vraiment l'activer. Ça sert à quoi ? J'ai déjà dit. Ça sert à vérifier que les images sont signées avec cosine notation, exiger que les images proviennent de registres privés de confiance, au lieu de Docker Hub."
+ ],
+ [
+  1027,
+  "Ça peut être sympa. On va vraiment faire des vérifications sur nos images. Un exemple avec l'ancien type de politique. Là, j'ai fait une petite politique qui permet de vérifier est-ce que l'image utilisée par mes pods, donc c'est là, est-ce que elle a attaché à elle un SBOM de type CycloneDX."
+ ],
+ [
+  1048,
+  "Ok. Et là, un autre exemple avec la nouvelle CRD. Je peux vérifier du coup si mon image est, je vérifie quoi, à la création ou la mise à jour d'un pod ou d'un Deployment, si ça utilise dans ce registre Cette image-là."
+ ],
+ [
+  1064,
+  "Alors, est-ce que l'image a été signée avec Cosign ? Est-ce que elle est signée en mode QLIF avec, par exemple, mon avec l'OIDC de GitHub ? Si c'est le cas, je vais pouvoir la permettre que le patch soit appliqué dans mon Clusters."
+ ],
+ [
+  1079,
+  "Donc ça, franchement, vu les problèmes d'attaque qu'il y a en ce moment, c'est important. Justement, une petite information. Demain, j'ai un talk sur le sujet. Je sais pas quelle est mon implication à Image de cœur et maintenant, 50 minutes, j'aurai beaucoup plus de temps pour parler de ce sujet, du webcam au scan d'image en passant par la signature, vous aurez des démos en live et du concret pour parler de ce sujet qui est super important."
+ ],
+ [
+  1110,
+  "On a vu les concepts, les règles, les politiques de Kyverno, mais il y en a un peu plus, les Policies reportent, les exceptions, etc. Mais mon temps est presque écoulé. Et de toute façon, c'est pas les plus importantes. Je remets ces slides en octobre. Les anciens types vont être supprimés, donc si vous commencez Kyverno, commencez avec les nouvelles types de poétique que je vous ai montrés."
+ ],
+ [
+  1133,
+  "De toute façon, je vous donnerai les slides à la fin. Je partagerai sur les réseaux sociaux. Et il y a également il y a plein d'infos sur ces nouveaux types. Donc en octobre, elles sont supprimées ou adaptation aux anciens types. Le truc cool, c'est que tout ce qu'on avait vu, On peut le faire chez OVH."
+ ],
+ [
+  1151,
+  "En fait, ce qui est rigolo, c'est que on peut le faire avec nos Clusters cube manager. Mais le truc Inception, nos équipes utilisent Kyverno pour justement pour tous les cube test manager, les registres privés, également les ranchers."
+ ],
+ [
+  1166,
+  "Donc, si j'en parle, c'est parce que je vois des équipes qui sont confrontées à des vrais problèmes avec des milliers de clients sur nos Clusters. Donc, ça marche super bien. En conclusion. J'espère que cette façon visuelle d'expliquer Kyverno vous a aidé et que vous verrez maintenant Kyverno d'une manière différente."
+ ],
+ [
+  1186,
+  "J'espère que vous créerez de belles formules magiques, de belles politiques pour assurer la conformité dans vos Clusters. Enerki."
+ ],
+ [
+  1204,
+  "Mais mais j'ai fait moins de 10 minutes. Et moi, je pense ça va. Et si je peux avoir un petit feedback ? Alors, un truc que je dis à toutes les conférences en tant que rega ou speaker, les feedbacks c'est important."
+ ],
+ [
+  1223,
+  "Donnez-en à mes copains et copines, parce que c'est super important. Nous, ça nous aide. Là, c'est la première fois que je donne en France. Je sais pas si je vais me mettre ailleurs. Ça dépend de vous. J'ai apprécié. Ça vous a apprécié aussi. Et en fait, bah Le petit feedback est important pour les orga, pour les speakers et pour tout le monde en fait."
+ ],
+ [
+  1242,
+  "Important de savoir. Dis si c'est bien, ça faut le dire, sinon c'est pas. Non, c'est le talk était bien. Donc un commentaire bienveillant toujours, mais c'est important. Si vous l'avez pas déjà fait pour les talks que vous avez vus, n'hésitez pas aussi à le faire pour eux. Ça leur ferait plaisir."
+ ],
+ [
+  1257,
+  "Merci à pour les speakers aussi."
+ ]
+]

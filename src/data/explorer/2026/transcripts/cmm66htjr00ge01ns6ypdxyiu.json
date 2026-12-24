@@ -1,0 +1,246 @@
+[
+ [
+  9,
+  "Bonjour à tous. Je vais vous présenter aujourd'hui comment construire un réseau interplanétaire. Et je vais vous montrer pourquoi TCP ça devient obsolète quand il y a des grandes latences. Cette présentation, elle commence par une petite visite au CSUM."
+ ],
+ [
+  29,
+  "Une visite qui s'affiche à Montpellier. Du coup, à deux arrêts tram d'ici et Donc c'est le CSUM qui a pour mission d'envoyer des nano satellites dans l'espace pour les étudiants, les industriels et les chercheurs."
+ ],
+ [
+  49,
+  "Comment ça se présente à l'intérieur du CSUM ? On a une salle de contrôle et eux ils opèrent sur des satellites comme ça. Donc c'est des nano satellites, des CubeSat on appelle ça. Ils font environ une trentaine de centimètres de haut et dix centimètres de côté et ils passent toutes les une heure et demie."
+ ],
+ [
+  66,
+  "Ils font le tour de la Terre toutes les une heure et demie. Ils passent pas à chaque fois au-dessus de Montpellier, mais quand ils y passent, ils sont accessibles environ dix minutes, et les opérateurs qui sont dans la salle, du coup, doivent se réunir, se mettre d'accord sur le fait que le satellite est bien disponible, et ensuite récupérer les données qui sont dans le satellite."
+ ],
+ [
+  87,
+  "Ça, c'est pas super pratique parce que les opérateurs, ils dorment la nuit et ils ont d'autres missions. Donc, quand il y a des satellites qui passent au-dessus de Montpellier pendant dix minutes, Des fois, il y a des ratés parce que les opérateurs sont pas disponibles. Comment on peut remédier à ça ?"
+ ],
+ [
+  102,
+  "Eh bien, il y a une initiative qui a été lancée par notamment le lirm, qui s'appelle le projet Vista. C'est sponsorisé, aidé par l'Agence nationale de la recherche, hauteur de 350 000 euros sur quatre ans. Donc, il y a des vrais moyens derrière."
+ ],
+ [
+  120,
+  "Et donc, qu'est-ce qu'ils essayent de De régler comme problème, eh ben c'est tout simple, c'est comment faire transiter de la donnée de manière fiable à échelle interplanétaire dans un réseau qui est en constante mutation. Ici vous avez des petits postiers, c'est comme si vous vouliez envoyer une lettre à quelqu'un qui change d'adresse constamment, qui n'est pas disponible, et sur votre chemin il y a plein d'embûches et des crevasses, et en plus c'est à des millions de kilomètres, donc c'est super compliqué."
+ ],
+ [
+  151,
+  "Mais avant ça Je me présente et on va se présenter. Moi, c'est Hugo Pontieux. Je travaille chez Le Hibou. Moi, je suis Sarah Théoule. Je suis alternante à la Poste et étudiante à Polytech Montpellier, en train de terminer mon cursus."
+ ],
+ [
+  168,
+  "Et moi, pareil, du coup, c'est Matthias Durin. Je travaille chez Itesoft et je suis comme mes collègues en dernière année à Polytech. Merci beaucoup. Pour commencer, on va voir quelque chose que vous connaissez un peu. Internet, c'est pour vous parler d'un réseau, pour vous introduire les les les concepts."
+ ],
+ [
+  185,
+  "On commence par par le par le plus bas. Donc, vous avez les câbles et les les cartes réseau. Bon, ça, je je m'en occupe pas trop. Ensuite, vous avez Ethernet qui permet de parler de machine en machine via notamment les les adresses MAC. C'est cette couche-là."
+ ],
+ [
+  200,
+  "Ensuite, vous avez aussi pour router pour router votre trafic Entre les routeurs pour aller plus loin que ce qui est sur notre réseau, on a la couche IP qui permet de passer à travers les routeurs et on veut quand même un peu de fiabilité sur notre réseau et donc on a rajouté la stack TCP qui permet qu'il y a plein de mécanismes de fiabilité, par exemple la retransmission et la fragmentation de paquets."
+ ],
+ [
+  229,
+  "On a quand même quelque chose qui est flagrant dans cette stack, c'est que notre notre couche de notre couche de qualité de service et de routage qui est séparée et ça ça ne plaît pas trop pour la suite on a un autre problème c'est par exemple la retransmission quand un paquet est perdu entre le routeur 4 et 5 donc si Sofia envoyait une image et que Peter ne la reçoit pas parce qu'elle est perdue entre le routeur 4 et 5 par exemple ici on a perdu le paquet et ben ça va être Sofia qui va qui va devoir tout renvoyer on va repasser À travers tous les routeurs, ce qui vous en conviendrez n'est pas super pratique."
+ ],
+ [
+  269,
+  "Donc ça, c'était un problème. Et je passe la main à Sarah pour vous parler du reste. Déjà, c'est déjà un problème quand on est sur Terre et qu'on a des moyens fiables pour communiquer. Mais par contre, une fois qu'on passe, et bien à l'échelle interplanétaire, ces problèmes on se démultiplient. Étant donné que, si on veut communiquer avec Mars, quand Mars est plus proche de nous, on va avoir trois minutes de délai dans un sens pour l'atteindre."
+ ],
+ [
+  289,
+  "et par contre, ben on peut avoir jusqu'à vingt et un une minute de délai si jamais elle est la plus loin sur son sur son orbite, ça va nous poser des soucis et notamment puisque quand on utilise TCP, on va avoir envie de, on va, on va devoir faire des handshake de, d'en trois, trois handshake pour pouvoir établir la communication."
+ ],
+ [
+  307,
+  "Et donc, bah, si on fait vingt et un minutes dans un sens, vingt et un dans l'autre, vingt et un encore dans l'autre sens, en fait, la planète entre temps, elle aura bougé. Si ça se trouve, elle sera plus disponible et on va pas pouvoir faire notre, notre communication. Donc, là, c'est de façon imagée un petit peu, un petit peu mieux."
+ ],
+ [
+  323,
+  "Donc, si on, si on part de la, de la Terre, quelle ce sera ? On en aura pas, c'est pas grave. On part de la Ground Station, donc c'est le point que vous avez le plus en haut, et on veut atteindre le point le plus en bas, qui sera un rover sur Mars."
+ ],
+ [
+  339,
+  "Et notre but, ça va être de traverser les couches les unes après les autres, d'aller de routeur en routeur, de satellite en satellite, jusqu'à atteindre Mars. Et ben, on va devoir attendre que tout le monde soit disponible en même temps pour faire la communication d'un seul trait, ce qui entraîne une très grande latence avant finalement de pouvoir faire la communication en plus d'avoir réussi nos handshake."
+ ],
+ [
+  358,
+  "Donc, pour résoudre ce souci, On utilise quelque chose qu'on appelle les DTN. Les DTN, c'est les Delay and Disruption Tolerant Network, donc les réseaux tolérants aux délais et aux interruptions, qui vont nous permettre de mettre en place tout un tas de mécanismes pour pouvoir bypasser tous les soucis qu'on vient de citer, et notamment grâce à l'utilisation du Bundle Protocol."
+ ],
+ [
+  381,
+  "Donc, je vais vous expliquer directement ce que c'est avec un petit schéma. Donc, le Bundle Protocol vient venir se placer en haut de toute notre stack. Et permettre d'envelopper nos paquets à transmettre dans une nouvelle couche, et ensuite de faire de l'envoi et du Store and forward notamment de tous nos bundles les uns après les autres pour ne plus avoir les soucis qu'on avait, puisque cette fois, à chaque fois qu'on envoie nos paquets, au lieu de devoir faire le trajet en entier d'un seul coup, on va pouvoir s'arrêter à chaque nouveau nœud."
+ ],
+ [
+  411,
+  "Donc, si on arrive à quitter la Terre, le premier lien vert pour aller sur un satellite. On va avoir la donnée qui sera stockée dans notre satellite jusqu'à tant que le noeud suivant soit disponible et auquelqu'un on va pouvoir continuer la communication jusqu'au satellite de Mars puis ensuite jusqu'au rover et finalement on aura eu un délai de transmission bien plus faible que si on avait dû tout attendre avec avec TCP."
+ ],
+ [
+  435,
+  "Donc cette implémentation pour le CSUM ça se passe au niveau du mission controller. Donc sur le schéma de gauche vous avez un peu la représentation d'un nano satellite avec le mission controller qui va venir un petit peu piloter tout au dessus, donc avec tout les recueillir les métriques dont il a besoin, les envoyer avec la terre, faire toutes les communications, et ensuite dans les payloads on aura toutes les expériences qui auront été envoyées."
+ ],
+ [
+  457,
+  "Donc ce mission controller ça peut être les cartes Polar Fire comme vous avez sur sur le côté, et donc nous on va venir implémenter notre notre solution dans ces dans ces cartes là. Notre solution, il ne faut pas qu'elle soit embêtante pour le CSUM."
+ ],
+ [
+  473,
+  "Notre but c'est qu'on soit pas intrusif, donc on va venir garder la solution qu'ils ont déjà, c'est-à-dire l'utilisation de CSP à l'intérieur de leurs satellites, et on va venir mettre le Bundle Protocol au dessus pour pouvoir nous faire une meilleure communication avec du Store and forward sur la communication entre la Terre et eux."
+ ],
+ [
+  495,
+  "C'est maintenant Mathias, vous expliquer l'implémentation réelle de notre projet. Du coup, notre projet, il s'appelle le CSPCL. Vous avez déjà entendu les deux parties tout à l'heure. Donc il y a CSP, donc c'est le Bundle Protocol CubeSat CubeSat Space Protocol qui est utilisé par les nanosatellites envoyés par le CSUM, et ciel, c'est Convergence layers."
+ ],
+ [
+  519,
+  "On l'a vu dans le schéma tout à l'heure. C'est la petite brique qui permet de faire l'abstraction pour le Bundle Protocol Bundle Protocol sous-jacent de réseau qui est réellement utilisé. Ça fait que le Bundle Protocol, lui, il va utiliser n'importe quel réseau dessous."
+ ],
+ [
+  536,
+  "Et donc du coup, cette implémentation, elle va permettre au CSUM donc d'avoir toujours accès à leurs satellites via CSP. Donc ça, ça change pas, et ça va leur permettre d'utiliser le Bundle Protocol donc pour automatiser des sessions de nuit."
+ ],
+ [
+  551,
+  "Il va plus avoir besoin d'opérateurs pour orchestrer les échanges entre le sol et les satellites. Et ça va donc forcément alléger leurs opérations et leur permettre de faire beaucoup d'autres choses plutôt que d'être dans cette salle à attendre le satellite de passer au-dessus."
+ ],
+ [
+  570,
+  "Et donc ça, ça va leur permettre d'utiliser voilà c'est le Bundle Protocol qui est testé pour pour le vol et avec une intégration non intrusive. On verra ça tout à l'heure. Donc qu'est-ce qu'un Convergence layers ? J'ai déjà dit tout à l'heure, c'est une petite brique qui va permettre d'abstraire Pour le Bundle Protocol, quel réseau est utilisé en dessous ?"
+ ],
+ [
+  591,
+  "Donc, c'est-à-dire que le Bundle Protocol, il va avoir une interface pour interagir avec différents CLE, et on va pouvoir les enregistrer pour le Bundle Protocol. Ce qui va faire qu'il va Pouvoir communiquer avec différents cielés et il va pas du tout s'en occuper parce que finalement ça va juste être indiqué dans ses chemins de routage."
+ ],
+ [
+  608,
+  "Par exemple, il sait qu'il doit s'adresser à ce cielé là si là une certain type d'adresse par exemple. Donc on sait que la route, voilà, elle va être bien acheminée par le cielé qui va s'en occuper de ça. Et donc pourquoi CSPL et pourquoi CSP surtout ?"
+ ],
+ [
+  624,
+  "Donc on l'a vu tout à l'heure, c'est parce que c'est très utilisé au CSUM parce que c'est utilisé par leurs CubeSat. Mais pourquoi c'est utilisé là ? Parce que en fait, tous ces CubeSat utilisent des CAN. Le buscan c'est un bus qui est utilisé majoritairement dans l'automobile, l'aéronautique et le spatial, pour ses propriétés électriques qui le rendent très résistantes à toutes les interférences."
+ ],
+ [
+  648,
+  "Donc on peut trouver notamment en dehors de l'atmosphère terrestre. Et par le fait que c'est des interfaces qui ont des très bons codes correctifs d'erreurs. Et qui vont être très, on va pouvoir leur faire confiance sur le fait que quand on va envoyer quelque chose, quand on va mettre quelque chose dans ce bus là, il va arriver derrière, comparé à Ethernet par exemple qui sous de fortes charges peut décider de drop des paquets."
+ ],
+ [
+  673,
+  "Donc là, en l'occurrence, ça va nous permettre d'avoir beaucoup moins de qualité de service à faire dans les couches au-dessus. Et donc notre implémentation, c'est principalement une librairie. Donc, qui va permettre à plusieurs implémentations du CIL de se d'utiliser une même interface, donc pour avoir une standardisation et permettre aux différents CIL pour différentes implémentations du modèle Bundle Protocol de communiquer entre eux."
+ ],
+ [
+  700,
+  "Ça, on reviendra dessus après. Donc voilà qui, du coup, communique avec l'ASTAC CSP, donc qui est déjà qui est déjà bien développé. Et donc, du coup, nous dans le CSPCL, on va avoir plusieurs implémentations pour plusieurs implémentation du Bundle Protocol, donc la couche du dessus."
+ ],
+ [
+  718,
+  "Donc, on va en supporter trois, qui sont en fait qui ont des différences majeures dans leur implémentation des CIL, parce qu'en fait, le Bundle Protocol, il peut décider de communiquer avec son CIL, soit en l'embarquant directement dans son propre process et en exécutant lui-même le code, ou communiquer avec lui à travers une interface, par exemple gRPC, comme un service annexe."
+ ],
+ [
+  740,
+  "Donc, on va avoir finalement le CIL qui est complètement standalone. Et le Bundle Protocol va pouvoir communiquer avec, donc ce qui est le cas notamment aujourd'hui de Hardi et Unibo, par rapport à DTN qui lui va l'embarquer directement à l'intérieur et faire tourner le code."
+ ],
+ [
+  759,
+  "Et donc du coup, l'objectif de ça, c'est d'avoir des applications CSP sur Terre qui vont pouvoir parler via le Bundle Protocol, donc via des liens TCP, pour finalement passer via des liens radio."
+ ],
+ [
+  774,
+  "vers les satellites et donc tout ça afin d'éviter au maximum le besoin d'intervention humaine dans dans l'acheminement des paquets finalement et donc du coup si la démo marche elle va elle va s'exécuter maintenant sous vos yeux juste en regardant j'aimerais bien juste qu'on applaudisse quelqu'un dans la salle juste avant que vous n'avez pas forcément reconnu parce que il était loin sur la Sur la photo, il pêchait dans la piscine."
+ ],
+ [
+  800,
+  "C'est Olivier Dejonker qui travaille au Lire, mais sans qui cette présentation n'aurait pas pu avoir lieu. Merci beaucoup, Olivier. Alors, je vais, j'ai eu pas mal de soucis avec la démo."
+ ],
+ [
+  815,
+  "Le 23, il a arrêté ou pas ? Ok. Donc, ce qui est intéressant dans cette démo, c'est qu'on est multi, multi Bundle Protocol. Je vais vous montrer ça tout de suite. Hop, on a donc il faut s'imaginer un peu physiquement ce que ça présente."
+ ],
+ [
+  832,
+  "On a un satellite qui tourne autour de la planète. Très bonne idée, merci. On a un satellite qui tourne autour de la planète. Une ground station, donc une antenne qui va capter les signaux du satellite et aussi relayer les signaux de la control room."
+ ],
+ [
+  849,
+  "Ici, on fonctionne avec CSPL. Donc le satellite fonctionne avec CSPL. Il reçoit La Grand Station reçoit les trams CSPCL. Ensuite, ça monte dans le Bundle Protocol, ça redescend pour passer par le HTTP."
+ ],
+ [
+  866,
+  "Donc, il y a bien une implémentation pour TCP. Et ensuite, la Control Room reçoit notre notre paquet dans dans le. Je vais y arriver. Reçoit notre paquet qui vient du satellite."
+ ],
+ [
+  881,
+  "Alors, j'ai eu un peu de mal avec la démo. Je vais vérifier tout de suite si tout va bien. Le but, c'est du ça du coup était de mettre en place cela et je peux vous montrer quelques quelques logs dans le terminal. Tac. Comment je vais faire mon compte ?"
+ ],
+ [
+  897,
+  "Échappe, ça marche. Je vais sur deux. sur un et là je vais sur quatre et là je vais sur quatre et donc là on a ça et là on a ça c'est plein de logs c'est un peu c'est un peu indigeste ici vous avez les les logs donc de Hardy une des implémentations du de de notre de notre CSPCL et du Bundle Protocol ici vous avez des tram CSP donc ça c'est le satellite là c'est la grand station vous avez les tram CSP et les tram TCP ici Et là, c'est la salle de contrôle, et donc on a que du TCP ici."
+ ],
+ [
+  933,
+  "Maintenant, j'ai une petite interface web pour pour piloter tout ça, et là, je suis ici, et c'est tout petit. Donc, c'est bien ce qu'on avait tout à l'heure, le satellite, la grand station et la control room. Je peux envoyer mon message."
+ ],
+ [
+  949,
+  "Hop, il est reçu. Donc là, il a été reçu par le BP à trois, donc par la depuis le satellite vers la control room. Et si je vais ici normalement, on peut voir que notre notre message est bien passé dans les trames dans les trames CSP."
+ ],
+ [
+  966,
+  "Ici, il faudrait que je scrolle un peu pour vous le remontrer, mais c'est toujours compliqué. Il y a beaucoup plus de de logging dans. Il est bien arrivé ici. Merci Matthias. Ça ça s'applaudit, je pense."
+ ],
+ [
+  982,
+  "Il nous reste trois minutes. Je pense qu'on peut passer au Questions si vous en avez, merci. Questions. Est-ce que vous imaginez d'anticiper les cas d'usage hors communication de stress dans des utilisations plus."
+ ],
+ [
+  1002,
+  "Alors sur Terre, il y a le zébranette qui existe, qui portait des. Du coup, chaque chaque zèbre portait un nœud un nœud Bundle Protocol DTN quoi. Mais sinon sur Terre, dans des endroits un peu reculés, ou si t'as plus d'exemples."
+ ],
+ [
+  1019,
+  "Il y a des exemples. Je sais qu'une personne qui serait intéressée serait pour faire du tracking des animaux, par exemple des baleines en mer Méditerranée, puisque ils n'ont pas forcément les moyens de capter avec un Starlink 24 heures sur 24. Donc ils stockeraient l'information jusqu'à tant que la baleine s'approcherait des côtes, et à ce moment-là de pouvoir récupérer l'information."
+ ],
+ [
+  1049,
+  "La question c'est est-ce qu'il y aura un rover qui fonctionnera avec les DTN sur Mars ? Nous c'est tout ce qu'on espère. Déjà on va l'envoyer dans l'espace, en orbite autour de la Terre. On espère qu'un jour... Oui, déjà il y a déjà des expériences dans l'ISS qui tournent avec le Bundle Protocol."
+ ],
+ [
+  1074,
+  "Oui, normalement, mais j'ai plus les dates. Il est en conception. Il est en conception. Oui."
+ ],
+ [
+  1095,
+  "Oui. Donc si alors comment la question c'est s'il n'y a pas de de connexion directe entre les deux comment on s'assure que notre paquet il a bien été reçu c'est une très bonne question alors déjà il y a des mécanismes comme le custody transfer qui permet de De s'assurer que donc quand lui reçoit un bundle, ça va être lui qui est qui est le qui est le"
+ ],
+ [
+  1136,
+  "responsable. Tout à l'heure c'était Sophie qui était tout au début de chaîne quand on avait plein de routeurs. Là c'est lui qui va être responsable du bundle. Alors en end to end, je t'avais je voulais rajouter quelque chose. Bah c'est qu'après c'est comme tout, il peut y avoir des erreurs quoi."
+ ],
+ [
+  1151,
+  "Par exemple, enfin si jamais on a il a bien transféré le message et que lui prend un météorite sur la tronche, bon on peut pas On peut pas le savoir, parce qu'au final, voilà. Mais du coup, il y a des mécanismes de retry, etc., qui sont prévus dans le Bundle Protocol."
+ ],
+ [
+  1170,
+  "Voilà. Et du coup, de base, on a des mécanismes, des algorithmes de routage pour dispatcher nos bundles pour être sûr qu'ils empruntent une route qui soit vraiment disponible et qu'ils aillent du début à la fin."
+ ],
+ [
+  1197,
+  "Non. Oui, c'est ça. Ce sera, ce sera logiciel. C'est pas, c'est pas dans notre Bundle Protocol. Est-ce que, du coup, chaque nœud a le bundle, mais ça pose quand même des problématiques de sécurité."
+ ],
+ [
+  1219,
+  "Est-ce qu'il y a du chiffrement qui est fait sur ces bundles ? Est-ce que c'est Tu peux répondre toi à la question. Non, il y a un Bundle Protocol qui s'appelle BP Sec."
+ ],
+ [
+  1234,
+  "Sur la stack TCP, on peut aussi mettre du TLS. C'est dans les, c'est dans les, dans les RFC. Mais on s'y est pas beaucoup. Moi, je m'y suis pas assez intéressé en tout cas."
+ ],
+ [
+  1257,
+  "C'est comme dit Olivier, c'est indépendant de notre couche qu'on a codée nous. C'est au niveau au-dessus, c'est le Bundle Protocol qui va implémenter sa propre couche de sécurité et de chiffrement. Merci."
+ ]
+]

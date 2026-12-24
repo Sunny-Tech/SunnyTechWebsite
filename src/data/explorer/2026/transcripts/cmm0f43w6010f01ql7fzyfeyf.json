@@ -1,0 +1,318 @@
+[
+ [
+  11,
+  "Eh bien, merci d'être là pour un talk tardif et qui pourrait paraître un peu barbant parce qu'on va parler de compliance. C'est vraiment formidable, mais on va teaser."
+ ],
+ [
+  26,
+  "Il y a des choses intéressantes en tant que citoyen. Donc moi, je suis Cyril. Je travaille chez Red Hat depuis une douzaine d'années comme technical account manager et j'ai pris conscience de ça depuis peu parce que Red Hat, on a Des lobbyistes au niveau de l'Union européenne qui travaillent sur les lois que prépare l'Union européenne."
+ ],
+ [
+  48,
+  "On a vu que l'Union européenne était assez prompte à faire des règlements, comme on a eu RGPD qui est devenu quasiment un standard international vu que les États-Unis ont repris ça. On a eu le Digital Act sur les IA et maintenant ce fameux Cyber Resilience Act qu'on appellera CRA."
+ ],
+ [
+  71,
+  "Donc c'est un règlement qui est entré en vigueur, donc il est déjà entré en vigueur en 2024, en décembre. Son but, en soi, et donc c'est pas une directive. Ça veut dire que c'est déjà valable pour tous les pays de l'Union."
+ ],
+ [
+  89,
+  "Une directive, la différence, c'est que les pays doivent retranscrire dans leurs droits locaux et donc peuvent avoir des aménagements parfois. Donc ce règlement, il est contraignant. On n'a pas le choix. adopté en fin 2024 et il va s'appliquer à tous les membres."
+ ],
+ [
+  106,
+  "Son but, c'est d'harmoniser un petit peu la cybersécurité des produits numériques. Donc c'est extrêmement large. On peut imaginer une petite tablette qu'on achète pour qui pourrait mettre un jouet d'enfant, son lecteur DVD ou Blu-ray ou je ne sais quel autre format et protocole et Donc, ce qu'il faut se dire, c'est que, dans ce point de vue-là, on va pouvoir imposer aux fabricants d'arrêter une certaine obsolescence programmée."
+ ],
+ [
+  142,
+  "À qui ça n'est pas arrivé d'acheter un l'exemple de la tablette. Moi, ma belle-mère, elle achète une petite tablette Polaroid, elle est toute contente et me dit : « J'arrive pas à installer l'application de ma banque. Ah ben oui, ton Android, il est déjà dépassé. Il est déjà hors. » Hors de maintenance d'Android et donc la banque, elle refuse de s'installer dessus."
+ ],
+ [
+  161,
+  "Donc une obsolescence des achats au niveau logiciel. Donc ça a poussé ça et de gérer le cycle produit logiciel en même temps que le matériel et au-delà de juste quand il va sortir et qu'il va pouvoir être utilisé."
+ ],
+ [
+  177,
+  "Donc ce terme qui est magnifique de PED, ça va inclure, je disais, à peu près tout où il y a du soft. et du matériel et ça va inclure toute entreprise qui va vendre ce produit en Europe donc encore une fois c'est extrêmement large l'open source de base il y avait une vraie question et là on a œuvré on n'est pas les seuls à avoir œuvré à pouvoir dire ben le développeur open source qui va développer du code sur GitHub ou sur GitLab ou peu importe où On peut pas lui imposer des choses."
+ ],
+ [
+  215,
+  "Il fait ça quand il fait ça bénévolement. Ça fait aucun sens de lui mettre une réglementation. On va voir les exigences plus tard qui peuvent être assez contraignantes. Donc, en partie, ils vont être exclus s'ils ne sont pas à but commercial. Et c'est là que tout change. Et là, dans lequel où tout développeur peut se retrouver confronté à devoir respecter ce règlement."
+ ],
+ [
+  239,
+  "Que le code soit ouvert ou non, bien entendu. Donc, qui sont les acteurs ? On a le fabricant. Donc, le fabricant, dans le cas du hardware, c'est assez simple, il est très facilement identifiable, et on va avoir des responsabilités différentes en fonction de le rôle qu'on va avoir par rapport à son travail."
+ ],
+ [
+  262,
+  "Donc, on va avoir une notion de responsable, et j'ai axé ça autour du logiciel, principalement parce que c'est ce qui nous intéresse, qu'on appelle stewards. Pour tout ce qui est open source, et on va avoir des, comme je disais, des obligations qui sont plus ou moins souples."
+ ],
+ [
+  278,
+  "C'est-à-dire que si je suis un développeur qui fait un plugin JS ou qui fait un plugin dans n'importe quel outil, mais que je ne commercialise pas ni du support, ni le produit ou mon produit en SaaS, je vais être libre de respecter ou pas."
+ ],
+ [
+  293,
+  "Si j'ai une faille de sécurité, je peux la laisser, je peux arrêter le développement, il n'y a pas de problème. Mais à partir du moment où Quelqu'un d'autre va l'utiliser. Et dans un cadre commercial. Donc, si moi je fournis, par exemple, ma librairie, si vous voulez, je vous fournis du support, je vais complètement rentrer dans ces obligations."
+ ],
+ [
+  310,
+  "Donc, je vais avoir l'obligation, on va le voir, de plusieurs actions plus tard. Le distributeur, l'importateur, donc en gros, si je revends un logiciel qui viendrait d'ailleurs et qui pourrait être même open source si je le revends, du coup, je vais devoir m'assurer que le fabricant, au départ, respecte les obligations."
+ ],
+ [
+  330,
+  "Et si les respecte pas, il va falloir que Je m'en charge. Et le développeur individuel, c'est vraiment le gros point qui était problématique au départ. Donc lui, il développe, il n'a pas de soucis, il n'a pas de contraintes."
+ ],
+ [
+  346,
+  "Pourquoi on est là-dedans Red Hat, particulièrement, parce que le modèle de Red Hat, c'est d'avoir des développeurs qui contribuent dans plein de logiciels divers et variés, de façon upstream, de façon communautaire. Le Live Motif, c'est upstream first."
+ ],
+ [
+  361,
+  "On ne fait pas de développement spécifique. Même quand un gros client vient éventuellement avec beaucoup d'argent pour une fonctionnalité spécifique, elle va en premier rentrer dans l'open source et ensuite elle va passer dans ce que nous on appelle le middle, genre Fedora, genre RDO ou un Debian en version directe communautaire, et qui sont des versions qu'on maintient, qu'on build, que vous pouvez utiliser gratuitement, et ensuite qui vont finir dans les versions payantes."
+ ],
+ [
+  390,
+  "Et donc nous, on a été désigné ou on s'est désigné Stewart sur tout un tas d'ensembles de logiciels. Par exemple Fedora, donc distribution communautaire. On va être Stewart et on va respecter tout ce que le CRA impose."
+ ],
+ [
+  405,
+  "Évidemment, sur les versions supportées, ben on n'aura pas le choix, on va les respecter de base. La sévérité des exigences dépend de la catégorie du logiciel, bien entendu. Donc la majorité des logiciels, ça sera en catégorie par défaut."
+ ],
+ [
+  423,
+  "Attention, par défaut, on a quand même des exigences. Et ensuite, on va monter un niveau avec les produits importants, classe 1 et 2. Et donc, on va avoir les systèmes d'exploitation et le navigateur. Aujourd'hui, beaucoup de choses passent par le navigateur. On reviendra pas sur les dernières."
+ ],
+ [
+  439,
+  "Enfin, les dernières. Je saurais même pas quoi citer comme faille de sécurité, tellement tous les jours on apprend une fuite de données à droite à gauche. Donc le navigateur étant la porte d'entrée des utilisateurs aujourd'hui vers les applications, donc c'est critique. Et au-delà de la criticité, les produits extrêmement critiques."
+ ],
+ [
+  456,
+  "Donc on pense à nos Français, Thales par exemple, qui font nos cartes à puce sur nos cartes d'identité, qui sont les points les plus critiques et qui eux ont des exigences encore plus importantes. Je pense qu'en dans cette salle, je vois certains qui font partie du système d'exploitation."
+ ],
+ [
+  474,
+  "Nous on en fait partie, Relate. Mais sinon, globalement, on va tous être dans défaut pour nos applications, apparemment, où on les monétise. Et donc là, c'est des obligations. Donc tout repose sur la gestion du risque."
+ ],
+ [
+  489,
+  "Donc il va falloir qu'un fabricant, qu'un développeur puisse avoir une analyse du risque précise et pouvoir avoir ces informations le jour où il a une fuite, le jour où il a un problème de sécurité, pour pouvoir communiquer avec les autorités."
+ ],
+ [
+  504,
+  "Donc, ça veut dire avoir un SBO, avoir clairement tout ce qu'on utilise dans notre application, si on est sur une application complexe ou si on est sur une application assez simple, sur une librairie ou autre. Faire de la sécurité par défaut, ça paraît évident, mais visiblement pas pour tout le monde, parce qu'on trouve encore des grosses failles de sécurité."
+ ],
+ [
+  525,
+  "Et les dernières en date, je ne les citerai pas parce que c'est des clients, mais ils font froid dans le dos. Et encore une évidence. Avoir des documentation techniques. Aujourd'hui, ben moi qui m'amuse à mettre tout en domotique, on peut acheter des équipements et ne pas avoir aucune documentation technique de savoir comment on peut s'interfacer, se brancher."
+ ],
+ [
+  547,
+  "On se retrouve à faire du rétro-ingéniering pour pouvoir utiliser le produit comme on l'aurait envie de l'utiliser. Donc c'est pas ça vise à changer ça et avoir quelque chose de plus lisible pour les consommateurs."
+ ],
+ [
+  562,
+  "Et avoir une durée de vie de dix ans, où la vie du produit. C'est-à-dire que c'est une entreprise cool, une entreprise cool. Mais tant que vous êtes en vie, il faut que vous conserviez ça pendant dix ans et que vous soyez capable de les fournir."
+ ],
+ [
+  577,
+  "Les obligations, elles sont quand même assez importantes, je trouve. Et c'est pour ça que particulièrement j'ai proposé ce talk. On va le voir. La date d'application elle arrive assez rapidement. Et il va falloir quand même être un petit peu prêt pour pouvoir répondre à ça."
+ ],
+ [
+  595,
+  "Donc, la gestion des vulnérabilités, c'est évidemment c'est le cœur, d'accord ? Et donc, on va devoir fournir. Un Sbom, un Software Build of matériel, tout ce qu'il y a dans mon écosystème, dans mon application pour qu'elle fonctionne, pour avoir la liste de tous les sous-ensembles qui découlent et qui pourraient eux-mêmes avoir des failles de sécurité, et avoir, ça c'est le point le plus critique, délai de notification des incidents en 24 à 72 heures."
+ ],
+ [
+  628,
+  "Ça fait extrêmement court. Ça fait extrêmement court pour pouvoir une notification finale, et après on a 14 jours pour faire un rapport final. On entend ça avec potentiellement les fixes qui vont avec ou les contournements, ou informer déjà ces utilisateurs de la problématique et qu'ils soient au courant."
+ ],
+ [
+  649,
+  "C'est là, je trouve que c'est un petit peu. Je comprends évidemment le besoin. C'est important qu'on puisse ne pas avoir nos données qui fuient tous les jours, mais je trouve que c'est Un petit peu violent pour les petites entreprises, parce que effectivement, nous Red Hat, Canonical, Suse, on est déjà prêt, on le fait déjà pour nos clients, on est déjà en échange sur les CVE, on réagit vite et on a des engagements contractuels avec nos clients pour résoudre ça."
+ ],
+ [
+  676,
+  "C'est pour ça qu'on nous paye. Mais pour des entreprises qui développeraient des logiciels, ça va être potentiellement compliqué. Il va falloir vraiment automatiser un maximum et être prêt à réagir très très vite. Et donc. Je devais devoir fournir des mises à jour pendant dix ans, donc la petite tablette Polaroid qui était Android obsolète, ça c'est fini, niet, plus possible."
+ ],
+ [
+  700,
+  "Donc la bonne nouvelle, c'est que pour être conforme, il va falloir, on l'a, je l'ai écrit un peu, et on finira par une to do list pour se préparer. Globalement, on va préparer les documents et on va pouvoir s'auto évaluer à partir du moment où on est dans la case défaut, les produits critiques."
+ ],
+ [
+  718,
+  "Et important, eux par contre, ils vont devoir passer dans les mains d'un organisme validé pour pouvoir avoir tout ce qu'il faut et les marquages en particulier. Alors le marquage CE c'est quand même particulier à tout ce qui est physique."
+ ],
+ [
+  735,
+  "Pas certain qu'on ait à part si vous faites de l'embarqué ou vous faites des produits, on aura moins le point. Et donc c'est vraiment axé autour de ça et de pouvoir. Communiquer rapidement de tous les incidents majeurs qu'on pourrait avoir sur nos produits."
+ ],
+ [
+  756,
+  "Évidemment, ça ne vient pas gratuitement. C'est-à-dire que on peut avoir donc des amendes qui sont importantes, jusqu'à 15 millions d'euros ou 2,5 % du chiffre d'affaires mondial. Mondial parce qu'évidemment, on assume que l'entreprise peut être ailleurs et venir."
+ ],
+ [
+  774,
+  "Et donc, on pourrait aussi se voir fermer le marché. Je pense à tous les systèmes qui arrivent de Chine ou les les les systèmes de caméra qui sont très peu onéreuses pour 20 euros on peut avoir une petite caméra avec un peu d'IA qui fait de la détection, qui fournit pas forcément de docs, qui fournit pas forcément de mises à jour."
+ ],
+ [
+  794,
+  "Ces gens-là, la marque en question pourrait se faire refuser le marché complètement et avoir des rappels de produits, à savoir vous faire rembourser potentiellement votre produit s'il ne respecte pas ce SR. Donc ça va devenir vraiment un enjeu stratégique pour éviter ces problèmes-là."
+ ],
+ [
+  815,
+  "Et donc la question qu'on va se poser, c'est est-ce qu'on est conforme. Donc déjà, est-ce que je suis dans le cas présent ? Et je suis pas juriste, et donc j'en ai que ma vue et ma compréhension."
+ ],
+ [
+  831,
+  "Je vous encourage, bien entendu, si vous avez des questions, à vous rapprocher des juristes spécialistes en informatique. Il y a aussi une excellente formation sur la Linux Foundation, sur la partie training, qui va partir prendre beaucoup plus en détail tout ce que je vous présente aujourd'hui."
+ ],
+ [
+  848,
+  "Et donc, dès qu'on va commercialiser un logiciel, eh bien, on va rentrer dedans. Pour moi, c'est assez simple. Et donc, le cas du SaaS va rentrer dedans. Et même si on fait de l'open source, Si on pense que parce qu'on fait de l'open source, on n'a pas le problème, mais en fait, si on a le problème, si on fait de l'open source, que c'est un sous-ensemble de mon application et que quelqu'un maintient le projet open source, je vais avoir les obligations réglementaires de faire l'annonce de la faille, de pouvoir annoncer à mes utilisateurs, et il va falloir que je m'assure que quelqu'un va quand même corriger la faille."
+ ],
+ [
+  887,
+  "Donc potentiellement. Si la faille n'arrive pas, ça va être ma responsabilité de corriger la faille dans le logiciel open source directement. On pourrait dire c'est bien, ça va faire vivre open source, il y aura encore plus de commits, mais il faut quand même avoir les reins solides de pouvoir faire ça. Si on a trois failles qui tombent sur mon pauvre site web, ma pauvre application, il va falloir que je gère tout ça."
+ ],
+ [
+  910,
+  "Dans la posture, il faut vraiment, je pense, bien, bien, bien cibler et avoir une bonne vision de son application et savoir où sont tout ce qu'on va, tout ce qui pourrait nous poser problème et comment on va le gérer. Donc ma toute douce liste pour être, pour être bon, comment je fais ?"
+ ],
+ [
+  926,
+  "Faut pas voir ça forcément comme un fardeau administratif, mais par contre, il faut de l'hygiène, de développement. Il faut, il faut quand même pouvoir avoir ces informations là quand on va nous les demander. Donc à avoir bien Les informations de toutes les briques logicielles que j'utilise."
+ ],
+ [
+  941,
+  "Ça, c'est venu. On a eu beaucoup de talk là-dessus par rapport à par rapport à l'open source et des gens qui prenaient de l'open source. On l'a vu beaucoup que dans les lecteurs DVD, il y avait beaucoup FFmpeg. Et la Linux Foundation a fait beaucoup de procès en disant : \"Mais non, vous utilisez du logiciel open source que vous revendez."
+ ],
+ [
+  956,
+  "Ce n'est pas normal. Et vous le modifiez. Vous nous rendez pas les modifications. Donc, avoir une belle vision de qu'est-ce qu'on utilise, qui est derrière, est-ce qu'il y a un steward ? Si vous déployez votre application sur une Fedora, vous savez, il y a un steward, il y a Red Hat qui a dit moi je vais fixer les trucs."
+ ],
+ [
+  975,
+  "Et donc là vous êtes tranquille. Vulnérabilité, pouvoir bien suivre toutes les failles de sécurité qui découleraient, avoir un mécanisme de rémédiation qui soit rapide parce qu'il faut quand même intervenir rapidement pour pouvoir faire les reporting au centre et j'ai mis les liens après du centre qui va récolter ces alertes au niveau de l'Europe et faire son auto évaluation."
+ ],
+ [
+  998,
+  "Pour vérifier qu'on est bien dans les clous de tout ça. Je vous ai mis les liens. Peut-être que les QR codes sont un peu petits, mais je pense que les fiches seront partagées plus tard. Donc le règlement. Si vous avez plaisir à lire les règlements européens, je n'ai pas eu ce plaisir."
+ ],
+ [
+  1013,
+  "Je vais voir des gens qui étaient très bien, qui avaient fait des résumés de tout ça, qui m'ont aidé. Là, le fameux centre de vulnérabilité où on va devoir communiquer quand on a une vulnérabilité, quand on a un problème de sécurité. Le CIRL, CL pardon."
+ ],
+ [
+  1030,
+  "Je vous ai mis le lien et je vous ai mis un lien aussi sur comment Red Hat a abordé ce sujet pour approfondir et sur quel produit on s'est constitué Stewart. Donc ça, la bonne nouvelle, c'est quand même que dans l'open source, il y a quand même des entreprises qui vont prendre le relais, qui vont être stewards sur tout un tas de choses."
+ ],
+ [
+  1049,
+  "Donc quand vous aurez fait votre Sbom, il y a forcément tout ou en partie de votre infrastructure. Ou il y aura des Stewarts. Il faudra ensuite suivre tout ça. J'espère que j'ai pas été trop boring. Je trouve pas le mot en français, c'est peut-être voulu, et que ça a été assez digeste, que ça vous a pas fait trop peur."
+ ],
+ [
+  1071,
+  "Et je vous remercie et je suis là pour vos questions si je peux y répondre."
+ ],
+ [
+  1107,
+  "Moi, j'en comprends que c'est l'Europe, mais je suis pas très clair là-dessus. Ma compréhension, c'est que c'était au niveau européen que ça allait jouer. Je ne sais pas comment ça va se découler. La mise en œuvre, je l'ai passé la date exacte. C'est fin 2027, si je ne me trompe pas, si je me rappelle bien, je ne me rappelle même plus."
+ ],
+ [
+  1128,
+  "Et la mise en œuvre pays par pays, j'ai des doutes. C'est ce qui me fait aussi dire que, comme on en parle très peu et qu'il y a très peu de publicité là-dessus, ça ne m'étonnerait pas qu'on le retarde parce que finalement. Il y a déjà la facturation électronique qui arrive pour les entreprises et qui a déjà été retardée et qu'au final on retarde encore, mais c'est pas très clair pour être tout à fait franc."
+ ],
+ [
+  1152,
+  "Oui. Est-ce que c'est au grand public de vérifier ça ? Ça le sera nécessairement ? Parce que si on se retrouve confronté à un problème de sécurité, j'imagine qu'on va pouvoir faire remonter le point, évidemment."
+ ],
+ [
+  1170,
+  "Par quelle voie juridique ou administrative, je sais pas, mais le grand public, voilà, ma belle-mère, elle va pas remonter ça, clairement. Nous ici, on est tous concernés parce que ça nous parle et parce que c'est un peu notre day to day. Mais c'est, je sais pas dire qui va vraiment prendre en charge ça aujourd'hui."
+ ],
+ [
+  1197,
+  "C'est l'idée. Après, sûr, pareil, c'est un règlement. On va voir comment la mise en œuvre se fait et le principe, d'un point de vue citoyen, moi, je le trouve plutôt bon. De dire, il y a des fuites de données tous les jours. On l'a vu. Ben, énième truc. Il y avait des petits routeurs qui se vendaient pas chers et qui faisaient très bien le boulot et ils avaient une backdoor et tout le monde pouvait aller taper les réseaux locaux, aller voir les caméras des gens qu'ils avaient installées parce que c'est pareil, c'est des logins par défaut."
+ ],
+ [
+  1222,
+  "On peut pas changer les telnet qui sont ouverts avec admin23. Il y a tout un tas de choses qui sont faites, qui sont pas dans les règles de l'art, et par contre, pour un usager standard, pour lui, c'est complètement obscur et abscon."
+ ],
+ [
+  1237,
+  "Et donc là, c'est quand même une volonté de dire, on va mettre des règles qui font du sens, qui sont pas non plus extraordinaires, mais de façon, moi, le point que je trouve, c'est que c'est à tout le monde de façon unanime, et peu importe la taille de l'entreprise, parce que les entreprises qui ont des tailles qui le port permettent et qui le font, il y en a qui le font par défaut."
+ ],
+ [
+  1257,
+  "Il y en a qui devraient le faire parce qu'ils ont la taille critique pour pouvoir le faire, mais sur des voilà, j'achète un site web à une entreprise locale. Si pendant dix ans faut qu'elle vérifie les failles de sécurité, c'est c'est faut faut il y a les modèles économiques vont changer nécessairement, c'est-à-dire que s'il doit forcément faire ceci, il va falloir qu'il passe en mode abonnement et il y a des évolutions qui vont arriver."
+ ],
+ [
+  1282,
+  "Mais moi ma ma crainte c'est qu'on en fait peu publicité et que Si c'est en place, potentiellement, il y en a qui vont pouvoir s'amuser à aller faire des procès à tous ceux qui sont pas en règle et qui ne savent pas quoi. Ouais."
+ ],
+ [
+  1301,
+  "Oui."
+ ],
+ [
+  1316,
+  "Elles se sont encore massacrées, bien sûr. Ça pourrait. C'est aussi possible. C'est un point qui me qui m'inquiète, c'est que des petites entreprises qui seraient sur des points très précis et très bons, des grosses entreprises pourraient venir les embêter et après diluer que ben on annule le procès, mais je t'achète."
+ ],
+ [
+  1348,
+  "Ouais, parce qu'effectivement les voitures, les voitures avec toute l'électronique qu'il y a aujourd'hui dedans, elles rentrent complètement sous coup du. Mais mais d'un autre côté, d'un autre côté, aujourd'hui, on est à deux doigts de la voiture autonome. J'ai pas envie que ma voiture autonome se fasse hacker et que c'est quelqu'un qui me fait du mal et qui va m'envoyer dans un arbre."
+ ],
+ [
+  1367,
+  "C'est, c'est ouais, c'est voilà, c'est ça. Il va falloir une bonne intelligence et s'y mettre un peu plus."
+ ],
+ [
+  1385,
+  "Oui. Non pour tout projet, tout projet où ça implique une rémunération en fait. À partir on le, on le, on le."
+ ],
+ [
+  1404,
+  "Ouais. Pas de problème. Je rentre pas dans ce cas. Je rentre pas dans. Je rentre pas dans le cas. Oui. Elle devra."
+ ],
+ [
+  1424,
+  "Non, non. Ça, ça c'est les règles de l'open source. C'est déjà le cas aujourd'hui. Sur les bugs kernel, le premier qui va le fixer va le fixer. Sur le mode de fonctionnement des des problèmes de sécurité, il y a deux niveaux. Il y a le le zéro D."
+ ],
+ [
+  1439,
+  "Et là, donc, là, c'est découvert, c'est le rush. Et sinon, dès qu'une faille est trouvée, elle est reproduite et il y a un embargo, c'est-à-dire que tous les fabricants, tous les éditeurs logiciels qui sont sur ce système-là sont informés ensemble et on va, c'est la communication de l'humain."
+ ],
+ [
+  1456,
+  "Les gens ont l'habitude de travailler sur les projets communautaires ensemble, donc quelqu'un va le fixer dans le projet communautaire et tout le monde va le reporter, le backporter dans sa distribution. Et à partir du moment où on est bon, à partir du moment où le commit Upstream communautaire a été fait, qu'il est à peu près reporté partout."
+ ],
+ [
+  1472,
+  "La faille va être annoncée publiquement et en même temps que le correctif. Et donc ça, ça se gère en bonne intelligence dans 99% des cas. Il n'y a pas vraiment de problème."
+ ],
+ [
+  1490,
+  "Celui qui est responsable, c'est celui qui fait financer. Donc, si votre logiciel ou votre module, vous vous le faites pas. C'est que personne va le supporter. Si Red Hat suse Kameno Nicole le revend à ses clients ou le distribue à ses clients, et là il y a échange d'argent, tous les trois sont responsables au même niveau."
+ ],
+ [
+  1509,
+  "Et après, au même niveau. Non, non. Puis dans l'open source, on arrive à collaborer sur plein de projets. C'est la beauté de l'open source, c'est ce qui fait qu'on a une innovation qui est aussi grande, c'est qu'on collabore."
+ ],
+ [
+  1525,
+  "Tous sur les projets open source ensemble, et il n'y a pas de, et évidemment on a des intérêts divergents. On en parlait tout à l'heure avec Docker. À un moment donné, il y a eu des intérêts divergents sur Docker, et c'est Docker qui validait qu'est-ce qui est émergé ou pas. Eh bien, avec Google, on s'est regardés, on a dit non mais ça va plus là, on n'a pas les fonctionnalités qui nous vont."
+ ],
+ [
+  1543,
+  "On va faire Podman parce que nous on veut du routeless, nous on veut telle feature, nous on veut, et du coup à un moment donné, bah ça forke et puis voilà, et l'ancien ça reste l'ancien et on repart sur le nouveau. Donc, l'écosystème open source en ça, je trouve qu'il est très résilient et qu'il est plutôt, alors j'allais dire bienveillant, et j'ai en tête les emails de Linus Torvald."
+ ],
+ [
+  1563,
+  "Donc, si on oublie certaines prises de parole un peu un peu violentes, il est quand même en général bienveillant et avec un but unique de technologie et d'avancer sur la technologie pour faire better world."
+ ],
+ [
+  1580,
+  "Donc, pour moi, c'est pas tant un problème. Pas de souci. Merci beaucoup."
+ ]
+]

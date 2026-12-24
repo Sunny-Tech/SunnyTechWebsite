@@ -1,0 +1,658 @@
+[
+ [
+  11,
+  "Alors, je m'appelle Wilfried. Je suis accompagné de Juliette, et on bosse tous les deux chez OVH. Et on est venu vous parler de ce qu'on fait au quotidien. Mais avant de rentrer dans le vif du sujet, qui gère de la prod, que ce soit des déploiements, de l'infrastructure, OK ?"
+ ],
+ [
+  32,
+  "Qui fait de Cluster ? Qui a été appelé cette nuit ? Qui a été appelé cette semaine ? Qui gère une équipe, qui gère de la prod, incroyable, parfait."
+ ],
+ [
+  50,
+  "Julia, tu veux te présenter un petit peu ? Juliette, je travaille aussi chez OVH Cloud et moi j'étais développeuse avant, SRE maintenant. Donc grâce auxquelles on va vous parler, c'est pas mal parce que je trouve ça applicable en fait aux deux types de profils. Donc je sais pas. Le tag infra devops."
+ ],
+ [
+  65,
+  "Donc quoi qu'il arrive, je pense que ce sera utile. Je l'espère. Ok. Donc pour vous expliquer ce qu'on fait chez OVH. On est responsable de notre infrastructure d'observabilité."
+ ],
+ [
+  80,
+  "Ça parle à tout le monde, observabilité. Ok. Notre métier, c'est de répondre à nos collègues. On héberge les métriques de toute l'entreprise. Et comme vous pouvez l'imaginer, chez OVH, il y a beaucoup d'équipes, beaucoup de serveurs, beaucoup de services, et donc beaucoup de séries."
+ ],
+ [
+  96,
+  "Et cette infrastructure devient donc extrêmement critique. Si notre infrastructure est en panne, une partie d'OVH est aveugle sur sa prod. Je ne sais pas si vous avez déjà essayé de fixer de la prothèse sans savoir qu'elle est cassée. C'est un petit peu difficile."
+ ],
+ [
+  114,
+  "24 janvier 2026. Ce moment-là, en fait, on l'a un petit peu gravé dans le marbre, car c'est le moment où on a envoyé 200. Attendez, j'ai des anti-sèches pour les noms. Je ne veux pas vous dire n'importe quoi. Des centaines avec un million de séries partenantes sur un seul Cluster."
+ ],
+ [
+  134,
+  "C'est ce qu'on a sur notre prod, mais sur plus de dix coaster. Et là, on l'a fait sur un seul. Donc, l'idée, c'était pas d'avoir un truc fonctionnel prêt à livrer. L'idée, c'était de casser des choses. Ça va être tout le process, tout ce qu'on va vous présenter aujourd'hui pendant ce talk."
+ ],
+ [
+  151,
+  "Comme je vous le disais, notre service est critique pour la totalité de l'entreprise. C'est pourquoi on a envie d'être extrêmement confiant dans la résilience de notre infrastructure."
+ ],
+ [
+  168,
+  "On est confiant sur ce qu'on a fait. Par design, on a fait des schémas d'archi, on a hardené la configuration de nos déploiements qu'on connaît par cœur, mais on l'a jamais prouvé."
+ ],
+ [
+  183,
+  "Qui a déjà prouvé la résilience de son infra ? Incroyable. Donc là, tous ceux qui n'ont pas levé la main et qui sont responsables d'une infra, vous avez jamais prouvé la résilience de votre infra. Et ben c'est tout ce qui a motivé notre démarche."
+ ],
+ [
+  204,
+  "Ce qu'on a essayé de faire, c'est un changement de culture, plutôt que de partir d'hypothèses ou De faux acquis, on a essayé de chercher des preuves, des éléments factuels et tangibles avec des graphes à la pluie, des chiffres, des logs qui nous permettent de prendre des décisions avisées ou tout simplement de partir en week-end sereinement."
+ ],
+ [
+  232,
+  "Certains d'entre vous. Je pense que je vais rien vous apprendre. Vous connaissez le concept de Game Day et de Chaos Engineering. C'est globalement pour vous dire que ça existe, c'est à la portée de tout le monde, pas qu'à la portée de Netflix, Amazon et les grands noms."
+ ],
+ [
+  248,
+  "Vous pouvez le faire pendant la presse, si vous voulez, sur votre prod. Par contre, je suis pas responsable. Vous pouvez le faire la semaine prochaine ou quand vous voulez. Et surtout, c'était avoir un niveau de confiance. Qui se mesure à quel point nous pouvons être confiants si nous avons x centaines de tonnes, x millions de séries."
+ ],
+ [
+  276,
+  "C'est ce qu'on a cherché à obtenir. Comme je vous le disais, on est responsable de l'infrastructure d'observabilité. Mais avant qu'on soit responsable de cette infrastructure, je faisais déjà exactement ce qu'on va vous expliquer dans mon canapé."
+ ],
+ [
+  299,
+  "devant Colanta, avec ma femme. Et il s'avère qu'en faisant ça sur notre messagerie instantanée en interne, à 21 heures, je discutais avec mon Disk I/O. Et un jour est venu le moment où il a cherché un responsable pour cet infra d'observabilité et m'a filé l'éclair instantanément."
+ ],
+ [
+  319,
+  "À l'époque. Mon seul objectif, c'était de monter en compétences sur Terraform et Ansible. J'ai cherché, en n'as arrange, je me suis dit tiens, je vais prendre toutes les solutions de même série du marché, open source. Je vais les déployer."
+ ],
+ [
+  334,
+  "Ensuite, je vais les matraquer pour voir laquelle tombe en premier. Vous pouvez trouver le résultat de tout ça sur mon GitHub. Je ne sais pas si vous arrivez à lire, mais globalement, vous tapez mon nom sur GitHub, vous allez me trouver. Et cette petite expérience. C'est devenu le test de recrutement pour mon équipe que Juliette a passé et que tous les autres membres ils ont passé."
+ ],
+ [
+  355,
+  "T'as une semaine et tu nous montes une infrastructure et tu vas tabasser ton infrastructure pour nous dire où c'est que t'as cassé en premier. Ensuite, on a intégré ça dans le quotidien de notre équipe et on a fait ça tous les ans, plusieurs fois par an et à chaque fois on a poussé le bouchon toujours un petit peu plus loin."
+ ],
+ [
+  374,
+  "Au début, c'est qu'est-ce qui se passe Si j'ai pensé de m, qu'est-ce qui se passe si j'arrête ce service ? Est-ce que mon monitoring va sonner si j'arrête ce service ? Ensuite, on a fait des tests avec l'un d'entre nous, c'est-à-dire moi, comme ça je pouvais me marrer ou je prévenais pas les autres de ce que j'avais fait."
+ ],
+ [
+  395,
+  "Et comme je connaissais le monitoring, j'ai fait des trucs que le monitoring il regardait pas. Et je leur ai dit : j'ai fait un truc, trouvez-le. Et c'est très vite devenu dans la culture de l'équipe."
+ ],
+ [
+  410,
+  "Et je me souviens encore la semaine dernière où j'ai dit à Juliette ce truc-là il est pété, faut le réparer pour mardi prochain. Et après elle est partie en week-end. Donc tout ça pour vous dire c'est vraiment un changement de culture. Vous voyez notre progression."
+ ],
+ [
+  425,
+  "Est-ce qu'on a confiance dans notre monitoring jusqu'à à quel point notre infra à les déployer pour encaisser Une charge un petit peu importante."
+ ],
+ [
+  446,
+  "On sait par nature, de façon empirique, qu'on est capable d'encaisser des gros tenants. Gros tenants, c'est relatif. Chez nous, gros tenants, ça représente 20 millions de ces réactifs dans un seul tenant."
+ ],
+ [
+  465,
+  "Mais quand je dis tenant, ça veut dire que les Cluster ils sont multi tenant. Donc ça veut dire qu'un Cluster il doit être capable d'encaisser plus de vingt millions. Et vingt millions, bah il y a de la croissance organique. Donc c'est vingt millions aujourd'hui, mais peut-être le mois prochain c'est vingt et un. Et quand on est dans ces ordres de grandeur, ça peut monter très vite, très fort."
+ ],
+ [
+  484,
+  "Et on s'adresse pas à une équipe, on s'adresse à toutes les équipes produits DWH. Vermetal, les VMs, le object storage, le block storage, Kubernetes, les load balancer, et je pourrais continuer à vous citer plein de trucs comme ça."
+ ],
+ [
+  499,
+  "Tous, ils en ont besoin. Et tous, ils sont en train de croître. Je vous parlais brièvement de la solution technique qu'on utilise, qui s'appelle Mimir. Est-ce qu'il y a certains d'entre vous qui connaissent ?"
+ ],
+ [
+  515,
+  "Ok. Qui l'a mis en prod ? Ok. Comment c'est réactif ? Personne ne va répondre. C'est pas une compétition. Pardon. Du coup, Mignère, pour ceux qui connaissent pas, c'est une solution distribuée pour stocker des time series."
+ ],
+ [
+  532,
+  "Une time series, c'est normalement, vous êtes en train de conduire votre voiture. Il a un carnet dans lequel toutes les quinze secondes, il va noter la date, la vitesse à laquelle vous roulez. Il fait ça toutes les quinze secondes. Vous prenez ça, vous faites un graphique."
+ ],
+ [
+  547,
+  "Ça, c'est une time series. Vous faites ça sur toutes vos prises, sur tout ce qui vous intéresse. On voit ici qu'on a deux chemins, le write pass et le read pass. Le chemin que j'utilise pour écrire avec toutes les couches, les unes après les autres, et le chemin que j'utilise pour lire avec toutes les couches, les unes après les autres."
+ ],
+ [
+  568,
+  "Maintenant que j'ai dit ça, je vais vous dire ce qui nous a beaucoup amusé. C'est un registre. Un registre, c'est un composant de mémoire qui est utilisé à la fois dans le write pass et à la fois dans le read pass. Du coup, c'est lui qui casse."
+ ],
+ [
+  585,
+  "Il n'y a plus rien qui marche. Et c'est ce qu'on s'est amusé à faire. Notre réveil. Après, j'arrête de vous mitrailler avec des chiffres."
+ ],
+ [
+  600,
+  "On a une dizaine de Cluster répartis un petit peu sur toute la planète qui s'appuient sur trois mille machines virtuelles. On a deux cent cinquante millions de séries actives, activement utilisées."
+ ],
+ [
+  615,
+  "Donc c'est des séries actives dans lesquelles il y a des points qui arrivent. Et en plus, on sait que nos utilisateurs les utilisent quotidiennement. C'est important parce que vous pouvez avoir une infrastructure gigantesque qui prend 800 millions de céréactives et personne va les regarder."
+ ],
+ [
+  637,
+  "Et on prend 10 millions de points par seconde. Mais ces chiffres-là sont intéressants, mais il faut aussi les mettre en regard du grand écart qu'on doit faire. Notre plus petit tenant."
+ ],
+ [
+  653,
+  "Aujourd'hui, c'est entre douze et quinze mille séries actives, et le plus gros aujourd'hui, c'est vingt millions. Mais le chiffre qui me fait le plus plaisir, c'est qu'il y a une équipe avec qui on a collaboré pendant longtemps et on a réussi à monter la fréquence de scraping, donc l'intervalle à laquelle on fait des relevés."
+ ],
+ [
+  681,
+  "Jusqu'à une seconde. Donc, on a un point par seconde par série. Je vous recommande d'essayer, c'est délicieux, surtout après le dessert. Le format de notre Game Day, il tient sur pas grand chose."
+ ],
+ [
+  699,
+  "Et si vous devez retenir un truc, retenez ça. Trouvez vos ingrédients pour le refaire, adapté à votre périmètre. On est parti avec des scénarios réalistes. On s'est pas dit on va faire un milliard tout de suite maintenant."
+ ],
+ [
+  717,
+  "On a défini des étapes progressives au sein de ce scénario réaliste, et on est une équipe de sept personnes et on a réparti les rôles."
+ ],
+ [
+  732,
+  "Afin de pouvoir regarder de manière attentive en 360 sur la totalité du périmètre. Et surtout, on s'est assuré de déboucher en permanence, pendant et après, en prenant des notes."
+ ],
+ [
+  749,
+  "En prenant des notes. Pardon. Ce qu'on aime bien faire, c'est de le faire quand on est en présentiel. Ce que je vous ai passé, c'est. L'équipe a été distribuée sur toute la France. Il y en a qui sont à Brest et du coup qui savent pas c'est quoi la clim, la canicule pardon."
+ ],
+ [
+  766,
+  "Ils savent pas du coup aussi c'est quoi la clim. Il y en a qui sont à Bordeaux compris 45 degrés. Il y en a qui sont à Nantes, qui sont à Lyon. Et une fois par an, on essaie de tous se réunir. Et c'est à ce moment-là qu'on fait le plus gros, le plus gros bench ou chaos monkey de l'année."
+ ],
+ [
+  782,
+  "On en fait aussi d'autres pendant l'année des plus petits, mais c'est à ce moment-là qu'on fait le plus gros. La fréquence est double. C'est drôle, il y a des moments où on comprend pas, mais on comprend pas tous ensemble. Il y a des moments où on a une épiphanie, on dit : ah, c'était juste une ligne."
+ ],
+ [
+  801,
+  "Ce que je veux vous raconter, je veux pas vous raconter toutes les étapes qu'on a passées. Je veux vous raconter juste le dernier. Et le dernier, c'est qu'on a déployé un Cluster sur notre nouvelle région trois AZ, et on a essayé de l'engager."
+ ],
+ [
+  817,
+  "200 tonnes d'un million de séries. Ça vous paraît, ça peut vous paraître pas beaucoup, un million c'est pas grand chose, mais un million fois deux cents, ça devient très vite beaucoup."
+ ],
+ [
+  832,
+  "On a une approche très très sérieuse dans notre équipe et c'est pourquoi on a des cello qui nous servent de référence et c'est ce qu'on a suivi pendant toute notre test pour voir à quel point on est capable de scale tout en restant Dans notre enveloppe d'erreur budgétaire."
+ ],
+ [
+  853,
+  "Et quand je vous dis qu'on a fait ça, on l'a pas fait. En vrai, on a dit qu'on l'a fait sur notre prod, mais c'est pas tout à fait, tout à fait vrai. On a monté une infra tout pareil que la prod, mais qui est pas la prod, mais qui est vraiment presque pareil."
+ ],
+ [
+  870,
+  "Et les paliers progressifs qu'on a choisi de suivre, c'est qu'on est parti d'abord diminution sélective. puis cinquante puissant etc etc est-ce que selon vous une différence petite teasing une fois deux cents Je vous disais, on a distribué les rôles."
+ ],
+ [
+  908,
+  "Il y en a qui regarde le scaling. Est-ce que j'ai besoin de rajouter de la puissance ? Il y en a qui regarde que le bon fonctionnement du read pass, le read pass, les tâches de fond donc, le cache et le compresseur. Et il y a une personne qui avait les yeux rivés."
+ ],
+ [
+  924,
+  "On en parlera un tout petit peu après. On a utilisé un outil qui s'appelle Cassis pour bencher notre prod. Il y a des gens qui connaissent Cassis, qui s'en servent ? Incroyable, trop bien. Des briefs en continu, on a un pad partagé où tout le monde peut écrire en même temps, toutes les idées, tous les constats, toutes les hypothèses au fur et à mesure."
+ ],
+ [
+  950,
+  "C'est nous pour nous ça a été important de faire ça. Les tests qu'on a faits en distanciel et en présentiel, on n'a pas eu la même pelote à la fin de matériel à garder. Certains prenaient des notes dans leur coin et partageaient que les les trouvailles."
+ ],
+ [
+  967,
+  "Pas le cheminement. Et en fait, en partageant le cheminement et les éléments qu'on repère, on converge plus vite et on comprend. On a une meilleure compréhension trois cent soixante. Et ça nous permet d'évaluer les hypothèses au fur et à mesure des uns et des autres."
+ ],
+ [
+  989,
+  "Comme je disais, on a beaucoup itéré au cours de ces dernières années et on a identifié des pièges à éviter. Alors ça paraît logique de le dire maintenant parce que je n'arrête pas de le répéter. Prenez des notes au fur et à mesure, mais c'est ce qu'on a fait au début."
+ ],
+ [
+  1004,
+  "On nous dit on fait tout pendant trois jours, tu en prendras les notes à la fin. Bah dans les trois jours on a dormi. Du coup on a perdu des infos. On a aussi, on a aussi eu des critères vagues. On va pousser le truc jusqu'à ce que ça casse."
+ ],
+ [
+  1019,
+  "Ok mais qu'est-ce que tu considères cassé ? Et à quel moment tu tu t'arrêtes et tu considères que c'est suffisant ? Parce que on aurait pu continuer une semaine, deux semaines, un mois, sans jamais s'arrêter. Mais au final, est-ce que le ROI aurait été au rendez-vous, Julia ?"
+ ],
+ [
+  1039,
+  "On va vous parler. Oui, on a commencé à parler de Cassis, juste pour vous présenter un peu l'outil parce que je l'aime bien. Donc, je me dis que vous pourriez bien aimer aussi si vous voulez mettre en application ce qu'on vous présente aujourd'hui. C'est un outil open source de log testing, donc pour tabasser notre service, c'est idéal."
+ ],
+ [
+  1058,
+  "C'est fait par Grafana Mimir, nous, Grafana Mimir, c'est Grafana Mimir aussi. Ça nous a permis de tabasser dans les règles de l'art. Juste un petit bout de code, c'est le. Je peux prendre ça ?"
+ ],
+ [
+  1075,
+  "J'ai besoin de répéter ? Du coup, je disais, Casis, c'est un outil de open source de load testing."
+ ],
+ [
+  1102,
+  "Bien, c'est bon. Ok. C'est le seul morceau de code que vous verrez de toute la presse. C'était juste pour montrer que c'est vraiment très simple. C'est du script où on dit combien on veut balancer sur combien d'instances et après ça dépose."
+ ],
+ [
+  1121,
+  "Ce qui est important juste, c'est de l'idée, c'est de casser des choses. Donc si on casse notre marteau avec lequel on casse des trucs, ça se morde la queue, c'est pas terrible. Donc toute notre infrastructure, elle est déployée sur des VMs. Et là, l'idée Cassis, on voulait vraiment le découpler pour ne pas avoir ces contraintes-là."
+ ],
+ [
+  1139,
+  "C'était sur un sur un sur un C8S, vraiment à part. C'est facile. Attention, les copyrights. C'est maintenant, ne portez pas plainte, s'il vous plaît."
+ ],
+ [
+  1154,
+  "Je vais vous présenter un petit peu les différents paliers qu'on a abordés. Juste ce graphique. Alors, vous voyez pas très bien, mais je vais vous le présenter. Parce que je trouve qu'il montre un peu l'ordre de grandeur qu'on a pu affronter pendant ce pendant ce Game Day."
+ ],
+ [
+  1170,
+  "Ça va s'étaler sur plusieurs jours. C'était notre gros Game Day, Game Day. Avant et après qu'on range les machines pour ce Stress-test, on était à 20 instances en réalité, et au pic de charge, au pic de notre test, on était à 500."
+ ],
+ [
+  1186,
+  "Donc on est vraiment sur une montée en volumétrie très importante. Mais c'était nécessaire pour affronter un peu tous ces paliers. Je ne sais pas si vous arrivez à lire, mais ce sont les mêmes paliers dont Wilfried a parlé. Je ne vais pas spoiler, mais ceux qui sont encadrés en bleu, c'est là où ça va devenir intéressant."
+ ],
+ [
+  1211,
+  "Donc là, c'est le côté pas intéressant parce que ça se passait très bien. Donc ça ne nous a pas pris beaucoup de temps au début du Game Day, de 100 à 100 millions, tout allait bien. Mais il faut quand même procéder par des paliers parce que si on y va direct sur le dernier niveau, le problème, c'est qu'il y a des choses qui vont casser."
+ ],
+ [
+  1226,
+  "Mais ça se trouve il y a plein de choses intermédiaires qui ne vont pas casser. On va pas voir de freins qui, quand on va le réaliser sur un livrable, en fait, on va se retrouver à être bloqué sur des éléments qu'on n'avait pas attendu."
+ ],
+ [
+  1241,
+  "Et l'objectif de toute cette opération, c'est d'avoir la conscience tranquille sur ce genre d'éléments. Donc on a vraiment commencé par faire quelque chose qui ressemble à ce qu'on fait sur notre prod. Donc sans grande surprise, ça a tenu. C'est quand même important de le faire car on le verra plus tard."
+ ],
+ [
+  1257,
+  "Par exemple, notre load balancer qu'on a utilisé pour cette expérience, c'était pas exactement le même que la prod. C'est la seule chose qui a changé. Donc on voulait s'assurer que la petite différence aussi par rapport à notre environnement réel n'allait pas être un bloqueur et à ce niveau-là, on était bon."
+ ],
+ [
+  1274,
+  "Donc le B A U Tiens, ensuite, ça commence à se corser. On est passé de un tenant à deux cents millions de séries, et là, catastrophe. Là, on voit les chutes, les chutes de CPU."
+ ],
+ [
+  1293,
+  "On va avoir vraiment le lot de balanceurs en fait qui saturé. Il y avait trop de connexions d'un coup et ça n'allait pas. C'est la seule chose qui a cassé à ce moment-là. Et ce qu'on va déjà commencer à remarquer, c'est que dans le lot de balancer SSL ça ture, il n'y a pas écrit le mot Mimir."
+ ],
+ [
+  1312,
+  "En fait, nous, ce qu'on essaie de péter, c'est Mimir, c'est notre service. Et ce qu'on commence à remarquer, ce qui casse, c'est pas vraiment le service, c'est un peu les choses à côté. Donc déjà, c'est pas ce qu'on attend, et on commence à voir les vrais bénéfices de ce genre de d'exercice."
+ ],
+ [
+  1331,
+  "Et surtout, ce qu'il faut dire, c'est que c'est giga frustrant. On essaye de faire tomber ce mur là, celui là, avec toutes nos forces, celui là qui tombe. On n'a rien compris. Avec le recul, c'est évident."
+ ],
+ [
+  1347,
+  "On escalle du côté cube pour que Cassis puisse taper de plus en plus fort. On escalle du côté Mimir pour que ça en case de plus en plus fort. Et lui, il entre les deux. Le lutteur de balanceur, bon, on l'a pris pour acquis. Ça, non événement, ça va marcher."
+ ],
+ [
+  1363,
+  "Hélas, hélas, c'était un événement. Donc la couche qu'on ne regarde jamais, on la tient pour acquise. Voilà, Mimir, tout va bien et Voilà, là j'espère que on vous aura convaincu déjà que les trucs contiennent pour acquis."
+ ],
+ [
+  1381,
+  "Méfiance. Prochain palier. Là, on passe à 200 000 à 1 million. Un autre problème. Et là, je me fais mentir une seconde après, c'est terrible. C'est Mir qui a coincé. Mais on s'y attendait, parce qu'en fait c'est documenté."
+ ],
+ [
+  1396,
+  "Dans la documentation de Grafana Mimir, on sait que les ingesters étant à la fois sur le chemin d'écriture et de lecture, on l'a vu tout à l'heure. C'est vraiment un composant qui est sous tension, qui est critique, et grâce à ça, on a pu le résoudre."
+ ],
+ [
+  1415,
+  "En fait, nous, notre Stress-test, c'était vraiment, on envoie de la donnée en masse, on envoie de la série. C'était surtout le chemin d'écriture, en fait, qu'on voulait pousser dans ses retranchements. Donc, la solution à cette étape-là, ça a été de rélimiter le chemin de lecture."
+ ],
+ [
+  1430,
+  "On a bridé le chemin de lecture. Ça a laissé de l'air aux ingesteurs pour pouvoir assurer Leur rôle pour le chemin d'éclatement qui était ce qu'on voulait casser. Donc toujours pareil, on veut péter des trucs, on peut faire comme on veut."
+ ],
+ [
+  1445,
+  "Il ne faut pas hésiter à faire bouger les curseurs. Dans le cas d'un Game Day, on a la souplesse qu'on n'aurait pas dans un dans un quotidien où c'est un petit peu les mêmes usages qui sont tout le temps observables. On peut un peu tester les effets de bord."
+ ],
+ [
+  1515,
+  "pour supporter toutes les lectures, ce qui est contre-en, pardon, ce qui est contre-enfutif. Ici, on voit que c'est le repasse qui a, à la fin, ce qui explose. Pour autant, la bonne solution aurait été de scaler le break pass. En fait, ça s'explique une fois qu'on comprend le comportement de l'ennemi."
+ ],
+ [
+  1534,
+  "On l'a mesuré, on savait. Une erreur pas mimière, donc c'est bon, on est à deux contraints, la théorie se tient à peu près."
+ ],
+ [
+  1551,
+  "On est à 2000 tenantes pour 100 000 séries. Donc là, on augmente le nombre de tenantes, on réduit le nombre de séries actives. On pourrait se dire que le résultat va être du même ordre, mais en fait ça change tout et c'est ce qui a cassé ici."
+ ],
+ [
+  1566,
+  "On a dans notre dans cette infrastructure, on a un consul, donc un système juste de clés valeurs qui va stocker les informations pour chaque tenante. Donc là, on a dix fois plus de tenants et c'est là que ça a pété. En fait, chaque composant d'infra allait interroger son propre consul, mais du coup dix fois plus."
+ ],
+ [
+  1586,
+  "Et là, ça a saturé. On s'est pris des 429. C'est ce qui a pété. Donc là, vous avez un petit message d'erreur. Ça fait plaisir, un petit peu de monospace. Voilà, comme ça, on est on est dans le thème. Et là, c'était la dernière étape."
+ ],
+ [
+  1601,
+  "On s'est arrêté là. On s'est arrêté là parce qu'en fait, on avait Bah déjà c'était la fin de la semaine et même si on a ce luxe en fait on s'est octroyé ce luxe on va vous expliquer pourquoi on pense que c'est rentable bah en fait au bout d'une semaine on a quand même une prod et du run à gérer et une roadmap comme tout le monde donc c'est aussi là qu'on s'est arrêté aussi parce qu'on a commencé ce workshop en ayant un objectif en tête et là on l'avait atteint on avait prouvé ce qu'on avait envie de prouver donc on s'est arrêté là Ça peut être un peu tentant de vouloir toujours pousser plus loin, de scale plus, parce qu'au final, on se dit, ben, on pourrait juste rajouter plus de"
+ ],
+ [
+  1641,
+  "machines, mieux répartir la charge, mieux charger et tout, et à chaque fois tomber sur des nouvelles choses. Mais c'est important, comme l'a dit Wilfrid en début de presse, de mettre des conditions d'arrêt aussi pour que, ben, on arrive finalement à un résultat satisfaisant et exploitable."
+ ],
+ [
+  1656,
+  "Et surtout, je ne sais pas si vous avez entendu, on avait 500 VMs juste pour jouer. Pour jouer, je ne sais pas si vous consommez du public cloud quelque part. 500 VMs, c'est beaucoup."
+ ],
+ [
+  1672,
+  "Ça aurait été intéressant qu'on voie notre facture, notre facture virtuelle. On a pu continuer de scaler. On a choisi de laisser de la place à nos clients parce qu'on a utilisé notre propre public cloud. Donc en gros, sur notre public cloud, on est confiant, on peut monter un mienier de 500 VMs qui va prendre beaucoup de séries."
+ ],
+ [
+  1692,
+  "On s'arrête parce que sinon il n'y aurait plus de place pour les clients. Juste pour jouer. Bah ça on l'a déjà vu au final."
+ ],
+ [
+  1712,
+  "Connais Redis, le TCD, tout ce qui équivalue. Ok. Dans ce cas de figure, ce qui nous intéresse, c'est la partie équivalue de Conçu. Pour chaque tenant, on a n clés dans équivalue. Ok. Comment tu t'appelles ?"
+ ],
+ [
+  1728,
+  "Combien de série t'as le droit de pousser ? Combien de points par seconde t'as le droit de pousser ? Et d'autres informations d'interne. Conçu les garde tout ça en mémoire. Et on a consult template qui vient watch le changement dans le template pour venir templateer un fichier de configuration de mineur."
+ ],
+ [
+  1746,
+  "Donc plus il y a de clés, plus il y a de bases consultes, plus il y a de bases consultes, plus on se rapproche du réel limite. Et au moment où il y ait limite Consulte en plate, il arrête de marcher. Il arrête de tampler tes fichiers de configuration. Et c'est un cas qui nous aurait pris beaucoup de temps à diag en prod."
+ ],
+ [
+  1762,
+  "Là, on sait exactement le changement qu'on a produit, donc ça nous a un petit peu orienté en prod. Il aurait pu se passer plein de trucs. Ce qui se passait, c'est qu'on fait le template du coup avec son watch. Il voulait récupérer la totalité des clés."
+ ],
+ [
+  1777,
+  "Il se faisait limiter. Et donc, la configuration que Minir avait ne représentait pas ce qu'on avait configuré."
+ ],
+ [
+  1792,
+  "On l'a déjà dit, mais c'est important. Il est limité ailleurs. Ça, encore une fois, la double casquette. J'ai insisté. Je pense que on aurait connu exactement le même type de scénario sur un projet plus orienté Dev, mais pour d'autres projets d'infra aussi."
+ ],
+ [
+  1810,
+  "Là, on a parlé de lumière parce que c'est notre quotidien, mais ça va être applicable à tout. Et voilà, le diable est dans les détails, et je pense que c'est vraiment la leçon de notre workshop 2026. Donc, ça c'est vraiment le récap. Ce sera plus utile si vous voulez regarder les slides après."
+ ],
+ [
+  1827,
+  "On a vraiment la cartographie de à quel moment ça a pété, quoi a pété. C'est toujours pareil. Si on avait testé direct ici, on aurait peut-être perdu du temps parce que plutôt que d'avoir juste le problème 1, on aurait bon, pas dans ce cas-là, mais pour le 2 et 3, on aurait eu les deux problèmes qui pètent en même temps, ça aurait été potentiellement plus difficile à diagnostiquer parce qu'on aurait des signaux qui se croisent et tout, quelque chose de beaucoup moins lisible."
+ ],
+ [
+  1850,
+  "Donc c'était important aussi pour nous de procéder par paquets ainsi. Et surtout un des éléments qu'on vous a pas mentionné, je vous ai dit qu'on était conscient qu'on était sur notre propre public cloud et qu'on laissait de la place à nos clients. En vrai, au début du test, on avait déjà plus de quotas."
+ ],
+ [
+  1865,
+  "À peine le premier jour où on a commencé, on s'est mis à scaler comme des bourins. Arrête limite plus de quotas. Donc j'ai dû faire un petit peu de politique, dirons-nous, pour Pour aller voir nos équipes de public cloud pour dire s'il vous plaît des serveurs, on a besoin de VMs, sinon on va pas pouvoir faire notre exercice."
+ ],
+ [
+  1883,
+  "Et du coup ils nous ont augmenté nos quotas, mais même ça en fait, ça s'anticipe. Imaginons que demain il y a Octave qui intervient à Vivatech et qui dit waouh ça va être super et qu'on a plein de clients qui débarquent et qu'on n'a pas correctement suivi nos quotas."
+ ],
+ [
+  1901,
+  "Problème. Pour la gestion du périmètre, on a probablement eu du mal à gérer sous stress avec des clients pas contents. Rien que ça, c'est valable. Rien que pour ce tout petit élément, au fait, même si vous payiez pas vraiment, vous avez quand même des quotas."
+ ],
+ [
+  1924,
+  "On y vient. Alors, ce souci de d'instances disponibles pour public cloud, on a dû le négocier au fur et à mesure. On voyait les stocks, donc il y a des moments où on voyait qu'on s'en approchait."
+ ],
+ [
+  1939,
+  "Là, c'est aussi le moment où on essaye de vous faire gagner en confiance avec OVH cloud. On casse tout, mais tranquille. On vous laisse du stock. Vous pouvez continuer à commander. On est sur un Cluster de dev, donc on casse la prod parce que quand même, c'est un titre qui en jette. Similaire ISO avec la prod, mais voilà, c'était important là-dessus parce que le problème aussi, c'est que si on casse tout et que en dehors D'avoir un vrai retour sur investissement avec ce genre de truc."
+ ],
+ [
+  1961,
+  "Si on casse des choses et qu'il y a un effet sur le business, on demandait : est-ce que vous gérez des équipes qui gèrent de la prod ? Si on doit négocier des Game Day auprès du management et qu'on a vraiment créé des dommages au business, voilà. On est joueur, mais faut doser."
+ ],
+ [
+  1977,
+  "On a dosé à ce niveau-là. La plupart des limites n'étaient pas dans l'app. La casquette. Est-ce qu'il y a des devs dans cette pièce ? Ok, il y avait le tag infra. Hop, je suis contente que vous soyez là malgré tout, les autres aussi."
+ ],
+ [
+  1994,
+  "Je suis contente que tout le monde soit là. Mais vraiment, je pense que c'est applicable à tout. Franchement, moi, toutes les boites où j'ai été, toutes les missions sur lesquelles j'ai bossé, il y avait toujours une manière d'appliquer ce genre de philosophie."
+ ],
+ [
+  2013,
+  "Ce qu'on est capable maintenant de retirer de cet exercice, c'est qu'on sait répondre. Avec Applon, avec des facts à l'appui, que ce soit pour une personne qui rejoint l'équipe, que ce soit pour notre management, que ce soit pour Octave, si Octave vient me voir demain et qu'il me dit combien tu peux prendre, je lui dis c'est écrit là, on sait, on a testé, et je pourrais répondre avec Applon."
+ ],
+ [
+  2040,
+  "Nos utilisateurs qui viennent nous voir. Quand ils font leur capacity planning et leur forecast sur la prochaine fiscale, on est capable de la répondre. Tu peux y aller, frérot. On est là. Tu peux y aller."
+ ],
+ [
+  2055,
+  "Tu peux scaler. C'est vraiment, c'est vraiment gratifiant parce que on a bichonné notre prod, on a bichonné nos clients et en fait le résultat est là. Vous pouvez nous envoyer un tenant de 150 millions."
+ ],
+ [
+  2072,
+  "Ça coûte cher. Faux scale, mais on peut le tenir. On peut mettre 150 tonnes dans un seul Cluster et ça va marcher. Et surtout, en plus, nos utilisateurs, ce sont des nos clients, ce sont des utilisateurs de notre entreprise."
+ ],
+ [
+  2090,
+  "Si on a des utilisateurs, des clients externes qui posent une question qu'on leur dit non, ils vont dire bon ben tant pis. Soit ils vont s'en accommoder, soit ils vont voir la concurrence. Nous, c'est nos collègues. Ils ont pas besoin de prendre deux pincettes, y a pas cette distance. Donc, s'ils arrivent en disant, hé, j'ai ce projet, je veux ça, est-ce que c'est possible ?"
+ ],
+ [
+  2109,
+  "Qu'on dise non, ils vont dire, je te crois pas. Donc, on est obligé en fait, on est obligé de pouvoir montrer ces choses-là parce que, pour pas qu'ils pensent que, bah, ouais, on verraient ces oui, juste ils ont une roadmap bien chargée. L'idée, c'est vraiment de pouvoir aussi gagner du temps et avoir quelque chose de transparent."
+ ],
+ [
+  2127,
+  "Ça, typiquement, là, c'est pour nos utilisateurs. On pourrait imaginer aussi avec un ou une PM qui arrive en disant je veux ça, c'est difficile de dire non à un ou une PM, c'est compliqué, mais avec des chiffres ça passe beaucoup mieux. Donc le faire un peu en anticipation pour être prêt, parce qu'on sait que la question va se poser, même si c'est dans un an, deux ans, on sait que la question va se poser."
+ ],
+ [
+  2150,
+  "En fait, c'est fait, on a les chiffres, et au moment où nous pose la question et on est dans le rush et on n'a pas le temps en fait de mener ces expériences, mais on aura déjà fait le travail. Donc je ne sais pas si bon la GIG, on en pense ce qu'on en veut, mais s'il y a des gens qui pratiquent de l'intersprint, ça c'est quelque chose qui peut hyper bien s'intercaler dans un intersprint, par exemple, dès qu'on a un petit peu de souffle, ou même quand on en n'a pas."
+ ],
+ [
+  2172,
+  "Ce mot-nous c'est vraiment quelque chose qui va être justifiable quoi qu'il arrive. Pas besoin d'attendre d'avoir de la place dans la roadmap parce que potentiellement il y a des entreprises où il y en a jamais. Donc il faut réussir à l'intégrer."
+ ],
+ [
+  2188,
+  "Et surtout, ça a changé la posture qu'on a vis-à-vis du benchmarking. Et si je dois être honnête avec vous, c'est pas du benchmark qu'on a fait. C'est vraiment du chaos engineering. Il faudrait qu'on commence à l'appeler comme ça, parce que ça existe dans la vraie vie et y a un vrai hérosi."
+ ],
+ [
+  2208,
+  "Ça peut être un truc à grande échelle, comme celui que je viens de vous présenter, ou ça peut être une demi-journée. En fait, il faut faire quelque chose qui est adapté à vos contraintes, vos contraintes de business, votre roadmap, votre sprint, ou tout simplement la nouvelle future que vous vous apprêtez à prodé."
+ ],
+ [
+  2228,
+  "En fait, est-ce qu'il ne va pas vous réveiller pendant trois semaines et que ça va coûter plus cher à l'entreprise que de vous laisser laベンcher ? Je pense que les HROI, il est au rendez-vous."
+ ],
+ [
+  2243,
+  "En plus de gagner en confiance, on a été capable d'affiner notre capacity planning. On a été capable de vérifier la consommation de ressources à des paliers réguliers, ce qui nous permet de mieux communiquer avec nos équipes supply en vue d'une croissance future."
+ ],
+ [
+  2262,
+  "Si vous cherchez sur Internet, vous allez trouver le capacity planning de Mimir sur leur documentation. En vrai, c'est un capacity planning pessimiste. Il sur, si vous respectez ce qu'ils disent, vous allez pouvoir encaisser plus, parce qu'il y a de la marge."
+ ],
+ [
+  2283,
+  "Et en fonction, un truc tout bête, mais juste la génération de CPU a un impact drastique sur la performance de certains composants. Tous les composants qui sont CPU bound. Si vous les mettez sur des Azwell ou si vous les mettez sur des Epic, ça va pas être la même chose."
+ ],
+ [
+  2301,
+  "Qui sais c'est quoi un Azwell ? Il y a pas beaucoup de mains qui se lèvent. C'est une génération de processeurs qui existait avant que je sois né. Le lot de balancer, ça c'est un raccourci qu'on a pris."
+ ],
+ [
+  2318,
+  "On a plusieurs types de lot de balancer chez OVH. Habituellement en prod, on prend le plus cher. Parce que c'est pour faire de la prod. Là, pour jouer, on se dit bon, on va faire une petite économie. Déjà qu'on va pomper tout le stock de VMs. Si en plus on pompe un gros lot de balancer, peut-être qu'on va nous taper sur les doigts."
+ ],
+ [
+  2334,
+  "On a pris la taille intermédiaire. Bah, du coup, la taille intermédiaire n'est pas faite pour faire de la prod. Et le compresseur, c'est un composant qu'on a sous-estimé pendant le bench. Compresseur, globalement. On a un tout petit peu de temps, du coup je vais aller vite."
+ ],
+ [
+  2350,
+  "Mimir écrit vos données plusieurs fois, ce qui appelle un replication factor. Par défaut, il est à trois. Je vous conseille de laisser à trois, à moins que vous soyez déjà sur l'infrastructure Kafka. Mais en fait, ça sert à rien de stocker la donnée en triple dans S3. Le job du compresseur, c'est d'aller prendre tous les blocs qui sont en triple, de faire de la déduplication, et ensuite de passer des blocs de deux heures à six heures, de six heures à douze heures et de douze heures à vingt-quatre heures."
+ ],
+ [
+  2377,
+  "Bah ouais, tel qu'on les avait dimensionnés, ils étaient incapables de compacter un tenant à deux cents millions. On l'aurait pas vu avant. Ça se fixe facilement. Il faut resize l'AVM et puis non événement. Rajoute du disque, rajoute de la RAM, rajoute du CPU. Mais c'était intéressant de le voir."
+ ],
+ [
+  2395,
+  "Et ça, ça c'est notre petite fierté. Ça, c'est quand votre dernière incident majeur, ce mois-ci, le mois dernier, cette fiscale. La fiscale d'avant ? Nous, on dort."
+ ],
+ [
+  2416,
+  "C'est vraiment une culture au sein de l'équipe, et on ne va pas s'arrêter là, on va continuer avec la version 3.0 de Vimière. Ils ont changé un petit peu l'archi et ils ont mis un Kafka sur le pour découpler le chemin de lecture et le chemin d'écriture."
+ ],
+ [
+  2435,
+  "Ah ouais. Bah du coup si tu changes d'infron, on est obligé de rebencher. J'espère que je vous ai convaincu. Arrêtez de dire que votre prod a les résiliences si vous n'avez pas les facts. En tout cas, nous maintenant on a les facts."
+ ],
+ [
+  2451,
+  "Nos clients sont confiants, on est confiant, le management est confiant, tout le monde est content, sauf la supply parce que quand on scale, on rigole pas. Et un élément important qu'on avait sous-estimé au début, c'était la communication."
+ ],
+ [
+  2468,
+  "Ça a inspiré d'autres équipes à faire la même chose. On a communiqué sur ce qu'on fait, à quelle date on va le faire, ce qu'on a vu, quel palier on a atteint, et ça a inspiré d'autres équipes pour le faire. Donc peut-être que vous êtes le changement de votre entreprise là demain si vous refaites ça."
+ ],
+ [
+  2484,
+  "Peut-être que vous êtes déjà en train de le faire, je ne sais pas, mais vous pouvez introduire un changement à l'échelle de votre entreprise. Il y a une autre version qu'on va vous présenter brièvement qu'on fait. Donc là, les highlights que vous a montré, c'est ceux où on se retrouve une fois par an où c'est plus long."
+ ],
+ [
+  2503,
+  "Avoir six personnes qu'on peut complètement dégager, extraire du BAU pour faire ça, c'est un luxe. On le sait. Mais bon. Pour nous, c'est quand même rentable, même si on en était moins. Mais sinon, une autre manière de le faire, c'est de faire juste une demi-journée ou une journée, ou savoir s'articuler un petit peu différemment."
+ ],
+ [
+  2524,
+  "Ça, on le fait pas trop pour Stress-test. Ça va être plus du chaos manqué. Donc, par exemple, ça va être une personne pour ce vendredi. On sait avant qu'on va arriver pour un Game Day et qui va péter des trucs. Donc, c'est quelque chose qui se prépare en amont parce que savoir casser quelque chose, c'est pas forcément aussi facile que savoir le diagnostiquer."
+ ],
+ [
+  2545,
+  "Et après, le reste de l'équipe va soit seul, soit en binôme, faire la course avec les autres. On est en colle en même temps, faire la course pour trouver l'erreur en premier. Donc c'est un peu notre escape game à nous. C'est assez fun. Par exemple, aller retirer le certificat SSL, tout simplement."
+ ],
+ [
+  2562,
+  "Et après, il faut trouver. Il y a eu des variations où on nous enlevait Grafana Mimir, par exemple, où on nous enlevait les logs, notre service de logs. Donc il fallait se connecter en SSH sur chaque machine pour aller pour aller diagnostiquer. à l'ancienne. Donc on a fait ça, enfin l'ancienne, très ancienne, c'était un peu sévère."
+ ],
+ [
+  2580,
+  "Donc ça c'est une manière vraiment, je pense, facile à négocier auprès de votre management. Une demi-journée en plus, ça fait un peu du team building. C'est moins cher qu'aller faire du lancer de hache. C'est cool. Donc faut pas hésiter à l'intégrer comme on le peut dans notre. Et puis ça, franchement, avec même avec la casquette de dev, c'est très facile."
+ ],
+ [
+  2598,
+  "Le certificat SSL. Vous dites pas à votre équipe, ça c'est c'est pour tous les profits. C'est pas mal parce qu'en fait, à chaque personne, on va mettre une différente à chaque édition, on va mettre une différente personne en charge, et ça démystifie un petit peu l'affaire parce que apprendre à casser c'est hyper formateur."
+ ],
+ [
+  2617,
+  "On va vraiment mieux comprendre ce qu'on fait. Ça demande de le préparer, donc ça ne va pas être dans l'urgence du diac du run. Ça va être un petit peu un moment hors du temps, et ça va permettre aussi de démystifier. On se dit, il y a des choses tellement exotiques en fait qui vont péter que Franchement, la vraie vie, on l'attend à bras ouverts parce que ce sera toujours moins exotique que ce que les esprits tordus de la team se seront amusés à péter pour nous torturer."
+ ],
+ [
+  2643,
+  "Voilà. Et c'est fini pour nous. Si vous avez des questions, merci."
+ ],
+ [
+  2666,
+  "On nous demandait quel était le quel était le type de lot balancer. C'était un lot balancer L7. Alors le vocabulaire tenant de série, ça va être vraiment le vocabulaire propre dans notre cas à Mimir, mais qu'on pourra retrouver dans d'autres contextes de time series database."
+ ],
+ [
+  2688,
+  "Un tenant, en gros, c'est un utilisateur. Chez nous, c'est un utilisateur. Et une série, ça va être une métrique. Ça va être, par exemple, la charge CPU d'une instance, par exemple. Et c'est quelque chose où on a notre série et toutes les quinze secondes, on va regarder la valeur de cet indicateur."
+ ],
+ [
+  2705,
+  "On va dire indicateur plutôt. Oui."
+ ],
+ [
+  2723,
+  "Alors, juste la question, c'est quand on teste par paliers, qu'il y a des choses qui cassent, est-ce qu'avant de passer à la suite, on répare, c'est ça ? Est-ce qu'on peut toujours réparer ? C'est une très bonne question. Pour le moment, il n'y a rien eu qu'on n'a pas réussi à réparer. Par contre, des fois, ça nous a pris du temps à comprendre."
+ ],
+ [
+  2739,
+  "Et c'est les moments qui étaient intéressants parce que on a pu s'appuyer sur notre observabilité. Chez OVH, on conseille beaucoup les équipes à comment avoir une observabilité du XXIe siècle. Ça nous a sauvé à chaque fois. À chaque fois, on avait les logs, les métriques, les traces."
+ ],
+ [
+  2757,
+  "On pouvait comprendre de l'extérieur ce qui se passe et tirer la pelote jusqu'à trouver la ligne qu'il faut changer. Et souvent, c'était juste une ligne à chaque fois. Mais effectivement, on considère ça comme une condition bloquante pour passer à la suite, que ce soit stabilisé au palier d'avant, parce que sinon, on ne sait pas en fait."
+ ],
+ [
+  2776,
+  "On ne sait pas si ça pète à cause du nouveau palier ou si on se traîne des boulets du palier d'avant. Donc Et surtout, on étend pas le bench. Le bench, on laisse comme si. Nos clients, ils étaient. Nos clients ne changent rien. Donc, si on démarre en bench à deux cents millions, on fixe la prod pour que les deux cents millions, ça fasse que des que des que des deux cents."
+ ],
+ [
+  2795,
+  "Potentiellement, on la tourne toute la nuit aussi pour avoir une fenêtre qui nous rende serein."
+ ],
+ [
+  2810,
+  "Ah, c'est pérennisé. Pardon. Comment vous pérennisez les changements ? Bah, en fait, on gère toute notre prod avec Puppet. Tous les changements qu'on a détectés pendant le pendant nos tests ont été appliqués dans les huit heures sur la totalité de notre prod."
+ ],
+ [
+  2825,
+  "Donc, la vraie prod, sans avoir souffert, est fixée. Il y a également à chaque fois qu'on a fait des Game Day. À la fin, on sortait aussi avec une tartine de tickets, une petite, un petit, une tartine j'exagère, mais un petit aussi de gira."
+ ],
+ [
+  2840,
+  "Donc tout ce qu'on pouvait effectivement, on le faisait en direct tout ce qu'on, mais des choses qui étaient pas forcément applicables à notre truc de test, mais on savait que ça allait vraiment nous mordre plus tard sur la route. On a fait aussi des tickets à ce moment-là et on les a dépilés au fur et à mesure."
+ ],
+ [
+  2856,
+  "Donc on est plus serein. Oui."
+ ],
+ [
+  2873,
+  "Ok. La question, c'est comment on a fait pour convaincre le management que c'était intéressant de faire ça. C'est moi le chef de l'équipe. Non, pour de vrai. Si vous devez justifier ça à votre management, faut mettre ça en regard de votre capacity planning à l'année."
+ ],
+ [
+  2893,
+  "Celui dont on vient de vous parler, qui a duré quatre jours, la totalité de l'équipe, ça représente un pour cent à l'année de notre workload. Un pour cent pour ne pas avoir d'incidents majeurs pendant huit cents jours. Bon, est-ce qu'il y a des managers ?"
+ ],
+ [
+  2908,
+  "Est-ce que vous êtes convaincus ? Ça c'est impossible à prévoir. C'est impossible à prévoir, mais ce que tu peux prévoir, c'est je te demande un pour cent."
+ ],
+ [
+  2927,
+  "Je te demande juste un pour cent, et tu me laisses utiliser ce un pour cent comme bon me semble. Et c'est ensuite à vous, en tant qu'équipe, de choisir comment vous allez utiliser ce un pour cent. Un pour cent c'est rien du tout. C'est rien, un pour cent suffit juste d'avoir des délits un petit peu plus assidus et d'avoir des rétros un peu mieux préparés."
+ ],
+ [
+  2948,
+  "Ce un pour cent, vous l'avez déjà. Vous pouvez lui envoyer notre présentation aussi, il n'y a pas de problème. Ou alors, vous pouvez ne pas lui dire. Moi, mon chef, je l'ai pas, mon chef, je l'ai pas prévenu. J'ai juste dit, ouais, team meeting, t'inquiète, je te raconterai ce qu'on a fait."
+ ],
+ [
+  2967,
+  "Il nous reste deux minutes. Alors, c'est vrai. C'est vrai, mais il y a d'autres manières de tester."
+ ],
+ [
+  2982,
+  "Peut-être que il y a certains problèmes, par exemple pour la population de développeurs, il y a certains problèmes où c'est juste, je vais bombarder mon application et en même temps je vais la profiler pour trouver la fonction qui est mal écrite."
+ ],
+ [
+  2997,
+  "Et là, juste avec ce 1%, au lieu de demander du fric, vous faites un saving. Parce que si vous trouvez la fonction la plus lente ou la plus gourmande en ressources, je pense vous avez besoin d'une heure peut-être pour faire ça. Vous rentrez dans le backlog, vous faites un saving."
+ ],
+ [
+  3013,
+  "Faire sauter son certificat SSL, c'est gratuit. Dernière question. Alors, la question, c'est comment on a généré la grosse volumétrie de série qu'on a utilisée."
+ ],
+ [
+  3030,
+  "On a réussi, on a réutilisé le bench Cassis qui est écrit par Grafana Mimir, livré par Grafana Mimir dans la codebase de Mimir. Du coup, on est sûr et certain d'avoir matraqué Mimir de la meilleure meilleure façon possible, parce que c'est ceux qui ont écrit Mimir qui ont écrit le bench pour tabasser Mimir."
+ ],
+ [
+  3047,
+  "Après, ça va être quand même un outil flexible où on va pouvoir moquer le type de données qu'on veut pour être au plus proche de notre métier. Et être, sera même si on est en train de tester autre chose que qu'une solution Grafana Mimir, mais pour nous c'était, on n'avait même pas besoin de faire le mob quoi, c'était clé en main."
+ ],
+ [
+  3062,
+  "Merci beaucoup. Merci beaucoup. Si vous avez d'autres questions, on est là."
+ ]
+]

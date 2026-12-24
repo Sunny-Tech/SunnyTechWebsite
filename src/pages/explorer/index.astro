@@ -1,0 +1,54 @@
+---
+import LayoutWithTitle from '../../layouts/LayoutWithTitle.astro'
+import ExplorerNav from '../../components/explorer/ExplorerNav.astro'
+import ExplorerSearch from '../../components/explorer/ExplorerSearch.astro'
+import ThemeList from '../../components/explorer/ThemeList.astro'
+import { getTalks, themes } from '../../explorer/data'
+import { searchSuggestions } from '../../explorer/program'
+import { PROGRAM_EDITION } from '../../og/event'
+
+const talks = await getTalks()
+const replays = talks.filter(({ videoId }) => videoId).length
+const isAnalysed = talks.some(({ analysis }) => analysis)
+const hasTranscripts = talks.some(({ analysis }) => analysis?.source === 'transcript')
+const description = hasTranscripts
+    ? `${talks.length} talks, dont ${replays} à revoir. Cherchez dans ce qui a été dit sur scène et lancez le replay au bon moment.`
+    : `${talks.length} talks à découvrir par sujet, par outil ou par speaker.`
+---
+
+<LayoutWithTitle
+    title={`Explorer les talks ${PROGRAM_EDITION.year}`}
+    description={description}
+    metaDescription={`Sunny Tech ${PROGRAM_EDITION.year} : ${description}`}>
+    <ExplorerNav />
+    <ExplorerSearch suggestions={searchSuggestions(talks)} />
+    {
+        themes.length > 0 && (
+            <section>
+                <h2>Par thème</h2>
+                <ThemeList themes={themes} showCount />
+            </section>
+        )
+    }
+    {
+        isAnalysed && (
+            <p class="notice">
+                Les résumés, thèmes et liens entre talks sont générés par IA à partir des transcriptions. Ils peuvent
+                contenir des erreurs : le replay fait foi.
+            </p>
+        )
+    }
+</LayoutWithTitle>
+
+<style>
+    section {
+        display: grid;
+        gap: var(--s0);
+        margin-top: var(--s3);
+    }
+
+    .notice {
+        color: var(--text-subtle);
+        font-size: 0.875rem;
+    }
+</style>

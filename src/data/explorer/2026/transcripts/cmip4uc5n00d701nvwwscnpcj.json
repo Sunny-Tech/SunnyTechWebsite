@@ -1,0 +1,594 @@
+[
+ [
+  10,
+  "L'idée, c'est de vous parler de la Gateway API PIA, de démystifier un petit peu la Gateway API PIA déjà, parce qu'on en parle beaucoup, donc on va commencer tout de suite. Donc déjà qui je suis, donc Jérôme Galé, je suis expert technique chez Calliope et Techlide du du pôle du pôle DevOps et infrastructure de la société."
+ ],
+ [
+  28,
+  "Voilà, il y a des sorties, c'est super, mais c'est le but, c'est plus de voir de la technique. Mais voilà, dans l'idée, ça permet de de de voir ce que l'on fait notamment du Traefik, du Cube et du Skelway, de la WS. On fait plein de choses. Donc Caliop, déjà, qu'est-ce que c'est ? Ça va vous prendre dix secondes. En fait, Caliop, c'est on est une agence web."
+ ],
+ [
+  44,
+  "Notre boulot, en fait, c'est qu'on a des gens qui vont, on a des développeurs qui vont faire des sites. Nous, on va être capable de les héberger, de gérer la sécurité et tout ça. Donc, on va faire une chaîne de bout en bout. On n'est pas une ESN, on est vraiment une agence web. La différence, c'est que c'est beaucoup du consulting. C'est-à-dire qu'on ne va pas arriver et vendre une plateforme."
+ ],
+ [
+  59,
+  "C'est on va arriver en disant qu'est-ce que vous avez besoin et comment on peut vous aider. Voilà l'idée. Parenthèse terminée. Déjà, en premier, je voudrais qu'on applaudisse vraiment l'équipe de la SynTech parce qu'ils ont vraiment fait un super taf sur l'événement. Vraiment, je pense qu'on peut tous les applaudir."
+ ],
+ [
+  75,
+  "Eric Roll, Matthias, ça lui fera plaisir. Je vais pas envoyer des liens aux gens de la sonite, qui sont persuadés que je leur envoie que d'Eric Roll. Donc je vais vraiment pas constater comme quelqu'un de sérieux. Je voudrais dire un grand merci aussi à tous les gens de Calliope qui ont participé en fait à cet événement, parce qu'en fait c'est ok, il y a des tauls, c'est cool, mais en vrai il y a plein de gens qui ont œuvré, et toutes les personnes qui sont là ont œuvré de près ou de loin à l'événement."
+ ],
+ [
+  94,
+  "Donc je pense qu'on peut applaudir aussi. Des doigts, je demande deux applaudissements, mais ils étaient vraiment cool. Et c'est important de parler deux. Donc maintenant on peut commencer. J'ai parlé à mon meilleur ami Claude, on a des amis qu'on mérite, et je lui ai dit : écoute, sur LinkedIn tout le monde me dit que on va, tout le monde va mourir parce qu'il y a les Gateway API arrivent."
+ ],
+ [
+  112,
+  "Est-ce que vraiment je vais mourir ? Donc là il m'a dit qu'en clair, la seule chose que je pouvais avoir c'était des motels. Je me suis dit ça va, on risque pas de mourir. Donc c'est bon, on peut commencer ça. Un petit sommaire très simple. Voilà, on va parler un peu de ce qui est exposé."
+ ],
+ [
+  128,
+  "Des applis. Après, qu'est-ce que l'ingress ? Parce que c'est la base, la gateway. Pourquoi personne ne comprend rien ? Les Gateway API en trois points. Voilà. Les concepts clés, les démos et la conclusion. Donc voilà. On commence tout de suite. Déjà, qu'est-ce que c'est ? Exposer une application."
+ ],
+ [
+  143,
+  "Exposer une application, c'est que quand on a besoin, en fait, quand on a avec le Stercube de manière simple, on a envie, en fait, d'exposer des choses. On a envie que les gens puissent se connecter. Ça paraît basique. Et du coup, on a plein de choses à prendre en compte. Les accès externes. Qu'est-ce qu'on sécurise et tout ça."
+ ],
+ [
+  158,
+  "La partie TLS certificat. Bon ben, quand on arrive, on va peut-être pas tout mettre HTTPRoute. Il va falloir un petit peu penser aussi sécurité à ce niveau-là. Qui est responsable de quoi ? Donc, qui gère quoi ? Comment je vais router HTTPRoute, en TCP, en fonction du niveau que je veux, du modèle OSI, si je veux du chiffrement de bout en bout, toutes ces choses-là."
+ ],
+ [
+  174,
+  "Isoler et la sécurité, parce que c'est hyper important aujourd'hui de d'aller jusqu'au bout des choses. Si mon appli un tape mon appli deux, il y a un problème. Et la portabilité. Ça, c'est vraiment les challenges clés d'ouvrir, d'exposer quelque chose. Ingress solution historique."
+ ],
+ [
+  190,
+  "Ça commence en 2015, donc fin 2015. Ça termine en global availability en 2020. Ça permet de d'exposer de manière simple quelque chose de un flux HTTP, HTTPRoute, un flux web."
+ ],
+ [
+  206,
+  "On va l'exposer. On va rapidement voir que c'est quelque chose de très basique et donc on va comprendre après les limitations liées à ça. Comment ça fonctionne ? Très simplement, on a une ingress classe. Donc on va détecter, on va on va indiquer ce que l'on va la manière dont on veut exposer."
+ ],
+ [
+  223,
+  "On a Ingress Controller qui va être un pod là qui va être vraiment une solution qui va gérer l'entrée sur le cluster. Et derrière on a des ressources donc les ingresses qui est l'équivalent. Si on fait simple ça pourrait être l'équivalent dans l'infra des années 2000 d'un virtual host en fait techniquement. C'est vraiment juste on va amener du flux, on va l'amener quelque part."
+ ],
+ [
+  240,
+  "Un backend forcément on amène quelque chose, un service un pod. Tout ça, ça doit être dans le même namespace. C'est impossible de déplacer. Un bad design, c'est pas possible. Comment ça fonctionne ? De manière très simple, en fait, vous déclarez votre ingress class ici. Si vous l'avez mise par défaut, vous avez pas besoin de la déclarer."
+ ],
+ [
+  256,
+  "Voilà le host, ce nitech deux mille vingt-six ici, la famille point fr. On a un secret là parce que là, on a un certificat et techniquement, on envoie quelque part. Très simple. On arrive, on a l'ingress. Et là, on arrive dans le fameux cas où on nous dit Ingress et Genex va être déprécié."
+ ],
+ [
+  274,
+  "Ah, tout le monde s'est dit, mon Dieu, on va mourir. Déjà de base, des gens qui utilisent beaucoup Kubernetes, qui utilisaient Ingress et Genex, en fait, ils n'étaient pas Ingress et Genex, ils utilisaient Ingress et Genex avec des snippets de code. Donc en fait, ils utilisaient une solution pour faire quelque chose et plein de scripts pour que ça fonctionne."
+ ],
+ [
+  291,
+  "Oui, ils utilisaient d'autres solutions comme Traefik, des choses comme ça. Et là, ce n'est pas impacté. Donc imaginez qu'il y a deux choses. Il y a bien Ingress et Genex qui est donc une implémentation de nginx communautaire et f5 nginx Ingress Controller qui n'a rien à voir qui est qui est qui est tenu par par la société nginx et donc là en fait vous voyez que les différences ça va être tout ce qui est custom custom resource definition donc les annotations déjà c'est le fait de comment on va piloter les choses et il y en a certains qui amènent des crd les crd donc les custom resource definition c'est qu'on va étendre la la comment dire Ce que notre Ingress Controller va pouvoir faire, on va étendre ses capacités"
+ ],
+ [
+  333,
+  "et on va faire ça à partir de ressources que l'on va créer pour ça. Donc, par exemple, si on prend les CRD de Traefik, ne vont pas être compatibles avec les CRD F5. Ça n'est pas la même chose. Chacun fait son implémentation et c'est pas portable parce que je voulais SimGenX. Si je fais du Traefik, forcément, si je passe sur F5 et GenX, je vais avoir un problème."
+ ],
+ [
+  349,
+  "Il faut que j'adapte mes CRD. Si je passe sur l'ingress et GenX, bon, maintenant j'y passe plus parce que c'est mort. Mais en vrai, ça posait d'autres problèmes. Ça pouvait pas faire non plus. Donc là, on arrive sur les limites. Les limites, en fait, c'est que dans les conditions très importantes, je parle de Ingress, je parle pas d'Ingress Route. Ingress Route, par exemple, qui est une implémentation de Ingress Traefik, qui amène des features."
+ ],
+ [
+  367,
+  "Ingress de base, elle permet pas de faire une logique de et et de or dans les quand vous traitez des requêtes HTTP. Exemple, si j'arrive sur le pass là et que là je fais ça, ben en fait, si vous commencez à mettre des multiples conditions, ça va pas marcher correctement. Et Ingress Route, par exemple, amène ça. Donc c'est pour ça que je précise vraiment Ingress."
+ ],
+ [
+  383,
+  "On est limité au niveau des headers HTTP. On ne peut pas faire de TCP UDP. Qui dit qu'on peut pas faire de TCP UDP, on peut pas faire de chiffrement de bout en bout. C'est impossible avec l'ingress aujourd'hui. On a une ressource avec tout dedans. On a des annotations propriétaires puisque c'est comme ça que ça fonctionne."
+ ],
+ [
+  399,
+  "Puisque en fait, Ingress Controller en étendant ses capacités avec des annotations, avec des features, on est obligé de les activer d'une certaine façon. Et donc, c'est les annotations qui vous nous amènent ça. Pour une grâce à GINX, c'est le fameux les fameux snippets, les scripts LUA. Si vous avez eu du nginx, vous avez eu des failles, donc vous le savez, il y a des trucs liés à ça."
+ ],
+ [
+  419,
+  "Donc l'implémentation est spécifique à nginx controller et il n'y a pas de délégation de droits en fait, c'est vraiment une ressource pour tout faire. Donc en fait c'est simple par design, mais limité par design en fonction du cas qu'on a besoin de faire. Les nginx controllers en fait ont amené des choses après, c'est que tout ce système que je disais de CRD d'ajout lié aux nginx controllers ont amené plein de choses."
+ ],
+ [
+  438,
+  "Elles ont amené du supporté CPU, DPU. Elles ont amené certaines choses. Par contre, elles ont aussi amené les problèmes, qui sont que bah on amène des annotations de plus en plus propriétaire. Aujourd'hui, vous voyez quand vous les migrez, vous avez dix mille annotations à changer. C'est lié à ça, et donc des implémentations spécifiques."
+ ],
+ [
+  454,
+  "Ça veut dire que si j'ai du Traefik ou si j'ai par exemple du F cinq NGINX là, du Ingress Controller lié par NGINX, je peux avoir un comportement différent sur une même ressource de base qu'est l'ingress."
+ ],
+ [
+  469,
+  "Donc en fait. C'est compliqué de changer Ingress Controller techniquement et ça arrive très rarement. Du coup, il y a les Gateway API qui arrivent. Qu'est-ce que c'est ? C'est un projet CNCF bêta en 2022. Aujourd'hui, en 2026, il y a quatre jours, on est passé en 1.6.0."
+ ],
+ [
+  485,
+  "C'est pas une ingress v2. Il y a vraiment tout un modèle qui a été refondu. Et la force du truc, c'est que ça a été fait avec différents acteurs. Quand je parle de cloud provider, de controller maintainer, d'acteurs autour du projet, je vais être très concret, très efficace."
+ ],
+ [
+  500,
+  "Nginx, tout ça, ils participent à la CNCF du site Kubernetes pour justement normer ça. Et les acteurs autour du projet, c'est par exemple certains managers, certains managers que beaucoup de gens utilisent si vous voulez faire du développement crypte. Et ben ils travaillent sur cette CNCF là pour justement que ça soit compatible."
+ ],
+ [
+  515,
+  "Et c'est pour ça que vous allez voir qu'il y a des nouvelles features qui sont arrivées et qui sont liées notamment à ça. Donc maintenant, c'est pourquoi personne ne comprend rien à la Gateway API en trois points. Voilà."
+ ],
+ [
+  530,
+  "Ça, c'est quand vous allez dans la doc de la guettoïpia. Vous dites : Qu'est-ce que la guettoïpia ? On vous dit : Eh, ça segmente les droits. C'est génial. Je ne sais toujours pas ce que ça fait, mais ça segmente les droits. Donc, ça, on vous présente ce schéma tout le temps."
+ ],
+ [
+  546,
+  "J'étais le premier à dire : Je ne comprends rien. Et j'ai dû vraiment documenter là-dessus. Deuxième chose : Il paraît que si vous tapez « Je veux comprendre la guettoïpia » quarante-deux fois dans Zunia, elle vous répond ce putain de schéma quarante-deux fois. Je devrais pas dire putain, excusez-moi. Mais voilà, ce schéma est vraiment tout le temps."
+ ],
+ [
+  561,
+  "Allez-y, marquez qu'etoile IPI le premier. Vous avez le schéma, je vous le dis. Autre chose, ça. Qui pense que c'est le logo Kubernetes ? Voilà. En fait, c'est pas le logo Kubernetes. Il y a eu une vraie réflexion là-dessus. En fait, c'est fait pour représenter les flux qui vont nord-sud pour représenter l'ingress et gauche-droite qui représente le mesh."
+ ],
+ [
+  582,
+  "Voilà. Tu rajoutes trois flèches, enfin rajouter des petits trucs, c'est Kubernetes. Voilà. Alors ça se tient dans la logique du logo. Mais mais est-ce que vraiment quand on voit ça tout de suite on se dit ah c'est la Gateway API voilà c'est pas forcément le plus le plus pratique dernier point quelle est la différence entre une Gateway API et une API gateway Ça n'a rien à voir, voilà."
+ ],
+ [
+  604,
+  "Le pourquoi ça existe, il y a aucune preuve tangible en fait. C'est-à-dire que il y a aucune preuve tangible qu'il y a une valeur de mettre une ambiguité à ce niveau-là. Autrement dit, ça ne sert à rien. Ce n'est pas la même chose. Quand quelqu'un vous dit : \"Vous inquiétez pas, je connais, j'ai une API qui est ouais\", eh ben c'est génial, mais c'est autre chose."
+ ],
+ [
+  624,
+  "Donc voilà, je pense que ça fait partie des choses qui nous posent problème. Maintenant, on va parler des concepts clés. Comment ça fonctionne ? Elle a nos amis de Marseille qui disent tu vois c'est vraiment le bordel la Gateway API en termes de ressources donc ça rajoute des ressources c'est vrai en fait la GatewayClass c'est l'ingress class c'est la même chose le principe c'est de définir un contrôleur et que en fait votre provider admettons AWS ou Azure ou Skyway puisse mettre des contraintes liées vraiment au provider pas celui qui administre le cluster mais vraiment le provider qui va vous fournir par exemple l'eau de balancer derrière la GatewayClass gateway c'est votre Ingress Controller alors je le fais En gateway controller et vous me dites mais voilà en fait c'est"
+ ],
+ [
+  664,
+  "qu'il y a cette abstraction quand je dis c'est le c'est le gateway controller en fait c'est la CRD qui va permettre de dire comment votre gateway controller fonctionne donc là on rajoute une ressource effectivement ici et ça va être un peu l'équivalent de votre load balancer virtuel c'est vous allez gérer vos certificats et tout ça là vous allez gérer au niveau vraiment de votre team ops devops en fonction voilà et donc le gateway controller c'est le pod pourquoi je rajoute ça listener set c'est arrivé en 1.5 listener set je vais l'expliquer après c'est une feature qui a été ajoutée notamment Sur l'impulsion de certains managers, parce que vous allez vite comprendre la problématique qui s'est passée."
+ ],
+ [
+  696,
+  "HTTPRoute, GRPC route. Donc ça, c'était de base. HTTPRoute, TLS route. Il y a encore sept, huit mois, c'était en expérimental. Ça vient de passer en stable. Ça veut dire qu'aujourd'hui, on peut faire sur du stable du chiffrement de bout en bout. C'est-à-dire vraiment, on passe et on ne va pas, on ne va pas déchiffrer en transit, ce qui est ce que l'on ne peut pas faire avec un Ingress Controller sans utiliser d'implémentation spécifique."
+ ],
+ [
+  719,
+  "Derrière des backends de manière simple. Et service et pod. Là, je mets same namespace parce qu'en fait, c'est obligatoire. C'est dans une norme de kube. Alors, vous allez me dire que c'est faux, mais c'est vrai. C'est vrai et faux. C'est impossible de mettre un service et un pod dans un namespace différent. Techniquement, c'est possible. Si, par exemple, vous faites le test, Matthias l'avait fait, c'était marrant."
+ ],
+ [
+  736,
+  "Si vous prenez un pod, vous mettez dans un autre namespace, vous sortez son IP et vous la faites taper sur le service, ça marche. C'est pas fait pour. Et bien évidemment que c'est nul parce qu'il faut faire un système de sélecteur et que ça ne marchera pas. Mais donc, dans l'idée, dans la conception, c'est pas fait pour et c'est pas possible."
+ ],
+ [
+  751,
+  "Donc GatewayClass, comme je vous l'ai dit, ça vous permet de référencer les features disponibles de votre contrôleur. Ça, par exemple, c'était sur une solution on-premise. En fait, ça permet de savoir exactement tout ce que le contrôleur était capable de faire. Donc, c'était très intéressant. Sur un cloud provider, ça peut être différent."
+ ],
+ [
+  766,
+  "Par exemple, l'implémentation de Skyway ne va pas vous afficher directement les features, mais voilà, en lui-même, ça sert à ça. Et en plus, ils peuvent rajouter un système d'options qui va vous permettre, enfin, de paramètres qui va permettre, si Skyway, par exemple, il y a besoin d'une annotation spécifique, de quelque chose de spécifique, ils vont le gérer à ce niveau-là. Donc, quand vous allez installer Traefik en Gateway Controller, eh ben en fait, on pourrait très bien avoir ce GatewayClass vous sortir son implémentation du Gateway Controller avec des choses spécifiques qui sont liées à eux pour éviter que vous ayez besoin de les over aider plus loin."
+ ],
+ [
+  792,
+  "Et donc là, on voit niveau infrastructure le fameux truc du schéma. Deuxième chose, la Gateway. La Gateway, là, c'est l'équivalent de l'équipe Ops qui s'en occupe. C'est vraiment votre lot de balancer. Vous avez un système d'entry points, donc vous allez dire par exemple, si vous arrivez sur la zone mazone.com, je vais te donner tel certificat."
+ ],
+ [
+  810,
+  "Vous remarquerez ici qu'on peut mettre plusieurs certificats et certificats ref avec un S pour déclarer plusieurs références. C'est pas conseillé. Ça paraît bête. Moi, à la base, j'étais persuadé que c'était fait pour. C'est implémenté, notamment on travaillait fixé un bug qu'il y avait avant. Maintenant, c'est implémenté, mais c'est pas fait pour."
+ ],
+ [
+  825,
+  "En fait, l'idée, c'est plus de. C'est augmenté. Comme vous voyez sur votre load balancer, vous allez dire, si j'arrive sur tel domaine, je vais arriver sur tel sur tel certificat et tout ça, et donc vous allez pouvoir potentiellement faire des ports différents, faire des Multi-cluster dédiés si vous avez besoin, et limiter, par exemple. Là, le hello route namespace from hole."
+ ],
+ [
+  841,
+  "Vous pourriez très bien dire, tiens, sur ce listener là, je n'autorise que les ingress qui viennent de cet endroit là. Et le cœur du problème qu'il y avait avant, c'est ça. La notation ça, c'est une annotation de Let's Encrypt. Enfin, pour certains managers, là, qui est Let's Encrypt dans ce cas là, pour faire du challenge DNS 01."
+ ],
+ [
+  858,
+  "Donc, c'est simple, c'est un challenge DNS. Seul problème, on a une ressource Gateway API on a des Multi-cluster. Mais si je veux faire un challenge DNS et pour mon deuxième domaine un challenge HTTPRoute pas possible c'est techniquement impossible et c'est pour ça que les lycées nord sept sont arrivés on va pouvoir après déléguer et commencer à dire maintenant je rajoute des choses mais je vais en parler plus tard ah ben j'en parle maintenant c'est fou je l'ai décalé la salle au dernier moment ça fait vraiment pas sérieux du tout donc là vous aurez remarqué que je mets cluster operator et application développeur en fait l'idée c'est que vous pouvez dire tiens j'ai une équipe de dev qui s'appelle dev un qui a accès au domaine dev un point kaliop point net Et"
+ ],
+ [
+  898,
+  "je vais lui dire cette équipe-là, je vais faire un listener set dans votre namespace. Et en fait, vous allez pouvoir. Je vais vous mettre un certificat par exemple wildcard, ou si c'est le cas HTTPRoute pas wildcard, parce qu'on pourra pas. Mais par exemple, je vais pouvoir vous mettre une annotation qui va être led sans capte HTTP 0.1."
+ ],
+ [
+  915,
+  "Donc à ce moment-là, je vais vous dire, vous avez un challenge HTTP. Et donc là, je vais pouvoir commencer à over ID les annotations et donc avoir un certificat par défaut par exemple qui va être un challenge DNS sur ma zone technique, puis par équipe d'avoir des certificats séparés. Donc on commence à avoir ce truc qui est de plus en plus splité. Ça, ça vient de la 1.5 en stable."
+ ],
+ [
+  932,
+  "Je parle pas d'expérimental, mais c'est pour vous dire que ça bouge beaucoup. En fait, l'ingress aujourd'hui, la pays n'avance plus. Elle a été bloquée. Donc elle ne sera plus améliorée. Et on voit les limitations. La Gateway API, elle l'avance. Donc c'est pour ça que là, c'est quelque chose qui est sorti. Pour vous donner l'image, les 10.7, comme je vous dis, on était en Gateway API en 1.4, je crois un truc comme ça, il y a six mois."
+ ],
+ [
+  950,
+  "Aujourd'hui, on a encore plus d'implémentation. On est en 1.6, donc ça avance. HTTP, GRPC, route. Très simple. En fait, ça, c'est le développeur qui va le gérer dans la logique. C'est du poids qu'on est obligé de le faire, mais dans le modèle de responsabilité, c'est ça. C'est qu'en fait, il va juste définir un hostname. Voilà la gateway que je tape ou le listener set, ça peut être aussi."
+ ],
+ [
+  968,
+  "Là, on tape directement la gateway, mais voilà. Et un service. Et là, je vais gérer toute la partie route et gestion dedans. Là, en fait, ce qui se passe par rapport à ça, c'est que vous remarquerez que je ne parle plus de certificat, parce que les certificats, ils sont gérés côté gateway, côté donc les Multi-cluster dans la gateway."
+ ],
+ [
+  991,
+  "Je ne Le développeur n'a pas à savoir le certificat, il s'en fiche. Lui, il se connecte juste à un listener set et c'est fini. Ça l'intéresse pas après. Et là, il y a une magie, c'est ça. Le champ extension ref. Ce champ-là, c'est le champ le plus important pour moi de la Gateway API. En fait, ça vous permet d'être capable de taper un objet externe."
+ ],
+ [
+  1010,
+  "Donc, on va expliquer de manière simple. Tableau, voilà les possibilités de la Gateway API aujourd'hui, enfin à l'heure actuelle. Vous pouvez modifier des headers, ce qui était compliqué des fois en anglais. Vous pouvez faire des redirections, donc dans les requêtes, dans les headers, enfin dans les requêtes, dans les réponses, des rewrite et tout ça, et extension ref ici."
+ ],
+ [
+  1029,
+  "Sur extension ref, l'idée c'est de dire, je vais mettre un filtre, je vais mettre une règle particulière. Et qu'est-ce que je te donne en cible ? Une API, une ressource, un nom. Là, dans notre cas, on donne les middlewares Traefik. Pourquoi ? Parce que Traefik, en fait, la C.R.D."
+ ],
+ [
+  1044,
+  "Traefik, elle nous sert pour, par exemple, Vous voulez faire une whitelist centrale et que toutes vos ingresses et cette whitelist, vous n'allez pas vouloir la mettre dans chacune des ingresses quand vous lancez votre votre Traefik, votre M de modifier partout. Et ben c'est super intéressant et ça, elle va vous permettre de le faire."
+ ],
+ [
+  1059,
+  "Alors après, je vais expliquer s'il y a une contrainte là-dessus, mais mais en vrai, aujourd'hui, vous allez pouvoir faire exactement la même chose que vous faites avec votre ingresse via la Gateway API. Grâce à ça, vous allez pouvoir continuer à utiliser des CRD si vous avez besoin. Et si la Gateway API amène quelque chose qui est mieux, on pourra le passer sur un fonctionnement natif sans problème."
+ ],
+ [
+  1074,
+  "Ce sera très simple puisque c'est juste un filtreur qu'on changera. Référence grande. Ça, c'est le fait que la Gateway API PIA, elle ait rajouté un système de sécurité. En fait, elle vous dit aujourd'hui, vous êtes capable de charger un certificat. La Gateway API va charger un certificat qui est dans un autre namespace."
+ ],
+ [
+  1093,
+  "Vous allez pouvoir avoir une HTTPRoute qui est dans un autre namespace qu'un service. Ce n'était pas possible pour l'ingress, comme je vous disais, tout était dans le même namespace. Mais en fait, comment je fais pour que le développeur 1, qui est dans le namespace 1, ben en fait, il me référence pas. Un backend qui est dans le namespace dev2 et du coup qui va qui puisse m'ouvrir quelque chose de non désiré et ben les références grandes ça va être là en fait sur la cible vous allez lui dire j'autorise à faire j'autorise à faire ça comment ça est concrètement je vais dire tiens j'ai mon certificat qui est dans dev1 j'autorise la Gateway API venir récupérer le secret donc elle peut récupérer certificat dans un cadre d'un certificat que j'ai posé moi-même pour le Service mesh simple j'ai la HTTPRoute par"
+ ],
+ [
+  1133,
+  "exemple qui est dans dev1 je veux faire un test de me connecter à mon backend, mais en fait mon backend je l'ai mis dans un namespace qui s'appelle backend 1. Et ben dans backend 1 je vais lui dire j'autorise l'HTTP route à venir me taper. Donc si il y a une autre HTTPRoute n'importe où, elle pourra jamais taper mon backend. C'est impossible aujourd'hui avec l'ingress."
+ ],
+ [
+  1148,
+  "On faisait tout au même endroit. Donc le référencement, voilà, là j'explique simplement comment ça fonctionne. C'est ici j'ai la gateway, j'ai un certificat qui est ici. Je dis donc là dans un autre namespace, je mets namespace mysite. Et ben là j'autorise vers le référencement à ce que la gateway L'autre mon certif dans le cas d'un certif qui n'est pas auto-généré comme j'ai montré avec les sans crypte juste avant."
+ ],
+ [
+  1167,
+  "Cross namespace backend, HTTPRoute backend, le service et le pod ils sont dans un autre namespace. J'autorise mon HTTPRoute à venir. De manière assez simple. Là un petit schéma. L'objectif c'est pas de tout comprendre de manière simple en fait c'est pour montrer la vue cluster operator. En fait vous avez là par exemple si vous arrivez HTTPRoute, je presse pas de hostname vous allez directement en HTTPRoute et là je dis que si vous arrivez sur ce domaine Automatiquement, vous allez avoir un certificat à présenter."
+ ],
+ [
+  1194,
+  "J'autorise tous les namespaces à venir et je vais matcher la CDT Peru, le fameux certificate management. Si je suis, si mon certificat est dans mon namespace, pas de problème. S'il n'y est pas, Référence courte. C'est juste pour vous montrer le côté CQ. On peut aussi côté HTTPRoute préciser un listener custom parce qu'on a un choix."
+ ],
+ [
+  1211,
+  "Je veux par exemple que ça soit sur un port spécifique et tout. J'ai une implémentation spécifique ou un certificat spécifique ou tiens, je veux faire du chiffrement de bout en bout, par exemple. Et ben je vais utiliser un listener spécifique et dans ce cas-là, ben mon HTTPRoute va pouvoir directement. Je peux avoir le même domaine à deux endroits, mais je veux que lui utilise le chiffrement de bout en bout, par exemple pour cet Gateway API."
+ ],
+ [
+  1228,
+  "Et donc là, on va pouvoir la référencer de manière explicite. Là, c'est la vue développeur. Très simplement, HTTPRoute. Si j'ai une erreur, il me fait une 404. Si je route l'application, je veux faire des règles spécifiques, je charge mon middleware via l'extension ref."
+ ],
+ [
+  1245,
+  "Si je suis dans le même namespace que mon service, pas de problème. Sinon, référence lambda. Voilà, l'idée, c'est juste de montrer qu'il peut y avoir de la sécurité à ce niveau-là. Là, ça vous fait juste le schéma complet des deux. Voilà, c'est tout. Ça, ce sont les implémentations. Aujourd'hui, on se rend compte que il y a peut-être six mois."
+ ],
+ [
+  1262,
+  "Au niveau implémentation, on était sur huit implémentations, je crois, je m'étais noté, mais c'était huit implémentations. On en a aujourd'hui douze ou treize, et ça augmente. Là, je parle sans six mois, donc il y en a vraiment de plus en plus. Il y en a qu'on connaît pas, genre Sunbeam Proxy."
+ ],
+ [
+  1278,
+  "Alors, je vous conseille d'aller dessus parce que déjà, j'ai galéré à mettre le logo, j'ai galéré à le trouver, et c'est vraiment un truc en Rust sorti du fond du garage de quelqu'un. C'est incroyable. J'ai vu le truc, je me suis dit ok, je mets juste le logo, mais vraiment, j'ai pas testé."
+ ],
+ [
+  1297,
+  "Et donc là, voilà, là on va arriver dans la partie démo. C'est pour vous montrer concrètement ce que ça fait. La démo première, elle est très, elle est très très simple. Coexistence. Aujourd'hui, on est là à vous dire, c'est super drôle de faire la Gateway API et piéger. Là, je vous prends un exemple avec Traefik."
+ ],
+ [
+  1312,
+  "Traefik fonctionne avec quoi ? Avec un système de provider. Provider, vous avez 90 ingress, 90 Gateway API. En fait, vous êtes capable de dire à Traefik, je veux que tu sois un Ingress Controller. Et un quêteur contrôleur. J'ai pas besoin de faire un autre balancer supplémentaire derrière. C'est juste que quand le flux va arriver, en fonction des règles que je vais mettre, il va aller sur l'un ou sur l'autre."
+ ],
+ [
+  1329,
+  "Donc, il y en a un qui va gérer l'ingress, l'autre qui va gérer la HTTPRoute, de manière très simple. Derrière, donc là, la démo c'est simple. Vous pouvez la faire, vous pouvez y accéder. Si vous allez sur ingresssonitek.calio.net, vous avez directement un middleware Traefik qui va vous faire un redirect vers le site sonitek, vers le site calio qu'on a fait pour la sonitek."
+ ],
+ [
+  1349,
+  "Avec une magic string ingress pour dire que c'est Ingress Controller qui a répondu. Donc là, vous allez voir, ça vous ouvre la page et ça vous met que c'est Ingress Controller. Même chose pour la Gateway API ça vous dira que c'est la gateway controller et vous remarquerez que le certificat est géré côté gateway alors qu'avant il est géré côté ingress, la fameuse différence."
+ ],
+ [
+  1370,
+  "Donc là, je vais vous l'expliquer. Je l'ai fait en vidéo parce que c'était beaucoup plus simple. Là, dans l'idée, ce que je veux vous montrer, c'est qu'il y a des providers. En fait, là, ce que je vous montre, c'est Kubernetes CRD, c'est le premier provider, c'est ce qui permet d'avoir les middleware Traefik et tous ces mécanismes-là, vraiment la partie middleware de Traefik."
+ ],
+ [
+  1389,
+  "Et en dessous, Kubernetes ingress et Kubernetes gateway que vous voyez, que je vais mettre en surbrillance après, ce sont juste de dire, c'est juste de dire, Traefik, tu deviens un Ingress Controller et tu deviens un gateway controller. Voilà, tout bêtement. Une fois que je fais ça, je vais vous montrer dans Argo."
+ ],
+ [
+  1405,
+  "Donc là, vous voyez les configurations, donc là, de l'ingress class. Là, la GatewayClass. Bon, vous voyez que techniquement, on est quand même sur la même chose. Et vous avez la définition de la Gateway API qui est là, donc la fameuse définition qui est ce que je vous disais, l'HTTP où j'envoie tout vers HTTPRoute."
+ ],
+ [
+  1421,
+  "L'idée de dire ici Web Secure, là, je fournis un certificat sur une zone technique. J'en ai un deuxième avec un autre certificat. Voilà, c'est la fameuse configuration de Gateway API que je vais faire dans Traefik. Voilà."
+ ],
+ [
+  1437,
+  "Je me en pose comme ça, moi, vous voyez un peu comment. Voilà, je voulais décomposer le web, web sécur. Et là, qu'il y a un autre listener. C'est du fameux. À chaque fois, vous avez les différents Multi-cluster par rapport à ça. Je pensais que j'allais trop vite sur le truc, mais du coup, j'ai pas épuisé tout."
+ ],
+ [
+  1452,
+  "Donc là, vous avez argotisé. L'idée, c'est de vous montrer exactement la même chose. Bon, je vais le laisser tourner. C'est de vous montrer exactement la même chose, de vous montrer qu'il y a l'HTTP route, l'ingress route, l'ingress route. Vous voyez quel certificat qui est lié à ça. Donc ça permet de voir en fait à ce niveau-là ce que l'on ce que l'on fait."
+ ],
+ [
+  1467,
+  "Et voyez que l'acheteur de Péroude, ben on n'a pas connaissance parce qu'en fait vu qu'après tout est géré côté gateway, ça ne ça ne s'affiche pas. On voit le fameux domaine avec la magie string pour vous dire que je vous ai pas menti. Donc il y a vraiment le fameux middleware qui est en dessous et les deux middleware qui sont là. Là vous allez voir pareil pour la Gateway API. Voilà donc là avec le fameux backend ref avec tout ça donc c'est une définition c'est une acheteur de Péroude classique avec la string gateway donc l'extension ref."
+ ],
+ [
+  1493,
+  "Là je vais montrer la string gateway J'ai menti là, je monte les gaz. Ça, c'est pour montrer comment elles sont chargées. Là, en fait, vous voyez que c'est cette annotation qui permet de charger. Le middleware dans l'ingress, donc c'est les fameuses annotations propriétaires."
+ ],
+ [
+  1509,
+  "Et du coup, sur la get lui, on voit que c'est extension ref. Voilà, dans l'idée. Là, maintenant, je vais sur le site. Donc là, je fais en tant qu'ingress. J'arrive, ne pas traduire. En fait, là, l'idée, c'est ça, c'est que ça vous permet de voir. C'est juste que c'est intercepté en fait en voyant que vu que on arrive sur cette string là, c'est Ingress Controller qui qui vous l'a qui vous l'a basculé."
+ ],
+ [
+  1535,
+  "Et du coup, après, je fais la même chose sur la gateway. Et j'étais pas rapide, en fait. Je pense que j'étais trop rapide. Voilà. Et donc là, c'est pareil pour la gateway controller. Voilà. L'idée, elle est juste là. Vous remarquez que la seule chose qui a changé, c'est l'OS name. Du coup, voilà. C'était pour vous pour vous montrer que c'est possible de faire cohabiter les deux et ça ne pose aucun problème."
+ ],
+ [
+  1553,
+  "Du coup, maintenant, c'est bien, c'est gentil ce que je viens de faire. Bon, enfin bon, c'est ni fait ni fr. J'aurais pu faire des ingress ou j'aurais pu essayer de bullshiter, mais là, l'idée, c'est autre chose. C'est la fameuse migration zéro downtime. En fait, l'idée, c'est j'ai un client. Qui est en ingress qui fonctionne. Je veux passer en HTTPRoute et derrière enlever l'ingress."
+ ],
+ [
+  1571,
+  "Par contre, si j'ai besoin de rollback, il faut que je sois capable de rollback très rapidement. Donc là, c'est pareil. L'idée, vous arrivez sur le provider, vous arrivez sur nodeontimesonitexcalio.net. Si vous allez dessus, il est déjà migré. Donc vous allez voir en Gateway API. Mais vous allez dessus, vous avez le provider derrière, vous avez l'ingress qui ajoute un header Kubernetes ingress et qui amène dessus."
+ ],
+ [
+  1593,
+  "Dites de ça, c'était qu'après on affiche l'uuid. Pareil pour la gateway, on amène la Kubernetes Gateway API on va sur le site NodeTime SunnyTech Calypso. Voilà. Donc là, ce que je vous montre ici, en fait, là vous avez la configuration Grace avec une priorité 99."
+ ],
+ [
+  1611,
+  "Ici, vous avez la HTTPRoute avec la priorité 10. Vous remarquerez toujours, de manière très simple, là c'est directement visible, la fameuse annotation propriétaire. Là, l'annotation pour le certificat. Ici, l'annotation sur la guéto API qui dit je vais taper Traefik middleware sur ce GatewayClass."
+ ],
+ [
+  1635,
+  "Donc derrière, après, je le montre côté Argo. Voilà pour la même chose. Dites regardez, là, il y a la démo. Ici, vous allez voir la priorité. La priorité est très importante. Pourquoi ? Parce qu'il y a un petit truc à savoir, c'est qu'en fait, Traefik de base, la priorité, elle est faite."
+ ],
+ [
+  1651,
+  "Vous allez voir, c'est Très très bête comme système. Sur la longueur du hostname et du paf. Donc admettons que j'ai une longueur de hostname et de paf de vingt caractères. On est d'accord que si elle fait vingt caractères en ingress, elle fait vingt caractères en HTTPRoute."
+ ],
+ [
+  1666,
+  "Donc en fait, il y a pas de priorité. Et à ce moment-là, c'est non déterministe. Ça veut dire que je peux très bien arriver sur l'un, sur l'autre. Donc ça va être compliqué. Comment je ferai le back ? Je sais pas trop. Ça va être compliqué. En fait, ça va être au tubeux dans la chance. Et là, la priorité va permettre de commencer à dire : je veux être sur le premier, puis je veux être sur le deuxième."
+ ],
+ [
+  1681,
+  "Et c'est là en fait où on va faire vraiment le système de bascule. Donc là, dans l'idée, on voit que l'ingress est à 99, la priorité la plus haute est la priorité qui prend. Donc là, on est forcément sur Ingress Controller. On voit que c'est notdonetime-sunitech.callo.net."
+ ],
+ [
+  1696,
+  "On va le voir également sur la HTTPRoute que c'est exactement le même hostname. Qu'on tape un backend, là on voit le certificat. On tape un backend et qu'en fait on est sur une priorité juste qui est plus basse. Donc là. Quand je vais dessus, je suis sur Ingress Controller, ok, de manière très simple."
+ ],
+ [
+  1714,
+  "Là maintenant, je vais aller sur, je vais, je vais changer la priorité. Je vais le faire. Je vais faire un commit sur git parce qu'en fait, vu que c'est argosydi, on a chargé directement le repo. Donc, ce qui se passe, c'est que là, je vais juste modifier. Regardez, 90. Là, on passe l'ingress à 10, l'autre à 99."
+ ],
+ [
+  1731,
+  "Je fais un git diff, un git diff moins un stage pour qu'on puisse voir les différences. Je commit, j'ad, j'envoie. On va sur sur Argo City, on sync. Il pourrait sync tout seul, mais je suis quelqu'un d'impatient, donc du coup je l'ai fait syncer. Et là, tout de suite, on va voir que, en fait, instantanément, c'est l'autre, enfin c'est le c'est le second contrôleur qui va répondre."
+ ],
+ [
+  1753,
+  "Donc là, je push. Donc quand je push, Argo voit la modif. Comme je vous dis, là, je vais juste un petit sync manuel pour éviter de, voilà, de m'embêter. Voilà, je fais juste un sync très simple et en fait, vous allez voir que le commit il change ici. Et Voilà, là c'est synqué, bam, il a pris un nouveau commit migration."
+ ],
+ [
+  1771,
+  "Là, si je vais dessus instantanément, je suis sur le gateway controller. Donc là, j'ai fait une migration. Si je veux repartir à l'envers, je change la priorité, je commit, c'est fini. Ça veut dire que je suis capable de dire à mon client, donc là, je suis capable de dire à mon client, écoutez, là je vous ai migré, on teste, il y a un problème, je peux roll back en trente secondes."
+ ],
+ [
+  1788,
+  "Et là, je n'ai rien changé. Je peux laisser ça trois semaines si on veut. Il y a rien qui change puisque en fait le côté Ingress Controller ou gateway controller est géré par Traefik dans le mécanisme interne. Donc en fait, en lui-même. Je ne génère pas de latence, je ne génère pas de charge. C'est juste que ça existe, mais ce sera plus utilisé. Une fois que j'ai fini. Je me dis ok, maintenant je suis sûr de moi, je suis un beau gosse, ça marche."
+ ],
+ [
+  1806,
+  "Du coup, ingress et TLS false. À ce moment-là, je drop mon ingress route et je dis bien ingress route. Conclusion, putain, c'était sûr que ça allait arriver, ça, je vous le dis. Je suis revenu pile poil au même endroit, incroyable."
+ ],
+ [
+  1823,
+  "Du coup, là, voilà, donc là, je mets l'ingress à false. Donc là, ce qui se passe, même chose, toujours, je bouge et tout ça. Et donc là, je vais supprimer l'ingress route. Je dis bien ingress route parce que vu que j'utilisais un middleware. J'étais obligé d'utiliser une ingress route. Modifier les headers, c'était pas possible par l'ingress, donc du coup, j'étais obligé de le faire via via l'implémentation de Traefik."
+ ],
+ [
+  1840,
+  "Donc, c'est une ressource de type ingress avec une annotation. Vous allez voir le côté brainfuck. C'est en fait, c'est une ressource de type ingress avec une annotation de type de Traefik qui fait que cette ingress sera une ingress route, mais que dans la CRD Traefik, vous ne verrez pas l'ingress route."
+ ],
+ [
+  1856,
+  "Pourquoi faire ça ? Pour éviter de perdre tout le monde et que tout le monde utilise l'ingress, que tout le monde se dise c'est génial d'utiliser l'ingress. mais qu'en fait ça se lingres tout derrière les fameuses annotations et celles le font tous parce que le problème c'est que si vous commencez à tout gérer dans lingres tout si demain vous voulez passer sur un autre lingres controller vous allez devoir tout refaire là vous l'utilisez mais officiellement la ressource que vous utilisez c'est lingres donc ces trucs un peu brainfuck justement qui étaient qui étaient problématiques avec lingres donc voilà là je push normalement sur argo si je vous ai pas menti ça devrait le dropé donc là je sync Voilà."
+ ],
+ [
+  1892,
+  "Donc là, en fait, j'ai pas prune. Donc en fait, ce qu'il veut, c'est le détruire. Là, je vais resync en faisant un prune pour vraiment dropper la ressource parce que je prévends. Je dis en fait à Argosydi, si t'as une ressource à dropper, tu la drop pas, tu me le montres. Et je drop que si j'ai envie parce que parce que c'est pareil ou l'autre dropper des choses."
+ ],
+ [
+  1907,
+  "Donc voilà. Donc là, on la drop. Et vous remarquerez, je suis toujours sur Gate Controller. Il y a rien qu'à changer. Là, j'ai juste fait le truc. C'était pour vous montrer très simplement dans la Traefik. Là, je dis voilà, provider. Tout bêtement, je passe à false. Qarnisiusingas. À ce moment-là."
+ ],
+ [
+  1922,
+  "Si je fais ça, là je suis parti sur le principe que j'ai migré toutes mes toutes mes tous mes enfin toutes mes ingresses. À ce moment-là, vous avez passé à false. Vous faites une nouvelle ingresse. Traefik ne la gérera pas. Il ne la verra même pas. Il ne surveille plus les ingresses. À ce moment-là, vous êtes full Gateway API."
+ ],
+ [
+  1938,
+  "Donc vous pourriez très bien laisser ce fonctionnement-là le temps de migrer pendant deux mois, trois mois à faire ce que vous voulez et après ça changera. Donc et maintenant quand je clique, il veut plus conclure. Donc en conclusion. En fait, les forces de la Gateway API."
+ ],
+ [
+  1954,
+  "Parce que moi, je vous explique les forces, je vous explique aussi les faibles. Donc la Gateway API, c'est le nouveau standard. Dans tous les cas, faut y aller. C'est pas compliqué. Dans tous les cas, y a pas le choix. L'ingress, elle est plus maintenue. Est-ce que dans notre métier, on utilise des choses plus maintenues ? J'ai un problème. Là, on augmente la portabilité."
+ ],
+ [
+  1970,
+  "Alors après, bien évidemment, quand fonctionne le workflow, ça a aussi des inconvénients. Mais en lui-même, on améliore quand même la portabilité sur un truc qui évolue au fur et à mesure. Les cas de routing avancés. Ils sont nativement supportés, même si des fois on est encore obligé. Moi, j'espère un jour que les middleware Traefik, j'ai plus besoin de les utiliser, que je fasse tout avec de la ressource native, parce que franchement, c'est cool d'utiliser les middleware, mais en fait, s'ils implantaient un système comme ça dans les Gateway API, ce serait beaucoup plus simple de pouvoir mettre une wallet, des choses comme ça et pas d'être dépendant du provider."
+ ],
+ [
+  2001,
+  "Ensuite, le fait de loader des ressources externes, super intelligent. L'extension ref, c'est vraiment la, pour moi, c'est la pépite du truc. C'est que vous êtes capable de dire, je veux faire un fil, je veux faire une rewrite, je veux une rewrite. Par contre, si j'ai envie de faire quelque chose de spécifique et que je suis capable d'avoir cette implémentation, je peux le faire."
+ ],
+ [
+  2020,
+  "Je peux coller une API et une ressource externe. Kubernetes, c'est très très rare que dans les dans les dans les au moment où où ils mettent des des des API et tout, il y a presque aucune API de kube native v1 qui est capable de faire ça. Donc ça se voit que ça a été fait avec les différents acteurs."
+ ],
+ [
+  2036,
+  "On voit un modèle simple de séparation. Cf le schéma. Donc on voit quand même qu'on peut plus séparer l'ingress. Après, selon les implémentations, on peut avoir des cas où en fait le développeur ne va pas faire la JTP route, elle va être gérée par le DevOps et tout ça. Donc c'est pas le problème, mais il y a la possibilité."
+ ],
+ [
+  2053,
+  "Ça amène des possibilités, c'est ça l'idée. Et la coexistence, ça c'est quand même incroyable de dire : je veux migrer, ça coexiste, changer une priorité, ça marche. Bon, c'est quand même pas mal. Et tout de suite on démystifie le truc de dire : mon Dieu, j'ai une Glass et un Ginx, je vais mourir."
+ ],
+ [
+  2068,
+  "On a moyen quand même de faire des choses. Maintenant les faiblesses. Eh bien les faiblesses actuellement j'en ai trois. J'en avais une, il y en avait une qui a été corrigée il y a pas longtemps, qui était le fameux truc où je vous disais que le listener on peut mettre plusieurs certificats, c'est pas forcément la bonne pratique, mais c'est possible. Traefik ne permettait pas de le faire."
+ ],
+ [
+  2083,
+  "En fait ils regardaient que le certificat zéro. C'était vraiment comme ça dans le code Traefik, c'était vraiment rigolo. Et ils l'ont changé. Est-ce que Nicolas Mangin qui est à Lyon et qui est Tech Lite justement, ça lui tenait à cœur. Donc ça, aujourd'hui, l'exoneration ref, c'est nems payé. Qu'est-ce que ça veut dire ?"
+ ],
+ [
+  2098,
+  "Ça veut dire qu'en fait avant. Avec l'ingress, j'ai déclaré mon middleware dans le namespace Traefik, par exemple, ma whitelist. Et je pouvais l'utiliser. Je pouvais l'utiliser. C'était génial, ça fonctionnait bien, c'était c'était super cool. Aujourd'hui, quand je fais ça, et ben en fait vu que c'est namespace, il faut qu'on invite de l'ordre dans chacun des namespaces où je veux le référencer."
+ ],
+ [
+  2119,
+  "Globalement, c'est nul. C'est-à-dire qu'avant j'avais un ou une waitlist. Aujourd'hui, je l'ai par namespace. Donc comment je fais pour faire ça ? Par exemple, je suis avec Traefik. Je vais juste te dire qu'au lieu d'avoir une ressource, je le fais dans tous les namespaces. Mais c'est nul. Et en fait, le problème. C'est que, comme je vous ai dit, ils amènent au niveau sécurité les références Gante."
+ ],
+ [
+  2136,
+  "Donc, si mettre ça en place, eh ben en fait, c'est issu où j'interviens dedans pour leur dire : sortez-vous du cul, s'il vous plaît. Excusez-moi, je ne veux pas dire ça non plus. Eh ben en fait, je leur dis tout bêtement : en fait, mettez, vous les laissez en namespace, c'est très bien, mais mettez des références Gante pour que tout bêtement, je sois capable de dire : je crée mes middlewares côté très efficace et je les autorise dans mes autres namespaces."
+ ],
+ [
+  2160,
+  "Ou tout bêtement, si j'ai envie de ne pas le faire et d'avoir vraiment quelque chose en mon name space. Je peux le faire aussi. Et là, ce qui nous manque, c'est référenceante. C'est tout bête, mais aujourd'hui, vu qu'ils ont les contributeurs augmentent au fur et à mesure, ils l'ont pas encore implémenté. Et cette issue, elle est depuis un certain temps. Et pour moi, ça sera vraiment un bel avantage."
+ ],
+ [
+  2177,
+  "Deuxième chose, listener set, le fameux truc que je vous ai dit où c'est génial. On peut utiliser listener set qui arrive en 1.5, très efficace. Aujourd'hui, ils utilisent l'implémentation 1.5 de la Gateway API. Ils sont en train d'implémenter le listener set quand ils sont en train Je pense que dans moins d'un mois, un mois et demi, ils l'ayant."
+ ],
+ [
+  2193,
+  "Mais aujourd'hui, ce n'est pas possible. Donc, de manière factuelle, c'est une faiblesse. External name type non supporté. Ça, c'est un truc tout bête. C'est qu'en fait, avant, vous aviez un truc. Très peu de gens connaissent, mais en fait, quand vous faites un service, vous avez des services de type Cluster API, Load Balancer, NodePort, et vous avez External name qui existe."
+ ],
+ [
+  2212,
+  "External name, c'est en fait c'est un reverse proxy. Tout bêtement, ce que vous faisiez avant avec un reverse proxy, de manière très simple. Je vais vous prendre un cas d'usage très très simple. Vous êtes sur AWS, vous avez OpenSearch. OpenSearch il est dans votre VPC, vous allez pas, vous pouvez pas ouvrir les dashboards parce que vous avez bien tout bloqué parce qu'on est des bons développeurs et tout ça, on gère bien le truc."
+ ],
+ [
+  2227,
+  "Et ben à ce moment-là, on peut faire un reverse proxy avec OpenSearch derrière, je vais charger un middleware, soit whitelist, soit faire machin, et je vais pouvoir y accéder. Et en fait, Kubernetes va servir qu'à ça. Actuellement, c'est pas, ça ne fonctionne pas côté Traefik. Là, par exemple, c'est dans leur roadmap, mais ils sont pas trop énervés parce que ça concerne peu de gens."
+ ],
+ [
+  2246,
+  "Voilà. Donc c'est pour vous dire là l'exemple du certificat où on pouvait le mettre qu'une fois, bah la dernière fois. J'en ai parlé de la Gateway API, pas aussi poussé, mais j'en avais parlé. J'avais dit c'est un problème. Aujourd'hui c'est résolu. Bon, il y en a d'autres, mais c'est normal en fait. L'ingress vous risquez pas d'avoir des problèmes comme ça puisque globalement il est plus maintenu. Donc le problème qui est présent aujourd'hui sera présent demain."
+ ],
+ [
+  2262,
+  "Donc en fait la question à se poser c'est est-ce qu'aujourd'hui on doit rester dessus ? Je pense que ça pose problème quand même. Là je vous montre un truc très simple comment migrer sur la Gateway API. Ce que je vous montre c'est c'est assez cette manière basique. On installe les CRD de la Gateway API."
+ ],
+ [
+  2277,
+  "Pourquoi je dis on installe ? En fait, aujourd'hui, quand vous installez, par exemple, Tradership, vous avez des CRD Tradership dedans, mais ça va être retiré parce que M demande à ce qu'on les retire. Et en fait, aujourd'hui, ils font des M charts dédiés pour les CRD, ce qui est pas bête du tout, parce qu'en fait, c'est une addition à l'appli. Et qu'en fait, avant, ce qui se passait, c'est que les M charts, peu de gens le savent aussi, mais mais quand vous mettez à jour un M chart, vous dites c'est génial, j'ai fait le update."
+ ],
+ [
+  2299,
+  "Ça doit être pas les CRD par défaut. Voilà. Donc à savoir, vous pouvez très bien avoir un truc qui a été update depuis quatre ans, mais vous n'avez jamais eu la CRD en fait qui a vraiment été mise à jour. S'ils sortent une nouvelle feature, c'est pas possible. Donc en fait, maintenant, ils font vraiment des MCD dédiés. Et par exemple, très efficace, a sorti un Helm très efficace CRD, pas aller trop loin."
+ ],
+ [
+  2315,
+  "Et dedans, vous pouvez installer juste les CRD très efficaces ou les CRD très efficaces et Gateway API. Pourquoi l'un ou le, enfin les deux ou l'un ? Bah parce que par exemple, si vous utilisez certains managers que vous l'avez installé avant, lui aussi, il a besoin de la Gateway API puisqu'il fait des HTTPRoute pour les pour les certificats."
+ ],
+ [
+  2330,
+  "Donc vous pouvez l'installer avec un autre biais, mais vous avez quand même moyen de le faire. Donc vous installez la CRD. Une fois qu'elle est installée, vous installez votre implémentation de la Gateway API. Traefik, nginx fabric, envoy, sunbeam proxy, caler exceptionnel, voilà."
+ ],
+ [
+  2347,
+  "Et une fois que c'est fait, vous pouvez mettre les deux. Donc là, ça vous engage à rien. Vous faites un nord prod, vous arrivez, vous dites je mets les deux, ok, ça marche. Il y a un gars qui teste l'HTTP per route, n'est pas bloqué, il peut continuer à bosser sur son ingress. Quand vous êtes sûr de vous, vous dites tu sais quoi, on passe que maintenant, on modifie la priorité, on passe que par l'HTTP per route, ok, ça marche, ok, on teste."
+ ],
+ [
+  2365,
+  "On enlève au fur et à mesure les HTTPRoute les les HTTPRoute. On repasse sur l'ingress, on supprime les ingresses et à partir de là, on enlève le contrôleur quand on est sûr de notre coup. Et puis si vous enlevez contrôleur, comme on a vu, c'est un switch qu'on enlève. Vous avez fait un help date. Il y a un gars qui dit : \"Au fait, il restait une ingresse."
+ ],
+ [
+  2382,
+  "Vous le réactivez ? Vous mettez une acheter pirouette. Vous faites le test. Vous dites : \"Maintenant, c'est bon.\" Et là, ça passe. Et donc là, après, vous migrez. Donc ça fait un truc qui est en douceur. À savoir, Traefik a présenté Traefik a présenté un truc."
+ ],
+ [
+  2398,
+  "Aujourd'hui, on parle beaucoup des gens qui ont nginx, qui ont plein d'annotations et on parle de comment migrer toutes vos annotations vers Traefik ou autre Traefik pourquoi on a choisi Traefik c'est on n'a pas des parlants Traefik mais c'est juste qu'en fait c'est ceux qui implémentent le plus de concepts liés à NGX c'est-à-dire qu'ils ont des outils qui permettent de migrer et ils implémentent genre une centaine d'annotations qui va être reconnue côté Traefik alors que les autres il y en a beaucoup moins et ça c'est source Nicolas Mangin qui est un des tech leads en fait de de Traefik qu'on a parlé à la club Toulouse c'était d'ailleurs c'est dommage qu'elle ait pas riplé Mais pour le coup, il en parlait justement qu'ils sont vachement basés sur ce côté migration."
+ ],
+ [
+  2434,
+  "Mais en fait, dans 90% des cas, même plus, en fait, l'usage vraiment de plein plein d'annotations sur la GénéX était quand même limité. Souvent, c'était juste un script Lua, et on va transformer ça sur des middleware ou des choses comme ça. Donc voilà. Comment migrer côté chartes ?"
+ ],
+ [
+  2449,
+  "En fait, vous avez une petite astuce sur les chartes communautaires, notamment Argosydi, notamment Grafana. Vous avez vous l'avez peut-être pas vu, mais dans les charts, vous avez un truc qui s'appelle Extra Object. Et ça, en fait, ça vous permet dans un charte de rajouter des ressources via juste les valeurs du charte."
+ ],
+ [
+  2465,
+  "Donc l'intérêt de ça, c'est que votre HTTPRoute, en fait, en cinq lignes, vous avez fait une HTTPRoute et vous avez remplacé votre ingress. Et ça évite en fait qu'il y ait des implémentations dans un charte de dire ouais, c'est génial, j'ai fait mon HTTPRoute. Sauf que le standard a un peu bougé ou il y a quelque chose qui a bougé et en fait, vous êtes plus compatible. Donc le gars, il est obligé de faire une ressource additionnelle, de faire quelque chose."
+ ],
+ [
+  2482,
+  "Donc ça, l'extra object est très pratique pour ça. Deuxième chose, là, vous avez pas, vous avez le cas d'un charte qui a pas ça. Vous êtes obligé de le charger dans un subchart et d'override des ressources. Vous allez dire tiens en fait il génère pas la HTTPRoute, je vais l'ajouter moi-même. Et donc dans ce cas-là vous allez pouvoir l'ajouter."
+ ],
+ [
+  2497,
+  "Et le dernier cas c'est dupliquer le chart communautaire, c'est nul. C'est-à-dire que vraiment quand vous en arrivez là, vous avez perdu fonds l'humanité, c'est qu'en fait il y a pas d'intérêt de le faire parce qu'en fait vous allez perdre les changes de la communauté, ça va être compliqué quand vous allez updater donc c'est pas top."
+ ],
+ [
+  2512,
+  "Sur vos custom charts bon moi pareil en fait extra object. Si vous pouvez, vous ajoutez le support. Si vous avez extra object, vous le mettez, vous ajoutez le support de la Gateway API. Sinon, vous l'ajoutez vraiment en mettant, en ajoutant la ressource, comme je vous ai dit, l'équivalent en face. Et la dernière chose, de remplacer l'ingress par la Gateway API, je trouve pas ça très intelligent, personnellement, parce qu'en fait, pour moi, l'ingress, c'est très bien de l'avoir, puisque si vous faites la Gateway API, vous avez un moment, le fameux cas où vous êtes entre les deux, et comme ça, vous êtes pas embêté."
+ ],
+ [
+  2541,
+  "Si vous enlevez directement l'ingressez ou dites à la personne, hey, je t'enlève l'ingressez, je m'achète des peruts, ça marche pas direct. En fait, vous avez juste bloqué un service pour aucune raison. Donc, faire autant l'ingressez, ajouter la Gateway API, passer en disable l'ingressez, et au moins vous êtes sûr de votre coup. Donc, maintenant, n'oubliez pas, si quelqu'un vous demande comment fonctionne la Gateway API, c'est facile, c'est ça."
+ ],
+ [
+  2563,
+  "Voilà. Et là, normalement, avec ça, vous êtes bon. Merci à tous de m'avoir écouté."
+ ],
+ [
+  2579,
+  "N'hésitez pas. Ouais, vas-y. Il veut aussi."
+ ],
+ [
+  2602,
+  "Ouais. Ouais. Ah oui."
+ ],
+ [
+  2618,
+  "Alors, alors moi ce que j'ai fait pour ça, c'est qu'en fait, dans les clusters issuers, pour les challenges DNS, là j'ai juste, j'ai juste mon certificat, enfin j'ai juste ma déclaration de cluster issuers sur certains managers. Voilà, mais justement, donc c'est pour ça pour le DNS une chose, et pour l'HTTP solver en fait dans tous les cas, et ben en fait je crée un nouveau cluster issuers."
+ ],
+ [
+  2638,
+  "Qui est dédié à Gateway API et en fait t'es obligé parce que dans tous les cas, lui il va faire du HTTPRoute et là effectivement l'objectif c'est de taper c'est de taper la nouvelle nouvelle classe mais si tu tapes ancienne bah en fait ce qui va se passer c'est qu'au renouvellement il va pas matcher donc en fait effectivement tu le génères pas et donc c'est pour ça que c'est ça et c'est pour ça que là dans le cas où t'as les deux t'as vraiment l'ingress et la Gateway API ben en fait t'es capable de dire sur la gateway sur mon HTTPRoute enfin ça passe sur mon HTTPRoute mais sur mon Listener 7 techniquement je vais mettre telle annotation pour vraiment gérer tu mets un nom je mets un nom de secret différent je mets tout ça pour vraiment checker ça mais sinon je suis d'accord avec toi Et en plus, tu le fais pour renouvellement, donc là t'es mort."
+ ],
+ [
+  2670,
+  "Si la renouvelle est juste avant, c'est fini, quoi. Ouais, exactement. Ah oui, oui, exactement. Non, mais alors par contre, si tu le fais sur 300 000 en même temps, il y aura toujours, tu auras effectivement toujours le problème de faire ça. Mais dans tous les cas, tu seras obligé sur du solver HTTP puisque à terme, il va falloir le faire."
+ ],
+ [
+  2689,
+  "Donc après, peut-être le faire par partie, tu vois, mais effectivement, je suis d'accord avec toi. C'est pas forcément évident. Ouais. Avec plaisir."
+ ],
+ [
+  2711,
+  "Pour le coup, j'ai vu zéro diff, zéro différence de performance. Après, j'ai pas stressé l'application, donc je pourrais te, je pourrais te dire ouais, c'est génial et tout. Franchement, je sais que derrière c'est très, c'est dans le mécanisme interne de Traefik, j'ai pas vu de différence. Peut-être qu'il y en a sur une appli stressée."
+ ],
+ [
+  2727,
+  "J'en doute parce que je pense qu'à la fin, les mécanismes sont assez similaires et c'est plus vraiment la manière de récupérer la comf parce qu'en fait dans le Traefik, c'est une manière simple. Par exemple, c'est Multi-cluster en interne, il va prendre les certifs. Il va les récupérer, il va agréger le truc, il va savoir sur quel domaine ça va être."
+ ],
+ [
+  2742,
+  "Si vous avez un certificat avec plusieurs noms, il fait du SNI et tout. Tout ça, c'est dans les mécanismes internes, mais qui existaient déjà en fait, d'être capable de voir le SNI n'était pas forcément présent, mais c'était juste des ajouts qu'ils ont faits dans le Traefik, mais les mécanismes internes n'ont pas changé. Tu vois ? Donc voilà."
+ ],
+ [
+  2757,
+  "Avec plaisir. Toi, j'ai tué tout le monde. Avec plaisir."
+ ]
+]

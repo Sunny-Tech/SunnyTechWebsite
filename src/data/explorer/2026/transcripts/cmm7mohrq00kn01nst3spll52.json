@@ -1,0 +1,202 @@
+[
+ [
+  146,
+  "en fait. Il y a un petit il y a un petit conteneur intermidaire qui s'appelle Conmon conteneur monitoring qui va permettre de faire un peu un pass plat sur certains trucs par rapport à votre conteneur. Mais l'important c'est que c'est comme quand vous lancez une application. Vous lancez votre application, l'application démarre et c'est tout. Elle est dans son coin, il y a un fork d'un process et vous avez rien qui va venir la la checker de temps en temps, faire des manipulations par-dessus. C'est vraiment un process comme un autre."
+ ],
+ [
+  172,
+  "Qu'est-ce que ça pose comme avantage ? On a pas de serv en arrière-plan qui souvent a des privilèges ce qui va nous simplifier le routeless. Si on n pas de démon qui est route, on n pas on a pas besoin d'être route donc ça permet d'être mieux sécurisé. On va consommer moins de ressources honnêtement c'est accessoire. Chercher un deuxième point pour mettre pour proprier un peu la slide c'est pas le plus important. Par contre on va avoir un énorme inconvénient. On va pas pouvoir redémarrer nos conteneurs en automatique sur nos machines parce qu'en fait Docker quand il redémarre vos conteneurs, c'est le docker D au démarrage qui regarde tous ceux qui étaient en train qui étaient déjà démarrés avant et qui va les redémarrer. Dans Punman il y a pas il y a pas ça. Donc du coup vous en lancez vos conteneurs, votre machine elle redémarre pour X Y raison. Vos"
+ ],
+ [
+  212,
+  "conteneur il reste éteint. Donc c'est un énorme problème. Évidemment, vous vous doutez bien, Bon, ils ont pensé à ça. Donc en fait, ils ont implémenté un premier truc qui s'appelle le Pman Restart Service. Ils ont un service qui ne fait que redémarrer des conteneurs."
+ ],
+ [
+  228,
+  "C'est un peu surprenant. Moi, je vous avoue, j'ai découvert que ça existait en faisant la fraise. Je savais même pas que ça existait avant. Mais en tout cas, ça existe et ça répond particulièrement bien à la problématique du redémarrage. Par contre, quand on joue avec le Pman Restart service, en général, il vous renvoie un truc qui s'appelle les quadlettes qui est en lien avec système D."
+ ],
+ [
+  247,
+  "Du coup, qu'est-ce que c'est système D ? Est-ce que tout le monde voit ce que c'est système D ? Ouais. Non, je vois quelques noms. Donc c'est bien, je vais quand même pouvoir faire ma presse. Euh, ce sont un ensemble de composants de base qui vont vous permettre de faire fonctionner votre OS. Ça a été créé par Lenard Pottering et c'est aussi open source. Il y a plein de débats autour de système D sur euh est-ce que c'est mieux, est-ce que c'est moins bien et est-ce que c'est kiss ? Est-ce que c'est pas Kiss ? C'est pas mon problème et c'est pas mon sujet. qu'on soit clair."
+ ],
+ [
+  278,
+  "Moi ce qui est important et pour pouvoir aller plus loin ensemble dans la presse, c'est que ça va nous fournir un système de gestionnaire de services qu'on appelle système CTL et un système de log par défaut de tous les services gérés par système CTL qu'on appelle journal CTL. Ça va ?"
+ ],
+ [
+  294,
+  "Petite démo de ça. Donc une des commandes la principale qu'on va taper le plus souvent possible, c'est système c'était le statut pour voir l'ensemble des process qui tournent sur votre machine et le statut de vos de vos différents services. Donc ça ressemble à ça et on va s'intéresser à celui-ci en particulier. J'ai installé un petit cadi cady serveur web basique et donc là il a installé vraiment avec un c'est un RPM sur la sur ma machine directement et donc c'est un service qui tourne et qui va avoir sa petite vie derrière. On va pouvoir avoir plus précisément le statut de ce service là."
+ ],
+ [
+  329,
+  "Donc on voit plein d'informations sur lesquelles on peut s'arrêter. On a les consoles, on voit la commande qui a permis de démarrer. On voit qu'il est enable. Inable dans système D, c'est un mot clé qui veut dire qu'il va redémarrer en même temps que la machine. Donc ça c'est plutôt important. Et on voit qu'il est en fonctionnement. Si on descend un peu, on voit quelques logs mais on a la commande journal CL qui va nous permettre d'avoir toutes les logs de notre service depuis le démarrage du service. Plus ou moins le log rotate évidemment mais c'est un peu l'idée. Le E c'est pour aller à la fin du fichier et le U c'est pour choisir le service CAD."
+ ],
+ [
+  363,
+  "Donc voilà, ça ressemble à ça. C'est pas très fun hein, c'est juste pour montrer les commandes. Et on voit qu'on a dedans une commande intéressante, c'est la commande 4 qui va nous permettre de voir le fichier système D utilisé pour configurer notre service. Donc en fait, c'est une convention que système D a créé qui va nous permettre d'avoir des fichiers en général point service qui va décrire comment notre service doit fonctionner. Donc on a plusieurs sections, une section unit avec des informations, une section service, une section install et cetera et cetera. Là globalement on va on va s'intéresser à quoi ? On va s'intéresser à After CAD, c'est un serveur web, il a besoin d'internet. On met une espèce de dépendance et on va avoir les commandes"
+ ],
+ [
+  404,
+  "de start, les commandes de reload. Donc c'est vraiment de cette manière-là qu'on va définir comment notre service il doit fonctionner. Hop. Donc normalement là vous attendiez à ce que je présente quadlette."
+ ],
+ [
+  419,
+  "Le problème c'est que le problème plutôt Ponman, ils sont pas allés vers les quadlet tout de suite. Ils ont eu une première étape qui a un peu pas très bien fonctionné qui permettait en fait de générer des fichiers points service comme je viens de vous montrer sur base de conteneur existant. Donc une commande s'appelait P système des container le nom du container qui permettait de générer ce fichier. On va le voir ensemble."
+ ],
+ [
+  444,
+  "Le fichier il est inmaable. J'aurais pas dû commencer par ça mais c'est pas grave. Le fichier il est inmaintenable et il faut que le conteneur existe déjà. Donc c'est quand même assez problématique quand on part de zéro, quand on veut faire quelque chose de bien, c'est un peu compliqué. Et toute modification de notre conteneur doit nécessiter une régénération. Donc en gros, on était sur on a essayé de trouver une solution à un problème. La solution a été clairement pas bonne."
+ ],
+ [
+  465,
+  "On va voir ça ensemble. Donc je démarre un un conteneur CAD tout simplement que je vais appeler CAD. Voilà. Donc on a le petit UID 367. On voit qu'il a bien démarré. Tout va bien. Maintenant, je vais faire la commande generate. Voilà ressemble notre fichier."
+ ],
+ [
+  483,
+  "En fait, il est pas en train de contrôler la création d'un nouveau conteneur. Il est en train de dire \"Je vais stop et start le conteneur que tu m'as donné et c'est comme ça que je vais le manager.\" Donc c'est pour ça que c'est vraiment un mainten parce qu'en fait votre conteneur, il va avoir un ID, vous allez pas pouvoir le changer, le faire évoluer dynamiquement très facilement. C'est vraiment c'était un peu le l'ancêtre du service de restart plus que une vraie solution d'intégration de conteneur dans ce système D. Et quand on quitte tiens il faudrait peut-être s'intéresser à la nouvelle feiture qu'on a sortie parce que le truc ce que tu viens de faire c'est un peu nul. Ça tombe bien, c'est là où on va."
+ ],
+ [
+  524,
+  "Hop. Donc quadlette, qu'est-ce que c'est ? Euh parab langage, moi je dis souvent les quadlettes. Alors qu'en fait l'outil s'appelle quadlette sans s. C'est un outil, c'est vraiment un outil subjectif qui propose une manière d'intégrer Spodman avec système D d'une manière la plus optimale possible. Le moins important de la phrase, c'est subjectif."
+ ],
+ [
+  549,
+  "Évidemment, c'est Redat qui fournit ça et ça s corde extrêmement bien dans l'univers de Redat. C'est complètement subjectif. Moi, j'y trouve un grand intérêt par rapport à mes besoins. Ça répondra peut-être pas à vos besoins. Pourquoi souvent je parle de quadlets avec un S, les quadlet ? Parce qu'en fait, on va souvent travailler avec des fichiers déclaratifs, les quadlet files qui vont nous permettre de décrire la manière dont on veut créer nos nos conteneurs avec système D. Et donc en fait, c'est ça que je vais vous expliquer à partir de jusque-là. Ce qui va nous permettre d'avoir une meilleure maintenabilité, c'est des fichiers, c'est du code, tous les avantages du code que vous connaissez."
+ ],
+ [
+  586,
+  "et on va avoir accès à toutes les fonctionnalités de Ponman et système D contrairement à ce que vous avez pu voir avec le generate ou avec une écriture potentiellement manuel de votre point service qui a été aussi une méthode très employée par le passé. Donc les quad ça va être des fichiers avec des extensions. Les extensions sont statiques parce que système D va les reconnaître pour faire des choses spécifiques avec. Donc un point container va vous créer un conteneur qui va être l'équivalent d'une commande de Pman conteneur et cetera et cetera et cetera. Je fais pas la liste, je pense que vous avez très bien compris le principe."
+ ],
+ [
+  616,
+  "Et ben essayons. Hop, j'ai un fichier CAD2 conteneur. J'ai aucune créativité donc 1 2 3 4 voulez pas. C'est globalement l'un des fichiers les plus simples qu'on va pouvoir créer avec un quadet file. Unit avec une description, un mot clé conteneur qui va dire c'est quel conteneur que je vais utiliser pour mon service, la politique de restart. le install reviendrai plus tard, c'est spécifique à système D mais vous allez voir que c'est pas très compliqué."
+ ],
+ [
+  648,
+  "C'est un fichier quadlet et ben on a une commande PMAN qui permet d'installer un fichier quadlet dans notre système. J'ai mis sudo parce que là j'ai envie que mon fichier mon ma mon quadlet il soit en tant que route. Donc mon service de fonctionner en tant que route tout simplement. Et donc là il m'envoie une réponse, il me dit \"Ah en fait j'ai maintenant le fichier, il va se trouver à cet endroit-là. C'est un pass connu par système D qui va venir ingérer tous les fichiers qu'on lui donne et qui va les utiliser pour démarrer notre service, pas pour créer notre service."
+ ],
+ [
+  677,
+  "La commande d'après du coup, c'est que je vais démarrer le service que je viens de créer. Maintenant qu'il est démarré, je vais pouvoir aller voir les logs de mon service. Donc CAD 2. Et donc là, on va trouver des choses intéressantes. La première chose qu'on voit, c'est que système D, il va démarrer KTI 2. Là, c'est vraiment qui a fait quoi. Donc là, c'est vraiment système D, le PID one, le truc vraiment original de votre machine."
+ ],
+ [
+  697,
+  "Il a dit \"Je vais démarrer votre service.\" Il passe la main à Ponman sur les quatre les quatre commandes d'après où il va globalement créer les conteneurs, poule, les image et cetera. Et ensuite, on a le service système D CAD 2 qui va démarrer et qui va faire des choses. Et donc là, on a vraiment les vrais logs de notre conteneur CAD qui apparaissent dans ce système D."
+ ],
+ [
+  717,
+  "Donc je pense que c'est au plus bas. Euh vraiment, il y a un message clair de démarrage, je le trouve pas mais vous avez compris l'idée. On peut aussi, on a vu le fichier quadlet, c'est le fichier que nous on va manipuler, sauf qu'en fait quadlet va transformer ce fichier à la volée en un vrai fichier unit système D qui va être interprété par système D. Et on peut voir ce fichier là grâce à la commande 4. Et donc le fichier, il ressemble à ça. C'est le même fichier que tout à l'heure dans l'ensemble avec les mêmes mots-clés. On a des mots clés un peu spécifiques qui font référence à l'image, mais on va avoir la même dépendance par exemple au network et on va avoir ce coup-ci des commande de start qui qui font des ponman run et non"
+ ],
+ [
+  758,
+  "pas des start et des stops. Donc là, on est vraiment sur une maîtrise beaucoup plus fine et on va on va pas redémarrer simplement nos conteneurs, on va les supprimer, les recréer à chaque fois qu'on va stopper et restarter notre service avec système D."
+ ],
+ [
+  773,
+  "On a une commande qui permet de lister tous les quad qui ont été installés tout simplement. Donc là, on voit bien qu'il est active running, donc tout s'est bien passé. Hop. Donc les quad file, on a quatre types de blocs qu'on va pouvoir sur lesquels on va pouvoir jouer. Le unit qui est globalement un truc un peu informatif, une description, un ordonnancement de démarrage avec after, un require qui va être vraiment une dépendance forte. Si je dépends de Toto et que Toto marche pas, je ne vais pas démarrer. Il y a le once qui est une dépendance faible. Donc même si ça marche pas, je vais quand même essayer mais je vais pouvoir fall sur des comportements un peu différents si ça fonctionne pas. C'est un peu ça qu'il faut retenir."
+ ],
+ [
+  814,
+  "On va avoir le install dont je vous ai parlé avec le wanted buy. Globalement c'est dans quel cadre on va s'en servir. L'important c'est que si vous voulez être rootless il faut mettre default et si vous voulez être root full il faut mettre multiuser. J'ai pas le temps de rentrer plus dans les détails, mais retenez ça si vous voulez jouer avec les quad. C'est la seule information dont vous avez besoin."
+ ],
+ [
+  831,
+  "Hop, on a des mots clés qui vont être particuliers par rapport au type d'objet Ponman qu'on veut manipuler. Donc par exemple, si on veut manipuler un conteneur, bah on va pouvoir avoir le mot clé conteneur et on va définir bah l'image, le nom du conteneur, les varies d'environnement et cetera. Évidemment, il y a une liste exhaustive disponible dans la documentation et on va voir le service qui va nous permettre de contrôler le service, donc notamment toutes ces restart policy, le délai entre deux restart, les timeout et cetera. Donc ça c'est vraiment spécifique à système D mais qui va être compatible avec tous les services de type Ponman qu'on va installer dedans."
+ ],
+ [
+  864,
+  "Évidemment ça va marcher avec les autres types d'objets que Ponman met à notre disposition. Donc par exemple, vous allez pouvoir avoir un une un une section cube où vous allez référencer votre manifestable tout simplement et ça va fonctionner. On va aussi avoir des des objets qui vont être un peu plus surprenants, des sections qui vont être un peu plus surprenantes. Par exemple, build. Donc build, on va pouvoir lui référencer le nom de l'image qu'on veut builder et le fichier source, le le doc file, le compte file qu'on va utiliser. Mais là, vous vous rendez compte que bah c'est un build, c'est pas un service qui va tourner en continue."
+ ],
+ [
+  896,
+  "Et ben en fait, c'est pas grave parce qu'il y a un truc qui s'appelle le les types one shot dans système D qui vont nous permettre d'exécuter une seule tâche et après de quitter de manière tout à fait normale avec un exit code zéro. Et ça va justement nous être super utile à nous pour gérer des ressources de type network, volume ou build."
+ ],
+ [
+  912,
+  "Et ça tombe bien parce que la démo est bien faite. On va essayer de faire ça. Donc je veux builder un conteneur. J'ai un conteneur file et pas un docker file parce que j'utilise n'est-ce pas ? C'est un exemple concret que j'utilise à la maison. Je j'ai un CAD qui me fait reverse proxy et j'ai j'installe l'extension Cloud Flir qui me permet d'avoir du LRCK avec Cloud Flir en automatique. C'est leur manière de faire. C'est un c'est quelque chose que vous retrouvez assez facilement sur internet. L'idée c'est je fais un build et à la fin j'aurai une image custom."
+ ],
+ [
+  943,
+  "Donc du coup je vais avoir besoin d'un fichier quadlet qui va décrire le build. Donc j'ai un CAD3.bild qui va ressembler à ça. Super simple hein. Je mets le nom de l'image comment je vais l'appeler et je lui dis où est-ce que je dois trouver le fichier conteneur file pour le pour gérer le build. Cette fois-ci vous allez voir vous avez vu, j'ai mis default. Donc là, je vais faire mon build avec mon user à moi et non pas en tant que route."
+ ],
+ [
+  967,
+  "Et on va s'en rendre compte ici, c'est que là, j'ai pas mis sudo devant Podman, j'ai juste mis Podman. Donc là, je vais pouvoir installer mon quadlet. Je passe. L'important ici, c'est que si on liste, on voit qu'il est inactif d'ad. Donc là, pour l'instant, il a jamais fonctionné. il est juste disponible et on va pouvoir en faire quelque chose."
+ ],
+ [
+  983,
+  "Maintenant, vu qu'on est dans dans vu qu'on veut le faire en tant que en tant que mon user système D, il y a le moins moins user qui permet d'avoir d'aller dans le namespace du user pour lancer les commandes. Je le mets en arrière-plan parce que du coup, il y a un goget à un moment donné, donc ça prend un peu de temps. Donc on va faire d'autres commandes en attendant."
+ ],
+ [
+  1000,
+  "Donc là, si on refait la liste, on voit qu'il est activating start. Il est en train de builder en arrière-plan. On lui fait confiance mais en même temps on peut quand même aller voir ce qu'il fait parce que c'est un service système D. Donc tout ce qui se passe est envoyé dans le journal et on accède au journal avec journal CTL. Donc journal CTL moin moin user parce qu'on est dans le même size user. Le F c'est pour le follow et ensuite on va voir les les commandes de notre build."
+ ],
+ [
+  1026,
+  "Donc là pour ceux qui aiment pas trop système D, il est en train de faire le café parce queil est en train de faire un build d'un conteneur. Je sais qu'en général à cette étape là, il y en a qui aiment pas trop, qui commence à avoir des frissons. Voilà, donc il fait des choses. On va le laisser faire. On va continuer. Une fois qu'on a not notre notre image qui qui sera buildé, bah va falloir l'utiliser."
+ ],
+ [
+  1046,
+  "Donc pour ça, j'ai un CAD 3 point conteneur. Et cette fois-ci, vous allez voir, ils ont fait du ils ont fait du référencement dynamique. Donc, on va pouvoir directement aller chercher d'autres fichiers quadlet plutôt que de devoir référencer manuellement dans l'image. Et ça, c'est plutôt cool et ça va nous permettre, vous allez voir un peu à la fin, de faire des choses plutôt pratiques à un moment donné."
+ ],
+ [
+  1068,
+  "Jusque- là, pour installer entre guillemets les quadlettes, je faisais la commande podman. Podman quadlette install. En fait, tout ce que fait cette commande c'est deux choses. Première chose, elle déplace le fichier au bon endroit ou elle le copie au bon endroit. Donc là, j'ai décidé de le montrer en le faisant moi-même. Je vais copier mon fichier à l'endroit attendu par système D pour que le système le reconnaisse en tant que service géré par mon utilisateur. Donc c'est dans le home directory d'utilisateur point config container système. D."
+ ],
+ [
+  1096,
+  "Donc si on fait ça, on se rend compte que il a bien trouvé notre fichier container CAD 3. Mais par contre il est dans un statut qu'on a pas encore vu qui s'appelle not loaded. Donc pour régler ça, il va falloir faire un demon reload."
+ ],
+ [
+  1111,
+  "On va demander à système CTL d'aller repasser sur tous les éléments de configuration qu'il y a à s'apporter pour les remettre dans son contexte de travail. Donc c'est une commande qu'on retrouve assez souvent quand on joue avec système D. Donc c'est pour ça que je voulais la présenter. Donc si on fait ça et qu'on refait la liste, cette fois-ci, on a bien le inactive de date qu'on avait juste avant qui veut dire qu'il l'a bien trouver et qu'on va pouvoir l'utiliser. On voit que celui du SU aussi, il est en inactive dead. Donc bah globalement il s'est terminé. Je sais pas vous dire là en l'état si ça va marcher ou si ça va marcher, mais en tout cas on sait que il a il a il s'est arrêté."
+ ],
+ [
+  1145,
+  "Notre CAD 3, on peut toujours aller voir sa description. Les trucs importants qu'il faut regarder, c'est je vais toujours référencer mon CAD 3. Build en dynamique et mon require et mon after, ils sont sur le CAD 3. Build. Donc en fait, en automatique, il a trouvé qu'il y avait une dépendance entre deux services qui sont gérés par Ponman et les quadlet. Et donc il l'a intégré directement dans le fichier dans le fichier dans le fichier service de mon de mon service container."
+ ],
+ [
+  1171,
+  "Voilà, on va le starter. Ça prend un peu de temps. Ça a l'air d'avoir marché. On va pouvoir faire le statut. Alors là, j'ai fait un un sudo système CTL statut. Donc pour avoir l'ensemble de tous les services parce que du coup, on va voir le CAD que j'ai installé directement sur la machine, le CAD que j'ai lancé en route tout à l'heure et si on descend tout en bas dans le user slice, donc dans le domaineur, en tant que mon user, je vais aussi avoir un CAD 3 qui est en train de fonctionner. Et si vous vous rappelez la slide que j'ai montré tout à l'heure, on retrouve le petit conmon qui tourne à côté pour faire la partie monitoring."
+ ],
+ [
+  1212,
+  "Si on a si on fait que des services en tant que user, on va pouvoir utiliser directement système cell mo user statut. Et donc là en fait, on va retrouver que les services de l'utilisateur. Si on les liste, on voit bien qu'il est actif running. Tout va bien."
+ ],
+ [
+  1229,
+  "Hop. Évidemment, la dernière chose qu'on a pas vérifié, c'est est-ce que le service conteneur 3 CAD 3 que j'ai lancé, est-ce qu'il utilise vraiment l'image que j'ai buildé ? Donc pour ça, ben on va faire un Pman container list. Et donc on voit bien que mon système CTL CAD 3, il utilise bien l'image qui s'appelle le Calos CAD 2 cloud FLIR."
+ ],
+ [
+  1247,
+  "Donc ça veut dire qu'il y a bien, il a bien trouvé la bonne image, il utilise bien la bonne image. Jusque là tout va bien. Hop, conclusion. Pourquoi c'est bien ? Moi je l'utilise parce que en fait c'est complètement intégré à système D et à journal CTL. Et si vous êtes en 6 admin et que vous utilisez déjà système CTL et journal CTL, vous allez vraiment pas être perdu et ça va s'intégrer de manière ultra smooth dans tous vos environnements. À la fin, c'est du ASOD. Moi, je fais du GitOPS, j'ai mis ça dans mon GitOPS. Ça déploie les fichiers au bon endroit, ça félicite CTL reload et on en parle plus."
+ ],
+ [
+  1281,
+  "Et donc moi tout est en cible et ça marche extrêmement bien sur mon blab et même en prod dans l'entreprise dans laquelle je bosse. Les contres, il y a la complexité de système D. Si vous connaissez pas système D, c'est complexe. Les fichiers, la configuration, les petits euh fine tuning, vous allez voir que finalement bah oui, c'est c'est une nouvelle technologie à apprendre. Et le plus important, c'est qu'il y a pas de passage à l'échelle. Là, on est en train de parler de conteneur qui tournent sur une machine. Je suis pas en train de vous dire qu'il faut remplacer Cubannetes par ça. C'est même totalement l'inverse. Ça va répondre à des use case. Vous n'avez pas cubannetes dans le dans le pipe du tout. C'est vraiment sur une machine. Vous pouvez aussi le faire avec plusieurs machines avec un autre type d'automatisation. Mais vraiment l'idée c'est de répondre à un autre type de besoin. Moi mon besoin c'était quoi ?"
+ ],
+ [
+  1322,
+  "Je fais tourner des petits services en local sur mon Homelab. J'ai qu'une seule machine, je veux juste que ça tourne et que ça marche bien. Et ben, c'était la réponse parfaite à mon besoin. Évidemment, on peut toujours aller un peu plus loin et je finirai là-dessus. Il y a un petit utilitaire qui est aussi fourni parat qui s'appelle let qui va vous permettre de convertir en quad file à peu près tout ce qui existe et qui pourrait tourner sous forme de f de de service système d que vous avez déjà tapé, des compos file, des manifest cubes, des ressources existantes. Voilà, vraiment il simplifie énormément. C'est un peu moi ce que j'aime bien aussi chez la philosophie de Panan, c'est qu'il simplifient énormément l'usage de leurs outils. Peut-être des fois à l'extrême parce que des fois ils font des choses qu'on comprend pas très bien et il faut aller un peu gratter la surface."
+ ],
+ [
+  1361,
+  "Et du coup, j'aurais bien eu si j'avais eu 10 minutes de plus, j'aurais bien présenté ça. Il y a une fature qui va permettre de faire de l'auto update et de rollback de vos conteneurs parce que vous les avez mis dans système D. Et donc en fait Podman va vraiment aller regarder tout ce qui va en train de tourner, les tags de tout ce qui sont en train de tourner, vérifier s'il y a des nouveaux tags et en fonction de la policie que vous avez appliqué, il va venir pou les poules les nouvelles images, restarter vos conteneurs et sur base des check que vous avez mis, il va les laisser tourner ou alors les rollback et ça va marcher aussi si vous avez des builds intermédiaires comme on l'a fait là parce que du coup le build c'est un service et donc c'est traité comme n'importe quel service. Donc du coup tout va marcher."
+ ],
+ [
+  1399,
+  "Je vous remercie pour votre attention. N'hésitez pas à me laisser du feedback sur open feedback et si vous avez des questions parce que du coup j'ai jeis plus vite que prévu donc c'est parfait. Je t'en prie. Petite question pas du tout. Euh la manière dont je l'ai compris, c'est que système D a intégré un système de gestion de conteneur. Donc c'est pour ça que si on revient sur alors attends, je vais je sais pas si j'aurai le temps."
+ ],
+ [
+  1438,
+  "Bref, si on revient sur un des fichiers que je t'ai montré, c'était marqué X- container dans un des blocs. Ça c'est fourni par système D. Donc système D en fait embedide un système de gestion de conteneur qui va être agnostique de n'importe quel conteneur. Là où Podman est intéressant, c'est qu'en fait ils offrent un overlay avec les quadlet file pour simplifier l'intégration des conteneurs dans système D."
+ ],
+ [
+  1470,
+  "complètement complètement le l'idée c'est vraiment de dire on a eu juste un fichier qui va être déclaratif et qui va être qui va nous permettre de simplifier la gestion des conteneurs et après tu délègues tout le reste la complexité l'abstraction à quad de l'être et à la génération des fichiers derrière."
+ ],
+ [
+  1486,
+  "Merci à tous."
+ ]
+]

@@ -1,0 +1,626 @@
+[
+ [
+  26,
+  "Un sujet qui nous passionne. On essaie de passer après cette super team note. On va vous parler de l'ingénierie médiache. C'est une activité qu'on a depuis pas mal de temps, qu'on adore. Et plus récemment, maintenant, on a passé en full un petit kick de IA."
+ ],
+ [
+  44,
+  "L'objectif, c'est de vous montrer sous le capot au maximum dans ces 50 minutes comment on travaille avec nos IA. Et bonsoir Monsieur. Benjamin, bonjour à tous."
+ ],
+ [
+  59,
+  "Pour ce talk, moi je vais jouer l'enthousiaste. Je suis un ingénieur. J'ai lu X, j'ai lu Facebook, j'ai lu Reddit. On m'a dit que c'était humain et c'était cool, donc j'avais toute l'information que je pouvais. Et surtout, j'y ai lu qu'à priori, alors il y a les détracteurs, on peut pas, ça marche pas et tout."
+ ],
+ [
+  74,
+  "Puis les autres, deux, trois, quatre, cinq mots, un prompt et hop, on va pouvoir faire un truc de fou. Et surtout, on va pouvoir en faire. presque moi aussi ça va bien se passer c'est ça ça va bien se passer et du coup forcément vous l'avez compris du coup moi je joue un peu l'enthousiaste j'ai joué le rôle du président je suis le cofondateur de Chodo Studio c'est une filiale du groupe Chodo justement je disais on fait du innovation depuis sept ans on est attaché aux pratiques du du craft aussi aux pratiques du du craft je vais avoir le rôle parce que vraiment mon objectif c'est d'avoir quelque chose"
+ ],
+ [
+  116,
+  "qui est répétable quelque chose qui est escalable au sein de l'entreprise et je suis pas juste techno enthousiaste le patient du jour on va vous le présenter patient du jour Open Wide donc qu'est-ce que c'est Open Wide du coup moi je ne le sais pas du tout alors que toi tu avais déjà une première expérience avec le produit Jordan nous en parlera un tout petit peu plus après l'idée, en tout cas de ce que j'en ai compris quand j'ai commencé ma petite quête, c'était que ça permettait de jouer de la musique."
+ ],
+ [
+  144,
+  "Donc c'est un logiciel qui ressemble à ça. C'est open source sur GitHub. Maintenu déjà depuis plusieurs années, il y avait une petite dette. Et c'était maintenu par, en tout cas maintenant par Adrien Joly. On leur remercie beaucoup de nous servir de bac à sable en quelque sorte pour pour cet exercice."
+ ],
+ [
+  163,
+  "On souhaitait vraiment prendre quelque chose et que c'est déjà Top Open Source avait beaucoup beaucoup de Legacy code pour que pour que l'exercice soit intéressant. Et effectivement j'ai une petite expérience sur ce sujet-là puisqu'il y a quelques années j'ai essayé déjà de faire de faire l'exercice de Legacy code remediation en intégrant en basculant vers du Legacy code remediation."
+ ],
+ [
+  185,
+  "J'avais fait une conférence de trois heures sur sur le sujet et c'est marrant de revenir quelques années plus tard plutôt outillé avec de l'IA et voir ce qu'on est capable ce qu'on est capable de faire. Donc effectivement, c'est un outil qui est full JS, pas de documentation, pas de TypeScript."
+ ],
+ [
+  202,
+  "Une stratégie test, on va découvrir ça ensemble. Plus de dix ans d'expérience, enfin plus de dix ans d'existence, c'est passé dans l'open source il y a quelques années, donc beaucoup de contributeurs. Collez le micro."
+ ],
+ [
+  217,
+  "Beaucoup de contributeurs, donc j'ai l'impression que c'est mieux là. Donc c'est un vrai, c'était un vrai, un vrai cas d'usage réaliste et comme ça, ça montre un petit peu ce qu'on, ce qu'on est capable de faire. Donc sans plus attendre, on va commencer par l'approche enthousiaste."
+ ],
+ [
+  235,
+  "Tu vas y arriver bien, bien collé comme ça. Oui. Donc l'approche enthousiaste, je vous l'ai dit, je me suis pas démonté. Alors faut savoir que, un biais peut-être, moi en IA, je lui parle en anglais. Et en fait, je lui parle pas."
+ ],
+ [
+  250,
+  "Je lui écris des choses. Jordan, il a une approche complètement différente. Il lui parle et en français. Et du coup, ils ont tout un tas d'échanges. Pourra vous en parler un peu plus en détail. Mais du coup, moi, je me suis concentré sur ce que je savais faire à peu près, parler anglais."
+ ],
+ [
+  265,
+  "Je lui ai fait un message assez court et je lui ai dit, en gros, OpenWide.org. Tu as accès. Moi, je veux quelque chose state of the art. Je veux quelque chose en React parce que c'est ce que je sais à peu près faire. Et puis, je veux quand même pas que tu fasses trop de bazar, donc mets-toi dans un dossier à part."
+ ],
+ [
+  283,
+  "Et là, il m'a dit, pas de problème. Attends un peu, j'arrive. Et donc, ce qu'il a réussi à me construire, c'est ce produit. Donc, apparemment, State of the Art, c'est un thème sombre. On retrouve bien le fait de pouvoir lire des musiques, des sons."
+ ],
+ [
+  299,
+  "Par contre, apparemment, on a aussi un tutoriel vidéo. On a un accès mobile, ce qui est pas du tout le cas. Bon, je lui ai dit. Soit, mais c'est pas tout à fait ce que je t'ai demandé. En tous les cas, ça, ça ressemble pas à l'existant."
+ ],
+ [
+  314,
+  "Et du coup, je lui ai dit, toujours en étant hyper concis, recommence. Et là, il m'a dit, c'est vrai, c'est vrai que ça ressemble pas. Vous savez, quand l'agent vous dit, vous avez raison, c'est une très bonne idée, bonne, oui. Donc, il a essayé, il a refait quelque chose."
+ ],
+ [
+  329,
+  "Et là, franchement, on est dans la colorimétrie. Il y a quelque chose. On s'aperçoit qu'il y a quelque chose. Il a retrouvé les petites vignettes et tout, c'était top. Mais je lui ai quand même dit, ça ne marche pas. Et c'est là où on s'est dit, vas-y lance-le, on va aller prendre un café et puis on verra s'il arrive un jour."
+ ],
+ [
+  347,
+  "Il n'a pas réussi. Il n'a pas réussi. Mais, mais il m'a dit, s'il n'arrive pas, tu sais pourquoi il n'arrive pas ? Parce que tu n'as pas de méthode d'évaluation de ton boulot. On ne sait pas comment déterminer que c'est arrivé à l'efficience."
+ ],
+ [
+  363,
+  "Et du coup, très bien, très bien. Mettons ensemble en place une petite méthode de scoring. Oui, très bonne idée. Mettons en place une petite méthode de scoring. Je vais te proposer des critères et je vais les suivre. Les voici. La colorimétrie, vous avez dit."
+ ],
+ [
+  378,
+  "Premier critère, ça marche. Oui, c'est vrai, ça marche. Bon, puis il m'en a listé comme ça plein d'autres, et puis il me sort une note, 72 sur 100. Et j'ai dit, mais j'ai dit 100/100. Mais pourquoi tu m'as sorti 72 sur 100 ? Quoi ? J'ai presque eu envie de lui dire. La méthode Ruffleup continue."
+ ],
+ [
+  395,
+  "Oui, je continue. Regarde, 85 sur 100. Je suis super, super. Là, vous remarquerez quand même qu'on a réussi enfin à avoir le header, ce qui était a priori tricky à faire. Et là, encore une fois, donc avec Jordan, je lui dis, ok, Jordan, je pense que ma méthode enthousiasme, on va pas y arriver."
+ ],
+ [
+  410,
+  "Je vais quand même continuer pour l'expérience. Donc je continue. Et puis à la dixième étape, il m'a dit, c'est bon, c'est bon, c'est bon. Regarde, je t'ai même remis Le bandeau cookie au milieu, parce que dans mes screenshots il était au milieu."
+ ],
+ [
+  428,
+  "C'est là que j'ai dit ouais. Bon, on a peut-être encore un peu de taf, hein. Est-ce que t'en penses ? Je pense qu'on a encore un petit peu. Si on fait le bilan, alors c'est intéressant parce qu'à ce moment-là, on peut faire aussi la rétro avec l'agent."
+ ],
+ [
+  445,
+  "Donc c'est assez intéressant et on lui demande. En fait, t'es pas arrivé. Tu nous as dit 100 % et nous, on peut te donner des critères qui te montrent clairement que tu ne l'es pas. Donc c'est assez intéressant de faire la rétro."
+ ],
+ [
+  460,
+  "Mais avant, moi, le constat. Si je veux faire un petit constat de ton approche, j'ai vu quand t'es parti. Je ne sais pas quand t'allais arriver. J'avais pas trop de visibilité. Moi, c'est pas quelque chose. En fait, c'est pas c'est pas quelque chose qu'on peut qu'on peut sur lequel on peut travailler."
+ ],
+ [
+  475,
+  "En règle générale, on aime bien avoir des jalons, avoir une roadmap et des choses comme ça. Donc, trader de cette manière, c'est pas très professionnel. J'ai l'impression qu'en termes de consommation de tokens, t'as pas, t'as pas. J'ai déroulé quoi."
+ ],
+ [
+  490,
+  "Ok. Donc, pas de forcément de contrôle sur sur le coup. Ça peut être un petit peu embêtant et de plus en plus, je le, je pense. En termes de comportement. Pas sûr que t'aies tous les comportements de l'application de base."
+ ],
+ [
+  507,
+  "Ça jouait de la musique. Ah ça jouait de la. Oui. Ça a fait un peu léger comme stratégie quand même. Hop. En termes de qualité, je t'ai pas vu faire un seul test. Je pense c'est un sujet tape. Et question fondamentale, ça c'est vraiment une question on essaie de se poser."
+ ],
+ [
+  524,
+  "C'est est-ce qu'on n'est pas en train de refaire un Legacy code finalement en travaillant de cette façon-là ? Est-ce que Legacy code remediation c'est juste changer de technologie ? Je ne pense pas. Dans tous les cas, c'était sans les mains. Ah oui, sans effort, sans effort. Donc, on fait le petit constat aussi avec l'IA."
+ ],
+ [
+  543,
+  "On lui partage un petit peu tous ces points-là et nous dit effectivement, j'ai pas eu une approche très structurée. Mon petit scoring que je t'ai proposé, c'était peut-être un peu subjectif. On aurait pu travailler ensemble sur des critères qui sont clairs. Et mine de rien, j'avais quand même pas mal d'outils pour vérifier que j'allais dans la bonne direction."
+ ],
+ [
+  559,
+  "Je suis pas sûr d'en avoir utilisé. Intéressant de faire une rétro avec Lila. Je trouve qu'elle a fait une très très bonne rétro. Et c'est assez intéressant parce que quand on dit une approche structurée, moi j'en lis potentiellement un backlog, d'avoir vraiment une suite des étapes vraiment structurée."
+ ],
+ [
+  577,
+  "On sait où on va. Un scoring subjectif, hop. Un scoring subjectif, ça peut inspirer aussi d'autres choses. Donc, finalement, en point d'amélioration, définir une checklist exhaustive, ce serait peut-être pas mal."
+ ],
+ [
+  592,
+  "Comparer systématiquement, ça nous rappelle aussi la stratégie test d'avoir une stratégie dans le monde classique. On a une stratégie test quand on fait quand on fait les choses. Donc, de comparer systématiquement, d'avoir un regard sur ces sujets-là. Et surtout, scoring avec une preuve mesurable, c'est que chaque critère, on puisse les vérifier."
+ ],
+ [
+  612,
+  "Et nous, on aime bien, on vient du monde déterministe. On a un test, quand un test unitaire sans ailleurs, on appuie sur le bouton quand il est vert, il est vert à chaque fois. Et on aime bien un petit peu ce côté répétable et filet de sécurité, chose qu'on n'avait pas. Mais bon, c'est pas, j'ai pas l'impression qu'on invente, qu'on invente des nouvelles choses avec cette petite rétrospective faite avec l'agent."
+ ],
+ [
+  636,
+  "Et est-ce que tu ne te serais pas oublié en tant que software ingénieur ? Un peu enthousiaste. Finalement, faire des backlogs, faire une stratégie test, que le test d'avoir une, que les tests soient répétables, etc."
+ ],
+ [
+  653,
+  "C'est des critères qu'on connaît depuis bien longtemps. L'IA n'a pas changé, n'a pas changé ça. Et l'objectif, c'est plutôt de d'avoir une approche. On s'oublie pas en tant que software ingénieur. Ça fait 40 ans, 60 ans, 40 ans. du soft, on va dire moderne, et on va essayer de soutiller plutôt avec l'IA."
+ ],
+ [
+  670,
+  "Alors, juste avant, peut-être un petit comment nous on lit un petit peu, on lit un petit peu notre notre notre usage et les différents types de profils. On a vu apparaître quand même pas mal de pas mal de tendances, ben 2022, 2023, 2024, 2025."
+ ],
+ [
+  686,
+  "Nous, les premiers outils livrés full IA en production, ça doit être en 2024, donc on a vu arriver un petit peu sous cette tendance, et on a vu une vague un peu qu'on pourrait nommer vague ben de web Codebase maintenant c'est complètement rentré donc nous on se considère pas comme des web Codebase on est pour moi un web codeur c'est quelqu'un qui n'est pas forcément capable de juger de la pertinence de ce qui est produit par l'agent ni la causalité en fait de ce qui est en train de d'être d'être mis en place alors même en tant qu'ingénieur ça peut être intéressant de web coder une nouvelle techno on y va on proto on rigole c'est c'est marrant Ensuite, on va avoir les builders."
+ ],
+ [
+  719,
+  "Donc, nous, on en a pas mal chez nous. Ça va être des personnes qui sont déjà dans la dans la chaîne de développement, potentiellement des UX, qui savent qu'il faut faire du design, de l'archi, du dev, etc. Avant, ils n'étaient pas capables de faire le dernier maillon. Maintenant, ils sont capables. Donc, ils connaissent la chaîne, ils savent comment on fait de la production logicielle."
+ ],
+ [
+  735,
+  "Il y a quand même pas mal de maintenance d'aide avec des méthodes comme PIMAD. Tout le monde sait qu'il faut faire des PRD ou ce genre de choses. Donc, c'est assez intéressant. Mais on n'est pas là non plus. Nous, on est vraiment dans les software engineers assistés par l'IA. Donc, ça fait longtemps qu'on fait du soft. On ne va pas réinventer la roue."
+ ],
+ [
+  751,
+  "C'est juste qu'on va être assisté par l'IA. Donc, nous, on se considère dans cette Codebase. On sait ce qu'on fait. On va juste voir maintenant avec l'IA comment on peut aller plus vite, comment on peut peut-être faire les choses mieux."
+ ],
+ [
+  766,
+  "Et du coup, j'enchaîne sur la partie plutôt l'approche prudente. Alors. Ce qui, à mon avis, t'a manqué, si t'as manqué, c'était quand même peut-être une lecture, peut-être une lecture de la complexité réelle de ce qu'on était en train d'attaquer. C'est-à-dire que malgré qu'on utilise de l'IA, qu'on utilise de l'agentique, le développeur ou en tout cas l'équipe en charge du travail, ils sont responsables de la production."
+ ],
+ [
+  791,
+  "Ils doivent être capables de juger fonctionnellement, techniquement, qu'on va dans la bonne direction. Donc finalement, il faut monter en compétences, il faut monter en compétences fonctionnelles et techniques sur les sujets. Il est clair que quand j'ai pris en main le logiciel, à part avoir découvert que ça joue de la musique, il y a peu de choses que je savais."
+ ],
+ [
+  807,
+  "Et en fait, ça, ça m'a finalement manqué pour pouvoir évaluer l'atterrissage de cet énorme refactor que j'ai lancé, cet énorme chantier, parce que ne connaissant pas en fait tous les chemins que pouvaient parcourir les utilisateurs, je ne pouvais pas vraiment valider que j'avais un retour à l'existant."
+ ],
+ [
+  826,
+  "Donc Comme le dit très bien Kevin, c'est la complexité mal non comprise. Donc l'objectif, malgré qu'on utilise IA, que c'est magique, il va falloir quand même faire le travail, c'est-à-dire de monter en compétences sur le projet. Alors nous, au studio, on adore toutes les méthodologies en DDD."
+ ],
+ [
+  843,
+  "Donc tout ce qui est DDD, DDD, DDD, on n'est pas là pour entrer dans le détail de toutes les méthodologies, mais côté DDD stratégique. Il y a quand même pas mal d'outils qui nous permettent d'évaluer la complexité. Donc là, l'objectif, ça a été de donner un petit peu tout ce savoir, toutes les choses qu'on aime bien, et plutôt faire un agent de découverte fonctionnelle."
+ ],
+ [
+  859,
+  "Donc on va laisser un agent automatiquement faire la même chose qu'on faisait à l'époque manuellement. Donc on a toujours des tâches manuelles, mais justement, on va le laisser aller chercher des choses assez précises, notamment des sujets de binding context, de sous-domaines, d'agrégats. Je ne suis pas là pour donner toutes les définitions."
+ ],
+ [
+  875,
+  "Mais ça va nous donner vraiment le cœur de la complexité. On va s'intéresser aussi à l'ubiquitous language, donc avoir un glossaire. C'est très inspiré du BDD. On va aller aussi une petite particularité, s'intéresser au user flow."
+ ],
+ [
+  890,
+  "Pourquoi ? Parce qu'on est dans un cadre de Legacy code remediation, donc potentiellement on a perdu le contrôle sur le code. Donc le Code snippets pas le reflet du métier. C'est ce qui fait qu'on a du mal à rentrer dedans. Donc finalement, on va lui donner aussi. accès au front-end pour qu'ils puissent naviguer tout seul dans ce que les utilisateurs utilisent tous les jours."
+ ],
+ [
+  907,
+  "Comme vous l'avez vu, il y a encore une dizaine de personnes qui ont mis des tracks en ligne, qui ont mis des tracks en ligne ces dernières heures. Donc, les utilisateurs, a priori, ils arrivent à s'en sortir. Donc, c'est qu'ils comprennent le wording, ils comprennent les user flows et l'outil fonctionne."
+ ],
+ [
+  922,
+  "Donc, on fait la même chose avec les agents et les agents, comme ça, sont capables de refaire le user journée. Ils sont capables de retravailler, retravailler le glossaire. Du coup, très concrètement, lorsqu'on exécute cet agent, pardon, on va produire des documents qui sont utilisables à la fois par nous humains et aussi les futurs agents."
+ ],
+ [
+  943,
+  "On a, comme l'a dit Jordan, des vues d'ensemble sur lesquelles on va retrouver vraiment une vue assez macro du système. Qu'est-ce qu'on peut faire ? Agréger, organiser, découvrir et partager. On l'avait deviné, hein. Mais c'est encore mieux quand c'est matérialisé et documenté. On retrouve même les architectures fonctionnelles globales."
+ ],
+ [
+  960,
+  "Alors l'outil qu'on avait utilisé là nous fait du Markdown et puis des schémas Markdown, mais on pourrait faire bien mieux avec du Mermaid ou de l'HTML. Mais ça nous donne encore une fois une vision bien plus claire du fonctionnel présent dans notre application. Notre application qui, pour rappel, est ancienne et dont même peut-être Adrien Joy ne sait pas toutes les ramifications."
+ ],
+ [
+  978,
+  "On a une dichotomie sur notion de fonctionnalité simple. Alors voilà, il fallait que le login était simple. Donc après, tout ça, ça s'ajuste dans notre agent. On lui donne des critères lui permettant de déterminer qu'est-ce que simple, qu'est-ce que moyen, qu'est-ce que complexe, critique, non critique."
+ ],
+ [
+  993,
+  "Tout ça, ça dépend de ce qu'on a mis en place au sein de notre agent pour évaluer ça. Comme Jordan l'a dit, on retrouve les heures de journée. Donc là, concrètement, vient MCP, donc le petit protocole qui permet à l'agent de se s'interconnecter avec, en l'occurrence, le navigateur."
+ ],
+ [
+  1009,
+  "On a pu donner la capacité à notre agent d'aller naviguer dans l'application et de se faire passer pour un utilisateur. Et du coup Au lieu d'avoir à écrire nous-mêmes et de faire des boîtes de schémas et tout ça, en fait, il a réussi à dumpé dans un fichier Markdown, comme référence là, toutes les user-journées possibles dans notre application."
+ ],
+ [
+  1027,
+  "Alors, je ne dis pas que ça s'est fait en une fois. Je ne dis pas qu'on n'a pas dû réorienter. Mais en tous les cas, toute la majorité de la production a été faite par l'agent et nous, notre rôle a été de valider, vérifier et après, en quelque sorte, mettre un tampon sur la cohérence des parcours."
+ ],
+ [
+  1044,
+  "Côté BDD, on retrouve, bah du coup, comme l'a dit Jordan, les bonnes contextes. Donc, qu'est-ce que, comment notre appli est découpée ? Et c'est là qu'on a retrouvé que il y a bien un système de playback. Il y a nos entités, il y a notre langage."
+ ],
+ [
+  1060,
+  "On a même permis de découvrir que, en fait, en fonction du back et du front, certaines fonctionnalités n'étaient pas appelées pareilles. Du coup, ça, ça nous a vraiment permis de converger vers quelque chose de cohérent, qui est plus proche. De ce que fait l'utilisateur au réel. Parce que quand on code le bac, des fois on code le bac en fonction de la user story, et on n'emploie pas forcément les bons termes."
+ ],
+ [
+  1078,
+  "Alors que le front c'est toujours les bons termes, puisque c'est lui qui est en facing avec les clients. Voilà, il retrouve comme ça les agrégats et les événements métier. Et cette vision, elle est très importante. Déjà, on commence à monter tranquillement en compétences fonctionnelles."
+ ],
+ [
+  1094,
+  "Je pense que tu n'avais pas vu certaines intégrations, notamment on voit qu'il y a du jamendo on voit des bon là des intégrations qu'on n'avait pas forcément vues d'un premier coup d'œil est-ce qui va nous intéresser c'est les Feature complexes pourquoi on a mis certains critères notamment voilà le nombre de providers externes etc donc quand c'est complexe c'est ces fonctionnalités là qui peuvent faire capoter une refonte c'est pas ce qui est simple c'est pas l'authentification ça va pas être les notifications ça va être c'est c'est pas c'est pas forcément les contextes Dans les boundaries contextes, il va y avoir trois types."
+ ],
+ [
+  1128,
+  "Il y a les corps domaines, les supports domaines et les génériques. Donc les génériques domaines, ça va être la notification, ça va être la connexion. C'est des choses qu'il y a partout dans toutes les applications. C'est c'est pas ça qui va, c'est pas ça qui fait la complexité. Donc il va falloir trouver ces Feature qui sont complexes, qui apportent de la valeur, qui se font partie du corps domaine et on va les mettre au cœur de la stratégie."
+ ],
+ [
+  1143,
+  "Là l'objectif c'est juste de commencer par les identifier. Donc là c'est tout le travail sur les sur les Sur les subdomaines, donc comme je le disais, les cordes, les cordomaines, les supporting et les génériques. Donc on sait tout de suite qu'il faut aller se concentrer sur la smart discovery, sur le multi-source curation et ce genre de choses."
+ ],
+ [
+  1162,
+  "Et en même temps, ben voilà, on monte en compétences fonctionnelles. Bien sûr, il faut faire valider tout ça avec le, avec les personnes du métier si on fait ces stratégies pour, pour, pour un client. Mais au moins, on a déjà des premiers supports sur lesquels on peut travailler. On n'a pas le syndrome de la feuille blanche. Je vois quelque chose."
+ ],
+ [
+  1177,
+  "Tout petit mot, du coup. Vous l'avez compris, nos agents ont été, enfin, cet agent a été exécuté plusieurs fois. On a vraiment itéré avec lui, mais on lui a surtout, ci-dessous, donné toute la capacité de produire ce type de documents avec ces formalismes-là et cette méthodologie-là."
+ ],
+ [
+  1192,
+  "Et ça, la valeur ajoutée vraiment de cette production. Clairement, enfin, la façon il travaille, c'est clairement, c'est clairement notre façon qu'on a justement répliquée pour retrouver les complexités. Une fois que on a terminé sur notre montée en compétences fonctionnelles et on sait où on va, on a besoin de savoir aussi techniquement où est-ce qu'on va."
+ ],
+ [
+  1210,
+  "Pourquoi ? On veut savoir, on veut savoir l'architecture, alors globale, la structure du projet aussi, analyser les technologies, les API externes en détail, et qu'est-ce qu'on a comme capacité en interne, stratégie tech, ICD, etc. Donc, on veut faire un petit discovery."
+ ],
+ [
+  1226,
+  "Et l'objectif, c'est de dépasser la simple lecture du paquet JSON. Ça va être de savoir à quel point on a une adhérence, la profondeur de l'adhérence avec une technologie. Parce que comme côté fonctionnel, ce qu'on va regarder, c'est les Feature complexes. Là, on va regarder quelle profondeur, avec quelle technologie critique, on a une adhérence."
+ ],
+ [
+  1246,
+  "Et c'est ça aussi qu'on va mettre en lumière dans notre stratégie. Donc là, on voit qu'il y a eu un petit refacto en hexagonal et il l'a détecté. On a vu qu'on avait du Hogan JS, donc on présume de pas mal de petits sujets. Et ça, c'est une vraie valeur ajoutée parce que qui s'est posé la question dans mon premier prompt si on faisait par exemple du server side rendering, du client side rendering, si on avait les API permettant de sous-tendre une application full React ?"
+ ],
+ [
+  1271,
+  "À la base, on en avait aucune idée. Et en fait, la production de ces documents et du coup de la découverte qu'on avait un templating côté back au GNS nous fait dire que déjà, si on fait juste du front, peut-être qu'il y a pas les API. Et puis en plus, t'as fait la moitié du boulot la dernière fois, donc on est un peu au milieu du guet."
+ ],
+ [
+  1288,
+  "Désolé, j'ai complexifié encore plus ce réfacto. Donc là, l'objectif, c'est vraiment de voilà d'avoir d'avoir le détail et surtout d'avoir, comme je disais, la toutes les dépendances et surtout nous, on a des critères pour dire c'est critique, c'est pas critique. Donc voilà, l'approfondissement, les choses sur lesquelles on va devoir vraiment faire attention."
+ ],
+ [
+  1305,
+  "Un récap sur voilà la la structure pour bien anticiper là où on va devoir opérer. Une partie sur la base de données ensuite. Par la suite, ce qui est assez intéressant, c'est que dans la base de données, il y a quand même du nommage qui est hyper explicite."
+ ],
+ [
+  1321,
+  "N, N, PID, NL. Enfin, on peut, on peut comprendre. Voilà, SK, des idées partout, du SP. Et ce qui est assez intéressant, c'est que Commit a navigué de bout en bout depuis le front jusqu'à la base de données, il a pu relabelliser un peu les choses."
+ ],
+ [
+  1337,
+  "Ça, c'est intéressant. Ça a été un gros casse-tête quand il l'a fait manuellement de tout dépiler. Les external providers, donc il nous fait la petite liste, c'est là qu'on se rend compte que en external provider, ben on va aller, on va aller taper des, voilà, ben des providers qu'on n'avait pas du tout, du tout anticipé."
+ ],
+ [
+  1356,
+  "Je connaissais pas du tout Jamendo. Alors une fois, j'ai fait, on a donné cette clame, Jamendo c'était connu dans toute la salle, mais bien sûr Jamendo c'est pour partager, bref. Mais moi je ne, je connaissais pas, je connaissais pas du tout les API, la configuration. La stratégie test, sur quoi on va pouvoir commencer à s'appuyer ?"
+ ],
+ [
+  1374,
+  "Est-ce qu'on a un embryon de quelque chose ? Donc là, qu'on voit, on voit qu'il y a quand même une petite pyramide du end-to-end de l'intégration, du fonctionnel, etc. Donc il y a déjà des choses sur lesquelles on va pouvoir s'appuyer. Ça peut être intéressant. Et on va regarder côté ops."
+ ],
+ [
+  1390,
+  "Encore une fois, est-ce qu'on a de la Legacy code ? Comment ça se déploie ? Donc on va laisser vraiment l'agent travailler avec notre méthodologie. On aime bien l'architecture et si on peut faire un petit constat, c'est que les agents, ils excellent dans l'analyse de la complexité logicielle."
+ ],
+ [
+  1406,
+  "C'est un très très très très bon outil. Alors forcément, à chaque fois, on nous dit oui, mais l'hallucination, etc. En fait, l'objectif, c'est de lui laisser vraiment que cette tâche-là. Programmer l'agent avec des règles qui sont très claires, qui sont issues de notre stratégie de travail qu'on opérait depuis déjà pas mal de temps."
+ ],
+ [
+  1425,
+  "Et finalement, en lui donnant des instructions claires, il ne va pas chercher tout, et il ne cherche que des choses précises. Et l'allusion est quand même assez basse. Et encore une fois, nous là, pour ce projet qui n'est finalement pas si énorme que ça, on a fait quasiment en un coup la découverte fonctionnelle et en un coup la découverte technique avec des itérations."
+ ],
+ [
+  1442,
+  "On peut aussi faire des lots, on peut aussi découper, on peut aussi dire qu'on se concentre sur ça. Et d'ailleurs, on l'a fait puisque on a découvert qu'il y avait un lecteur. Custom Play MJS, qui était finalement un autre produit à côté. On en parlera après, vous verrez. Et on s'est dit comment on gère ça, et c'est grâce à ça qu'on a pu faire après des choses plus vachement plus spécifiques sur les analyses fonctionnelles ou techniques."
+ ],
+ [
+  1464,
+  "Donc, une fois que on a fait passer dans le genre, nous, on a toujours, on fait toujours un travail. On est monté en compétences fonctionnelles. Dans la vraie vie, avant, on faisait plus des brainstormings, ce genre de choses pour essayer de comprendre, etc. Donc là, c'est quand même beaucoup plus vite. Donc On a on a toute la partie discovery fonctionnelle, on a la discovery technique."
+ ],
+ [
+  1484,
+  "L'objectif ça va être de donner ça à un autre agent, un agent architecte qui va être spécialisé en plus en migration. Donc on va lui donner des capacités, enfin la compréhension de patterns comme le strangler pattern, le big bang, etc. On lui donne la connaissance avec en MCP avec context seven par exemple."
+ ],
+ [
+  1499,
+  "On lui donne les technosibles et où est-ce qu'il part. Et on va co-construire un chemin. L'objectif, c'est d'avoir une roadmap, comme je vous disais, qu'on soit prédictif, qu'on puisse travailler à plusieurs, qu'on puisse donner des statuts. Donc, il nous faut cette roadmap. Et l'objectif, c'est pas que l'agent la construise, mais qu'on la co-construise."
+ ],
+ [
+  1515,
+  "Donc, on va le mettre en mode socratique. Il est là pour nous poser des questions. Il est là pour comprendre les why. Donc, on lui donne le fonctionnel et le technique et des éléments de stratégie. On peut aller dans migration stratégie juste sur."
+ ],
+ [
+  1532,
+  "Donc là, l'objectif, c'est de rentrer en discussion et de dire, il va nous demander, mais est-ce que vous pouvez avoir du downtime ? Est-ce que c'est acceptable ? Enfin, c'est quoi votre stratégie par rapport au SSR en termes de techno ? Donc tous les sujets où t'as fait un petit prompt, ben moi je fais du React."
+ ],
+ [
+  1548,
+  "En fait, on va rentrer en détail. Ben c'est quoi les nouvelles capacités de l'équipe ? Comment vous voulez gérer le run ? Est-ce que vous voulez faire du ? Enfin, toutes ces stratégies-là, on va, il va nous interroger. On va rentrer en discussion, en discussion aussi avec lui. Il va être forcément capable d'analyser les parcours, donc on va être capable de potentiellement avoir une stratégie où on va livrer parcours par parcours si on voulait."
+ ],
+ [
+  1571,
+  "Donc on va vraiment poser, on va vraiment essayer de poser toutes ces questions et laisser l'agent faire des recherches. Au début, quand on travaillait cette manière, on avait des a priori et on les injectait un petit peu directement dans les prompts de départ quand on discutait avec l'agent. Et finalement, il nous a toujours proposé des choses qu'on avait déjà en tête, mais avec une, deux, trois aussi alternatives qui n'étaient pas Donc on a beaucoup appris."
+ ],
+ [
+  1591,
+  "Des fois on a l'impression d'être attentiste et dire ah ben j'utilise un agent, j'apprends plus. Faux. On apprend énormément et en plus à scale parce qu'ils nous proposent des choses qui sont, je vais pas dire perturbantes, mais qui sont qui sont qui sont assez intéressantes. Donc l'objectif voilà c'est de travailler en co-construction avec."
+ ],
+ [
+  1610,
+  "Il va résumer toutes toutes nos tous nos nos rapports et produire aussi les premiers backlogs. Et là, on voit quelque chose d'intéressant, c'est qu'il nous a mis le pointeur sur une librairie qui s'appelle PlayMGS. On s'est aperçu qu'en fait, elle était full custom, qu'elle était maintenue par qu'une personne, qu'elle encapsulait pas tout, pas mal de lecteurs, et que c'était le point critique, en tout cas, de la discovery technique."
+ ],
+ [
+  1628,
+  "Donc, on est parti en explo, on a fait une analyse, on lui a demandé de trouver des alternatives. Il nous a trouvé des chemins. On a fait un poc relativement rapide d'un chemin. On a vu qu'on tombait dans une embuche, et du coup, on a pris une autre alternative et on est parti dedans. Donc c'est assez intéressant à cette étape-là de déjà spotter les endroits où la complexité technique et l'adhérence en fait elle est vraiment très critique et il faut s'attaquer."
+ ],
+ [
+  1650,
+  "On fait des tout petits cycles d'itération. On vous donnera un petit peu les timings dans lesquels on a travaillé, mais on fait une une itération pour faire des poches et ensuite on choisit, on complète la stratégie. Donc là on a choisi une option. Je ne peux pas rentrer dans le détail, mais on avait plusieurs options et on a."
+ ],
+ [
+  1669,
+  "Vous fiez pas au chiffrage parce que. Ça va mettre une semaine à tester cette option. Bon, ça met une heure, et ensuite on valide et on passe à la suite. Parce qu'en fait, bien que maîtrisant la technique, finalement, pour ces expérimentations du coup de soit en encapsulation, soit au contraire avec un autre player, soit, enfin, peu importe, mais en fait, on a pu lancer des agents qui ont juste fait une expérimentation un peu en web coding."
+ ],
+ [
+  1693,
+  "Je vous avoue, puisqu'on maîtrisait pas la totalité de ce qu'on a fait à ce moment-là, on a pu voir, ben, ça marche pas. On a perdu un player. Ça fonctionne. Ça va jamais s'intégrer dans la page web. Il n'y arrive pas parce que des fois il n'y arrive pas quand même. Mais l'objectif c'est voilà c'est de tester des choses assez rapidement et on arrive assez rapidement sur une production d'un backlog priorisé."
+ ],
+ [
+  1715,
+  "C'est ce qu'on voulait c'est-à-dire que moi ce que je veux c'est que on soit en maîtrise je veux pouvoir monter des équipes je veux pouvoir quand on arrive il y a il y a de il y a de quoi faire de la discovery fonctionnelle donc les membres sont capables de monter en compétence sur pourquoi on fait les choses et la stratégie qu'on suit si on a du management on est capable Tous les matins, on sait sur quelle tâche on travaille, on sait sur quelle comment on avance, donc on revient quand même dans un cycle de travail beaucoup plus classique."
+ ],
+ [
+  1739,
+  "Donc l'objectif c'est d'avoir ce premier backlog priorisé assez sommaire. C'est pour ça que on ne peut pas travailler que sur la base de ça et qu'on introduit produit à ce moment-là un agent un agent full stack donc il va connaître toute la stack toute la stack mais qui va avoir plutôt un mindset de enfin un état d'esprit de de développeur c'est-à-dire on va lui demander et on va lui donner le skill donc la capacité d'aller affiner comme nous on fait on fait des séances d'affinage quand on va découper on va essayer de de rendre ça clair donc c'est exactement la même chose qu'on va faire là avec cet agent là donc refaire une version du backlog mais qui va il va être rechallengé pour avoir une meilleure granularité, pour avoir des tâches, des dépendances, des"
+ ],
+ [
+  1780,
+  "sous-tâches, et surtout, on verra après dans un deuxième temps, on en refait une deuxième version, on va expliquer pourquoi. Et là, si on regarde la structure d'un ticket, c'est un petit peu différent. Hop, par exemple là, le premier ticket c'est de faire le fil d'essai. Tu vois, il prend la même stratégie que toi, il fait aussi le fil d'en premier."
+ ],
+ [
+  1795,
+  "C'était a priori une bonne stratégie, mais c'était la seule que a priori t'as bien fait. Donc là, il a on a tout découpé avec plusieurs US. avec des us avec des dépendances et là on va on va rentrer dans des dans des granularités d'aller checker des checker du css est-ce qu'on a bien le composant etc etc donc on va on va on va alimenter un design système donc l'objectif c'est de chaque ticket à son incrément et c'est quand même beaucoup plus détaillé parce que l'objectif vous l'avez bien compris c'est que ce backlog on va le renéer aussi en automatique avec d'autres agents donc il faut il faut qu'ils aient vraiment toutes les toutes les informations on fait une troisième une troisième orientation parce qu'en termes de stratégie nous on a décidé de"
+ ],
+ [
+  1836,
+  "livrer des user flows complets c'est à dire que moi ce qui m'intéresse c'est pas de livrer reset password si j'ai pas fait la refonte de toute l'authentification ça n'a pas de sens donc finalement on va orienter le backlog pour dire ben moi je veux livrer tout tout ce qui tout ce qui concerne la connexion ensuite tout ce qui concerne etc donc ça a changé le sens du backlog parce que encore une fois l'objectif c'est que des agents s'emparent dans la liste de d'étiquettes et qui déroulent dans un ordre qui arrive à un résultat et se retrouve pas bloqué un moment."
+ ],
+ [
+  1866,
+  "Puis on vous cache pas que on voulait pas faire sortir une soirée aussi, donc il nous fallait un moyen de tout simplement s'arrêter, recommencer, sans gêner d'argent, enfin sans gêner de l'élèm peut-être. Et du coup, en fait, cette approche-là nous a permis de faire ça, et nous a permis de découper, s'y remettre, arrêter, partager le travail, splitter parfois."
+ ],
+ [
+  1884,
+  "C'était aussi assez intéressant de changer de techno, c'est-à-dire que toi t'étais sur Cursor, je m'en souviens à l'époque, t'étais sur Cursor. Moi, j'étais sur Open, j'étais sur Open Code. Ensuite, on est passé plutôt sur sur Cloud Code parce que, pour certaines raisons d'efficacité aussi, avec nos clients."
+ ],
+ [
+  1900,
+  "Donc, on avait des technos différentes, donc c'était assez intéressant d'avoir une trame et chacun voilà peut suivre. Dernier agent, la capacité d'évaluer. Là, on avait on avait une capacité d'évaluation qui était dite subjective. Donc, c'était il gérerait tout seul la manière Donc il arrive à l'objectif et un des évaluateurs qui est assez intéressant, ça va être la notion de pixel perfect parce que souvent on va dire dans les tests vérifie que c'est bien pixel perfect."
+ ],
+ [
+  1926,
+  "Sauf que un modèle fondamentalement probabiliste, c'est pas quelque chose qu'il comprend. Il est pas capable de, est pas capable de dire ça c'est pixel perfect. Donc il va falloir lui redonner la capacité de manière déterministe de de de faire le pixel perfect."
+ ],
+ [
+  1942,
+  "Donc bien sûr on travaille avec un agent. Il va nous il va nous on complète notre stratégie test. On découvre des super famos de de de de matching. Il a la capacité de faire des screenshots d'un côté et de l'autre, donc de la réalité et de ce qu'il a produit."
+ ],
+ [
+  1957,
+  "On applique un masque, on voit les pixels qui qui dépassent et ce rapport, ce rapport devient enfin cette les pixels qui dépassent deviennent un rapport et un signal pour le tour suivant. Donc ça c'est vraiment plutôt du harness Prompt engineering. On n'est pas là, on a plus parlé de context Prompt engineering, mais dans le harness Prompt engineering, cette capacité de faire des boucles de manière raccourcie avec de l'évaluation."
+ ],
+ [
+  1978,
+  "Donc, on s'est inspiré, on s'est inspiré de ça. Mais il y a un vrai truc sur le côté probabilistique vs déterministe, c'est-à-dire que un agent, il va être, un LLM va être fondamentalement probabiliste. Et côté, nous, on aime bien le déterminisme."
+ ],
+ [
+  1994,
+  "Quand on le disait au début, quand on lance un test, c'est vert, on aime bien appuyer sur le bouton, c'est vert. On vient de ce monde-là. Donc, l'objectif, c'est pas de les opposer. L'objectif, ça va être de travailler ensemble. C'est-à-dire que on va donner un rapport déterministe avec des technos déterministes on crée un rapport et on le redonne de l'autre côté à l'agent qui va travailler de manière probabiliste mais avec un avec avec un vrai sous-jacent déterministe et là on a recréé une capacité de tests de non-régression visuelle et donc à chaque étape il est capable d'avancer et et repasser et donc le mindset un petit peu de l'arnesse Prompt engineering c'est vraiment chaque erreur devient un signal mais il faut donner la capacité à l'agent de voir les erreurs alors les erreurs ça peut être divers on pourrait parler pas mal de On lui donne"
+ ],
+ [
+  2035,
+  "les logs de l'application, etc. Donc vous doutez, chaque erreur devient et du coup il manquait. C'était Maillon manquant pour avoir quelque chose d'un petit peu meilleur."
+ ],
+ [
+  2051,
+  "Donc, maintenant qu'on a tous les ingrédients, time to cook. Du coup, là, on l'a pas fait en live. Vous vous en doutez bien. On vous a fait une petite petite vidéo. Donc, comme vous l'a dit Jordan, moi je possède un curseur, mais en vrai, l'outil n'a aucune importance. Et là, ce que je lui ai demandé, enfin ce que je vais lui demander, c'est, je vous fais la GNES pour que vous compreniez bien."
+ ],
+ [
+  2070,
+  "J'ai le droit de créer une épique. Parce que bon, on a déjà l'agilité, ça marche à peu près bien. Pourquoi s'en extraire ? Et puis comme vous l'avez vu, qu'on crée un backlog finalement, Jira, Confluence, tout ça, on a ces outils-là à notre disposition et avec MCB, on s'en sort."
+ ],
+ [
+  2085,
+  "Donc là, je lui dis, crée une épique. C'est sur la search bar, la search bar, tu la connais, tu l'as déjà sur openwhite.org. Fais qu'une story pour l'instant, parce que c'est pour la démo et je voudrais que tu refasses le même design, la même fonctionnalité que ce qu'il y a déjà sur Localos 80/80."
+ ],
+ [
+  2101,
+  "Donc là, je lui donne ça. Après, du coup, il split des agents, enfin, il split des des des processeurs. Il part chercher tout ce qu'il a à chercher. Il interroge le système. Il interroge à base de documentation fonctionnelle ou technique qu'on a déjà fait par le passé."
+ ],
+ [
+  2116,
+  "Et c'est à ce moment-là que du coup, il me fait, il m'a fait du coup une story, une epic, pardon, une story. Et sur cette story, j'ai créé un plan. Alors le plan, on vous en a pas parlé, mais concrètement, c'est de rendre Plus précis, plus actionnable et plus près de l'implémentation, ce qui va réellement être fait quand il va builder."
+ ],
+ [
+  2138,
+  "L'avantage, c'est que du coup, on a trois niveaux, donc très macro avec l'épique, c'est très fonctionnel. On a la story où, vous le savez, c'est un incrément, c'est un peu plus précis sur les attentes. Et puis, il y a généralement des critères d'acceptance dedans, en tout cas, nous les a demandés. Et le maillon le plus fin sur lequel on va pouvoir lancer réellement un agent qui va n'avoir Quasiment que ça dans son contexte, c'est le plan."
+ ],
+ [
+  2162,
+  "Du coup là, on lance le plan. Donc au début, comme vous pouvez le voir, il n'y a pas la barre de recherche en bas, il n'y a pas la barre de recherche en haut à lier. Et cet Ibar, du coup, je lui dis, bah en gros, enfin, implémente-le, quoi, fais-le."
+ ],
+ [
+  2177,
+  "Donc je le relis, alors je le relis vite, bien sûr. C'est bon. Maintenant, fais-le. Et du coup, je lui ai vraiment dit concrètement. C'est pour ça qu'on peut splitter entre plusieurs développeurs et qu'avec Jordan, c'est pas entier le travail. Je lui ai vraiment dit, build de plan. Donc le Epic 12, Story 1, et c'est là où il est parti bosser."
+ ],
+ [
+  2193,
+  "Alors là, ça prend un temps. Ça dépend beaucoup de votre agent, enfin de votre LM derrière. Donc là, il part, il va faire son développement, il crée des trucs, il me plaît sa to-do list. Donc là, ça dépend vraiment du arnèe que vous utilisez, ça va pas être pareil, et de l'agent qui a derrière."
+ ],
+ [
+  2211,
+  "Mais en gros, il a créé la barre. Alors comme vous le voyez, vous l'avez pas forcément vu, mais la barre est pas du tout au bon endroit. Et à l'époque, on a, il est au milieu. À l'époque, on a créé Stalk. Le MCP Browser marchait pas tout à fait. Du coup, il était pas capable de faire des screenshots. Mais du coup, à chaque fois, votre agent, il est pas capable de faire un truc."
+ ],
+ [
+  2227,
+  "C'est vous, en tant que dev, comment vous travaillez ? Bah, avec vos yeux, vous regardez la différence. Donc, je donnais la capacité finalement à mon pauvre petit agent de réussir à faire la différence. Donc, je lui ai filé deux screenshots. Je lui ai dit, ça ressemble pas. Corrige, amende. Et globalement, c'est ce qu'il a fait."
+ ],
+ [
+  2243,
+  "Puisque vous allez le voir, il s'en sort. Il s'en sort, il met la complétion dans le plan et dans la story associée, et en fait c'est à peu près terminé. Il exécute, comme l'a dit Jordan, les tests de comment s'appelle, le harnais QE qui va faire les tests de différence D-HM."
+ ],
+ [
+  2262,
+  "Et ça c'est des outils qu'on utilise déjà pour ceux qui font du front. Vous faites déjà des tests de régression visuelle. On lui a juste donné la capacité de les exécuter lui-même et de regarder le résultat. C'est ce qu'il fait là. Il regarde le résultat. Il voit que ça ressemble à peu près. On avait bien un stretch goal quand même assez indulgent."
+ ],
+ [
+  2277,
+  "Et voilà, fin de l'histoire. On a développé le plan d'une story, d'une épique. Et à chaque fois, il a enregistré l'achèvement pour qu'on puisse reprendre à l'étape où on le souhaite. Oui, on met quand même un petit stretch goal parce que l'objectif du pixel perfect à 100% en fait, ça va faire beaucoup d'itérations."
+ ],
+ [
+  2297,
+  "Le décalage de la search bar de deux pixels sur le côté, je pense qu'on a atteint l'objectif 100. Sans en arriver là, donc on met quand même, on met quand même le petit, le petit threshold. Et effectivement, maintenant, on est capable. Le harness Prompt engineering, on n'est pas en retard."
+ ],
+ [
+  2313,
+  "C'est depuis février qu'on en parle vraiment. Non, on est en juin, mais ça se documente de plus en plus et les outils aussi vont dans ce sens-là, donc d'être en capacité de donner un maximum de feedback. Donc maintenant, avec le MCP Playwright, il est capable de vraiment faire des screenshots tout seul, d'avancer, de suivre les critères."
+ ],
+ [
+  2330,
+  "Donc il n'y a pas de souci. Il y a une petite chose qui nous intéresse quand même, c'est comme l'a dit Benjamin de temps en temps, on reprend la main, on reprend la main. Donc là, on a repris la main à quelque chose qu'au fur et à mesure on a automatisé. Mais justement, c'est une mentalité qu'on a, c'est-à-dire de toujours vouloir améliorer ce qu'on est en train de faire."
+ ],
+ [
+  2347,
+  "Donc, on a un petit skill, un petit, un petit. Skill est un petit agent qui va aussi monitorer tout ça. Donc quand on fait une session avec un une session de travail, donc on a une session, on a un contexte qui a été monté, on a on a on a dépensé des tokens pour avoir de la connaissance."
+ ],
+ [
+  2362,
+  "Dans dans cette session, on a aussi repris la main à des moments. Et là, l'objectif c'est que un agent regarde cette session et dit ben là t'as pris la main manuellement. Qu'est-ce qu'on a bien fait ? Qu'est-ce qu'on a mal fait ? Qu'est-ce qu'on pourrait améliorer dans notre harnais ? Est-ce que ben potentiellement là t'as repris ce que t'as fait à la main ? C'est peut-être un agent, un nouveau skill."
+ ],
+ [
+  2378,
+  "C'est l'orchestration qu'il faut revoir, c'est peut-être certaines parties de la documentation où il n'a pas trouvé. Donc vraiment, on essaie de, on va en appeler Sakaizen parce que dans la littérature côté Camban, côté Line, c'est déjà ça, d'autres personnes l'utilisaient déjà. On a encore une fois rien inventé, mais on va aller regarder qu'est-ce qui s'est bien passé, qu'est-ce qui s'est mal passé, où est-ce qu'on a pris la main."
+ ],
+ [
+  2397,
+  "On fait un super rapport, il nous fait des propositions. Alors on n'est pas obligé d'accepter toutes les propositions. L'objectif c'est pas ça. Pourquoi ? Parce qu'en fait on a observé quand même que dans les skills il y a une taille qui est qui peut être optimale. L'objectif, c'est pas d'avoir mille skills, mille agents dans nos outils, parce qu'il y a encore le contexte Windows et même une contexte Windows à un million de tokens, c'est plus du marketing, c'est plus du marketing que utile, puisqu'il y a toujours le phénomène de contexte rot qui fait que le LLM devient stupide au bout de cinquante mille, soixante mille, cent mille, cent mille tokens, ça va dépendre des, ça va dépendre des modèles."
+ ],
+ [
+  2431,
+  "Donc l'objectif, c'est un petit peu l'ascisse mort, quoi. C'est, il faut trancher, il faut être frugal, il faut se dire ah bah ça c'est une amélioration qui a du sens. On essaye de le faire entrer, et c'est comme ça qu'on a découvert le harness Prompt engineering. À l'époque, c'était pas du tout, c'était pas trop dans les papiers. Ça s'appelait, c'est sorti, c'est sorti bien plus tard."
+ ],
+ [
+  2448,
+  "Mais on retombe sur, on est retombé sur la même philosophie parce qu'on était toujours en train de se dire, si on fait quelque chose manuellement, ça veut dire que le copain à côté va faire quelque chose manuellement. Comment je fais pour que ça soit automatique, pour que on ne paye pas, que tout le monde ne paye pas, repaye pas le coût d'une D'une expertise ou d'une compréhension ou d'un insight qu'on a eu."
+ ],
+ [
+  2467,
+  "Dès qu'on a un insight, on fait une rétro et on essaie de l'entériner dans notre arnée. C'est ce qui fait que notre arnée aujourd'hui sur le Legacy code remediation, il est complet. Mais ça a été une question de temps. Il faut s'y mettre. Il faut s'y mettre et le compléter au fur et à mesure. Et puis finalement, même si les couplés, on continue de les mettre à jour, parce qu'on n'a pas taclé tous les types de projets Legacy code."
+ ],
+ [
+  2485,
+  "Et du coup, ça, ça se met à jour. Du coup, finalement, les amis, on l'a fait. Moi, j'étais enthousiaste, donc je savais qu'on allait le faire. De toute façon, c'était pas un sujet. Alors, on a fait mieux que le refaire, c'est-à-dire qu'on s'est approprié tout le fonctionnel et la technique, et du coup, on a refait une disco technique sur ce qu'on a produit, histoire de réavoir quelque chose d'ageur qu'on a documenté pour les prochains."
+ ],
+ [
+  2509,
+  "On a une stratégie de migration qui a été, en tout cas, qui a été documentée dès le début, sur lequel on a su contrôler le temps qu'on allait y mettre, on a su splitter les tâches, on a su s'arrêter, reprendre, changer d'agent. Échanger de l'ém donc c'était extrêmement intéressant et finalement on y a mis du temps ça n'a pas été magique ça a été très itératif mais on y a réussi donc ça a été plutôt contrôlé quand même dans l'ensemble donc c'est beaucoup plus contrôlé que la première phase et un gain de temps significatif parce que déjà en fait on n'avait pas envie de le faire enfin Jordan il a essayé il a fait une transformation d'une partie des contrôleurs pour faire pour faire du coup des de l'Exa mais c'est lourd"
+ ],
+ [
+  2549,
+  "c'est un peu chiant c'était pour faire un talk bon mais en vrai du coup là ça nous a donné un peu de fun un peu de un côté un peu ludique un côté de j'arrive à un enchaînement qui est beaucoup plus rapide qu'avant et c'est quand même gratifiant et puis globalement en termes de temps si on devait donner une estimation c'est l'ordre on va dire un peu plus d'un sprint donc finalement on dirait trois semaines on dirait deux semaines deux semaines parce que compter c'est plutôt fait le soir etc mais je sais plus combien de milliers de lignes il y a dedans mais peut-être 40 40 50 000 lignes de code quelque chose comme ça de base faut compter deux sprints"
+ ],
+ [
+  2591,
+  "je pense que c'est pas c'est c'est bien donc ce qui reste quand même assez intéressant parce que mine de rien pouvoir faire une fragment et en plus on était à trois avec avec avec Julien Tapie et puis Adrien Joly on en a pas pas fait autant Donc, si on peut faire une petite conclusion sur tout ça, c'est que finalement, finalement, l'IA n'a pas trop changé notre manière de coder."
+ ],
+ [
+  2612,
+  "À chaque fois qu'on essaye de se dire c'est cool, on va tester quelque chose avec une mentalité un peu plus web coding, en vrai, de vrai, on est rarement bien surprise, sauf sur des fois faire des belles images, voilà. Mais on va dire que sur notre travail sur lequel on maîtrise, nous, ça fait ça fait ça fait 15, 16 ans, 15, 16 ans qu'on bosse et puis 7 ans qu'on s'intéresse vraiment au Legacy code."
+ ],
+ [
+  2632,
+  "L'IA n'a pas vraiment, n'a pas vraiment changé grand chose. Par contre, ça a vraiment amplifié, ça a vraiment amplifié notre expertise parce qu'on a pu encapsuler notre expertise dans dans les agents et et pour le coup, on va quand même, ça va quand même beaucoup plus vite et ça l'amplifie parce qu'encore une fois, on a appris énormément de choses."
+ ],
+ [
+  2649,
+  "Nous on a des stratégies de Legacy code remediation, on les on les met à jour, mais il y a quand même pas énormément de littérature sur ces sujets-là. Après c'est du c'est c'est c'est du vécu, mais là mais là l'objectif c'est qu'on est capable de en faire de plus en plus. On apprend beaucoup plus de contexte, on voit beaucoup plus de stratégies, et donc finalement ça nous permet vraiment d'amplifier notre notre expertise et c'est pas du tout remplacé."
+ ],
+ [
+  2669,
+  "Et je ne pense pas je ne pense pas que alors maintenant il y a il y a mytheos mytheos 5 est fable. Je peut-être que cette phrase ça serait fausse sur. On essaye quand même. Il faut qu'on essaye quand même, mais j'ai un petit doute sur sur la capacité à remonter en compétences fonctionnelles, etc., etc."
+ ],
+ [
+  2684,
+  "Tous ces sujets-là, c'est c'est quand même c'est quand même très très très important. Merci à tous. Si vous avez des questions, n'hésitez pas. Je crois qu'il faut que je dise que dans l'autre salle, ils peuvent venir ici poser poser les questions. Donc je l'ai dit. Et on a mis un petit."
+ ],
+ [
+  2700,
+  "Alors sur sur le côté, c'est pour le feedback. C'est pour les c'est pour c'est pour les feedback. Merci, merci à vous. Si vous avez des questions, n'hésitez pas."
+ ],
+ [
+  2720,
+  "Et on a cinq minutes pour les questions. Questions. Ouais."
+ ],
+ [
+  2735,
+  "Alors. C'est un couple de plusieurs choses. En fait, il y a le MCP de Playrite. Playrite, Sorry. Oui, bon après, ça a été un concurrent très près sur les Tencent Wind."
+ ],
+ [
+  2751,
+  "Mais voilà, c'est Playrite. Et en fait, il est vraiment capable d'ouvrir un, d'ouvrir un browser en autonomie au-dessus de Chrome. Donc, il a accès, il a accès au network, à la console, il a accès à tout. Il peut faire des screenshots et il navigue en automatique. Et après c'est nos skills. Après c'est nos skills quoi faire, ouvre site, ouvre ça."
+ ],
+ [
+  2769,
+  "En fait tout ça c'est des questions d'outils et c'est des choses que t'as peut-être déjà mis en place. C'est-à-dire que c'est toute une question d'outils en fait. C'est-à-dire que l'agent va orchestrer, mais l'outil qui va faire le screenshot, que ce soit Playwright ou un MCP pour naviguer dans ton navigateur."
+ ],
+ [
+  2784,
+  "Après il y a un, il y a une appli npm en fait qui va faire le diff des écrans et oui ça c'est un produit qu'on a déjà et qu'on utilise déjà quand on fait les tests de non régression fonctionnelle en fait et c'est juste qu'on a branché ça dans la chaîne de valeur de l'agent mais là toute la mécanique la stratégie oui on l'a reconstruite on se base sur des outils existants pour l' mcp des outils existants pour les tests de non régression visuelle mais toute la couche de tests de non régression visuelle automatisée Ben oui, c'est une chaîne entre du skill, des agents, des outils MCP qu'on a recréé sur mesure pour le mettre dans notre workflow."
+ ],
+ [
+  2820,
+  "Ouais. Question plus pour faire bouger, si on veut dire, ça fait travailler avec les outils. Comment vous avez géré les revues de code directement dans ton studio, en fait, le code et tout le monde s'y prenait un peu pour évaluer et incrémenter des patrons."
+ ],
+ [
+  2839,
+  "Je laisse le pro de la revue de code. En fait, ça dépend beaucoup de la criticité de ton application et de l'engagement que tu as. C'est-à-dire que chez nos clients, on relie nos P.R. Mais ça veut dire que nos agents sont configurés de telle façon que les P.R. sont reviewés par des humains, quitte à empiler des P.R."
+ ],
+ [
+  2854,
+  "les unes après les autres, et que l'agent coordonne la gestion des conflits et le fait de faire avancer les P.R. On a aussi un agent qui est dédié à la revue de code. Donc quoi qu'il arrive, il passe. Et en fait, lui, cet agent bien configuré, Commit a l'ensemble du contexte du produit, Il voit des choses que parfois un développeur ne voit pas, et au contraire, il y a des choses qu'un développeur voit que l'agent va pas voir."
+ ],
+ [
+  2875,
+  "Donc, en fait, tout ça veut dire que c'est un choix d'équipe et d'entreprise de relire ou pas le code. Nous, on le fait parce qu'on estime qu'on est responsable de ce que l'agent produit. C'est un outil, et du coup, on structure nos paires pour qu'elles soient digestes."
+ ],
+ [
+  2892,
+  "Bon, toi, sur ton projet, t'as toujours 60 paires à lire constamment. Il y a quatre féclides qui valident, mais c'est un peu spécial. Il y a 18 développeurs. il y a 33 développeurs excuse-moi donc ils sont full agentique donc ça crée entre 50 et 70 paires par jour donc c'est un c'est un autre rythme voilà c'est un c'est un c'est un autre rythme on a fait aussi des tests on a aussi fait des tests avec avec vraiment plusieurs agents autonomes pas le vraiment le mode multi agents multi agents autonomes on peut aller jusqu'à 900 Codebase par jour personne est capable de review ça donc il faut Voilà, il faut être."
+ ],
+ [
+  2925,
+  "Les technos sont matures. Après, il faut voilà, son appétence, son appétence au risque. Nous, on relie tout. Et mais par contre, on met quand même une Spaghetti code aussi dans la review. On a, on remet une Spaghetti code. C'est important."
+ ],
+ [
+  2940,
+  "Ça ne fait finalement que très peu de bruit et ça va t'apporter parfois des insights intéressants parce qu'il va essayer de re comprendre les algo, re comprendre la logique, re comprendre les cycles de. Parfois essayer de simplifier. Ah oui, mais constamment."
+ ],
+ [
+  2957,
+  "C'est pas le même agent parce qu'il a. C'est un agent, mais tu vois, il y a l'agent développeur qui code, il y a l'agent reviewer qui review, et l'agent développeur avec les LLM qui est pas forcément le même que l'agent reviewer, etc. On mixe les choses un peu. Ouais, même même quand on est en local, par exemple, on va utiliser Claude pour coder et on va utiliser peut-être même Codex pour faire des reviews."
+ ],
+ [
+  2976,
+  "Ça va permettre de plus avoir les caches intercession parce que sinon on est un peu jugé parti même si chiffre LLM as juge quand tu devs tu veux tu veux quand même un feedback donc on peut utiliser un autre modèle pour avoir un feedback structuré ce rapport on le redonne de l'autre côté et puis maintenant les technos sont assez matures GitHub GitLab enfin font pas mal de presse sur GitLab Duo très très bonne chose aussi maintenant intégrée pour faire des reviews répondre aux issues vous utilisez enfin c'est copilote Copilote chez le client, nous on est très très GitLab sur nos projets en interne, mais ouais il faut faut vraiment s'intéresser à toute la à vraiment à toute la sac de production, sinon on va on va créer des goulots d'étranglement finalement."
+ ],
+ [
+  3016,
+  "Et le goulot d'étranglement des reviews était déjà présent était déjà présent, donc là il est vraiment amplifié. De toute façon ça crée des des tensions en amont en aval. Et on me dit dans l'oreillette que c'est terminé, donc encore une fois merci. J'espère qu'on est."
+ ]
+]

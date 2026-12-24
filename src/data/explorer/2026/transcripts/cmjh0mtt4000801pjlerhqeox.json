@@ -1,0 +1,318 @@
+[
+ [
+  10,
+  "Merci tout le monde, bienvenue. Donc j'ai commencé justement par faire tous les remerciements. Merci à vous de venir ici. Après on est un peu plus au frais, donc c'est bien. Puis l'apéro est juste après, donc ça vous permet de vous motiver. Merci à toute l'équipe d'Orga d'avoir sélectionné ce talk et d'être là. Vous êtes vraiment adorable, vous nous chouchoutez, donc vraiment c'est génial."
+ ],
+ [
+  28,
+  "Vas-y, je t'en prie. Il y a plein de places, installe-toi. Aujourd'hui, je vais vous parler d'un problème. Je pense qu'on a toutes et tous dans le monde du dev, c'est le setup de machine. Donc moi j'ai identifié trois use cases un peu classiques. Bah déjà le comment vous allez gérer votre cycle de vie de votre machine de dev, vous installez des outils, des frameworks, voilà que vous avez dont vous avez besoin, et puis vous devez gérer des gestion de montée de version et potentiellement des gestion de conflit."
+ ],
+ [
+  51,
+  "On l'a tous eu un moment donné telle version de Java, de Node, etc. qui rentre en conflit avec une version déjà préinstallée. Vous devez nettoyer vos machines et puis peut-être changer de machine. Enfin, je vous le souhaite que de temps en temps votre boîte vous permette de changer de machine et on recommence, on réinstalle tout alors qu'on s'était pris la tête à tout installer."
+ ],
+ [
+  68,
+  "Puis peut-être que comme moi, vous avez plusieurs machines. Moi aujourd'hui, je donne mon talk sur un MacBook perso, mais j'ai aussi un MacBook au boulot. Et puis, ben, j'ai des outils en commun. Et de nouveau, je réinstalle ces outils encore et encore. Voilà. Ça, c'est typiquement, je pense qu'on a tous et toutes au moins rencontré ça."
+ ],
+ [
+  83,
+  "Un autre cas assez classique : onboarding dans une nouvelle mission, un nouveau projet, voire démarrage d'un projet Open Source. On a toutes les problématiques précédentes. Et souvent. On a des projets, on nous dit surtout monte pas de version, sinon ça va tout péter et tout ça. Donc on fige la version, mais nous on aimerait bien continuer à utiliser une version par exemple plus récente de Java."
+ ],
+ [
+  100,
+  "Je suis un développeur Java au fait. Ou accélérer l'onboarding sur un projet, de pas avoir des tickets, jira à faire dans tous les sens pour accéder à tel outil, tel frameworks, tel port ouvert, etc. Bref, tout l'enfer de l'onboarding sur un projet ou une équipe. Et puis peut-être que vous l'avez déjà rencontré."
+ ],
+ [
+  117,
+  "Moi je suis beaucoup de projets Open Source comme nous tous, et parfois on voit un un petit truc à corriger, on se dit allez j'aime bien ce projet, je vais le corriger. Puis là on regarde le contributing quand il y en a un, mais il n'y en a pas toujours, et on se rend compte qu'en fait faut installer plein de trucs et que bah soit j'ai pas le droit d'installer, soit j'abandonne parce que je sais pas l'installer."
+ ],
+ [
+  132,
+  "Et puis au final je ne fais pas sa contribution. Donc ça c'est un cas assez assez fréquent. Et la dernier use case que moi je vois souvent c'est quand on veut tester ou expérimenter un truc. On va retrouver un peu la même déroulé, on va vouloir tester un outil ou une version différente d'un outil, pareil pour les frameworks."
+ ],
+ [
+  148,
+  "On va Potentiellement reproduire un test qui est sur un environnement pour éviter le ça marche sur ma machine donc je sais pas environnement de recette j'ai peut-être pas la même version pourquoi pas être iso production en évitant d'aller coder sur la prod alors je mets un point d'interrogation parce que bien sûr c'est au matériel prêt enfin soit si vous avez des laptops aussi puissants que votre prod soit c'est votre prod qui est pas puissante soit c'est vos laptops vous avez beaucoup de chance et puis peut-être faire une manipulation risquée on l'a vu dans le monde maintenant de l'ia c'est peut-être le seul moment où je vais parler d'ia sur ce taul désole On peut se retrouver avec un petit RM-rf à la racine d'un disque."
+ ],
+ [
+  181,
+  "On est peut-être content si c'est pas notre laptop qui a ça. Donc ce qu'on voudrait, c'est un outil qui nous permet de gérer tous ces use cases. Un outil un peu magique qui fait tout ça. Je vous propose un découverte aujourd'hui, c'est les Dev containers de Microsoft. Alors nous on va le voir dans VS Code, mais on va voir que ça s'applique ailleurs."
+ ],
+ [
+  196,
+  "Donc l'idée, ça c'est le schéma d'architecture un peu global que fournit Microsoft. Vous avez votre VS Code qui va tourner sur votre machine. Il y a d'autres moyens de le faire tourner dans un navigateur, mais là on va s'intéresser à à la façon de le tourner sur notre machine, car sa config, ses plugins, son thème, etc., qui accède à votre source code en local et qui va déléguer à un conteneur avec un VS Code serveur cette fois qui va avoir sa propre instance, ses propres configuration management, son propre filesystem, va lui déléguer tout plein de choses et notamment l'installation de tous ces outils que l'on a besoin."
+ ],
+ [
+  226,
+  "Le code source, soit vous le clonnez dans le conteneur, c'est pas génial parce que vous avez deux versions. Moi, ce que je fais, c'est que je fais un volume mount, comme il y a sur le schéma que vous voyez. C'est un peu moins performant, on passe par un point de montage, mais au moins comme ça, sur votre host, qui est votre machine, vous pouvez accéder directement à votre fichier source sans devoir faire un push avant depuis votre conteneur."
+ ],
+ [
+  244,
+  "La config de base et les connaissances que vous devez avoir. Config de base, il va falloir un runtime de conteneur. Bien sûr, prenez Docker, ce sont les meilleurs, mais sinon, au cas où, juste parce qu'il y a Philippe qui est au premier rang, donc je suis obligé, sinon il me tape après. Il y a aussi Podman, etc., plein d'autres. Vous pouvez utiliser."
+ ],
+ [
+  259,
+  "Va falloir connaître un petit peu Docker, Docker compose. Vous allez voir, moi je suis pas un expert. C'est vraiment très très simple. Vous pouvez utiliser Docker Desktop, Podman Desktop, bref un truc pour gérer vos images, vos conteneurs, vos volumes, ce que vous voulez. Ça c'est vraiment facultatif. Moi aujourd'hui je suis sur Mac, j'ai Docker Desktop, mais vous pouvez bien sûr le faire sur Windows ou Linux, ça marche tout aussi bien."
+ ],
+ [
+  279,
+  "Ok, c'était la partie slide. Maintenant on va faire que la partie démo. Alors, oula. Donc, est-ce que c'est assez gros ? Je parle de l'écran. Moi, je sais que je suis déjà trop tard. Au fond, vous voyez ou pas ? Un peu plus ?"
+ ],
+ [
+  295,
+  "Encore un peu ? Non, c'est bon. Ok. Donc moi, je suis Dev Java. Alors, ce que je vous montre aujourd'hui sur du. Du Java, mais PHP, Rust, Go, enfin ce que vous voulez. Vous pouvez faire même du JavaScript si vous aimez vous faire mal, mais vous pouvez le faire aussi. Donc, jusqu'à là, ou encore pire. Donc moi, je suis du Java."
+ ],
+ [
+  310,
+  "Je suis sur ma machine. J'ai pas de Java qui est installé. Ok. Si je fais pareil, Maven, j'ai pas Maven. Donc moi, j'ai besoin de ces deux outils. Donc soit je les installe, soit je vais utiliser Dev containers. Pour utiliser Dev containers, j'ouvre la commande palette de VS Code et j'ai un Dev containers, un Dev containers configuration management file."
+ ],
+ [
+  329,
+  "Je choisis ça. C'est les premiers accès Internet. Donc là, je peux soit l'ajouter dans mon projet, soit dans mon user home. Je vous conseille le projet. L'idée, c'est que ça suive votre projet parce que vous voyez, l'idée, c'est que votre projet soit autonome sur sa configuration management. Donc j'ajoute dans mon workspace. Et là, il me propose des templates. Je vous dis, je veux faire du Java."
+ ],
+ [
+  344,
+  "Moi, je suis développeur Java. Un template, c'est quoi ? C'est qu'il va me préconstruire un fichier de configuration management. Donc, ça tombe bien, il en a un. Et j'ai des options que je peux choisir. Donc là, c'est mes versions de distribution Debian, parce que du coup, j'ai enfin le template Cinnamon Debian."
+ ],
+ [
+  359,
+  "Et de Java, donc je vais faire la 25 ici. Je vous dis, moi, je suis un enfant de Maven. J'installe Maven. Après, j'ai des features. Je vous dirai juste après à quoi ça sert. Là, je les sélectionne pas et je finis par OK. Donc, il va me créer un beau fichier. On voit que là, il me propose de le rouvrir dans un conteneur."
+ ],
+ [
+  374,
+  "Qu'est-ce qui va se passer ? Il va me rouvrir mon VS Code et le terminal. Il va en fait run une image qui va être avec tout ce que j'ai demandé d'avoir. Donc Java, donc Maven. Comme ça prend un peu de temps et que je suis pas sûr du réseau qu'on a aujourd'hui, je l'ai déjà Pré-ouvert."
+ ],
+ [
+  390,
+  "Donc là, je l'ai ouvert. On le voit ici sur en bas. Je suis en mode dev containers. Tout à l'heure, j'étais sur ma branche directement. Ok. Donc, on va grossir un petit peu. Donc, du coup, il m'a créé ce fichier. Donc, un fichier dev containers, c'est quoi ?"
+ ],
+ [
+  405,
+  "J'ai la tribune name. C'est ma configuration management. On retrouve ce name qui est ici en bas. L'image, c'est l'image que va être utilisée dans mon conteneur. Là, je prends une image pré définie Microsoft parce que je suis dans mon template. Vous voyez, je retrouve mon Trixi et mon 25. Les futures, je vous expliquerai après, mais retenez qu'en gros, ça m'installe Maven."
+ ],
+ [
+  422,
+  "Et puis derrière, j'ai d'autres options qu'on va voir tout au long du talk. Donc déjà, on va vérifier si maintenant je suis un peu mieux. J'ai bien Java, je suis bien en 25. Donc ça, c'est cool. Est-ce que j'ai toujours mon Maven qui est là ? Maintenant, j'ai mon Maven. Et puis pour vous montrer quand même que je ne suis plus sur mon macOS, voyez, je suis bien sur une Debian."
+ ],
+ [
+  443,
+  "Je suis plus vraiment sur mon macOS. Je suis vraiment connecté à mon conteneur et je suis sur une Debian. Et du coup, Je peux, si j'ai envie, maintenant, tac, je peux lancer un script et ça fonctionne. Donc voilà, là déjà en quelques minutes, j'ai mon ma config qui fonctionne et je peux faire du Java."
+ ],
+ [
+  462,
+  "Alors je vous l'ai dit, je vais vouloir installer d'autres outils. Et je vous ai parlé des futures. En fait, une future ça va être quoi ? Ça va me permettre d'installer des outils qui ne seraient pas dans l'image qu'on me propose. Donc ça sont les features. Donc soit je les utilise directement là quand je suis en mode un peu next next next en mode wizard avec mon template, sinon je peux les rajouter après."
+ ],
+ [
+  483,
+  "Donc là c'est encore un dev containers. J'ai toujours mon image ici. Cette fois je pars d'une base de base de chez Microsoft. Donc là j'ai juste la distro. J'ai pas Java, j'ai rien du tout. Et les features ça me permettent d'ajouter à mon image et donc à mon dev containers des outils sans devoir moi-même créer une image."
+ ],
+ [
+  500,
+  "Donc du coup là j'ai une feature Java. Cette fois je vais installer Java 26. Je veux toujours installer Maven et je donne une version. Et puis en plus, ce que j'en profite pour installer Jbang, qui est un frameworks de scripting en Java. Si vous ne connaissez pas, regardez, c'est vraiment rigolo. Avec SD Kamal et comme il a besoin de SD Kamal, il va aussi m'installer SD Kamal."
+ ],
+ [
+  517,
+  "Donc j'y gagne. On voit aussi que on peut du coup commencer à configurer des choses. Jbang, par exemple, permet en Java de ne plus avoir de pom.xml ou de fichiers Gradle de config. Comment je gère mes dépendances ? Comment je vais pouvoir le faire ? Bah, je vais pouvoir le faire avec en installant des extensions."
+ ],
+ [
+  533,
+  "Donc ça. C'est ce que j'ai ici. Là, j'ai choisi d'utiliser l'extension Git Bash Dev et VS Code. Et ça, du coup, une fois que, encore une fois, je l'ai déjà pré-lancé, je suis dans le mode Dev containers. Avec mon extension, il y a bien marqué qu'elle est activée en mode Dev containers. Donc, j'y vais y avoir accès."
+ ],
+ [
+  548,
+  "Et puis, vous avez vu aussi, je peux configurer d'autres options de mon VS Code, notamment maintenant que j'ai un Java 26, je lui fais utiliser par VS Code. Si vous utilisez un autre IDE, j'en parlerai. Vous avez les mêmes blocs de customisation par type IDE. Du coup."
+ ],
+ [
+  563,
+  "On va quand même regarder si je vous mens pas. Java moins moins version. Je suis bien passé en 26. Et pareil, Jbang. Je suis sur la 138 ou la 139, je ne sais plus, la 138. Donc j'ai bien mon outil qui est installé. Donc du coup là, je commence à pouvoir installer mes outils."
+ ],
+ [
+  578,
+  "Encore une fois, c'est juste de la configuration management. Donc ça, je peux le commit avec mon projet, le taguer, le version management. Ça va suivre l'évolution de mon projet, de mes montées de version. Donc comme moi, je veux vouloir fixer quelque chose. Si malheureusement, je fais encore du Java 8, quelqu'un qui fait du Java 8 ici ? j'ai respect voilà tu mets Java 8 et pouf tu peux le faire te faire mal à faire un peu de Java 8 et repartir après en Java Maintenant, qu'est-ce qui se passe si je n'ai pas de futur disponible pour un outil ?"
+ ],
+ [
+  604,
+  "Mettons que moi je veuille installer un outil, la CLI de OVH par exemple. J'ai pas de futur qui existe. Du coup, pour faire ça, on va utiliser l'attribut postCreateCommand. Donc, encore une fois, je voulais précharger. Là, je suis toujours dans mon dev containers. J'ai toujours mon image base qui est là."
+ ],
+ [
+  622,
+  "Et du coup, là, j'ai deux moyens d'installer un outil. Avec l'attribut post-create-commande, il va se passer quoi ? C'est qu'à la fin de l'exécution du démarrage de votre conteneur, il va lancer ses commandes. Donc, soit vous appelez un script. Donc là, j'ai fait un script très bête qui installe la CLI d'OVH."
+ ],
+ [
+  637,
+  "Soit vous pouvez même lancer des commandes en sachant les outils qui sont installés dans votre conteneur. Moi, je sais que j'installe GIBANG. Je sais que GIBANG me permet d'installer des apps. Donc là, je fais GIBANG APP SETUP et GIBANG APP installe Javelite, qui est un portage de Streamlit en Java. Et je sais que ça a fonctionné parce que j'ai GIBANG dans mon conteneur."
+ ],
+ [
+  654,
+  "Derrière, j'ai laissé la feature ici, les deux mêmes features, et vous voyez qu'en plus, si j'ai besoin de configurer des choses sur mon conteneur, bah, je vais pouvoir utiliser l'attribut remote env, et là, typiquement, je lui donne le pass où GBank installe ses applications, pour que je puisse après les utiliser de manière complètement indépendante."
+ ],
+ [
+  670,
+  "Le reste, je l'ai pas changé. Une fois que j'ai lancé ça, enfin, une fois que As-code a lancé ça automatiquement pour moi, bah, du coup, si je lui fais, si ça veut bien écrire, ah, ça veut pas écrire. Ok, il faut juste qu'il se reconnecte. À mon Docker Desktop, voilà."
+ ],
+ [
+  687,
+  "Merci. OVH Cloud version. Je vais durcir j'ai 25 secondes entre chaque commande, mais normalement il va à peu près bien fonctionner. Ok."
+ ],
+ [
+  703,
+  "OVH. Ok, je sais même pas quel est le nom de ma boite. Vous auriez pu me le dire quand même. Putain, la honte. De toute façon, vu comment il ram, je vais le laisser de côté ce compteur, mais je vais au moins vous montrer que j'ai installé. Voilà, donc je l'ai bien installé. JavaLite, je l'ai aussi installé."
+ ],
+ [
+  718,
+  "On peut faire le petit test, mais là, je pense que je vais surtout quitter ce conteneur si à chaque fois que je tape quelque chose, j'attends cinq secondes. Sur un taux de vingt minutes, ça va être compliqué. Ok, ok, bon, ok."
+ ],
+ [
+  737,
+  "Croyez-moi, il est installé. Donc, le post-script command, c'est bien. Mais par contre, du coup, il va vous installer votre votre outil à chaque fois que vous allez lancer le conteneur. Et surtout, c'est que si vous voulez plusieurs projets qui partagent cet outil, vous allez devoir l'installer en post-créant create command sur tous vos projets."
+ ],
+ [
+  755,
+  "Donc, l'idée, c'est de pouvoir faire une feature, au même sens que les autres features. Pour faire une feature, vous pouvez déjà commencer par la créer localement. Alors, une feature locale, c'est quoi ? Bah, c'est un répertoire qui a le nom de votre feature dans le répertoire dev containers. Derrière, vous lui mettez un petit dev containers où vous allez décrire ce que fait cette future."
+ ],
+ [
+  772,
+  "Donc, dans mon cas, je décris un peu. Et là, les options, c'est, si vous vous souvenez, vous voyez, j'avais qu'il l'installait, c'est les trucs qu'on met dans la future, dans le corps de la structure JSON. Ça me permet de mettre des options. Donc là, dans mon cas, j'ai juste mis la cible du processeur, mais on peut imaginer plein d'autres choses."
+ ],
+ [
+  792,
+  "Et une fois que j'ai fait ça, En fait, je vais pouvoir la référencer dans mon dev containers. Alors, ce que je vous ai pas dit, c'est que si vous mettez un script install.sh, donc qui s'appelle install.sh dans votre feature, il va automatiquement être exécuté à l'activation de la feature. Et donc ici, dans ma liste de features, pour la référencer de nouveau, là, je peux dire c'est une feature locale, donc je fais point slash et je l'exécute, en espérant que cette fois, quand j'attape, ça y est un peu plus vite."
+ ],
+ [
+  817,
+  "Oui. Et du coup, ma CLI, elle est toujours installée, mais du coup, c'est vraiment plus J'ai plus de post create command ici. Donc j'ai résolu post create command, mais je dois toujours mettre à jour tous mes dev containers quand je veux mettre à jour, par exemple, la version de mycielite."
+ ],
+ [
+  834,
+  "Moi, je voudrais une vraie feature. Pour ça, c'est assez simple. Pour faire une vraie feature, vous allez sur l'orga dev containers, vous clonnez le feature starter. Moi, c'est ce que j'ai fait. Et quand vous le clonnez, vous arrivez avec une arborescence de sources qui ressemble à ce que je vous ai montré avant."
+ ],
+ [
+  849,
+  "Dans le src, vous avez le nom de votre feature, qui est le nom du sous-répertoire. On retrouve le dev containers future json, le install.sh, et puis qu'à la packaging, la mettre à distribution. Et là où ils sont sympas, c'est que dans GitHub, vous avez un workflow release qui fait tout ça pour vous. Donc vous poussez le code, vous mettez sur la main."
+ ],
+ [
+  865,
+  "Moi, je l'ai déjà fait. Je me retrouve ici future dev containers talk reversecloud CLI. Et pour l'utiliser, ça va être tout simple. Je prends mon lentille sèche parce que ça c'est un peu trop long. Non, c'est pas, c'est pas prendre mon lentille sèche. Je l'avais déjà sélectionné. J'ai remplacé ma future locale par cette fois ma future remote."
+ ],
+ [
+  881,
+  "Donc, voyez, là, j'ai plus de post-create commande, je l'ai plus en local non plus. J'ai vraiment une vraie feature facile à distribuer. Et donc là, chaque projet choisit d'utiliser la 1.0.0, la 1.1.0, etc., etc. Là, j'ai vraiment une expérience pour vraiment déployer les outils que je veux."
+ ],
+ [
+  896,
+  "Vous pouvez voir un autre cas. C'est cinq minutes. C'est de vous dire, ok, c'est bien, mais moi, la future fait pas exactement ce que je veux. J'voudrais vraiment une config à moi. Ben, vous pouvez faire ça grâce à la définition d'un Docker. Imaginons que j'installe très complexe."
+ ],
+ [
+  911,
+  "Ben, vous remplacez l'attribut image par l'attribut build et sous attribut Docker. D'ailleurs, vous ciblez un Docker que vous mettez toujours pareil à la racine de votre dev containers. Alors moi, j'ai fait un truc, cachez les yeux, vraiment pas joli, très simpliste, mais voilà, ça installe encore ma CLI."
+ ],
+ [
+  926,
+  "Et ce qui va se passer, c'est que quand je vais rouvrir VS Code. Avec le Dev containers Mode, il va d'abord builder l'image, puis la lancer. Donc du coup, toujours pareil, j'ai déjà fait pour vous. Vous vous doutez que je me retrouve avec ma cielack qui est toujours installée."
+ ],
+ [
+  941,
+  "Mais là, je retombe dans le truc du : ok, si je veux modifier un truc, il faut que je modifie tous les Docker de tous les projets qui ont ce truc-là. Bah non, parce que j'ai juste à build cette image, la push sur une registrie privée ou publique. Moi, j'ai choisi une privée sur Arbor chez OVH Cloud."
+ ],
+ [
+  957,
+  "Et donc du coup, comme vous voyez ici Je suis repassé sur l'attribut d'image et là j'ai l'image correspond au Docker que je vous ai montré juste avant et du coup de nouveau j'ai tout ce qu'il faut qui est installé donc là c'est assez simple à gérer je peux vraiment le faire imaginons que vous ayez une config un peu plus complexe genre il vous faut une base de données mais ça vous ennuie de que tout le monde pop une base de données parce que tout le monde en a pas besoin bah vous pouvez faire par exemple un Docker compose alors j'ai pris cet exemple là pour que ce soit parlant mon Docker compose Encore une fois, masquez-vous les yeux si vous êtes des experts et des expertes Docker."
+ ],
+ [
+  989,
+  "Il est très simple. J'ai deux services. Un qui définit mon Dev containers, c'est le service principal. Donc là, je pointe sur l'image que j'ai définie avant, tant qu'à faire, et je mets un autre service qui pop une DB PostgreSQL. Ok ? Ce qui est important, c'est qu'ils partagent le même network. C'est ça qui est important. Et dans votre Dev containers, vous remplacez encore une fois l'attribut image par un autre attribut qui s'appelle Docker Compose File."
+ ],
+ [
+  1010,
+  "Vous ciblez votre Docker Compose File. Vous indiquez dans le Docker Compose File Quel est le service principal qui a l'image de Dev containers ? Et puis après, tout le reste c'est pareil. Moi, j'ai juste mis ici une feature PostgreSQL client pour vous montrer que effectivement, quand je suis dans ce mode-là, j'ai bien un client PostgreSQL installé."
+ ],
+ [
+  1027,
+  "Enfin, j'ai bien une base de données PostgreSQL installée. Donc voilà pour les petits moyens pour arriver à faire de la config. Autre chose, peut-être que tout ce que je vous ai montré, vous voyez beaucoup de JSON, vous dites ouais, mais il faut d'abord faire tout le JSON et puis le faire, etc."
+ ],
+ [
+  1042,
+  "Tu vas montrer un template. Moi, je voudrais faire mon propre template. Là encore, c'est assez simple. Vous allez sur le regard dev containers template starter, vous la forquez, et là, on va retrouver la même logique que tout à l'heure. Src nom du template, c'est le sous-répertoire. Dans mon cas, Java coding. On retrouve un truc qui décrit mon template ici avec mes options."
+ ],
+ [
+  1060,
+  "Vous savez, quand j'ai choisi Tricie vingt-cinq, etc. Et le template, il est dans un point dev containers avec un dev containers. C'est exactement le fichier que j'ai depuis le début. La seule différence, c'est que je peux m'amuser ici. Avec mes options que je définis là, le Trixie, le Java version, etc., pour que ce soit un peu plus dynamique."
+ ],
+ [
+  1076,
+  "Et pour l'utiliser, c'est hyper simple. Alors pareil, je vous ai pas montré, mais il y a encore un GitHub Flow qui vous permet de le release et de le mettre à dispo. Et du coup, une fois qu'il est poussé, on fait la même chose que tout à l'heure. J'ajoute une configuration management toujours dans WordPress."
+ ],
+ [
+  1091,
+  "Au lieu de prendre une pré définie, je mets mon propre template. Je fais OK, et si Internet est gentil avec moi, ça devrait me créer un fichier. Tout prêt à l'emploi. Voilà. Donc je le rouvre pas parce que c'est exactement comme tout à l'heure, mais vous avez vraiment le même fichier de configuration management."
+ ],
+ [
+  1107,
+  "Donc ça, pour le distribuer, c'est plutôt sympa. Une des dernières choses que je veux vous montrer, c'est même la dernière chose que je veux vous montrer. Là, j'ai encore du JSON. J'ai encore beaucoup de JSON. J'ai peut-être pas envie que les gens le modifient, ou j'ai peut-être pas envie de leur imposer des choses à devoir connaître ce qu'il faut configurer."
+ ],
+ [
+  1124,
+  "Moi, j'aurais une image où j'ai tout, tout, tout. Mes features, mes trucs de remote env, machin, tout ça. Je veux pas le faire. Eh bien, ça c'est possible. Vous pouvez prendre n'importe quel dev containers, là c'est celui qu'on a depuis le début, et vous installez la CLI. Alors moi je l'ai pincée sur ma machine."
+ ],
+ [
+  1139,
+  "J'installe dans un dev containers. Je fais l'inception parce que je vous ai dit j'installe rien sur ma machine. Et si vous lancez cette commande, donc dev containers build moins moins workspace/folder, c'est l'endroit où il y a votre répertoire point dev containers. Vous choisissez de push ou pas l'image en automatique sur une registrie publique ou privée."
+ ],
+ [
+  1154,
+  "Encore une fois, moi j'ai pris celle de OVH. Vous Démarre le truc, ça va builder l'image, ça va la pousser. C'est pas ce qui est le plus intéressant. Et derrière votre config va se résumer à deux lignes. C'est le nom de votre config dev containers et l'image que vous voulez utiliser. Et là encore, j'ai vraiment comme depuis le début, j'ai tous mes outils, j'ai ma CLI, etc."
+ ],
+ [
+  1173,
+  "Et là, pour moi, on est vraiment sur le \"tu onboard\", t'as tout ce qu'il faut, t'embêtes pas, t'auras le temps de voir quels sont les outils qu'il faut prendre. Comme je suis quasiment à la fin, j'ai quand même prendre le temps de résumer. Donc, non. La paf, elle me coupe l'écran. Non, c'est fini."
+ ],
+ [
+  1188,
+  "Alors, ah, merci. Je sais pas si c'était important. Vous avez vu, il faut connaître quelque chose un peu en dev containers. Il faut pas être expert ou experte, mais c'est bien de connaître un peu. Il faut une machine avec. Pas mal de RAM, vous avez vu là, j'ai eu un gros lag. Alors moi, j'ai 10 VS Code de lancer connectés à mon Docker Desktop, donc forcément, ça me prend un peu de RAM."
+ ],
+ [
+  1208,
+  "Mais voilà, faut quand même le savoir. Potentiellement, le mode offline est compliqué à avoir. Dès que vous allez faire une micro-modif à votre dev containers, il va vouloir rebuild l'image. Si vous avez des dépendances qui doivent être pris d'internet, vous vous retrouvez dans le train SNCF avec le wifi de la SNCF à donner des choses qui sont pas rigolotes."
+ ],
+ [
+  1224,
+  "Je vous le dis tout de suite. Potentiellement, vous avez des problèmes avec votre environnement dev. À vous de voir si ça vous choque. Moi, ça me fait marrer de devoir débuguer mon environnement dev. Ça vous fera peut-être pas marrer. Et puis l'intégration de l'intelligence ID est pas top. Je fais juste rapide. Il faut déjà Ultimate, donc ça c'est un premier frein."
+ ],
+ [
+  1240,
+  "Et deuxièmement, pour l'instant, ils ont un gros bug, c'est que vous êtes obligé d'installer les plugins en local sur votre machine. Pour moi, c'est pas ça le dev containers. J'ai rien à installer. Je suis content. J'ai ouvert une issue. Je l'ai eu juste avant, là, deux heures avant le talk. Elle est passée de déclarée à in progress."
+ ],
+ [
+  1255,
+  "Donc c'est cool. Ils vont le faire. Je suis assez content. Et très rapidement pour moi, moi j'ai fait une orga où je mets tout dans mes templates, mes fichures, tout, tout, tout, tout, tout ce que j'ai besoin. C'est nickel pour le perso. J'ai rien installé sur ma machine depuis deux ans, donc je suis hyper content. C'est pas pas faire pour le pro, je vous l'ai dit."
+ ],
+ [
+  1271,
+  "J'ai un gros travail sur mon Optin Dimash, vous avez vu, je suis pas ceinture noire et j'aimerais l'utiliser dans des C2 plus tard. Je passe le côté qui je suis. Moi, je suis dispo encore jusqu'à demain. Pareil pour VHS Claude. Oui, on a des vœux de chers. Venez me voir, je vous expliquerai comment bénéficier de 200 euros pour tester tout ce que je vous ai montré sur les Registrylia, Docker, pas Docker, Kubernetes, pardon, etc."
+ ],
+ [
+  1293,
+  "Oui, je fais aussi Docker. Ça, ce sont les liens que j'ai utilisés pour construire ce talk. J'ai notamment trois blog posts qui vont vraiment deep dive dans les Dev containers. Si vous voulez voir tous ces liens, prenez les QR codes, ce sera plus simple. Celui des slides. Comme ça, vous avez tout. Et comme on disait au début, donnez des feedbacks, pas qu'à moi. Si vous voulez m'en donner, je serai hyper content. Mais pensez à tous les autres speakers."
+ ],
+ [
+  1308,
+  "Ça aide à améliorer le talk. Désolé pour le dépassement de deux minutes."
+ ],
+ [
+  1329,
+  "Si j'avais dû. Oui. Alors, la question c'est comment je fais pour faire tourner des tests dev containers d'un Dev containers. Eh ben, je l'ai pas montré, mais ça marche."
+ ],
+ [
+  1345,
+  "Moi, j'ai le cas aussi avec les tests dev containers qui me lancent, qui utilisent Quarkus, qui utilisent du coup un similité dev containers. Notamment qui me lançait un Kubernetes dans mon dans mon truc. Enfin bon, il y a un truc qu'il faudra qu'il faut faire. Pardon. C'est pas là, c'est là. Je l'ai pas montré."
+ ],
+ [
+  1360,
+  "C'est, il faut passer par cette feature là, faire du Docker in Docker. Ouais, ça fonctionne très bien. Le seul problème que t'as, c'est quand tu vas devoir forwarder des ports qui tournent sur ton Docker in Docker. Moi, le Kubernetes, merci Aurélie, à m'a aidé."
+ ],
+ [
+  1376,
+  "J'ai fait un forward port, sinon je pouvais rien faire parce que du coup, remonter jusqu'à l'host pour récupérer le port, c'est très compliqué. Les tests dev containers, ça marche bien tant que t'as pas besoin d'accéder. Depuis l'ouest, t'as des choses, mais sinon, ça marche."
+ ]
+]

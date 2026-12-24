@@ -1,0 +1,68 @@
+---
+import { speakerNames, type ExplorerTalk } from '../../explorer/program'
+
+interface Props {
+    talk: ExplorerTalk
+    note?: string
+}
+
+const { talk, note } = Astro.props
+---
+
+<article class="talk-card" style={{ '--category': talk.category.color }}>
+    <p class="meta">{[talk.category.name, talk.format].filter(Boolean).join(' · ')}</p>
+    <h3><a href={talk.url}>{talk.title}</a></h3>
+    <p class="speakers">{speakerNames(talk)}</p>
+    <p>{note ?? talk.intro}</p>
+    <p class="meta">{[talk.when, talk.room, talk.videoId && 'Replay'].filter(Boolean).join(' · ')}</p>
+</article>
+
+<style>
+    .talk-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--s-2);
+        height: 100%;
+        padding: var(--s0);
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--category);
+        border-radius: var(--border-radius);
+        background-color: var(--background);
+        transition: border-color var(--animation);
+
+        &:hover,
+        &:focus-within {
+            border-color: var(--category);
+        }
+    }
+
+    h3 {
+        font-size: var(--fs1);
+        line-height: 1.25;
+    }
+
+    a {
+        color: var(--text);
+        text-decoration: none;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+        }
+    }
+
+    .speakers {
+        font-weight: 600;
+    }
+
+    .meta {
+        color: var(--text-subtle);
+        font-size: 0.875rem;
+
+        &:last-child {
+            margin-top: auto;
+        }
+    }
+</style>

@@ -1,0 +1,638 @@
+[
+ [
+  10,
+  "Bonjour à tous, j'espère que vous allez bien. Bien. Moi, je suis super content d'être ici à Montpellier pour vous parler un petit peu d'une stratégie DST même de développement qui est extrêmement intéressante et surtout dans le monde d'aujourd'hui."
+ ],
+ [
+  30,
+  "Je vais commencer par me présenter. Du coup, je m'appelle Pierre Zem, je suis ingénieur chez Clever Cloud. Donc, Clever Cloud, c'est un Fournisseur de cloud européen, on a un stand qui est à côté de la nourriture, donc n'hésitez pas à passer nous voir après après avoir attrapé une petite assiette."
+ ],
+ [
+  51,
+  "Et je travaille sur tout ce qui est système distribué. Donc globalement, je travaille sur toutes les technologies que généralement les gens aiment pas trop utiliser ou opérer. Donc généralement, c'est moi qui est la strinte sur les clusters hâte ou les clusters Kafka, les Kubernetes, les bases de données, les trucs, bref tous les trucs un peu relous que les gens ne veulent pas trop pérer."
+ ],
+ [
+  75,
+  "Ben moi c'est mon dada, j'aime bien être d'astreinte pour aller les voir, les voir se gaufrer en prod. J'aime bien faire des contributions, etc. Je suis mainteneur de différentes librairies open source, notamment un driver de base de données en Rust."
+ ],
+ [
+  92,
+  "Je suis co-organisateur d'un meetup qui s'appelle le Finis Dev, qui est un regroupement du Java User Group, du Google Developer Group, du JavaScript User Group, du whatever long language vous voulez, groupe, à Brest."
+ ],
+ [
+  109,
+  "Et quand je quand je code pas, je joue beaucoup beaucoup au squash, donc c'est le sport avec des balles et des raquettes, pas la commande git. Il se trouve que j'ai un autre surnom et on en a parlé un petit peu donc du coup ça fait quasiment maintenant dix ans que je fais de la strinte et il se trouve que j'ai un surnom qui me suit d'entreprise en entreprise donc c'est pas quelque chose qui se risette quand vous changez d'entreprise malheureusement c'est je suis chat noir c'est vraiment un truc le chat noir c'est toujours moi qui me tape l'incident un peu bizarre le truc ah bah il y avait pas de doc là-dessus Ah, tu as tapé un problème de consistance sur ton système, bah du"
+ ],
+ [
+  151,
+  "coup fallait le remonter. Ah le ah, il y a une vague de chaleur à Paris, donc du coup le problème de climatisation, donc du coup faut bouger en urgence de data center, ça c'était la semaine dernière. Et j'étais d'astreinte. Bref, c'est vraiment malheureusement c'est un surnom qui me qui me colle un peu trop, je trouve."
+ ],
+ [
+  171,
+  "Et du coup en fait, bah avec quasiment plus dix ans d'expérience dans Dans l'astreinte, bah j'ai plein d'histoires que je pourrais vous raconter. En fait, vos collègues qui sont d'astreinte, en fait, ils en ont plein aussi, des histoires un peu bêtes avec des histoires où vous avez juste un disque dur qui est qui est plein ou vous peut-être un truc un peu plus grave, etc."
+ ],
+ [
+  194,
+  "Moi, je vais vous raconter celui qui m'a le plus marqué. Donc, c'était dans mon ancienne entreprise, je travaillais chez OVH Cloud à l'époque, et il y avait plusieurs clusters à double qui étaient gérés par d'autres équipes et donc il y avait un cluster à double qui était assez critique pour l'entreprise et celui-là donc il faisait 70 70 nœuds à peu près et là il y a eu un énorme une énorme panne réseau donc là vraiment vous voyez c'est vraiment le gros split réseau qui qui qui je sais plus pourquoi c'était pourquoi il y avait eu ce split réseau et là le cluster à double il commence"
+ ],
+ [
+  234,
+  "à essayer de se sauver Vous voyez, il essaye de survivre et tout. Et puis sur certaines machines, il commence à taper un disque dur plein. Et alors là, il se met sur le dos, tel une tortue, bouge plus. Donc le problème, c'était ce cluster à double ligne était un peu critique à la boîte, donc du coup c'était un peu compliqué."
+ ],
+ [
+  253,
+  "Donc on est assez rapidement appelé en renfort, en mode, bah là, faut que ça redémarre. Donc on commence à regarder, on regarde les logs, on voit que ça a été le merdier dans le réseau avant, on voit qu'il y a un disque dur, il y a certains disques durs qui sont pleins sur des rôles un peu précis, donc on rajoute de l'espace disque."
+ ],
+ [
+  272,
+  "Ça le fait, le truc redémarre pas. Donc du coup, comme de très bons ingénieurs d'Astra, dans le doute, qu'est-ce qu'on fait ? On reboot. On commence à redémarrer notre cluster de 70 machines, et là, au démarrage, nous avons une sup."
+ ],
+ [
+  288,
+  "superbe nul pointer exception donc en fait le le le cluster adopt entier crache au démarrage Pourquoi ? Parce qu'en fait, la panne réseau avait été tellement violente et que l'état interne du cluster à double était irréparable."
+ ],
+ [
+  308,
+  "Donc là, on commence à se dire, ça, c'est pas une très bonne journée. C'est vraiment, ça commence à être un peu, un peu compliqué. Bon, l'avantage, c'est que ce bug-là était connu, il avait été patché dans une nouvelle version d'HDFS. Alors, on n'allait pas faire la mise à jour parce que c'était trop cassant."
+ ],
+ [
+  325,
+  "Donc, en fait, on a pris le patch, on a redéployé, on a recompi, enfin, on l'appliqué, on a redéployé Hadoop. Et là, ouf, le cluster redémarre. Donc là, vous dites que déjà, c'est pas ouf comme expérience de dire, on prend un patch un peu à l'arrache et on l'applique sur 70 machines qui portent de la donnée."
+ ],
+ [
+  346,
+  "Enfin, c'est pas, c'est pas la meilleure des expériences. Et en fait, ce bug-là, il est vraiment intéressant, tout simplement parce que il nous impacte au pire moment. Il nous impacte en fait pendant le récovery, pendant le moment où en fait on veut que le système marche."
+ ],
+ [
+  363,
+  "Là, impossible de faire marcher le système. Donc, qu'est-ce qui s'est passé ? Si on réfléchit un petit peu, en fait, je vous apprends rien. Les environnements de production sont différents des environnements d'élèves. Ça, c'est le truc que tout le monde dit."
+ ],
+ [
+  378,
+  "Mais des fois, on se dit juste que c'est juste un problème de charge. En fait, vous dites, ben en fait, la prod, il y a plus de volume, donc du coup, c'est c'est différent. Moi, j'aime bien dire qu'il y a la même différence entre le l'environnement dev et les environnements prod que quand vous passez le code versus vous apprenez à conduire."
+ ],
+ [
+  396,
+  "Vous voyez le sujet ? Si on avait juste besoin de connaissances théoriques pour savoir conduire, le code suffirait. Moi, je sais pas comment c'est conduire à Montpellier."
+ ],
+ [
+  411,
+  "Moi, à Brest, j'ai pas trop de problèmes pour conduire. J'avoue que quand je me déplace dans d'autres villes un peu plus grosses, c'est un peu un peu plus relou. Et je suis content d'avoir passé mon permis à Brest quand j'étais plus jeune, parce qu'en fait, c'est plus compliqué. En fait, il y a plus de choses à savoir. Il y a il y a plein de connaissances qui sont intrinsèques au fait que, bah voilà, il faut faire attention."
+ ],
+ [
+  429,
+  "Il y a des gens qui respectent pas forcément les règles, etc. Donc en fait, ce qui s'est passé dans mon problème de mon cluster adoubé, c'est que le code ne prenait pas en compte. La réalité. Et en fait, la réalité, qu'est-ce que c'est ?"
+ ],
+ [
+  446,
+  "Ben en fait, votre code, une fois que vous l'avez écrit et que vous l'avez chipé en prod, ben en fait, il est soumis à des utilisateurs qui font n'importe quoi. Je pense qu'on a tous nos utilisateurs qui font strictement n'importe quoi et qui prennent votre librairie ou votre système et qui tordent le modèle et qui font regarde ça marche et toi t'es là."
+ ],
+ [
+  464,
+  "Ah, je pensais même pas que ça marchait comme ça. Vous allez avoir des systèmes qui vont être sous pression. Vous allez vous allez avoir des pannes, des pannes de disques, des pannes de machines, où vous allez avoir des maintenances. Vous allez avoir plein de choses qui vont faire que, en fait, les systèmes vont être sous pression."
+ ],
+ [
+  482,
+  "Et en fait, la combinaison d'utilisateurs plus de pannes vont faire que les choses vont casser si vous n'êtes pas prêt à faire ça."
+ ],
+ [
+  497,
+  "Ça, c'était mon pitch de démarrage de 2024-2025. Maintenant, on est en 2026. Je ne sais pas si vous avez remarqué, mais c'est passé un petit truc. Les LLM et l'IA sont arrivés, sont arrivés dans notre monde de développeurs, et ils ont énormément changé la donne."
+ ],
+ [
+  516,
+  "Pourquoi ? Donc, moi, je suis développeur. Je fais de l'astride, mais vraiment, mon background, c'est vraiment du développement logiciel. Moi, je considère que l'astreinte me permet de d'avoir des bons réflexes en tant que dev. C'est pour ça que je fais de l'astreinte. Avant, quand je faisais du dev sans sans LLM, en fait, quand j'écrivais mon code et que je le je le mettais en production, ben en fait, je considérais que mon code était ok, suffisamment correct, parce que je m'étais embêté à le comprendre, à comprendre le problème, comprendre l'impact de ce que j'avais fait."
+ ],
+ [
+  549,
+  "Je l'avais écrit avec mes petites mimines. Je l'avais testé et bah du coup comme je faisais d'astreindre en plus j'étais d'astreindre donc en fait on avait une sorte de j'avais une sorte de de de d'état des lieux qui faisait que moi j'avais fait l'intégralité du travail et aujourd'hui en IA comment ça se passe en fait l'IA c'est elle qui va peut-être comprendre le problème l'écrire et le tester peut-être ça veut dire que la seule Backloop qui vous reste en tant que développeur, c'est alors j'ai mis la prod,"
+ ],
+ [
+  590,
+  "mais en fait c'est la prod et vos utilisateurs. En fait, c'est là où on voit qu'il y a un vrai problème dans le monde d'aujourd'hui sur la qualité logicielle. Donc, si on prend un petit peu de recul, votre code, il va interagir avec deux choses assez fondamentales."
+ ],
+ [
+  609,
+  "Il va interagir avec ce que moi j'appelle les utilisateurs et le monde. On va commencer par parler des utilisateurs et on va se demander comment on peut faire que notre code soit Plus robuste à nos utilisateurs."
+ ],
+ [
+  626,
+  "Généralement, quand un développeur dit ouais le code est pas un peu fragile et tout, bah du coup sa réponse qui donne à ces PM ou à ces managers pour gagner un peu de temps et pour pouvoir travailler un petit peu, qu'est-ce qu'il va dire ?"
+ ],
+ [
+  641,
+  "Il va dire bah en fait je vais écrire DST. Généralement, c'est un peu la première barrière de défense parce qu'en fait c'est pratique. Les tests ça prend du temps à écrire, donc du coup on peut on peut se débrouiller pour faire des trucs. Parlons DST utilisateurs."
+ ],
+ [
+  656,
+  "Imaginons que nous sommes dans une dans une nouvelle startup de e-commerce. Donc globalement, c'est un tunnel de commandes. On a différents types d'utilisateurs. Donc là, j'ai mis trois types d'utilisateurs, quatre moyens de paiement, trois systèmes de livraison, deux systèmes de promotion, trois systèmes d'inventaire et trois devises."
+ ],
+ [
+  681,
+  "Comment on fait pour tester ça ? Généralement, qu'est-ce qu'on va faire ? Ben, on va écrire un test qui va être un scénario qui va dérouler un super scénario. On va avoir un utilisateur premium PayPal en express sans promotion avec du stock en euros."
+ ],
+ [
+  699,
+  "Nous avons écrit un seul test et je suis sûr que votre test il fait deux cent cinquante lignes. Vous avez couvert un API path, donc un chemin correct de ce qui s'est passé, même pas les pannes. C'est-à-dire que vous avez juste fait Si tout se passe bien, j'ai j'ai ce résultat-là."
+ ],
+ [
+  719,
+  "Il vous en reste 647 autres tests à écrire à la main. Est-ce que vous avez envie d'écrire ces 647 tests ? Généralement, quand on en a écrit un, on est déjà très content. Quand on en écrit 647, ça commence à devenir compliqué."
+ ],
+ [
+  736,
+  "Et alors le truc, c'est qu'on a des, on a des, on a maintenant des product managers qui nous disent, ben voilà, ben maintenant faut avancer. J'ai des nouvelles features à te pousser. On va rajouter un user type business. On va faire du transfert bancaire, etc."
+ ],
+ [
+  751,
+  "On va rajouter des fonctionnalités. Vous rajoutez une seule, une seule, une seule nouvelle feature dans cette matrice, c'est 4000 tests que vous devez écrire. Juste parce qu'en fait, vous allez devoir écrire la combinaison linéaire de tous les tests."
+ ],
+ [
+  766,
+  "Et moi, je l'ai vu dans mon ancienne entreprise où, en fait, il y avait une feature qui était toute simple, mais vraiment qui prenait 200 lignes, qui apportait une valeur folle au produit. C'était 200 lignes de code. La PR faisait 14 000 lignes de code parce qu'en fait, il y avait 13 000 lignes de tests pour pouvoir tester et essayer d'imaginer la combinaison."
+ ],
+ [
+  792,
+  "Oui, alors du coup, si je mélange. Ma nouvelle fonctionnalité avec les trente-six fonctionnalités que nous avons déjà, ça marche. Et en fait, juste pour pouvoir s'assurer de ce truc-là, et donc mon pauvre, ma pauvre fonctionnalité de deux cents lignes, c'était deux mois et demi de travail."
+ ],
+ [
+  807,
+  "Ça a été, je sais plus combien de sprints. C'était, enfin, c'était un bordel monstre. Et en fait, le truc que je vais vous montrer ici, c'est que les tests ne scale pas. C'est-à-dire, si vous avez des systèmes qui sont complexes ou que sur lesquels vous venez itérer très souvent, en fait, ça ne Ça ne scale pas, et surtout, ce qui est important à bien comprendre, c'est que vous ne pouvez pas tester ce que vous ne savez pas."
+ ],
+ [
+  831,
+  "Vous vous souvenez de mon bug Adobe avec le nul pointer et ce chemin de démarrage ? Moi, je suis sûr que la personne, elle a été relu trois fois parce que c'est un projet de la Fondation Apache, que ça a été un contributeur, que c'est sûrement un contributeur open source qui l'a fait."
+ ],
+ [
+  850,
+  "Est-ce qu'il savait que quand il y avait une panne réseau à ce moment-là et un problème de disque dur là, on arrivait à cet état-là ? Non, il avait aucune chance de le savoir. Et donc la plupart DST qu'on écrit, en fait, c'est vraiment les cas qu'on a déjà imaginés. Et le problème, c'est que les bugs les plus chelous et les plus relous à débrouiller en prod, c'est dans la combinaison que vous n'avez jamais imaginée."
+ ],
+ [
+  875,
+  "Donc vous imaginez ça, vous prenez ça, cette matrice-là, et vous dites quel est la matrice. Quel est le truc que j'ai jamais géré ? Et en fait, dans vos applications, vous en avez, vous en avez plein, parce qu'en fait, les tests, au final, ne représentent que une couverture de non régression."
+ ],
+ [
+  894,
+  "Ça n'a jamais montré que votre bug, que votre code n'avait pas de bug. Ça ne permet juste de dire ce bloc de code là. Je sais que si je le réécrit ou que je le bouge, en fait, je sais qu'il doit arriver à ce, je dois avoir pas de régression."
+ ],
+ [
+  911,
+  "En fait, donc les tests, c'est très important. Ça ne montre pas qu'il n'y a pas de bug. Et surtout, généralement, on teste ce que l'on sait. Et généralement On ne sait pas tout. On va donc ça c'est la partie pour les utilisateurs."
+ ],
+ [
+  926,
+  "On va parler du monde. Alors moi, qu'est-ce que j'appelle le monde ? C'est votre base de données, enfin votre application qui se connecte à une base de données. C'est le réseau, c'est le disque dur, c'est le service cloud que vous utilisez. Enfin bref, c'est en fait vous prenez votre code, vous faites une carte, une topologie de avec quoi il interagit qui n'est pas votre propre code."
+ ],
+ [
+  946,
+  "Et en fait, vous avez une idée de cette interaction du monde. D'habitude, je fais un listing des papiers académiques, mais généralement c'est un peu long. Donc du coup, j'ai fait un récap. Les slides sont sur mon site web et il y a plein de liens si vous voulez, donc vous retrouverez tous les liens."
+ ],
+ [
+  965,
+  "Ça, c'est une compilation de tous les papiers académiques qui vont vous faire froid dans le dos. Pourquoi ? Parce qu'en fait, chaque papier va vous expliquer en fait pourquoi, quand le réseau pète."
+ ],
+ [
+  981,
+  "Votre application elle est silencieuse. Ça va vous expliquer pourquoi quand vous stockez de la donnée sur disque, vous n'allez même pas avoir de retour sur le fait que votre donnée a été corrompue. Ça va vous expliquer pourquoi si il y a une erreur de f-sync qui est un moyen de synchroniser de la donnée sur disque, si ça ce truc foire, 90% des applications ne savent pas le gérer."
+ ],
+ [
+  1006,
+  "Ça va vous expliquer que même si vous avez de la copie de donnée Généralement, les systèmes peuvent copier les pannes. Moi, je l'ai déjà vu en prod, ça veut dire vous avez un système, vous dites oui c'est bon, mon système il est sur trois machines, il est répliqué, c'est synchronisé, c'est parfait."
+ ],
+ [
+  1022,
+  "Moi, j'ai vu déjà le truc, en fait, prendre l'erreur et la broadcast sur les deux autres machines. C'est un peu frustrant parce que moi, je voulais exactement l'inverse. Bref, tout ça, c'est des papiers académiques, donc c'est, je vous invite à aller les voir."
+ ],
+ [
+  1037,
+  "Vous pouvez juste les balayer. Ou les données à ChatGPT pour avoir un bon résumé, mais en fait, il y a vraiment, il faut vraiment comprendre que il y a énormément de conditions qui font que il va se passer des choses et vos systèmes vont être sous contrainte."
+ ],
+ [
+  1054,
+  "Donc, on se retrouve avec une situation qui est un peu pénible. On a nos utilisateurs, on a le monde qui interagit avec nos systèmes. Comment on fait pour améliorer la qualité de notre logiciel ? Comment on fait pour que notre système soit vraiment beaucoup plus robuste et que les nos utilisateurs soient plus contents et que le Jean-Michel d'astreinte à deux heures du matin, ben en fait, il n'a pas besoin de se réveiller."
+ ],
+ [
+  1083,
+  "Ça, il y a plein de stratégies. Il y a vraiment énormément de stratégies. Moi, je vais vous parler d'une stratégie qui part d'une idée qui est assez simple. Et si on testait le pire en dev ? Est-ce qu'on se dirait pas, bah en fait, si mon application est capable de gérer mon pire utilisateur, bah en fait, il pourra gérer les autres."
+ ],
+ [
+  1106,
+  "Est-ce que si mon logiciel est capable de survivre à une coupure réseau toutes les toutes les trois secondes, on peut pas se dire que mon système marchera ? Et en fait, c'est ça toute l'idée de la de la simule de DST par simulation déterministe, c'est de venir tester le pire tout le temps."
+ ],
+ [
+  1126,
+  "Pour s'assurer que notre logiciel se comporte correctement et pour pouvoir montrer et mettre en avant les problèmes et les edge cases que vous avez et vraiment pour trouver tout ce que vous ne savez pas."
+ ],
+ [
+  1141,
+  "Ça, ça va être vraiment le gros thème de cette présentation, c'est de vous montrer ce que vous ne savez pas. Donc, on va parler de deux façons, enfin de deux composants qui permettent de De faire que on a nos pires utilisateurs et notre le pire monde."
+ ],
+ [
+  1159,
+  "Je vais commencer par nos pires utilisateurs. Vous vous souvenez de notre histoire de 3 850 tests que l'on devait écrire à la main ? On est tous des développeurs."
+ ],
+ [
+  1174,
+  "Je pense qu'on est tous un peu feignants. Quand on a quelque chose qui est relou à faire, on n'a qu'une envie, c'est de l'automatiser. Donc, la première stratégie que vous pouvez faire pour pouvoir essayer de factoriser un peu et de simplifier vos stratégies de tests, notamment d'intégration, pour quand vraiment vous voulez valider end-to-end votre votre application qu'elle marche, en fait, n'écrivez pas DST, écrivez un générateur de tests."
+ ],
+ [
+  1204,
+  "Donc là, j'ai repris l'exemple en fait. de notre application, vous savez notre application de e-commerce là avec des utilisateurs et des payment methods. Bah en fait, imaginons qu'on représente la matrice que je vous ai donnée, on la représente sous forme d'une énumération, donc c'est ce qu'on a là, et que on prend un petit générateur aléatoire, on prend un D, un D Clever Cloud par exemple, et on se dit bah tiens pour Un tour de mon un tour de génération test."
+ ],
+ [
+  1243,
+  "Je vais faire pick random, donc je vais dire vas-y prends-moi un utilisateur, prends-moi un paiement, et après joue-moi un scénario. Et en fait, même le scénario peut être randomisé. En fait, la théorie derrière, c'est que au lieu d'écrire DST très manuels que vous devez maintenir, vous écrivez un générateur de tests qui va faire pour vous."
+ ],
+ [
+  1265,
+  "Toutes les itérations et si vous faites suffisamment de tours de boucle, vous allez couvrir l'intégralité de la cardinalité DST gratuitement. Et en fait, ce qui est intéressant là-dedans, moi je trouve, c'est pas forcément la factorisation du générateur, c'est le gain de productivité."
+ ],
+ [
+  1286,
+  "Parce qu'en fait, quand vous rajoutez une méthode de peignement, c'est juste un seul edit dans l'enumération, et vous savez qu'en fait, la batterie de tests Elle va tout de suite dérouler tous les scénarios. Vous voyez ce que je veux dire ?"
+ ],
+ [
+  1301,
+  "Et ça va vous couvrir toute la cardinalité. Donc là, vous dites oui, bon, t'es gentil, Pierre. Moi, dans mes tests, je suis d'accord avec toi. Je génère des scénarios un peu prédéfinis. Je suis d'accord, mais en fait, moi, je les vérifie à la main. Vous voyez, moi, j'ai des assertes au milieu de mon code à des moments très bien précis de mon code où je sais que cette combi, que ce truc-là est vrai."
+ ],
+ [
+  1323,
+  "Avec ton générateur là, moi je peux rien vérifier du tout. Oui et non, ça dépend de votre système d'assertion. C'est sûr que si votre système d'assertion, en fait, il est hard codé et correspond au scénario que vous avez fait tourner, là, ça va pas marcher."
+ ],
+ [
+  1344,
+  "La deuxième propriété que vous devez faire, c'est que vous devez transformer en fait les checks que vous faites à la main durant votre test en propriétés de test. Donc, qu'est-ce que ça veut dire ? Donc là, par exemple, ça, ce serait un test qu'on ferait assez facilement."
+ ],
+ [
+  1359,
+  "C'est vous vérifiez qu'un utilisateur guest ne peut pas, avec le assert false, ne peut pas sauvegarder des cartes bancaires. Donc là, ce test-là, en fait, il est valide seulement dans les tests où en fait on est guest. Si vous avez randomisé sur un autre qui est guest, en fait, ça va exploser."
+ ],
+ [
+  1378,
+  "L'idée, c'est de se dire, ben en fait, moi, c'est pas le fait que mon utilisateur soit guest qui puisse puisse qu'il puisse sauvegarder. Ce qui m'intéresse, c'est mon utilisateur est authentifié, alors il peut sauvegarder une carte bancaire."
+ ],
+ [
+  1396,
+  "Voyez comment on a on a flipé le système en disant, on est passé d'un truc très custom à une propriété. Et en fait, l'avantage, c'est que cette propriété-là, elle est valide quel que soit les tours de génération. Et surtout, c'est une spec qu'on vous a donnée."
+ ],
+ [
+  1414,
+  "En tant que développeur, c'est-à-dire qu'on vous a donné une spec produit, on vous a dit, ben voilà, les utilisateurs non non identifiés n'ont pas le droit de sauvegarder une carte. Vous l'avez écrit noir sur blanc dans votre test, et ça veut dire que à chaque fois que vous modifiez code, à chaque fois que vous refactoré, cette cette propriété-là, elle est validée par du test."
+ ],
+ [
+  1439,
+  "Et c'est là où on a vraiment une couverture de test qui est beaucoup plus grande. Pour ceux qui connaissent, ça s'appelle du property-based testing, qui est une stratégie de tests assez connue. Là, elle est souvent appliquée dans DST unitaires ou dans ce genre de tests un peu plus bas niveau."
+ ],
+ [
+  1455,
+  "Là, l'idée c'est en fait de l'appliquer dans un truc beaucoup plus haut niveau, donc dans les tests d'intégration de vos systèmes. Donc là, on a vu comment tester nos utilisateurs et comment vérifier que notre système se comporte bien. Ça a été un gros morceau."
+ ],
+ [
+  1472,
+  "Mais notre système, bah, il interagit avec des trucs. Il interagit avec le réseau, de l'infra. Vous avez peut-être un système de messaging qui vous permet de notifier vos composants, etc. Comment on fait pour venir dire je vais je vais injecter de la panne et je vais m'assurer que par exemple si vous avez un système de messages et que vous voulez vous assurer que votre application se comporte bien comment on fait globalement la réponse c'est d'utiliser ce qu'on appelle un fake donc c'est un peu comme un mock mais un peu moins scripté je vais vous montrer le truc reprenons"
+ ],
+ [
+  1512,
+  "Notre exemple de système de commande. Donc là, on a un système de commande et généralement, comme la plupart des systèmes de commande, on va envoyer un message dans un système dans un message dans un bus de messages. Généralement, ça c'est une archi assez classique."
+ ],
+ [
+  1528,
+  "Et là, vous avez votre manager ou votre product manager qui vous dit, ouais, alors du coup, notre message bus quand il est quand il est un peu en maintenance ou alors que quand on a des problèmes d'infra, bah le Votre votre serve votre application de de commande en fait des fois elle gère pas très bien le cas elle gère pas très bien la reconnexion elle gère pas très bien la reprise sur panne etc et il vous dit bah voilà bah maintenant améliore ce truc là comment on fait en fait un truc qu'il faut bien comprendre c'est il faut savoir où tracer la frontière qui va vous permettre de poser une interface donc là dans notre exemple Vous, ce qui vous intéresse dans le code, c'est la"
+ ],
+ [
+  1569,
+  "partie commande. C'est vraiment le truc que vous gérez. Vous utilisez sûrement une librairie. J'ai pris Kafka par exemple, mais vous utilisez peut-être une librairie Kafka dont vous n'avez peut-être pas la maîtrise du code. Vous utilisez peut-être pas un broker Kafka sur lequel vous avez la maîtrise et les microservices après."
+ ],
+ [
+  1589,
+  "Donc en fait, on va dire que vous n'avez pas la main sur ce qui se passe après. Par contre, vous, vous voulez vous assurer que quelque soit ce qui se passe dans la boîte en pointillés, vous voulez votre système marche."
+ ],
+ [
+  1604,
+  "Eh ben, en fait, ce que vous allez faire, c'est que vous allez poser une interface à l'endroit qui vous intéresse, donc c'est-à-dire au message bus. En fait, c'est ça le truc, c'est qu'en fait, que ça soit du Kafka ou n'importe quelle technologie, en fait, vous allez définir un contrat qui va être de dire mon message bus."
+ ],
+ [
+  1624,
+  "Quelle que soit sa techno, en fait, moi, je peux publier chez Paul. Donc, je peux envoyer des messages et récupérer des messages. Et le fait d'avoir une interface, ça va vous permettre de dire, en fait, j'ai plusieurs implémentations. J'ai une première implémentation qui va être mon code, on va dire classique, où vous allez dire, en fait, mon driver Kafka, il va prendre, il va implémenter le truc et donc il va faire tout le taf."
+ ],
+ [
+  1651,
+  "Et par contre, Vous pouvez dire, ben en fait, j'ai la main sur le code, donc je peux dire, ben en fait, je vais faire un faux message bus qui va implémenter le même truc, et donc vous allez pouvoir swapper et utiliser durant vos stratégie tests."
+ ],
+ [
+  1670,
+  "Et en fait, ce qui est intéressant, c'est que votre code au dessus, il ne voit aucune différence. Il ne sait pas que vous manipulez un faux un faux Kafka. Il s'en fout. En fait, lui, il ne voit pas la complexité du Kafka. Votre code application, il ne voit jamais qu'en fait vous tapez un énorme cluster Kafka qui fait douze machines."
+ ],
+ [
+  1688,
+  "Lui, ce qu'il voit, c'est des messages que vous avez envoyés. Et lui, en fait, c'est la même chose. Et donc l'avantage du fait que vous avez la maîtrise du fake, c'est qu'en fait vous pouvez vous dire, bah en fait, je vais pouvoir injecter de la panne."
+ ],
+ [
+  1706,
+  "Donc là, dans mon exemple, quand je reçois un message. Dans mon implémentation fake, qu'est-ce que je fais ? Je vais lancer un dé et je vais attendre. Pourquoi ? En fait, je vais déjà simuler le fait que j'ai des temps aléatoires pour pouvoir écrire mon message aléatoire."
+ ],
+ [
+  1726,
+  "Et puis après, je vais relancer un autre dé. Alors nous, on est très dé à Clever. Je ne sais pas si vous avez remarqué, mais ça marche plutôt bien avec l'analogie. Et en fait, on va se dire : j'ai une certaine probabilité de me dire Je vais te renvoyer un problème de connexion, et ça, ça vous permet de savoir, de vous assurer que votre code sait gérer un problème de connexion."
+ ],
+ [
+  1751,
+  "Là, vous pouvez vous dire, je vais insérer, je vais insérer mon message dans mon fake. Ah bah oui, parce que du coup, si mon système est vraiment beaucoup plus simple, en fait, un message bus, c'est quoi ? C'est une liste."
+ ],
+ [
+  1767,
+  "Et la liste, vous pouvez la mettre dans un singleton qui va tourner pour l'intégralité de votre test. C'est du coup c'est facile à gérer, c'est facile à coder en fait, parce qu'en fait vous avez enlevé toute la complexité du système, et du coup."
+ ],
+ [
+  1782,
+  "Grâce à ce truc-là, vous pouvez continuer à injecter des fautes. Donc là, par exemple, là, ça c'est on renvoie deux fois une connexion perdue. Je ne sais pas si vous avez remarqué, pour une raison très simple, c'est est-ce que votre système est capable de gérer que l'insertion du message s'est bien passée, mais que votre système n'a jamais eu la réponse comme quoi vous avez ça a été bien inséré."
+ ],
+ [
+  1807,
+  "C'est pour ça qu'en fait, il y a deux jets d'air. Il y a le premier qui est est-ce que l'opération va juste marcher et il y a le deuxième est-ce que vous allez avoir la réponse que ça a marché est-ce que vous êtes idem potent sur l'écriture des messages est-ce que votre votre application est capable de gérer le fait que vous avez été d'écrire deux fois le message parce qu'en fait vous avez sûrement mis un retry quelque part en fait c'est ça qui est important et en fait quelles que soient les pannes que vous voulez injecter vous voulez que votre système soit cohérent et en fait c'est ça qui est intéressant et donc Soyez pire que votre production."
+ ],
+ [
+  1844,
+  "Est-ce qu'il y a des gens qui utilisent du MariaDB Galera en prod ? Je suis désolé pour toi. Tu vas DST cette slide. Il y a un mec qui s'appelle Jepsen qui détruit les systèmes distribués. En fait, son but c'est de dire la doc et le marketing c'est souvent des trucs bullshit."
+ ],
+ [
+  1864,
+  "Donc je vais détruire les systèmes distribués et je vais sortir un rapport d'ingénierie sur le truc. La doc dit que quand vous êtes du MariaDB, donc c'est une base de données, c'est une version de MySQL, MariaDB et compagnie distribuée, et donc la doc dit que votre donnée est consistante sur tous les nœuds à tout moment."
+ ],
+ [
+  1883,
+  "Ça c'est la doc officielle de Galera. Jepsen a testé le truc et en fait même sur des clusters en bonne santé, Galera perdait des écritures et vous renvoyait de la donnée qui était trop vieille."
+ ],
+ [
+  1901,
+  "Donc vous insérez un truc et on vous renvoie la mauvaise donnée, on vous renvoie l'ancienne donnée. Et ça sur un cluster qui est en bonne santé. Moi si j'étais toi et que j'avais du Galera, qu'est-ce que je ferais ? Mais en fait, j'ai peut-être, alors on peut peut-être changer de technologie, mais en fait, est-ce que ton code est capable de survivre à ça ?"
+ ],
+ [
+  1920,
+  "Bah en fait, si j'ai par exemple zéro un pour cent de chance d'avoir ce truc-là, bah en fait je vais dire, vas-y, je pousse le potard et je me dis, je vais, je vais dire à cinquante pour cent Je fais ça parce qu'en fait, si mon code marche dans des conditions qui sont pires que la prod, je vais pouvoir survivre à la prod."
+ ],
+ [
+  1938,
+  "C'est clair. Donc ça, si vous prenez. Donc là, on a on a parlé de deux choses. On a parlé de randomiser ce qu'on appelle des workloads, donc des usages de votre système et de les vérifier. Et on a parlé de venir mettre des fake qui vont vous permettre de simuler, d'injecter de la panne dans du code."
+ ],
+ [
+  1958,
+  "Et ben ça. C'est les deux ingrédients qui vous permettent de faire de la simulation déterministe. La seule chose qui vous manque, c'est que tout soit déterministe. Et en fait, généralement, pour que tout soit déterministe, en fait, vous partagez le le random ici à travers partout."
+ ],
+ [
+  1976,
+  "Donc, vous définissez une fois une random, vous lui donnez une seed, et après, vous le partagez partout à votre système. Et là, du coup, vous devenez déterministe plus ou moins. C'est un peu, c'est là où il y a des trucs qui sont un peu un peu compliqués à gérer. Est-ce que vous avez déjà demandé l'heure à votre système ?"
+ ],
+ [
+  1995,
+  "Moi, l'exemple que j'aime beaucoup, et à chaque fois je suis déprimé quand je quand je pose la question, donc je vais le poser la question. Qui a déjà écrit un sleep dans un test pour attendre que le système marche ?"
+ ],
+ [
+  2012,
+  "Vous voyez, est-ce que vous êtes déterministe ? Est-ce que vous avez jamais eu le cas où en fait votre machine de IA était plus lente et donc du coup il fallait rajouter un petit peu de temps parce que vous voyez c'est un peu c'est un peu plus lent. Bref, tout ça pour dire qu'en fait le déterminisme c'est quelque chose qui est extrêmement important parce qu'une fois que vous êtes déterministe vous pouvez valider énormément de choses et donc tout le but de la simulation déterministe c'est de se dire que c'est de découvrir ce que vous ne savez pas."
+ ],
+ [
+  2040,
+  "Vous voyez vous vous souvenez des combinaisons des combinaisons Bizarre des utilisateurs, vous souvenez de du fait que vous allez vous allez pas avoir la réponse que le broker a persisté le message. Ça, c'est des choses que vous savez pas."
+ ],
+ [
+  2055,
+  "Et donc en fait, vous allez pouvoir l'asserter dans du dev. Donc, qui fait de la simulation déterministe ? Alors, je vais être honnête, pas grand monde. C'est vraiment un truc un peu un peu shadow."
+ ],
+ [
+  2071,
+  "Il y a assez peu de boîtes qui en font. Alors il y a beaucoup de boîtes qui il y a quelques boîtes qui en font et ils en parlent pas publiquement on va dire il y a des Il y a pas mal de boîtes qui sont souvent des constructeurs de systèmes distribués, comme vous pouvez l'imaginer en fait, qui eux le vendent comme technique d'ingénierie."
+ ],
+ [
+  2091,
+  "Donc il y a, donc nous on fait de l'assimilation déterministe. Il y a Antithesis qui est une boîte assez intéressante dont je vais parler tout à l'heure. Tiger Beetle ils font une boîte, une base de données de finance qui est assez intéressante qui est écrite en Zig, qui est full simulation. Dropbox en fait la nouvelle implémentation de Du consensus de Kafka utilise ça, AWS, etc."
+ ],
+ [
+  2115,
+  "Là, vous vous dites, oui, bon Pierre, t'es gentil, mais je pense pas que la simu, je pense pas que le fait de mettre des petits chiffres, de d'envoyer des dés et de prendre des des trucs aléatoires, ça me permet de trouver tous les bugs, ça me permet de vraiment explorer l'état de mon, de mon, de mon application."
+ ],
+ [
+  2135,
+  "Si vous me croyez pas, je vous invite à aller aller regarder cette vidéo. Antithesis, c'est une boite qui vend de ce qu'ils appellent de l'autonomous testing. Donc en fait, ils font une plateforme de tests automatisés qui va chercher des bugs pour vous."
+ ],
+ [
+  2150,
+  "C'est extrêmement cher. Je vous préviens, si ça vous intéresse, c'est vraiment très très très très très cher. Par contre, le produit est vraiment incroyable. Et leur pitch et leur vidéo de leur vidéo de démonstration, c'est qu'en fait, en prenant une ROM de Super Mario Bros."
+ ],
+ [
+  2166,
+  "et en mettant une input aléatoire Ils ont battu Super Mario Bros en 45 minutes et ils ont trouvé un bug dedans. Donc ils voient, en fait, un moment, je vous spoil un peu la vidéo parce qu'en fait, ils vous expliquent en fait comment on arrive d'une entrée de d'émulation un peu aléatoire à on arrive à battre Super Mario."
+ ],
+ [
+  2190,
+  "Il y a quand même quelques étapes, mais à un moment, on voit Mario qui clippe dans le mur, qui traverse un mur et ça, c'est 45 minutes de simulation. Allez voir cette vidéo, elle est assez incroyable."
+ ],
+ [
+  2205,
+  "Vraiment, ils font un boulot assez monstrueux. Par contre, je vous préviens, c'est très très cher, très très très cher. Donc, c'est le moment où je vais parler un petit peu de ce qu'on fait nous à Clever Cloud. Donc, Clever Cloud, je vais parler très rapidement. On est un fournisseur de cloud français."
+ ],
+ [
+  2220,
+  "On est basé à Nantes. On a commencé dans le marché du ce qu'on appelle du platform as a service. Donc, ça veut dire c'est du c'est du git push. Vous nous donnez le code. et on va s'occuper de le gérer donc en fait on va récupérer le code le compiler l'optimiser lancer les tests le déployer en blue green ça c'est la partie facile de notre travail donc une fois que c'est en prod on fait le maintien en conditions opérationnelles donc ça veut dire que les failles CVE Linux etc c'est nous qui les faisons pour vous et comme ça vous pouvez vous concentrer sur le sur votre code donc ça c'est le produit un peu historique après on a rajouté des bases de données managées et puis on a commencé à rajouter Du Kubernetes et puis on est en train de rajouter du YAS et en"
+ ],
+ [
+  2264,
+  "fait ce qui est intéressant chez Clever Cloud c'est que l'offre que nous avons en public cloud que vous pouvez commander vous pouvez l'avoir dans vos data centers et vous pouvez même l'avoir en air gap donc dans des déploiements où il n'y a pas d'internet donc on travaille aujourd'hui avec des fournisseurs qui nous demandent de livrer Clever Cloud sur une clé USB et que ça marche en distribué et que ils aient le même produit que le public cloud Et aujourd'hui, c'est quelque chose qu'on est capable de faire."
+ ],
+ [
+  2289,
+  "Pour vous donner une petite idée, donc moi, j'ai été embauché chez Clever Cloud pour travailler sur un truc qui s'appelle Material. Et Material, qu'est-ce que c'est ? C'est une base de données multi-tenant, multimodèle, distribuée. Qu'est-ce qui pourrait bien mal se passer quand on code ça à la main ?"
+ ],
+ [
+  2305,
+  "Eh ben, au final, on peut créer pas mal de choses. On peut créer des produits. Donc notre premier produit qu'on a lancé, il s'appelle Material KV. Donc c'est un, c'est quelque chose qui s'est parlé du Redis et du GraphQL, complètement Serverless. On a réimplémenté etcd pour le produit Kubernetes qu'on est capable de déployer en Heriapp et en public cloud."
+ ],
+ [
+  2324,
+  "On a un moteur de workflow, on a de l'élection de leader. Bref, en fait, on est capable de faire plein de choses. On a une meilleure MongoDB document. On a, bref, on est vraiment capable de faire plein de choses sur une base de données qui est complètement maison."
+ ],
+ [
+  2339,
+  "Quand je suis arrivé à Cliver, on était trente-cinq et on avait nos propres data centers, on a nos propres lots de balanceurs, on a plein de choses à faire. Est-ce que c'était vraiment le moment de lancer une équipe pour faire des bases de données distribuées à 35 personnes ?"
+ ],
+ [
+  2355,
+  "Peut-être. Le truc, c'est que la question qui est plus intéressante, c'est est-ce qu'on peut s'outiller d'une manière à ce que le travail qui est compliqué devient plus simple avec de l'outillage. Et donc, vous vous doutez bien que on a fait de la simulation déterministe. En fait, ce qu'on a fait, c'est qu'on a utilisé une base de données qui s'appelle FoundationDB, dont je ne veux pas trop parler."
+ ],
+ [
+  2374,
+  "Il y a plein de liens de talk. que j'ai fait à Sonytec dans les années précédentes, qui vont vous présenter Fondation Dibi. En fait, Fondation Dibi, c'est un des Une des briques open source qui a lancé cette mode de la simulation."
+ ],
+ [
+  2389,
+  "Et donc, en fait, ce qu'on a fait nous, c'est qu'on a triché. C'est-à-dire, on a pris notre code et on l'a injecté dans le simulateur de FDB. Comme ça, on n'a pas besoin d'écrire un simulateur. Et en fait, on est les premiers au monde à avoir fait ça. Et on a des contributions et on discutait très souvent avec Apple, puisqu'en fait, Foundation DB, pour ceux qui ne connaissent pas, c'est une base de données complètement cachée."
+ ],
+ [
+  2409,
+  "Par contre, elle permet de stocker toutes les données d'iCloud. qui a un petit peu de volume quand même. En fait, ça marche très bien. Je vous invite à aller voir ces talklets de deux mille vingt-trois et de deux mille vingt-quatre. Et si vous êtes intéressé sur comment on a fait du, comment on a bridé du C++ avec du C avec du Rust, vous pouvez venir voir ce talklet là qui est un peu plus récent."
+ ],
+ [
+  2431,
+  "Donc, on fait de la simulation. Ça, c'est un extrait d'un TUI qui va vous montrer un tour de simulation chez nous. Donc, un tour de simulation. Vous voyez peut-être en haut à gauche, vous allez avoir le l'acid. Donc l'acid c'est la graine aléatoire qui va vous permettre de dériver tout le reste du scénario."
+ ],
+ [
+  2449,
+  "Donc par exemple, on a la configuration du cluster qui va être qui dépend de l'acid. Donc là par exemple on est en réplication simple, on a un certain type de stockage, on a une certaine topologie de machines, on a trois data centers que vous voyez en haut à droite ici, et on a une certaine liste de machines."
+ ],
+ [
+  2467,
+  "Et en fait on va faire tourner des scénarios, donc vous voyez les fameuses workloads aléatoires dont je vous ai donné, on va les faire tourner. Et on va avoir des fakes qui vont venir mettre le bordel dans le réseau, le disque, etc. Donc là, par exemple, on a eu 257 coupures réseau, on a eu 189 latences dans les deux sens, on a eu des latences en descendant, montant, etc."
+ ],
+ [
+  2490,
+  "Et si vous regardez les événements à droite, on a reboot des machines, on a kill instantly, donc on a tué de façon instantanée un process. Et ça, c'est une simulation qui a tourné pendant 32 secondes. Ça représentait sept minutes de temps réel."
+ ],
+ [
+  2506,
+  "Ah ben oui, parce qu'on est en simulation, donc en fait des petits, des scénarios, on peut avancer dans le temps. Et donc des scénarios qui prennent plusieurs heures, on peut les faire en minutes. Et si je change l'acid, vous voyez bien qu'en fait on a quelque chose qui est complètement différent."
+ ],
+ [
+  2523,
+  "Donc là, par exemple, dans cette cid là, on a fait un truc qui est très rigolo. Et qu'est-ce qui se passe si on reboot et on delete la donnée dans votre base de données ? C'est quand même un peu rigolo comme test d'intégration. C'est même encore plus rigolo. Il y a un truc, il y a une condition dans le code de de de fondation qui que moi je trouve excellente."
+ ],
+ [
+  2543,
+  "C'est la probe. Si vous avez deux machines dans le même rack virtuellement, bien sûr, il va inverser les disques durs. Ben oui, c'est de la simulation. Donc en fait, il peut arrêter le temps, changer, copier-coller les disques durs, rallumer la simulation."
+ ],
+ [
+  2560,
+  "Et voir si le truc marche. Ça, c'est un test. C'est juste pour nous. C'est juste une CID normale, en fait. Et donc, c'est ce qui nous permet d'avoir la confiance de venir développer des systèmes par-dessus fondation. Et en fait, on a trouvé des bugs littéralement partout."
+ ],
+ [
+  2577,
+  "Donc, on a on a des problèmes de on a un query planner dedans. Donc, du coup, on a des problèmes d'exécution et de planification. On a des processus d'indexation parce qu'en fait, on a une base de données. Donc, du coup, à un moment, il faut mettre Poser des index, mais donc du coup, faut peut-être les DST de temps en temps."
+ ],
+ [
+  2594,
+  "On a, du coup, on a des problèmes d'élection de leader. On a eu des problèmes de compaction quand on a redéveloppé la layer TSL. Et en fait, le truc, c'est que l'équipe, au début, ne connaissait pas la Simulation testing un peu frileuse et trouvait qu'elle voyait pas l'intérêt de la simulation."
+ ],
+ [
+  2610,
+  "À partir du moment où tout le monde a trouvé un bug ultra compliqué dans son code, tout le monde en faisait. C'était genre il y avait même pas de d'équivoque, tout le monde a basculé et donc nous on a une blague, c'est qu'on fait pas du test-driven développement, c'est on fait du simulation-driven développement parce qu'en fait on préfère faire le pari que le simulateur va nous aider à trouver ce à trouver ce que l'on ne sait pas et en fait par exemple on a eu un nouvel arrivant dans l'équipe qui arrivait en janvier, il a il a en un mois il a Découvert la base de code, il a développé une fonctionnalité super compliquée qui est"
+ ],
+ [
+  2651,
+  "extrêmement dans le cœur de Matteria en une semaine et il a géré tous les cas. Parce qu'en fait le simulateur, il a juste rajouté sa petit son petit chèque en plus et ça l'a fait. Et c'est je pense, il a découvert en fait plein de trucs."
+ ],
+ [
+  2666,
+  "Il a dit ah bah tiens c'était une histoire d'indexation et bah il a dit ah bah tiens je savais pas qu'on avait autant d'index. Et ah bah tiens je savais pas que quand on copiait une base de données virtuellement bah en fait du coup il y avait des conditions et des permissions qui faisaient que fallait peut-être pas que je bleche mes états d'index à ce moment-là."
+ ],
+ [
+  2684,
+  "En fait il a découvert la base de code, il a découvert les problèmes de prod avec ça. Donc nous, ce qu'on fait, c'est que la simulation du coup, ça tourne sur une monomachine, puisqu'en fait c'est un outil de développeur. C'est comme si on lançait un cargo build."
+ ],
+ [
+  2699,
+  "En fait, pour nous, lancer une simulation, c'est juste sur la machine, on lance un truc. Ça veut dire qu'en fait, nous, on peut la valider en CI. Donc en fait, quand on fait une PR dans Material ou dans dans notre univers de autour de FoundationDB, bah en fait, chez nous, on demande dix mille tours de simulation."
+ ],
+ [
+  2719,
+  "C'est la base. Pour avoir une PR qui passe, on demande un certain nombre de tours de simulation. Et après, ce qu'on fait, c'est qu'on a un runner, on a une ferme de calcul littéralement, parce qu'en fait, c'est vraiment de ça qu'on parle, qui vient chercher des bugs tout le temps."
+ ],
+ [
+  2738,
+  "Et donc, on a un petit bot qui généralement il hurle, il est un peu frileux quand il trouve un truc. Généralement, ça sent pas bon. Mais ça, en fait, c'est ça qui nous permet de se dire que, en fait, à une équipe de cinq personnes, on réimplémente des bases de données distribuées sans aucune problème de confiance."
+ ],
+ [
+  2759,
+  "Et ça, c'est vraiment très impressionnant. C'est pas magique la simulation. Je vais vous, je vais être, je vais être totalement franc. Il y a un truc qui est vraiment compliqué quand on fait de la simulation, c'est que comme vous êtes toujours en temps simulé et que vous avancez dans le temps, les problèmes de les applications en fait qui sont très CPU bound qui font vraiment des opérations CPU intensive en fait on les voit pas donc en fait généralement les problèmes de performance vous ne pouvez pas les attraper en simulation vous avez besoin d'une ferme d'une autre ferme de bench et de calcul pour vérifier que vous n'avez pas de régression en termes de CPU ça c'est le premier problème"
+ ],
+ [
+  2802,
+  "le deuxième problème c'est que vous devez vous assurer que votre fake donc vous vous souvenez de mon histoire de message bus il se comporte Comme la réalité, parce qu'en fait, si vous avez des divergences, bah en fait vous allez, ça ça va mal se mettre. Donc ce que je vous, ce que je conseille généralement, c'est que quand vous faites un fake, donc par exemple vous faites le votre implémentation de message bus, vous faites un test qui boot le vrai, le vrai, le vrai module."
+ ],
+ [
+  2826,
+  "Donc là avec le Kafka, vous faites une comparaison pour juste pour vérifier que tout se passe bien. Et un des problèmes aussi de la simulation, c'est que des fois vous trouvez un bug. Dans une combinaison complètement bizarre, et en fait c'est le code que vous avez mergé il y a trois mois, et en fait faut revenir et faut fixer le truc."
+ ],
+ [
+  2846,
+  "Des fois vous avez, comme c'est de, on passe dans un monde un peu probabiliste avec des probabilités, bah des fois on trouve des bugs un peu plus tard et on est obligé de les fixer un peu en amont. Mais quand même, ça nous est arrivé une seule fois d'avoir de trouver un bug au bout de 250 000 itérations."
+ ],
+ [
+  2865,
+  "Mais c'est quand même assez rare. Nous on Généralement, quand on passe la centaine ou la centaine d'itérations, quand on est à 500 itérations, généralement ça se passe bien. Mais en fait, comme notre logiciel se complexifie, ce nombre-là, il n'arrête pas d'augmenter."
+ ],
+ [
+  2880,
+  "Au début, c'était 10. Quand on passait 10 tours de simulation, nickel. Puis 50, puissant. Et puis là, on est à 500 à peu près. Je vais me dépêcher parce que je suis un peu à court de temps. Il y a un truc qui est trop bien, et ça, c'est le truc, c'est la killer feature."
+ ],
+ [
+  2895,
+  "Si vous voulez avoir Confiance dans le code que vous que les IA font. En fait, c'est pas moi qui le dit, c'est Boris Cherny, donc c'est le créateur de Claude Code. Il met quasiment tous les deux mois ce conseil-là sur sur Twitter."
+ ],
+ [
+  2910,
+  "Donner un moyen à Claude ou à n'importe quel bot de valider ce qu'il fait. Et ben en fait, la Simulation testing la boucle parfaite parce qu'il va tester à la fois les problèmes de prod et à la fois les problèmes des utilisateurs. Et en fait, c'est là où c'est magique."
+ ],
+ [
+  2926,
+  "C'est que moi, ça fait un an et demi que je fais du LLM et pour du boulot. Maintenant, je ne fais que de la simulation et j'ai du code qui est extrêmement qualitatif parce que j'ai cet outil de simulation. Et donc là, en fait, Claude est capable de déboguer de la simulation."
+ ],
+ [
+  2943,
+  "Et moi, maintenant, ce que je fais, c'est que j'ai quatre Claude qui lancent des trucs, font des devs, lancent de la simulation et puis après, ils font ah bah attends, je vais aller regarder les logs et puis je fais ah mais oui, j'étais pas reboot proof. Excuse-moi. Je vais pouvoir fixer, et ça, il le fait en autonome."
+ ],
+ [
+  2960,
+  "Et ça, c'est un truc impressionnant. Vraiment, ça a été vraiment moi, ça a été ma révolution, et c'est pour ça que je m'investis autant dans la simulation, c'est qu'en fait, c'est vraiment la meilleure boucle de feedback que vous pouvez avoir pour du Claude."
+ ],
+ [
+  2976,
+  "Et je vais terminer là-dessus. Avant, je vais terminer très très vite là-dessus. Avant, quand on parlait de qualité logicielle, il y avait plein de techniques que vous avez peut-être entendu parler. Vous avez peut-être entendu parler de preuve formelle, de property-based testing, de fuzzing, de simulation, etc."
+ ],
+ [
+  3000,
+  "En fait, avant, ça, c'était des trucs de niche. Les gens qui faisaient de la preuve formelle sur leurs applications, c'était vraiment des gens qui faisaient de la niche. Les gens qui faisaient du property-based testing, c'était de la niche aussi parce qu'en fait, il y avait, on était très peu d'ingénieurs à vraiment avoir une démarche de qualité logicielle."
+ ],
+ [
+  3022,
+  "Ça, c'est le Google Trend de property-based testing, et je vous assure que le truc de formal de formal méthode, c'est le même. C'est passé quoi en juin 2025 ? Bah, les modèles cloud étaient très bons pour faire du code, et en fait."
+ ],
+ [
+  3039,
+  "C'est là où n'importe quel outil qui vous permet de vous améliorer en qualité de logiciel, c'est extrêmement important. Et aujourd'hui, ça doit être votre priorité en tant que développeur. Donc, la simulation, c'est un seul outil, c'est un outil parmi n."
+ ],
+ [
+  3057,
+  "Moi, je pense qu'on va inventer une galaxie de nouveaux outils qui vont avoir qu'un seul but : nous aider à écrire du meilleur logiciel, parce qu'au final. Notre but, c'est pas d'écrire le logiciel parfait, ça existe pas. Par contre, écrire du logiciel qui est beaucoup plus qualitatif, qui est beaucoup plus robuste à la panne et qui satisfait les clients, c'est beaucoup mieux."
+ ],
+ [
+  3079,
+  "Donc, si vous voulez pas embêter Jean-Mich à trois heures du matin avec sur son téléphone d'astreinte, je vous invite vraiment à investir sur la qualité logicielle dès maintenant. Et je passerai cela pour vous remercier. Merci beaucoup."
+ ],
+ [
+  3102,
+  "Je retiens pas ceux qui veulent le manger, mais je prends, je peux prendre une ou deux questions. Ouais."
+ ],
+ [
+  3125,
+  "Bah en fait c'est alors je l'ai pas sur ces slides là en fait bah pour du coup on récupère le simulateur de de fondation on triche un peu on on réutilise le simulateur de fondation pour faire ce qu'on ce qu'on fait nous en fait ce qu'on fait c'est que bah du coup le c'est la c'est la même chose que je présentais ici tu vois là on a une notion où tu as une coupure et tu as un contrat qui est établi qui te permet de dire bah en fait le le t'as le monde Ou tu ne maîtrises pas, et toi t'as le monde que toi tu maîtrises, qui est le code que tu veux, qui soit solide."
+ ],
+ [
+  3161,
+  "Et donc, par exemple, dans ce qu'ils ont fait dans fonds des Shenzhen DB, c'est qu'ils ont posé une interface de réseau qui est assez simple et qui représente et qui reflète assez bien en fait la le le le un truc de programmation de réseau assez classique, tu vois."
+ ],
+ [
+  3180,
+  "Et là-dedans, dans le dans le l'implémentation fake. C'est des vecteurs de bytes en fait, c'est juste des trucs. Donc en fait, c'est assez simple de se dire, bah en fait, je vais juste wait. En fait, la simulation un fake, ça ne fait que wait et te renvoyer des trucs."
+ ],
+ [
+  3197,
+  "Donc au final, c'est assez simple à coder. Et même pour être totalement franc, j'ai commencé à faire mon propre moteur de simulation qu'on commence à utiliser à Clever Cloud. Ça vous intéresse ? Vous pouvez aller voir. Ça s'appelle Moonpool."
+ ],
+ [
+  3213,
+  "Et j'ai pris en fait tous les systèmes, tous les systèmes de simulation que je connaissais, je les ai agrégés en un système, et on commence à l'utiliser à Claver sur d'autres sujets. Et tu peux aller voir le code. En fait, l'avantage c'est que Claude, bah du coup, il te imaginait plein de docs, et tu peux aller voir cette partie-là."
+ ],
+ [
+  3231,
+  "Ça marche très bien. Les slides sont sur mon site. Il y a plein de liens, tous les liens pointillés si vous voulez aller les voir. Est-ce qu'il y a une autre question où on doit couper ? Bon. Je prendrai les questions sur le stand Clever Cloud qui est à côté de la nourriture. Merci beaucoup."
+ ]
+]

@@ -1,0 +1,216 @@
+---
+interface Props {
+    suggestions: string[]
+}
+
+const { suggestions } = Astro.props
+---
+
+<explorer-search>
+    <form role="search">
+        <label for="explorer-query">Cherchez un sujet, un outil, une phrase entendue</label>
+        <input id="explorer-query" name="q" type="search" placeholder="Kubernetes, accessibilité…" autocomplete="off" />
+    </form>
+    <p class="suggestions">
+        Par exemple :
+        {suggestions.map((suggestion) => <a href={`/explorer?q=${encodeURIComponent(suggestion)}`}>{suggestion}</a>)}
+    </p>
+    <p class="status" role="status"></p>
+    <ol class="results"></ol>
+</explorer-search>
+
+<script>
+    import { createSearch, excerpt, type SearchHit, type SearchPassage, type SearchTalk } from '../../explorer/search'
+    import { timeLabel } from '../../explorer/text'
+
+    type Search = ReturnType<typeof createSearch>
+
+    let index: Promise<Search> | undefined
+
+    const loadIndex = (): Promise<Search> =>
+        (index ??= fetch('/explorer/search.json')
+            .then((response) => {
+                if (!response.ok) throw new Error(`Search index: ${response.status}`)
+                return response.json() as Promise<{ talks: SearchTalk[]; passages: SearchPassage[] }>
+            })
+            .then(({ talks, passages }) => createSearch(talks, passages))
+            .catch((error) => {
+                index = undefined
+                throw error
+            }))
+
+    const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
+        const node = document.createElement(tag)
+        if (className) node.className = className
+        node.textContent = text
+        return node
+    }
+
+    const renderPassage = (hit: SearchHit, passage: SearchPassage, query: string) => {
+        const link = element('a', 'passage')
+        link.href = `/sessions/${hit.talk.id}?t=${passage.start}#replay`
+        link.append(element('span', 'time', `▶\uFE0E ${timeLabel(passage.start ?? 0)}`))
+        const quote = element('span')
+        for (const part of excerpt(passage.text, query)) {
+            quote.append(part.match ? element('mark', '', part.text) : part.text)
+        }
+        link.append(quote)
+        return link
+    }
+
+    const renderHit = (hit: SearchHit, query: string) => {
+        const item = element('li')
+        item.style.setProperty('--category', hit.talk.color)
+        const title = element('h2')
+        const link = element('a', '', hit.talk.title)
+        link.href = `/sessions/${hit.talk.id}`
+        title.append(link)
+        item.append(element('p', 'meta', `${hit.talk.category} · ${hit.talk.speakers.join(', ')}`), title)
+        if (hit.passages.length) item.append(...hit.passages.map((passage) => renderPassage(hit, passage, query)))
+        else item.append(element('p', '', hit.talk.intro))
+        return item
+    }
+
+    class ExplorerSearch extends HTMLElement {
+        private latest = 0
+
+        connectedCallback() {
+            const form = this.querySelector('form')!
+            const input = this.querySelector('input')!
+            let timer: number | undefined
+            input.value = new URLSearchParams(location.search).get('q') ?? ''
+            form.addEventListener('submit', (event) => {
+                event.preventDefault()
+                void this.run(input.value)
+            })
+            input.addEventListener('focus', () => void loadIndex().catch(() => undefined), { once: true })
+            input.addEventListener('input', () => {
+                clearTimeout(timer)
+                timer = window.setTimeout(() => void this.run(input.value), 200)
+            })
+            if (input.value) void this.run(input.value)
+        }
+
+        private async run(rawQuery: string) {
+            const query = rawQuery.trim()
+            const run = ++this.latest
+            const status = this.querySelector('.status')!
+            const results = this.querySelector('.results')!
+            const url = new URL(location.href)
+            if (query) url.searchParams.set('q', query)
+            else url.searchParams.delete('q')
+            history.replaceState(history.state, '', url)
+            this.toggleAttribute('data-active', Boolean(query))
+            if (!query) {
+                status.textContent = ''
+                results.replaceChildren()
+                return
+            }
+            status.textContent = 'Recherche en cours…'
+            try {
+                const hits = (await loadIndex())(query)
+                if (run !== this.latest) return
+                results.replaceChildren(...hits.map((hit) => renderHit(hit, query)))
+                status.textContent = hits.length
+                    ? `${hits.length} talk${hits.length > 1 ? 's' : ''} pour « ${query} »`
+                    : `Aucun talk ne parle de « ${query} ». Essayez un mot plus général.`
+            } catch {
+                if (run !== this.latest) return
+                results.replaceChildren()
+                status.textContent = 'La recherche n’a pas pu se charger. Vérifiez votre connexion, puis relancez-la.'
+            }
+        }
+    }
+
+    customElements.define('explorer-search', ExplorerSearch)
+</script>
+
+<style is:global>
+    explorer-search {
+        display: grid;
+        gap: var(--s0);
+
+        label {
+            display: block;
+            margin-bottom: var(--s-2);
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: var(--s-1) var(--s0);
+            border: 2px solid var(--border);
+            border-radius: var(--border-radius);
+            font-size: var(--fs1);
+
+            &:focus-visible {
+                outline: none;
+                border-color: var(--brand-solid);
+            }
+        }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--s-3) var(--s0);
+        }
+
+        .status:empty,
+        .results:empty,
+        &[data-active] .suggestions {
+            display: none;
+        }
+
+        .results {
+            display: grid;
+            gap: var(--s1);
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            display: grid;
+            gap: var(--s-2);
+            padding-left: var(--s0);
+            border-left: 4px solid var(--category);
+        }
+
+        h2 {
+            font-size: var(--fs1);
+            line-height: 1.25;
+
+            a {
+                color: var(--text);
+                text-decoration: 2px underline var(--line);
+                text-underline-offset: 2px;
+            }
+        }
+
+        .meta {
+            color: var(--text-subtle);
+            font-size: 0.875rem;
+        }
+
+        .passage {
+            display: grid;
+            grid-template-columns: 4.5rem 1fr;
+            color: var(--text);
+            text-decoration: none;
+
+            &:hover {
+                background-color: var(--component);
+            }
+        }
+
+        .time {
+            color: var(--brand-solid);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        mark {
+            background-color: #fde3b8;
+            color: inherit;
+        }
+    }
+</style>

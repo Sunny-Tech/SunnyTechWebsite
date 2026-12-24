@@ -1,0 +1,638 @@
+[
+ [
+  11,
+  "Bonjour, bonjour à tous. Est-ce que vous nous entendez bien déjà ? Oui, au fond de la salle, ça va ? Ok. Bah merci d'être là. Je m'appelle Agnès Mabrouk. Je dois faire attention parce que j'ai des problèmes avec les directions, donc il faut que je vérifie que je suis sur la caméra."
+ ],
+ [
+  30,
+  "Donc des fois vous vous me verrez. Regardez. Donc je m'appelle Agnès Mabrouk. Je suis coach somatique et prof de yoga, mais j'ai travaillé pendant longtemps dans l'Haïti, notamment chez Oracle. Et moi, je suis Raphaël Séméter, tech avocat, architecte senior chez Wardline, et pratico prof de yoga depuis bien, bien longtemps."
+ ],
+ [
+  49,
+  "Alors, notre sujet aujourd'hui, c'est comment devenir ou redevenir des Full Stack humains. Vous l'avez deviné, c'est pas une présentation technique. J'espère que vous le savez déjà. Donc, un Full Stack humain, c'est un être humain qui connaît ses ressources et qui est capable de les utiliser de manière écologique."
+ ],
+ [
+  67,
+  "C'est-à-dire en respectant son rythme, en respectant sa nature. Et ça, c'est quand même sur toutes les couches de son système. Donc c'est quand même un peu technique. En tout cas, il y aura une vision d'un architecte là-dessus. Donc vous l'avez compris, on va utiliser la métaphore des systèmes techniques pour rendre ça plus concret et plus ludique."
+ ],
+ [
+  87,
+  "Mais on va parler plutôt de corps, de respiration et de système nerveux. Alors justement, ces systèmes techniques, on travaille tous plus ou moins dans l'IT. On sait qu'il faut s'en occuper, qu'il faut les bichonner. Ah ouais, en fait, on passe une bonne partie de notre temps professionnel, voire plus, si la facilité, à designer des systèmes qui vont rester en bonne santé, qui vont être pérennes."
+ ],
+ [
+  107,
+  "Donc on fait une architecture qui va tenir dans le temps, on monitor, on gère la dette technique. On passe beaucoup de temps et d'énergie là-dessus. Par contre, il y a un système dont on s'occupe pas tout le temps autant, mais qui est pourtant hyper important, c'est le nôtre. Ouais, donc c'est pas c'est pas évident pour nous."
+ ],
+ [
+  122,
+  "Et moi, il y a quelques années, je gérais des projets à l'époque, et je me suis retrouvée brutalement en train de faire des crises de panique extrêmement violentes qui duraient trois à quatre heures. Je comprenais pas du tout ce qui m'arrivait. Je pensais être quelqu'un de plutôt calme, de plutôt, je dirais, en contrôle, en maîtrise."
+ ],
+ [
+  139,
+  "Je m'énervais pas beaucoup sur les clients et sur et sur les équipes. Et en fait, j'étais complètement impuissante par rapport à ça. J'ai vraiment vraiment eu l'impression d'avoir perdu la documentation. Je ne sais pas ce qui m'arrivait, et j'ai mis plusieurs années à me remettre de ça."
+ ],
+ [
+  154,
+  "Et c'est comme ça que j'ai exploré le yoga, les techniques respiratoires. Mais en fait, j'ai compris que, comme beaucoup beaucoup de gens, je ne m'écoutais pas, je ne me connaissais pas. Et d'ailleurs, c'est une tendance qu'on voit aux différents symptômes, comme le mal de dos. J'imagine que c'est des choses que certains d'entre vous, malheureusement, connaissent."
+ ],
+ [
+  170,
+  "Le stress chronique, la fatigue. les problèmes de sommeil et le burn-out qui est assez fréquent d'ailleurs dans les populations dans les populations tech. Alors on va voir comment est-ce qu'on peut améliorer tout ça. Petit disclaimer avant de commencer, c'est toujours obligatoire, surtout en France, nous ne sommes pas médecins, même si j'ai commencé à faire des études de médecine avant de faire prépa, mais on va pas du tout aller sur le domaine médical."
+ ],
+ [
+  196,
+  "L'objectif c'est de partager avec vous des connaissances qui sont bien établies et surtout des outils. plugin de play que vous pourrez on l'espère utiliser au quotidien voilà donc pour améliorer tout ça on va utiliser un framework avec les trois couches de Full Stack les trois piliers le corps la physiologie aujourd'hui parce qu'on n'a que cinquante minutes pour nous aussi ils ont pas voulu faire trois heures donc on peut pas parler de tout la respiration et puis le système nerveux qui est la couche la plus haute Sachant que ces trois couches de Full Stack, elles sont pas vraiment séparées, elles s'influencent les unes les autres et elles sont tout le temps en"
+ ],
+ [
+  236,
+  "contact les unes avec les autres, comme on le verra. Ouais, donc une vue d'architecte là-dessus, bah c'est quoi Full Stack ? C'est ça, les trois stacks : l'infra, ça c'est le hardware, voilà, c'est corps physique. Le runtime, là on est plus sur les flux, tous les échanges des flux, la partie dynamique de tout ça."
+ ],
+ [
+  252,
+  "On va beaucoup se concentrer sur la respiration. Et puis il y a la couche orchestration, là c'est vraiment l'agencement du tout, la vision globale du système. Et on va commencer par quelque chose qui est très important, c'est Observability. Pour les systèmes techniques, Observability, on est d'accord, c'est fondamental."
+ ],
+ [
+  267,
+  "Et pourtant, quand il s'agit de nous, c'est pas si évident que ça. On connaît bien nos sens externes qui nous permettent de voir, d'entendre, de sentir le monde autour de nous, mais on a perdu le contact avec deux sens qui sont très importants, qui sont la proprioception et l'interoception."
+ ],
+ [
+  284,
+  "Alors la proprioception, c'est quoi ? C'est ce qui me permet de sentir mon corps dans l'espace. C'est ça qui me permet de savoir où est ma main sans la regarder. Ça permet aussi de sentir le mouvement et la globalité du corps. L'interoception, c'est plutôt le contact avec mes rythmes internes, mon état de fatigue ou pas, et aussi mon état de contraction et de décontraction."
+ ],
+ [
+  306,
+  "Donc en fait, quelque part, l'interoception, c'est le monitoring, Observability du système interne. La proprioception, c'est le monitoring de la relation de ce système avec l'extérieur. Alors, on va commencer par un exercice. Je ne sais pas si vous avez lu l'abstract, mais on avait prévenu qu'on allait faire quelques pratiques, mais rassurez-vous, c'est des pratiques très très simples et accessibles accessibles à tout le monde."
+ ],
+ [
+  330,
+  "Donc, je vous invite à juste vous asseoir comme vous êtes, sont confortables, sont rechangés. Et si c'est ok pour vous, fermez les yeux. Si c'est pas ok, ne fermez pas les yeux. Donc, voyez, voyez ce que vous avez envie de faire."
+ ],
+ [
+  346,
+  "Et juste ressentez votre corps, votre état dans sa globalité. Donc, est-ce que vous êtes plutôt calme ou agité ? Est-ce que vous êtes plutôt en forme ou fatigué ?"
+ ],
+ [
+  361,
+  "Et est-ce que vous vous sentez décontracté ou contracté ? Et ça peut être un mélange des deux, parce que souvent on vit dans des paradoxes. Puis prenez conscience de l'avant de votre corps. De l'arrière du corps, de la droite, de la gauche, du haut et du bas, et voyez si c'est global, fluide ou si il y a des séparations entre les différentes parties."
+ ],
+ [
+  392,
+  "Puis voyez s'il y a des zones de votre corps qui sont particulièrement contractées et des zones qui sont particulièrement décontractées. Et maintenant, prenez contact avec votre respiration."
+ ],
+ [
+  409,
+  "Est-ce qu'elle est plutôt lente ou rapide ? Est-ce qu'elle est bloquée ou fluide ? Et est-ce qu'elle aussi, elle est calme ou agitée ? Sans essayer de changer, tout simplement. Puis de nouveau, reprenez contact avec l'ensemble de votre corps, avec votre état qui a peut-être légèrement changé sans que vous fassiez rien."
+ ],
+ [
+  429,
+  "Et puis reprenez contact avec la salle, le groupe. Et ouvrez les yeux. Voilà. Alors là, prenez une snapshot de votre état interne. D'ailleurs, comparez-le à juste avant. Puis, au fur et à mesure qu'on va faire des exercices, qu'on va rentrer, vous pouvez faire de petits snapshots, dire ah tiens, est-ce qu'il y a quelque chose qui a changé ?"
+ ],
+ [
+  450,
+  "Voilà. Donc maintenant qu'on a observé, qu'on s'est connecté avec notre système, on va on va continuer. Bah oui. C'était la première étape. Comment on peut travailler sur un système si on le connaît pas ? Donc c'est vraiment cette Observability. Vous avez peut-être senti des zones, des endroits où vous êtes tendu ou l'inverse, super détendu, tout ça."
+ ],
+ [
+  466,
+  "Donc là, ce qu'on va faire maintenant, c'est une fois qu'on a identifié le système et le périmètre, on va travailler sur deux temps. Un temps court, on va faire des patchs, des correctifs d'urgence, pour éviter que le système s'emballe. On sent que ça ne va pas du tout. Il faut faire quelque chose tout de suite. Il ne faut pas que la porte tombe. Et puis après, on verra dans un second temps comment travailler plus sur l'architecture et faire du Refactoring sur le plus long terme."
+ ],
+ [
+  485,
+  "Donc on va commencer par patcher. On va commencer par patcher et on va commencer par patcher la posture affalée sur la chaise. Donc j'imagine que celle-là tout le monde la connaît quand on est devant l'ordinateur. Paraphèle, la fait très bien."
+ ],
+ [
+  502,
+  "Et donc quelque chose. De Grapelle, là, tu te sens comment dans cette posture ? Ah moi je suis en train de Debug un truc va être codé putain je ah ouais alors maintenant que je réfléchis sur moi-même ah j'ai mal ici là dans les lombaires."
+ ],
+ [
+  517,
+  "Les cervicales aussi parce que j'ai les épaules super rentrées. D'ailleurs, ça bloque ma respiration. Je respire pas très bien. Puis comme je dois relever, ici, ça me fait mal ici. Et puis aussi, ouais, comme je suis écrasé sur moi-même, en fait, mon ventre, il est complètement comprimé. Et ça aide pas à ma respiration et pas à ma digestion."
+ ],
+ [
+  533,
+  "Et tes épaules, tes épaules, elles sont comment ? Elles me sentent pas très bonnes. Voilà. Ben c'est pas terrible. Ben on va appliquer le premier patch. Alors moi, je m'attendais pas à avoir une salle comme ça, mais on va essayer de faire quand même le patch dans cette salle. Mais bon, ce qu'on va faire. C'est qu'on va, on n'est pas encore de refactorer encore, mais on va donner de l'espace à notre posture."
+ ],
+ [
+  552,
+  "Donc, Raphaël et tout le monde, si vous le souhaitez, pouvez plier le buste à partir de la taille. Donc, Raphaël, il va se baisser et laisser les bras pendre. Vous, vous pouvez juste laisser les mains sur le sur la table. Mais pliez bien, essayez de vraiment plier. Vous voyez comme ça, à partir de la taille."
+ ],
+ [
+  568,
+  "Donc, je ne plie pas les hanches. Je ne vais pas me mettre à faire trop de mouvements. Je ne plie pas les hanches. Je plie à partir de la taille. Je laisse La tête allée, et là, on se relève très lentement, en allongeant le buste millimètre par millimètre, en laissant les bras se lever vers le ciel."
+ ],
+ [
+  585,
+  "Laissez les bras se lever vers le ciel. Ne changez rien au bas du dos. Levez les bras vers le ciel, allongez, allongez le buste, laissez les épaules se lever. Et devez les épaules comme si vous accroupiez une barre."
+ ],
+ [
+  601,
+  "Puis descendez les bras, si vous pouvez, sur les côtés, sans frapper votre voisin, et détendez les épaules. Détendez les épaules. Vous voyez, ça change pas complètement la posture, mais ça donne un peu d'espace. Vous sentez une petite différence ?"
+ ],
+ [
+  616,
+  "Oui, non ? Voilà. Ok, donc ça c'était le premier patch, patch postural. Alors si vous étiez à la place de Raphaël, ça serait beaucoup beaucoup plus clair. Et en plus, si vous êtes au bureau, on peut vraiment patcher en s'adosant au siège si votre siège est bien, parce que des fois on a des sièges qu'on a payés 900 euros et qui sont pas du tout bien."
+ ],
+ [
+  635,
+  "Bon, je ne vais pas rentrer dans le sujet là, sinon ça va me prendre. En tout cas, moi, je me sens plus aligné, quoi. Je ne sais pas comment dire. Et là, je sens que ma respiration, je ne suis plus comme ça, quoi. Il est gentil."
+ ],
+ [
+  650,
+  "On va maintenant travailler sur la respiration. Donc, on va faire un patch. On ne va pas faire des patches pour tout, mais on va faire un patch pour ralentir la respiration et la rendre plus fine. Parce que souvent, quand on stresse, quand on est, quand il y a Debug, des problèmes, des collègues qui sont pas très sympas, la respiration devient rapide et on s'en rend pas forcément compte."
+ ],
+ [
+  670,
+  "Le premier patch pour la respiration, ça va être d'imaginer qu'on a une paille dans la bouche. Et de souffler, d'expirer à travers la paille, mais tout doucement, la version la plus lente de vous-même, encore une fois."
+ ],
+ [
+  685,
+  "Puis inspirer par le nez, très légèrement, comme si vous humiez le parfum d'une fleur, donc sans trop prendre d'air. Puis encore une fois, expirer à travers la paille par la bouche."
+ ],
+ [
+  700,
+  "Ralentissez, inspirez par le nez. Jouez le jeu, hein, ça peut vraiment changer les choses. Et une dernière fois à travers la paille, expirez, inspirez légèrement par le nez."
+ ],
+ [
+  715,
+  "Puis maintenant, continuez sur le même rythme, expirez par le nez, inspirez par le nez, en essayant de maintenir cette expiration fine, lente. Et on va s'arrêter. Moi déjà j'ai senti avec normalement on pratique au moins pendant trois minutes les exercices respiratoires pour que ça fasse un effet."
+ ],
+ [
+  733,
+  "Est-ce que vous ressentez une petite différence sur la respiration ? Snapshot. Super. Snapshot. Voilà. Et maintenant on va s'occuper de patcher les périphériques qui chauffent. Ah ça chauffe. On a vu quand je suis assis comme ça là."
+ ],
+ [
+  749,
+  "Bon les cervicales. En fait je suis obligée de compenser pour relever donc là ça casse un peu le cou, ça fait mal les épaules rentrées, j'ai mal dans toute cette zone là. Et l'écran, l'écran, les yeux. En fait, je passe ma vie à regarder ce que fait l'IA. Non, j'ai plus à dire."
+ ],
+ [
+  764,
+  "En gros, on mobilise plus vraiment les yeux, on focalise pas au loin. Et vous savez, le corps comment ça marche ? Les muscles qui sont pas utilisés, ils atrophi. Bah, avec les yeux, c'est pareil. C'est pour ça qu'on perd la la acuité et de la mobilité oculaire. Donc là, qu'est-ce qu'on peut faire pour travailler là-dessus ? Bah, on va lancer Visual Studio."
+ ],
+ [
+  782,
+  "On va travailler. Donc sur deux aspects, les yeux et les cervicales. Donc pour les yeux, ce que je vous conseille, c'est très simple. C'est vous allez frotter vos mains, les paumes des mains l'une contre les autres. L'idée, c'est de chauffer. Donc vous sentez que c'est un peu chaud. Si vous avez des lunettes comme moi, ben vous les enlevez et vous pouvez mettre la paume des mains au niveau du creux des paumes devant les yeux que vous fermez."
+ ],
+ [
+  804,
+  "Et là, l'idée, c'est juste tout tranquille, relâche tout, les épaules et tout, et juste concentrez-vous sur la chaleur qu'il y a dans la paume des mains. Sans appuyer sur les yeux. Sans écraser quoi que ce soit. Voilà. Là, ça, ce qu'on est en train de faire, c'est juste une pause."
+ ],
+ [
+  821,
+  "C'est juste reposer les yeux. Et quand vous sentez dans la journée que ça commence à chauffer sévère, vous pouvez faire des petites pauses comme ça. Et ça, ça va permettre que le système s'emballe. Enfin, éviter plutôt. Bon, puis vous pouvez enlever les mains, remettre vos lunettes si vous en avez."
+ ],
+ [
+  836,
+  "Donc là, on a travaillé sur la détente. Maintenant, on va faire de la muscu. Puisqu'on a dit que les muscles ils s'atrophient, donc là c'est très simple. Dans le yoga des yeux, il y a plein plein d'exercices. Là, on va en faire deux, c'est juste pour vous compreniez. À la fin de la conférence, il y a un QR code pour télécharger un bouclète où il y a plein d'exercices qui sont expliqués dans le détail, etc."
+ ],
+ [
+  854,
+  "Mais là, ce qu'on va faire, pardon, plus même que ce qu'on présente. Donc là, en fait, l'idée c'est vous bougez pas la tête, mais on va bouger que les yeux. Donc là, vous envoyez les yeux sur le côté droit, vous regardez bien dans le coin de chaque œil, comme ça, sans bouger la tête. Et puis côté gauche."
+ ],
+ [
+  871,
+  "Droite, gauche, droite, gauche, droite, et vous ramenez. Ça fait un peu bizarre. Si vous commencez à sentir une petite gêne, c'est bon signe. Ça veut dire que vos muscles justement ils sont en train de se réveiller. Ça veut dire qu'ils en avaient besoin. Ok ? Deuxième et dernier exercice."
+ ],
+ [
+  886,
+  "Il y en a plein d'autres. On va faire en diagonale. Donc là, c'est en haut à droite. On bouge toujours pas la tête. En bas à gauche. Alors ça peut faire bizarre dans le plein space, mais c'est bien pour vous. En haut à droite, en haut à gauche, en haut à droite. En bas à gauche, pardon, et on va, on va inverser, en haut à gauche, en bas à droite, en diagonale."
+ ],
+ [
+  907,
+  "en haut à gauche, en bas à droite, en haut à gauche, en bas à droite. Et voilà. Donc ça, vous verrez, il y a d'autres exercices, mais ça, c'est très très bien. On peut aussi, ça prend de la focaliser parce que quand on est devant l'écran, on focalise plus en fait. Mais ça, tout ça, c'est détaillé. Donc ça, voilà, on a fait de la muscu."
+ ],
+ [
+  922,
+  "On va s'occuper un peu des cervicales aussi. Donc là, cette fois-ci, c'est on bouge la tête, mais on bouge plus les yeux. Donc vous fixez et gentiment inspirez tranquillement et sans Détournez le regard de moi. Vous allez tourner la tête lentement vers l'épaule droite."
+ ],
+ [
+  940,
+  "Puis inspirez, ramenez la tête au centre, très lentement, lentement. Vous allez comprendre pourquoi c'est important après. Expirez. Continuez à me regarder. Tournez à gauche. Peut-être pour aller plus lentement, imaginez que c'est le bout de votre nez qui dirige le mouvement."
+ ],
+ [
+  956,
+  "Viens de là le mouvement. Inspirez. Au centre. Expiré. Je te regarde du coin de l'œil. Et on revient."
+ ],
+ [
+  972,
+  "Bon voilà. Donc ça c'est très important. On va expliquer pourquoi la lanterne c'est important, mais déjà là, ça, ça permet de détendre un peu. Et ça c'est pareil. Quand ça commence à, j'y arrive plus et tout. Respire. Repose les yeux. On fait un peu de muscu. On détend le cervical. Et vous avez vu que dans cet exercice, de manière passive, on fait toujours fonctionner les yeux en fait."
+ ],
+ [
+  991,
+  "Donc maintenant, on a patché les deux premières couches de l'asthme. Qu'on va patcher la dernière couche, le système nerveux. Alors, le système nerveux, lui, en fait, ce qui est important, c'est quand il n'y a pas de menace, lui dire qu'on est en sécurité. Parce que le cerveau, son job, c'est de nous maintenir en vie, en gros."
+ ],
+ [
+  1007,
+  "Donc, il est toujours, ça reste quand même un fonctionnement assez archaïque, pas que, mais en partie, et il est toujours en train d'essayer de savoir si il y a une menace ou pas. Et s'il faut qu'ils nous maintiennent en sécurité ou pas. Et donc une manière, et comme on a toujours plein de problèmes dans la journée avec les systèmes, avec les collègues, avec les chefs, etc., le stress, il peut devenir une espèce de service continu."
+ ],
+ [
+  1031,
+  "Mais sauf que il n'y a pas de menaces vraiment vitales. Donc c'est important d'envoyer des messages de sécurité en disant : ben il n'y a pas de lion, il n'y a pas de tigre, il n'y a pas de guépard, ça va, il n'y a pas risque pour ma vie. Je vais vous proposer une partie d'un exercice qui s'appelle l'orientation."
+ ],
+ [
+  1046,
+  "Qui va ou en va scanner quelque part l'environnement extérieur avec nos sens pour dire tout va bien. Donc, on va commencer avec la vue, et je vais vous inviter à laisser votre regard se balader dans la salle. Vous allez voir qu'en fait, il y a des formes, des textures, des couleurs, même dans une salle comme celle-là, et laissez votre regard se poser quelque part."
+ ],
+ [
+  1073,
+  "Et de nouveau, laissez le regard se balader. Il y a peut-être des choses que vous n'avez pas vues quand vous êtes arrivés, que vous voyez maintenant. Le laisser se poser encore une fois, puis revenir au centre."
+ ],
+ [
+  1091,
+  "Et maintenant, on va s'intéresser au toucher. Donc, je vais vous inviter à sentir vos appuis sur le sol, l'appui du bassin sur la chaise, peut-être du dos aussi sur la chaise, et ressentez les vêtements, ressentez vos vêtements."
+ ],
+ [
+  1108,
+  "Et peut-être l'air sur votre peau, dans les endroits où vous pouvez le ressentir. Voilà, donc on pourrait continuer avec les autres sens, mais là on va s'arrêter là. On a juste fait un scan pour dire ça va, tout va bien, il n'y a pas de danger. En tout cas, enfin à part les tueurs humains qu'il y avait au début, mais ils sont partis."
+ ],
+ [
+  1127,
+  "Non, non, la sonde HTTP là, elle renvoie de sang, ça va, c'est OK, donc pas la peine de passer en mode crise, en mode réaction, on est bien. Et ça marche, ça vaut le coup de le faire. Ouais, ça vaut vraiment le coup de le faire. Donc orientation, ok. Bon, bah ce qu'on a fait là, c'est que on l'a vu, on a appliqué des patchs, on a observé, on sent que ça s'emballe, on peut un peu calmer le jeu, les yeux, le système nerveux, la respiration, etc."
+ ],
+ [
+  1152,
+  "Mais nous, ce qu'on veut, c'est faire du Refactoring. On veut faire de la route cause, quoi. On va dire, mais pourquoi, pourquoi on expie, pourquoi, pourquoi c'est comme ça, pourquoi la respiration est bloquée ? Qu'est-ce que je peux faire, en fait, sur le long terme pour changer l'architecture de ça ? Donc là, c'est ça qu'on va regarder maintenant. Donc on va repasser dans les couches, mais cette fois-ci, on va faire du travail à un peu plus de fond."
+ ],
+ [
+  1169,
+  "Ouais, donc on va essayer d'amenuiser de manière durable. Et on va commencer par le corps, et on va retrouver notre fameuse posture de la crevette. Moi, j'appelle ça la crevette au bureau. Alain, que je prends moi-même aussi, d'ailleurs. Assurez-vous. Donc là, Raphaël, tout à l'heure, tu as dit que tu te sentais pas bien."
+ ],
+ [
+  1186,
+  "J'imagine que c'est pareil. Maintenant, je vais te demander de te lever. Donc imagine que t'as été assis comme ça pendant trois heures, des mois, des années. Lève-toi. Juste et te reprends pas en main, voilà. Bon, c'est pas très beau, hein. Donc là, là, en fait, les chaînes, les chaînes musculaires, elles se raccourcissent, et en fait, on est en flexion continue."
+ ],
+ [
+  1205,
+  "C'est pas une blague. C'est vrai, mais vous, si vous le faites, bon, vous n'avez pas la place, mais ce serait pareil. Donc maintenant, si tu te redresses, t'es comment ? Pour te redresser. Bon, il exagère un peu, mais à peine. Là, projection scot. La respiration, c'est pas mieux."
+ ],
+ [
+  1220,
+  "Et la respiration, elle est comment ? Là, elle est toujours bloquée. Et en fait, j'avais mal au lombaire, mais je sens bien que si je reste longtemps comme ça, je commence à avoir mal dans le milieu du dos aussi. Ça monte parce qu'il y a un creux là qui se fait. Le creux il devient vachement haut et en fait ça peut vraiment faire mal au dos alors que le creux naturel il doit être plus bas, il doit être plus vers ici et donc maintenant qu'est-ce qu'on fait la plupart du temps c'est que bon on s'en rend pas compte on se retrouve comme ça et pour améliorer tu ferais quoi ?"
+ ],
+ [
+  1245,
+  "Attends si je veux mettre le dos bien ah ouais je bascule le bassin vers l'avant pour essayer d'effacer le voilà comme ça ah ben je respire pas mieux alors facilement ventre il est complètement contracté donc je suis sûr qu'on vous a déjà dit hein pour pas avoir mal au dos rentrer Et ben, c'est une compensation qui, bon, alors des fois ça fait moins mal que le fait d'avouer comme ça, mais c'est une compensation."
+ ],
+ [
+  1268,
+  "Vous pouvez essayer vous-même là de faire ça, vous allez voir votre ventre se bloque direct, vos épaules rentrent et ça peut provoquer des syndromes même psychiques. Donc voilà. Donc là, pour corriger ça, remettre de la longueur dans les chaînes musculaires, améliorer la tonicité."
+ ],
+ [
+  1284,
+  "ramener de la mobilité au niveau des hanches, de la colonne. Bon, je ne vais pas me lancer dessus. Ça dépasse un peu le cadre d'aujourd'hui. C'est difficile de faire tout ça sur une chaise. Sinon, on aurait fait. Mais bon, là, on ne peut pas sortir dans le couloir. Rafael m'a dit que ça ferait quand même un peu désordre. Mais bon, on devient, en fait, on devient en compensation constante et on s'éloigne beaucoup de la posture de gauche là, la posture de l'aplomb, où c'est une posture où je peux tenir debout sans effort et où ma colonne vertébrale a ses courbures naturelles."
+ ],
+ [
+  1313,
+  "C'est un travail de fond, mais c'est un travail que tous on peut faire un peu, sans forcément avoir une posture parfaite, mais avoir une posture confortable. Voyez, personne a une posture parfaite. On a toujours une épaule. Moi, je sais que j'ai une épaule qui est un peu plus haute que l'autre. C'est on dit signature shape. Enfin, c'est un peu la."
+ ],
+ [
+  1329,
+  "Mais on peut quand même avoir une posture qui est écologique, qui nous tient. Pour la petite histoire, mon professeur de yoga postural, qui est un grand prêtre, un fanatique de l'aplomb, à un moment donné, il m'a dit : \"Écoute, c'est simple. Si tu veux retrouver l'aplomb,\" Ton travail là avec les ordinateurs, il faut que tu travailles par terre et que tu fasses tes réunions par terre."
+ ],
+ [
+  1347,
+  "Et tes toilettes, bah tu les changes, tu mets des toilettes turques. Là j'ai dit sur la ligne rouge, là on n'ira pas là. Et vous voyez, on porte des chaussures. Imagine sur Oracle, ouais, on porte des chaussures pieds nus. Ça c'est mon prof aussi de yoga postural qui a dit au bout d'un moment, si tu mets pas des chaussures comme ça, tu viens plus chez moi."
+ ],
+ [
+  1363,
+  "Mais bon, c'est un peu extrême, il y a des extrêmes un peu partout. Alors heureusement, on n'est pas obligé de faire tout ça, on peut refactorer le corps par le mouvement. Et pourquoi ? Parce que le corps c'est pas qu'une posture, c'est pas une architecture monolithique en fait. C'est une architecture qui est fluide et qui a une architecture biotenseque."
+ ],
+ [
+  1381,
+  "Je ne sais pas si certains d'entre vous connaissent ce mot biotensegreté. Qui connaît ça ? Ok, bon bah au moins vous n'êtes pas venu, vous n'êtes pas venu pour rien. Donc une structure biotenseque, c'est une structure plutôt fluide où on bouge et on tient par un jeu de tensions et de compression."
+ ],
+ [
+  1399,
+  "Et c'est comme ça qu'on tient. Dans le corps, il y a toujours un jeu de tensions et de compression. Il y a un tissu qui est très important, qui est le fascia. J'imagine que vous en avez entendu parler. Donc le fascia, c'est l'espèce de couche blanche qu'on voit chez le boucher. Alors au début, on pensait que ça servait à rien, et on s'est rendu compte au fur et à mesure que c'était super important, super important pour le mouvement, et super important pour la santé du corps."
+ ],
+ [
+  1422,
+  "Donc je peux très bien avoir un problème. J'ai l'impression que c'est un problème musculaire ou Ou un problème articulaire. Alors des fois, ça l'est, mais ça peut être le fascia qui s'est rigidifié. Donc là, le fascia, lui, c'est lui qui assure la globalité du corps."
+ ],
+ [
+  1437,
+  "C'est pour ça que des fois, quand on a mal au dos, la cause du mal de dos, elle vient du pied. Et c'est pas une blague, hein. Ça arrive extrêmement, ça arrive extrêmement souvent. Et en plus, le fascia, lui, il aime certains types de mouvements, parce que lui, quand on est assis affalé sur la chaise comme Raphaël, le fascia, il va se rigidifier, se condenser."
+ ],
+ [
+  1456,
+  "Il va limiter notre mobilité, mais il y a une solution. Si on bouge avec lenteur, avec du mouvement spiralé, bon, il y a d'autres types de mouvements qui sont bien pour le fascia, mais je ne vais pas forcément en parler aujourd'hui. Mais si on bouge avec lenteur, avec du mouvement spiralé qui part du centre, on peut agir sur le fascia sans retrouver une posture parfaite."
+ ],
+ [
+  1476,
+  "J'aime bien cette image, ça me parle, structure monolithique et tout. Cette vision statique, un peu monolithique de l'architecture, c'est comme si on disait ouais on a une marionnette, mais la marionnette s'il y a personne qui la tient, elle tient pas, elle s'écroule quoi. Alors que dans la vision biotense, c'est vraiment le jeu des forces et des compressions."
+ ],
+ [
+  1493,
+  "En fait, c'est du lot de balancing, c'est du microservice, c'est distribué, et en fait ça permet de faire de la résilience et de distribuer la charge. Mais c'est vraiment ça en fait, en vrai. Ça distribue la charge à l'intérieur du corps, c'est ça qui fait compte, hein quoi. Et du coup, c'est plus résilient et c'est plus adapté justement. C'est une architecture, du coup, qui est beaucoup plus adaptable, et c'est ce qu'on va voir."
+ ],
+ [
+  1510,
+  "On peut, on peut avec du mouvement intelligent, on peut la modifier sans avoir, comme je me répète, sans avoir la posture parfaite. Alors, pour vous donner une idée du mouvement intelligent, on va encore une fois faire une expérience. J'espère que vous en n'avez pas marre, mais placez les coudes à côté du corps."
+ ],
+ [
+  1526,
+  "Donc, voyez comment vous pouvez placer vos avant-bras. Faites comme vous pouvez. Placez. Vous pouvez pas placer les avant-bras devant vous comme ça ? Ouais, voilà. Et tournez les pommes de main vers la table, pour le coup, puis vers le ciel, vers la table, et vers le ciel."
+ ],
+ [
+  1543,
+  "Vous voyez, c'est un mouvement assez mécanique. On est d'accord, hein ? On bouge l'avant-bras, il se passe rien. Donc maintenant, Raphaël va le montrer parce que moi j'ai ce micro-là, même si. On va faire le même mouvement, mais on va laisser passer le mouvement. Donc là, vous avez pas beaucoup d'amplitude, donc voyez-moi. Je fais le même mouvement, mais je laisse mon coude bouger."
+ ],
+ [
+  1559,
+  "Comme si c'était chaud. Je laisse passer le mouvement. Là, je vois pas. Laissez-vous, laissez votre dos bouger avec ce mouvement-là. Laissez passer le mouvement. Ça, c'est la qualité du fascia va permettre ou pas de laisser passer le mouvement. Je sais, c'est pas, c'est pas fréquent de faire des choses comme ça dans une conférence tech, mais il y a un début à tout."
+ ],
+ [
+  1580,
+  "Voilà. Donc vous voyez, en fait, quand on fait ça, là, la manière avec laquelle vous êtes assis, c'est pas terrible, mais quand on fait un mouvement ondulatoire, on ne va pas faire que bouger des os. des articulations, on va agir aussi sur le fascia et on va améliorer notre circulation."
+ ],
+ [
+  1599,
+  "Et ce mouvement ondulatoire, c'est un mouvement primordial. Donc on va essayer de l'expérimenter. Alors vous voyez comment vous pouvez peut-être vous mettre un peu plus sur l'avant de vos chaises, quitter le dossier pendant quelques secondes, posez vos mains sur les cuisses."
+ ],
+ [
+  1617,
+  "Raphaël va le faire assis et on va laisser avancer le buste vers l'avant. Très très très lentement. Donc vous vous avez la table, donc de toute façon vous ne pouvez pas aller bien loin, mais laissez avancer le buste, vas-y, laissez la tête se lever, puis prenez une petite pause, et puis maintenant appuyez sur les mains, laissez le dos reculer et s'arrondir, la tête rentre, laissez bien le dos s'arrondir, le dos est pas que ça, il fait ça."
+ ],
+ [
+  1651,
+  "Prenez une petite pause et encore une fois, on va faire l'autre chemin. Donc, on va laisser le buste expansion du buste, s'avancer, la tête se lève et pousser sur vos mains et laisser le dos reculer, s'endire, la tête rentrer."
+ ],
+ [
+  1679,
+  "Et on va revenir au centre tout tranquillement. Donc ce mouvement-là, c'est un mouvement primordial qui va faire travailler tous les fascias du corps. Tous les spécialistes du fascia, ils préconisent ce mouvement-là pour remettre de l'unité, de l'hydratation dans les fascias. Mais en réalité, on peut le faire assis, mais on peut le faire aussi debout."
+ ],
+ [
+  1698,
+  "D'ailleurs, arriver à Dev, s'il y en a qui viennent, on va faire une pratique debout qui va, où il va y avoir beaucoup d'ondulations. Et il y a d'autres mouvements ondulatoires. Et il y a un autre. Donc moi j'appelle ça du mouvement intelligent parce que alors alors bien sûr vous pouvez faire du sport, vous pouvez continuer à faire du sport, mais pensez à faire aussi ce type de mouvement au quotidien."
+ ],
+ [
+  1720,
+  "Là on est aussi en train de travailler la colonne vertébrale. La colonne vertébrale c'est le pilier de notre corps. Si quelqu'un vous dit est-ce que je vous enlève un bras, une jambe ou la colonne ? Il faut mieux garder la colonne, parce que vraiment, sans la colonne, on peut rien faire."
+ ],
+ [
+  1736,
+  "Et la colonne, elle est mise à rude épreuve avec la position affalée sur la chaise, donc c'est important de lui redonner de la mobilité. Donc là, nous, on a vu le mouvement d'élongation de la colonne. Là, c'est les cinq mouvements de la colonne. Le mouvement de flexion et d'extension qu'on a vu avec le mouvement d'ondulation, et on va voir les deux autres mouvements qui sont le mouvement de latéralisation."
+ ],
+ [
+  1761,
+  "Et le mouvement de rotation. On va essayer de les faire. Je n'ai pas voulu essayer tout à l'heure parce que je me suis dit ça va trop me stresser. Je ne vais plus pouvoir faire la. Je ne vais plus vouloir faire la presse parce qu'il n'y a pas assez de place. Mais bon, on va essayer de les faire. Alors, placez vos mains devant la poitrine avec les paumes de mains vers l'avant."
+ ],
+ [
+  1779,
+  "Faites vraiment attention à votre voisin, surtout si vous êtes grand et que votre voisin est petit. Et Raphaël, peut-être tu peux te mettre de dos parce que moi je vais être en miroir. Et laissez tout doucement, tout doucement votre coude gauche, le coude gauche du coup, le coude gauche se lever vers le ciel."
+ ],
+ [
+  1797,
+  "Parce qu'il faut que tout le monde lève le même coude, sinon on va avoir des problèmes. Laissez le coude gauche se lever vers le ciel. J'en vois qui lèvent le coude droit. Levez le coude gauche. Ne tapez pas, ne tapez pas votre voisin. Laissez le bras, laissez le bras gauche s'allonger. Là, il ne devrait plus y avoir trop de danger. Et posez la main droite sur la chaise."
+ ],
+ [
+  1815,
+  "Donc laissez tout le côté gauche s'allonger. Tournez, c'est la tête tournée légèrement vers la gauche. Et inspirez pour sentir un peu plus l'allongement du côté gauche. Puis revenez au centre. Et on va faire l'autre côté."
+ ],
+ [
+  1830,
+  "Donc toujours attention à votre voisin. Alors on lève le coude gauche et vous voyez je fais un arc. Droit, droit. Droit pas. Je fais un arc. Ne faites pas ce que je fais un arc. Voilà. Laissez la tête tourner. Posez la main gauche sur la chaise."
+ ],
+ [
+  1847,
+  "Laissez bien, laissez bien le côté droit s'étirer, s'ouvrir. Prenez une inspire pour sentir encore plus. Sentir encore plus. Bon, le micro, c'est la catastrophe. Je bouge, j'ai le micro qui bouge dans tous les sens. Et revenez au centre. Ok. Et maintenant, on va faire la rotation."
+ ],
+ [
+  1862,
+  "Je ne sais pas ce que ça va donner. Donc, je vous montre le mouvement. Et après, vous voyez comment vous pouvez vous aménager la vie. Heureusement, il y a quelques places libres. Donc, Raphael, voilà. On va tourner le buste vers la droite et laisser la main droite se poser sur la chaise, la main gauche sur l'intérieur de la cuisse du genou."
+ ],
+ [
+  1881,
+  "Et vous gardez votre bassin de face, voire même vous tournez un tout petit peu le bassin vers la gauche. Mais la tête, voilà, et détendez-vous. Puis revenez au centre. Lentement. Lentement. Vous pensez à votre facia et faites le mouvement de l'autre côté."
+ ],
+ [
+  1900,
+  "Et gardez le bassin de face. Donc c'est comme si. Ouais. En fait, vous imaginez, on est à. Revenez. Vous êtes à la plage, vous voyez quand vous essorez une serviette mouillée. Vous allez revenir. Il y a deux points Hotfix et vous tournez dans le sens différent. Ça, c'est ce qu'on est en train de faire. On est en train d'essorer la colonne vertébrale."
+ ],
+ [
+  1916,
+  "C'est super bon pour la colonne. Ça fait remonter des flux qui sinon remontent pas. Si on le fait lentement et il faut y aller doucement quand même. Et si on le fait au sol très lentement. Ben c'est extraordinaire pour le fascia. Donc tous ces mouvements, tous ces mouvements en fait, quand ils sont faits lentement, ils ont un très fort effet sur la colonne et sur le fascia."
+ ],
+ [
+  1938,
+  "Et puis le dernier point que je voulais partager avec vous, c'est que ben le cerveau, il a une carte du corps qu'il met à jour plus ou moins régulièrement. Je sais pas si vous êtes au courant de ça. Donc des fois, je peux mettre faits, je peux avoir eu une fracture de la cheville il y a cinq ans."
+ ],
+ [
+  1956,
+  "Je n'ai plus rien, et pourtant je ne peux pas bouger ma cheville. Et c'est pas une blague. C'est des études qui ont été faites par Thomas Anna et Moshe Feldenkrais empiriquement, et maintenant c'est confirmé par la science moderne."
+ ],
+ [
+  1972,
+  "Parce que le cerveau, quand il y a quelque chose qui s'est blessé, ça peut devenir soit invisible pour le cerveau, soit il continue à considérer que c'est une zone qu'il faut qu'il protège. Et il faut qu'on lui dise qu'elle est là et que ça va. Ce qu'il faut, c'est bouger régulièrement. Tous vos complexes articulaires."
+ ],
+ [
+  1988,
+  "On ne va pas tout faire ici, parce que sinon on ne finit pas. Donc, bougez régulièrement, doucement, tous vos complexes articulaires pour dire au cerveau : c'est là et ça peut bouger. Donc, c'est pas la peine de protéger. Tout va bien. C'est très très important. Moi, j'ai une blessure très grave et c'est en connaissant ça que j'ai réussi à me sortir de cette blessure qui durait depuis des années sans que j'arrive à m'en sortir."
+ ],
+ [
+  2011,
+  "Voilà pour le Refactoring. Voilà pour le Refactoring de la première couche de l'infrastructure. Allez, on va passer à la couche runtime. Moi, j'aime ça. On va se concentrer sur la respiration. Donc là, c'est quoi les points de fond qu'on a avec la respiration ? Bon, il y en a plusieurs."
+ ],
+ [
+  2026,
+  "Le premier, c'est la capacité respiratoire. Est-ce qu'on a assez de volume en fait, ou est-ce qu'on utilise tout le volume qu'on a pour respirer ? Et donc, en fait, la cage thoracique, elle est là pour protéger les poumons et les organes vitaux."
+ ],
+ [
+  2041,
+  "Heureusement qu'elle est là, sinon, ce serait chaud. Mais le problème, c'est que si elle est trop contractée, elle va aussi comprimer, elle va empêcher ce mouvement de respiration. Et donc, en fait, les exercices qu'on fait depuis tout à l'heure, là, la latéralisation, le fait d'aller lentement, de rehydrater le fascia et tout, ça, ça va déjà dans ce sens-là de libérer en fait la cage thoracique et donc libérer le souffle."
+ ],
+ [
+  2066,
+  "Donc, on a déjà commencé en fait à travailler sur le run time. C'est comme on disait, toutes ces couches, elles sont en interaction les unes avec les autres. Ça c'est le premier point. Le deuxième point, c'est la respiration physiologique, la respiration physiologique optimale. C'est celle pour laquelle le système il est construit et il fonctionne de la manière la plus optimale possible."
+ ],
+ [
+  2082,
+  "Ok ? Là, il y a deux choses. Donc, on est au niveau des poumons, des échanges gazeux dans les poumons. Il y a deux choses qui se passent. C'est un, respirer par le nez. Ça, c'est la respiration physiologique normale, optimale. Pourquoi ? Parce que le nez, il fait firewall."
+ ],
+ [
+  2097,
+  "C'est le firewall en fait. C'est, il va filtrer ce qui rentre dans les poumons. Donc c'est pour ça qu'on a des poils, des cils et tout à l'intérieur, tout. Il nettoie en fait, c'est le firewall. Il y a des règles, des iptables et tout. Et il va servir aussi à humidifier l'air et voir à le mettre à la bonne température."
+ ],
+ [
+  2118,
+  "Donc en fait, il est vraiment fait pour que l'air soit dans la meilleure disposition pour être ensuite intégré à l'intérieur des poumons. Il produit même au niveau des sinus le monoxyde d'azote, qui est un truc qui facilite encore plus l'absorption de l'oxygène. Donc, respirer par le nez par défaut. Même si c'est pas dans tous les cas, mais dans le mode normal, c'est c'est ce qu'on fait."
+ ],
+ [
+  2136,
+  "Deuxième aspect sur respiration physiologique optimale, c'est respirer avec le diaphragme. Diaphragme, vous voyez ce que c'est ? C'est un espèce de muscle qui est en dessous des poumons là, et c'est le muscle principal de la respiration en fait. Ok ? Et on l'utilise pas beaucoup par défaut parce qu'on est un peu déréglé."
+ ],
+ [
+  2152,
+  "On a vu, on respire plutôt par le haut et en plus, on est un peu bloqué. Donc, qu'est-ce qu'on peut faire ? Alors, d'abord Avant d'arriver à la respiration diaphragmatique, on va peut-être passer à la respiration ventrale. Donc là, suivez-moi, mettez vos deux mains. Ça, vous connaissez, on vous en a déjà parné. Vous allez voir. Vous allez connaître tout de suite. C'est pas le cas."
+ ],
+ [
+  2167,
+  "Posez vos deux mains sur le ventre, et quand vous inspirez, visualisez votre ventre comme si c'est un ballon qui se gonfle et qui pousse vos mains. Lentement, sans forcer, tranquille, on est relax, relâchez les épaules et tout, on est bien. Et lorsqu'on expire, le ballon se dégonfle."
+ ],
+ [
+  2184,
+  "À nouveau, lentement. Alors on peut exagérer à fond. Bon là c'est trop. Mais vous avez tous vu un bébé qui dort. Les bébés quand ils dorment ils respirent comme ça avec le ventre. Vous voyez le ventre qui se gonfle, on voit vraiment le ballon qui se gonfle, qui se dégonde."
+ ],
+ [
+  2200,
+  "Donc ça c'est une respiration géniale pour se calmer. Si vous êtes en stress et tout, que en gros vous respirez plus ou vous respirez trop, donc hyper oxygénation, tout ça, ça pose plein de problèmes. Descendez le souffle et faites ça. Même en réunion ça se voit pas. Comme ça, tranquille. Qu'est-ce que tu fais ?"
+ ],
+ [
+  2217,
+  "Bon, mais d'où c'est pas ça qu'on veut, parce que ça c'est la respiration pour être super détendu, genre pour dormir. Nous on veut la respiration optimale, c'est-à-dire on va être détendu, mais on va être aussi aware, comme dirait Jean Claude. Ok, donc on va être prêt à agir, quoi. Et donc là c'est, il faut remobiliser le diaphragme."
+ ],
+ [
+  2232,
+  "Donc pour le faire c'est simple, posez les mains sur quinze minutes, merci, sur les au niveau des côtes, là flottante. Et là cette fois-ci quand vous inspirez, vous imaginez, enfin vous imaginez, vous sentez peut-être, sinon forcez un petit peu, que les côtes s'écartent sur les côtés."
+ ],
+ [
+  2247,
+  "Tout dans ce sens-là. Ouais, sur les côtés. Ouais. Et quand vous relâchez, alors ça peut être un film, c'est pas grave. Parce que l'expiration, c'est ça, c'est dans toutes les directions. À nouveau. Alors je vais exagérer exprès."
+ ],
+ [
+  2264,
+  "Comme les ouïes, comme si vous étiez un poisson dans l'eau et vous respiriez. Vous devez essayer d'expirer par la bouche, exceptionnellement, en faisant le son rou. Allez, on y va pour les autres. Les côtes, elles vont rentrer, et vous vous laissez inspirer."
+ ],
+ [
+  2281,
+  "Et vous laissez inspirer sans trop gonfler le ventre. Généralement, en faisant plus surfin, on sent plus les côtes. Il y a plein de techniques pour pour écarter les côtes. Si vous voulez, pouvez m'appeler, je vous les montre. Donc ça, si ça bouge ici, c'est que votre diaphragme est là à l'œuvre en fait."
+ ],
+ [
+  2297,
+  "Parce que le diaphragme, c'est comme une pompe qui est en dessous des poumons et qui vraiment facilite cette respiration. Et quand on active le diaphragme, qui est vraiment, comme je l'ai dit, le muscle principal de la respiration, on est plus proche de la respiration physiologique. Ça va être beaucoup plus efficace. On a parlé de respiration physiologique, mais vous vous souvenez des cours de sciences nat où on dit en gros, ben on absorbe de l'oxygène et puis on rejette du CO2."
+ ],
+ [
+  2318,
+  "Donc en gros, le CO2 serait genre comme un déchet en fait. Juste sans se débarrasser de CO2, c'est pas bon. En fait, non. Ça s'appelle l'effet de bord. Le CO2, c'est hyper important pour la deuxième partie de la respiration, c'est-à-dire amener l'oxygène et la manière la plus optimale dans tout le corps à travers le sang et qui rentre dans les cellules."
+ ],
+ [
+  2336,
+  "Et en fait, si on n'a pas assez de CO2 dans le sang, cette absorption par les cellules, elle se fait pas très bien, elle est pas efficace. Ça, c'est le fameux effet de bord. Ok ? Donc, le truc, c'est que pour avoir une respiration encore plus efficace, ce qu'il faut C'est avoir une tolérance au CO2."
+ ],
+ [
+  2352,
+  "Il y a plein d'exercices qu'on peut pas faire, surtout qu'il reste des minutes. Mais vous aurez dans la chat site pour augmenter cette tolérance au CO2, parce que si on en a trop, c'est pas bon. Si on en a pas assez, c'est pas bon. Et ça fait comme Jean Reno dans le Grand Bleu, pour ceux qui l'ont vu, qui veut se préparer, qui fait de l'hyperoxénisation et en gros, il stresse son système nerveux, ça va pas du tout."
+ ],
+ [
+  2371,
+  "Alors quand les gens font des crises d'éthanis, on leur met un sac sur la tête pour qu'ils augmentent leur gaz carbonique. Ils réinspirent leur propre CO2. Pour que ça se calme. Et justement, ça nous amène au système nerveux. Donc, le système nerveux, c'est la dernière couche qu'on va refactorer, mais on a déjà commencé à le faire en refactorant le corps et la respiration."
+ ],
+ [
+  2390,
+  "Bah, le corps, s'il est contracté, le système nerveux, il pense insécurité. La respiration, si elle n'est pas physiologique, pareil, il va penser insécurité. Donc, si on améliore ça, on refactor, on refactor, je ne sais pas si ça se dit, on refactor le système nerveux."
+ ],
+ [
+  2406,
+  "Et je voudrais réhabiliter le stress, parce que le stress c'est pas du tout un bug, c'est une fonctionnalité. Voyez qu'on nos ancêtres préhistoriques qui croisaient des tigres à dents de sabre, bah heureusement qu'il y avait du stress pour qu'ils puissent fuir, sinon on serait pas là. Ah bah ça dit texte, c'est une conférence de tigre à dents de sabre."
+ ],
+ [
+  2423,
+  "Ouais, mais mais le problème c'est quand ça devient un service continu le stress, c'est-à-dire que on a Debug On a des problèmes et on réagit comme s'il y avait un tigre dans de sable. C'est des habitudes qu'on prend et que c'est difficile de les de les de les endetter."
+ ],
+ [
+  2438,
+  "Donc, à côté de tout ce qu'on a fait jusqu'à présent, moi, il y a quelque chose que je fais tout le temps. Alors, c'est un de mes profs de yoga qui est australien, qui s'appelle Simon Borg Olivier, qui a écrit des livres et tout. Je vous conseille vraiment de regarder ce qu'il fait si si vous êtes curieux, si vous aimez le yoga. Lui, en fait, il dit qu'il faut il faut changer l'habitude et comme on se tend inconsciemment."
+ ],
+ [
+  2460,
+  "Il faut qu'on réapprenne à se détendre consciemment. Et donc on peut bouger certains endroits du corps. Donc on va, on va le faire tous ensemble pendant quelques secondes. On va juste vérifier qu'on peut bouger les doigts et les orteils."
+ ],
+ [
+  2475,
+  "Vérifier, voilà, vérifier que le ventre est détendu, que le bassin est détendu. Vérifier que vous pouvez bouger les épaules, que vous pouvez bouger la nuque, la tête, et détendez toute votre tête. Détendez les yeux, détendez le front, détendez la mâchoire et détendez-la."
+ ],
+ [
+  2495,
+  "Donc vous n'êtes pas obligé de faire comme Raph, mais vraiment, mais vraiment, c'est une habitude qu'on peut reprendre. Et moi, je l'ai fait vraiment pour moi. Des fois, quand j'étais, c'était facile d'être calme quand on est dans une salle de yoga. Ce qu'il faut, c'est pouvoir être calme quand on est face au stresseur."
+ ],
+ [
+  2512,
+  "Et vraiment, le fait de prendre l'habitude, ça permet de retrouver cet automatisme de détente. Comme on a pris l'automatisme de contraction. Donc voilà, d'autant plus qu'en fait, quand on fait ça, quand on arrive à se détendre dans des situations compliquées, le cerveau va se dire qu'on a des ressources."
+ ],
+ [
+  2531,
+  "Or le stress, c'est quoi ? Le stress, c'est le cerveau. Ça, c'est vraiment. Enfin, j'ai dit, je ne sais pas pour vous, mais moi, c'est une connaissance qui a beaucoup changé ma vie. Le stress, c'est le cerveau. Il va comparer le stresseur par rapport à notre capacité à nous à gérer le stresseur."
+ ],
+ [
+  2547,
+  "Donc si moi je croise le fameux tigre à dents de sabre, bah je vais avoir forcément je vais stresser. Si c'est Superman qui croise le tigre à dents de sabre, ils sont fous. Ah c'est un chat avec des dents très moches. C'est gentil. Voilà. Donc vous voyez ça, si je m'habitue à me calmer dans des situations de stress, le même stresseur va moins me stresser et du coup ça va aller beaucoup mieux."
+ ],
+ [
+  2569,
+  "Et le dernier point, c'est que des fois bah on stresse parce que forcément, soit on n'a pas réussi à s'en empêcher, soit il y a vraiment un vrai danger. Ça, il faut vraiment stresser. Ce qui vaut après, c'est qu'on redevienne calme. Il ne faut pas qu'on reste dans le service continu du stress. Vous voyez les animaux sauvages, je ne sais pas, les gazelles ou les antilopes, quand elles fuient les lions ou les lionnes plutôt, bah elles courent et dès qu'il n'y a plus de danger, généralement elles tremblent un peu et puis cinq minutes après ou quelques minutes après, elles sont en train de brouter et de boire sans aucun problème."
+ ],
+ [
+  2598,
+  "Nous, on a perdu un peu cette capacité-là. Enfin, peut-être que vous vous l'avez, mais moi, en tout cas, et beaucoup de gens que je connais n'ont pas cette capacité-là. Et cette capacité, elle est liée en simplifiant à un nerf qui s'appelle le nerf vague. Le nerf vague, il passe un peu partout dans cette zone du corps, donc il est lié au ventre, aux poumons, au périphérique kishoff qu'on a vu tout à l'heure."
+ ],
+ [
+  2621,
+  "Donc, si c'est contracté autour de lui, lui, 80% des messages qu'il envoie sont des messages qui vont du corps au cerveau. C'est une découverte qui est relativement récente. Ça, avant, on croyait qu'il y avait plus de messages qui allaient du cerveau vers le corps. C'est pas le cas du nerf vague. Donc si c'est contracté tout autour de lui, ben qu'est-ce qui se passe ?"
+ ],
+ [
+  2638,
+  "Il envoie des messages d'insécurité. Mais il faut qu'il soit, qu'il fonctionne bien. Il faut qu'il fonctionne bien pour qu'on puisse revenir au calme. C'est ce qu'on appelle le frein vagal. Et pour ça, maintenant il y a des stimulateurs électriques. Moi j'ai jamais utilisé. Mais il y a aussi des techniques de yoga et qui sont très efficaces, comme le fait de faire du humming, d'en faire."
+ ],
+ [
+  2663,
+  "Faire ça pendant plusieurs minutes va peut-être pas trop embêter les salles à côté. Chanter. Lalalilala. Et faire. Alors Raphaël fait ça tous les matins. Des gargarismes. Donc ça c'est vachement bien pour le pour le nerf vague. Il y a pas mal aussi de respirations qui sont utiles pour le nerf vague."
+ ],
+ [
+  2681,
+  "Là on n'aura pas force. Ouah, succion, on va la faire quand même. Donc je vais vous proposer exceptionnellement de faire une dernière respiration par la bouche. Et expirez très lentement et très légèrement par la bouche, mais terminez votre expiration par le nez."
+ ],
+ [
+  2698,
+  "Donc, vous commencez l'expire par la bouche et vous la terminez par le nez, puis vous inspirez par le nez. Par le nez. Par le nez. Et encore une fois, vous expirez par la bouche très lentement et vous terminez l'expiration par le nez."
+ ],
+ [
+  2719,
+  "Voilà. Donc ça c'est une respiration parmi d'autres, mais qui est très connue pour tonifier, en tout cas améliorer le fonctionnement du nerf vague. Voilà. Bon, on arrive à la fin. Il est temps de mettre tout ça en prod, hein, on va intégrer tout ça, on va faire de la CI/CD, mais CI/CD c'est continuous détente."
+ ],
+ [
+  2738,
+  "Donc on l'a vu dans le CI/CD continuous détente, il y a l'observation, faut savoir ce qu'on, dans quel état on est pour pouvoir interagir dessus. Si c'est urgent, s'il faut patcher, vous avez eu des techniques, on a vu comment éviter que ça s'emballe, et on veut aussi pouvoir refactorer, travailler sur le plus long terme pour éviter d'avoir patcher tout le temps et avoir une prod qui est quand même plus Il y a un truc qui est important quand on fait du Refactoring, c'est pareil que quand on refait l'architecture d'un système, on va pas faire ça direct en prod."
+ ],
+ [
+  2765,
+  "Et quand c'est la crise, c'est pas quand on est en incident majeur qu'on va dire tiens je vais réfléchir à l'architecture. L'idée c'est d'aller faire ça en pré-prod, pas en prod. Donc pas faire ça pendant qu'on est en pleine crise. C'est pas là qu'on va commencer à se entraîner. Ah ouais tiens j'avais vu une conne face au net qui m'avait donné Là, on est en mode panique."
+ ],
+ [
+  2782,
+  "Il y a les tigres qui nous. Ben moi, j'ai fait ça avec mes crises de panique. Vous vous souvenez, au début, je vous ai dit que j'avais fait des crises de panique, et c'est comme ça que j'ai commencé à faire du yoga, des techniques respiratoires. Les techniques, elles étaient super bonnes, sauf que je m'entraînais pas. Je les appliquais pendant la crise."
+ ],
+ [
+  2797,
+  "Ça n'a jamais marché parce que mon système était trop emballé. J'étais pas assez habitué pour les mettre en place. Quand j'ai commencé à m'entraîner, pas très longtemps, à dix, quinze minutes par jour, C'est devenu un automatisme le fait de mettre en pratique ces techniques respiratoires."
+ ],
+ [
+  2814,
+  "J'ai aussi amélioré ma posture et je suis arrivée à m'en sortir. Alors disclaimer, je ne dis pas que je sais soigner les crises de panique de tout le monde, mais en tout cas, ça peut marcher ce type de technique sur pas mal de types de crises de panique. Ouais, en fait, c'est la régularité qui va créer la résilience. En fait, quelque part, on est en train de reconfigurer un système."
+ ],
+ [
+  2830,
+  "Pire, on est en train de recompiler ceux qui font du reste. Ce que je veux dire, ça prend du temps la comp. Compile, c'est en galère, ça compile et tout. Mais une fois que c'est compilé, on a l'exécutable, on peut le mettre dans la chaîne d'intégration continue. On peut, ça peut redevenir le nouvel automatisme. Donc il faut reconfigurer son système."
+ ],
+ [
+  2845,
+  "Mais si vous êtes capable de faire ça, de vous observer, d'appliquer des patches quand vraiment c'est nécessaire et de travailler sur le temps long pour recompiler, reconfigurer votre système, en fait vous avez toutes les clés pour devenir des Full Stack humans, redevenir des Full Stack humans parce qu'on l'est déjà en vrai. Ouais, donc je dirais s'il y avait un message de cette conférence."
+ ],
+ [
+  2864,
+  "C'est prenons soin de nos systèmes au moins autant que nous prenons soin des systèmes que nous créons, parce que notre système, quand même, c'est le système le plus important et le plus critique que nous aurons jamais à maintenir dans cette vie. Donc, merci beaucoup pour votre attention."
+ ],
+ [
+  2888,
+  "Donc, on vous a mis deux QR codes. Il y en a un, c'est pour nous, et l'autre, c'est pour vous. Pour nous, c'est les feedbacks. C'est la première fois qu'on fait ce talk en public. Merci à Sony Tech de nous avoir fait confiance, mais on est vraiment preneur de ce qui a été bien amélioré et tout, parce que on est passionné par le sujet. Vous avez peut-être rendu compte."
+ ],
+ [
+  2904,
+  "Et le deuxième, c'est pour vous, c'est vous pouvez télécharger, il n'y a pas de wall et tout, c'est direct le PDF, la cheat sheet qui résume tous les exercices, voire qui donne d'autres exercices et même des références bibliographiques si vous voulez aller vous renseigner, aller plus loin. Donc je vous laisse scanner, si c'est pas déjà fait."
+ ],
+ [
+  2921,
+  "Yes, yes, yes. Ok, ben merci. Et puis on peut rester en contact. Là, on a mis nos coordonnées LinkedIn. Vous pouvez aller sur le site d'Agier, enfin Full Stack Agier même, je dirais. Sur somatix.global. Et puis sinon, moi ça c'est mon site perso."
+ ],
+ [
+  2936,
+  "Voilà, merci beaucoup. Et puis j'espère que vous êtes bien détendus et vous pouvez alors bénéficier à fond de Sunny Tech. Et c'est la fin."
+ ]
+]

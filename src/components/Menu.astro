@@ -9,6 +9,7 @@ const navigation: NavItem[] = [
     // Link directly to day-1 to skip the /schedule → /schedule/day-1 redirect,
     // but highlight the entry for any /schedule/* page.
     { label: `Programme ${PROGRAM_EDITION.year}`, route: '/schedule/day-1', activeMatch: '/schedule' },
+    { label: `Explorer ${PROGRAM_EDITION.year}`, route: '/explorer' },
     { label: `Speakers ${PROGRAM_EDITION.year}`, route: '/speakers' },
     { label: 'Équipe', route: '/team' },
     // { label: 'Jobs', route: '/jobs' },
@@ -141,7 +142,7 @@ const isActiveRoute = (nav: NavItem) => {
     .nav-items {
         display: none;
 
-        @media (min-width: 740px) {
+        @media (min-width: 1080px) {
             display: flex;
             gap: 0.25rem;
         }
@@ -169,7 +170,7 @@ const isActiveRoute = (nav: NavItem) => {
             font-weight: 700;
         }
 
-        @media (min-width: 740px) {
+        @media (min-width: 1080px) {
             padding: 0.75rem 0.875rem;
             font-size: var(--fs0);
         }
@@ -179,7 +180,7 @@ const isActiveRoute = (nav: NavItem) => {
         position: absolute;
         clip: rect(0, 0, 0, 0);
 
-        @media (min-width: 740px) {
+        @media (min-width: 1080px) {
             display: none;
         }
     }
@@ -196,7 +197,7 @@ const isActiveRoute = (nav: NavItem) => {
             box-shadow: 0 0 0 2px currentcolor;
         }
 
-        @media (min-width: 740px) {
+        @media (min-width: 1080px) {
             display: none;
         }
     }
@@ -227,7 +228,7 @@ const isActiveRoute = (nav: NavItem) => {
             }
         }
 
-        @media (min-width: 740px) {
+        @media (min-width: 1080px) {
             display: none;
         }
     }

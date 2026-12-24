@@ -1,0 +1,558 @@
+[
+ [
+  10,
+  "Allez, bonjour à tous. Bienvenue à Sunny Tech. Je suis très content de voir une salle remplie. Je n'ose même pas imaginer l'autre derrière, donc je ne vais pas essayer de penser à ce nombre-là. Je voudrais déjà vous remercier déjà d'être venus. Je voudrais remercier les sponsors, car sans les sponsors, il n'y a pas de conf, et sans vous, il n'y a pas de conf non plus."
+ ],
+ [
+  26,
+  "Et nous, on sert à rien. Voilà. Donc, je commence toujours par ça parce que je considère que c'est important. Et on va discuter de pas mal de choses importantes. Alors, on. On vit en ce moment une période extraordinaire. J'ai l'impression que en fait on vit constamment une période extraordinaire en fait depuis depuis quelques dizaines d'années maintenant."
+ ],
+ [
+  46,
+  "Et si on en croit ceux que j'aime appeler les vendeurs de pelles, eh ben en fait on sert plus à rien. Voilà, le nombre de fois que je lis régulièrement, bah ça y est, coding is solved. On n'a plus besoin des devs, on va les dégager. Vous êtes juste là pour pour faire générer des tokens."
+ ],
+ [
+  62,
+  "Donc on se rend compte de plus en plus à quel point ça n'est pas vrai. Mais le discours En fait, le discours global est celui-là. On ne sert a priori plus à rien. Moi, je pense que cette période-là, au-delà de toutes les révolutions qu'elle apporte, elle est en train de faire quelque chose qu'on a rarement fait dans l'humanité, à savoir définir c'est quoi être humain."
+ ],
+ [
+  81,
+  "Et ça, c'est quelque chose qui anime depuis que les les LLM, entre autres, puisqu'il y a ce sujet-là, mais il y en a plein d'autres. Qu'est-ce que c'est qu'être humain ? Et en grattant, au fur et à mesure, en y réfléchissant, je me suis dit, ben en fait, être humain. C'est raconter des histoires."
+ ],
+ [
+  97,
+  "Et quand j'ai commencé à creuser un petit peu ce sujet-là, comme j'ai tendance à le faire, de maçon un peu souvent monomaniaque quand il s'agit de creuser un sujet, je suis tombé sur un gars, un gars très bien, qui s'appelle Joseph Campbell. Et Joseph Campbell, qui est né au début du siècle précédent, donc ça fait un bout de temps, c'est un mythologue, pas simplement un historien, pas simplement un archéologue, c'est un mythologue."
+ ],
+ [
+  119,
+  "C'est quelqu'un dont la spécialité, son limite. Et le truc, c'est que Joseph Campbell est devenu une référence internationale sur le sujet, puisqu'il s'est farci en fait des mythes et des légendes et des récits et des contes de tous les continents, de toutes les époques préhistoriques, posthistoriques, modernes, enfin modernes pour son époque bien évidemment."
+ ],
+ [
+  138,
+  "Et il a commencé à avoir des patterns, un peu comme les LLM, commence à avoir émergé un certain nombre de choses. Il en a tiré un concept que je vais longuement détailler aujourd'hui, qui est le monomythe de Joseph Campbell. Et ce monomite-là, il l'a décrit dans un dans un dans un livre qui s'appelle The Hero with a Thousand Faces en anglais et Le Héros mille et un visages en français."
+ ],
+ [
+  161,
+  "Pourquoi il y en a mille et un en français et mille en anglais ? Je vous laisse voilà, c'est un exercice pour vous. Mais en tout cas, il a tout étudié des Maya aux Grecs, des Aborigènes aux Celtes, il a tout étudié. Et donc, au fur et à mesure, il a vu se voir émerger ces patterns-là. Et donc, on a ces fameux contes, on a ces fameux récits."
+ ],
+ [
+  179,
+  "Et quand il a commencé à faire la synthèse un petit peu de ces de ces sujets-là, et bien et qu'il a donc déterminé les patterns, qu'il a décrit les règles, qu'il a vu comment ça pouvait s'appliquer. Alors des fois ça s'applique pas à 100%, bien évidemment, mais grosso modo il a découpé ça en trois grandes phases."
+ ],
+ [
+  194,
+  "Et ça, ça vous rappellera beaucoup de choses si on va parler un peu de pop culture après. Et au gros, grosso modo, ça fait dix-sept étapes à la fin. Et donc moi, voilà, je me suis dit ok, c'est intéressant en fait. Et puis après j'ai commencé en lisant le bouquin à rapprocher ça d'un tas de trucs."
+ ],
+ [
+  209,
+  "D'un tas de trucs, parce que forcément, quand on parle de mythes, de contes, de récits et d'histoires, forcément, il y a tout un tas de choses qu'on a vues et étudiées. Voilà, l'Odyssée d'Ulysse, écrite par Homère, suit quasiment de manière textbook le monomythe."
+ ],
+ [
+  224,
+  "Donc cette fameuse histoire d'un héros ou d'une héroïne qui va traverser un certain nombre d'épreuves pour faire un tas de trucs, pour après, peut-être, éventuellement, au bout d'un moment, rentrer chez lui ou chez elle. Et je me suis dit, ok, ok. Et ça, c'est quelque chose qu'on a retrouvé par la suite."
+ ],
+ [
+  240,
+  "Typiquement, bien évidemment, il y a des gens qui ont commencé à lire, parce qu'il reste encore des gens qui lisent. Et ces gens-là, ils ont commencé à dire : Ah ouais, mais c'est vachement intéressant. Et si on commençait à écrire des histoires basées sur l'homonymie ? C'est pas mal, ça. Il y a un mec qui s'appelle George Lucas qui se farcisait tout un tas de littérature un peu obscure, parce qu'à l'époque, Campbell était vraiment très très obscur."
+ ],
+ [
+  260,
+  "Aujourd'hui, beaucoup moins. La preuve, je suis là pour ça. Et Il s'est dit, je vais écrire en fait un petit scénario qui a donné un petit film qui a un peu marché en 1976 et qui est là aussi textbook le chemin du monomite. Trop cool en fait. Donc là, je commence à voir, mais j'aime bien ça."
+ ],
+ [
+  276,
+  "J'aime bien arriver à discuter d'un point de vue un peu méta, de voir un petit peu comment les choses se décomposent. Et donc Star Wars en fait partie. Après, je me suis dit, mais attends, mais si ça s'applique à Star Wars, ça doit s'appliquer à d'autres œuvres. Et puis, bien évidemment, en regardant des confes, en lisant des articles de blog, etc., je me rends compte que dans toute une partie de la littérature."
+ ],
+ [
+  293,
+  "même de la littérature moderne, je mets les mangas, les animés dans cette dans ça, les shonen par exemple sont les archétypes parfaits du monomite. On sent que c'est quelque chose qui s'est diffusé et donc que tous ces contes qu'on retrouve plus ou moins écrits, plus ou moins parlés, plus ou moins produits de différentes manières."
+ ],
+ [
+  309,
+  "Et ben, on en a dessiné des trames et on en prend, on prend des éléments. Mais en fait, à chaque fois, on a toujours volontairement ou involontairement cette trame qui reste derrière. Et ça va loin, ça va loin, parce que quel que soit le médium en fait qui naît, ce médium-là est forcément influencé par les médiums qui le précèdent, et donc eux-mêmes intègrent d'une manière ou d'une autre le monomite."
+ ],
+ [
+  331,
+  "Mon jeu de poisson préféré. Ok, donc ça c'est plutôt pas mal. Donc là, je glousse, je glousse, et vous êtes en train de vous dire : \"Stéphane, t'es à Sony Tech, et donc, c'est quoi le rapport avec la tech ? \" Et comme ça me gratte, et comme souvent quand il y a un sujet qui me gratte, je le laisse, je le laisse tourner, je le laisse tourner."
+ ],
+ [
+  351,
+  "Et un jour, j'ai eu une épiphanie, une épipéphanie, comme j'aime à les appeler, et je me suis dit : \"Ok, mais il y a un truc, il y a un truc en fait. Pourquoi, pourquoi ça me gratte ? \" Parce qu'en fait, moi, ça fait 25 ans que je bosse, j'ai parcouru un certain nombre d'entreprises comme vous, et j'ai commencé à rapprocher les patterns en fait il y a des choses qui me sont revenues quand j'ai commencé à lire le livre je l'ai plus lu sous l'angle de la pop culture un peu ce qu'on a tendance à faire traditionnellement pour dire ah bah oui il y a du Star Wars du machin il y a du Hunter Hunter etc et je me suis dit non non non non dans la tech en fait on a un truc qui fonctionne un petit peu comme ça et quand je reviens un petit peu à la base de pourquoi on fait de la tech et pourquoi on n'est pas tout simplement en train de récolter du blé pour affronter l'hiver"
+ ],
+ [
+  394,
+  "Ce qu'on faisait il n'y a pas si longtemps que ça, quand on réfléchit un petit peu, il dit ben oui, ce qu'on faisait avant en termes de subsistance, aujourd'hui on le fait d'une autre manière. Avant on récoltait le blé, maintenant on ferme des merguez, on casse des pannes de bottes. Mais on fauche, ça pour faucher on fauche."
+ ],
+ [
+  410,
+  "Et je me suis dit voilà c'est ça le truc, c'est que les mythes tels qu'on les connaissait avant, on les a réinventés et on les a réinventés involontairement dans la tech, parce que notre monomythe à nous, c'est le changement, c'est la conduite de changement. C'est cette étape permanente qu'on fait dans nos projets, nos produits, ces cycles qu'on traverse."
+ ],
+ [
+  431,
+  "C'est ça le monomite. Et quand ça fait tilt, en général, c'est eureka, c'est ah oui, ok. Et donc, je vais dérouler les étapes du monomite et je vais essayer tant bien que mal, et la plupart du temps, ça sera assez facile, en vrai, de les rapprocher du monomite de Campbell. Comme ça, vous allez apprendre deux trucs en même temps."
+ ],
+ [
+  446,
+  "C'est cool. Donc, bien évidemment, toute histoire commence par le début. C'est un peu la palissade en soi. Et qu'est-ce qui se passe pour un héros ou pour une héroïne au début ? Il y a bien, il y a forcément un point initial, ok ? Il faut bien commencer quelque part."
+ ],
+ [
+  461,
+  "C'est-à-dire que c'est vous dans votre bureau, voilà, ou c'est quelqu'un qui va vous missionner, c'est une nouvelle mission, et forcément vous arrivez dans une nouvelle entreprise où il y a un nouveau projet qui arrive, ou tout simplement vous en avez marre que la CIA soit rouge une fois sur trois parce que les tests sont fléchis."
+ ],
+ [
+  476,
+  "À un moment donné, il y a une impulsion, un truc à la base, ok ? Et ça, c'est ce que Campbell appelle l'appel de l'aventure, forcément. Sinon, il n'y a pas d'histoire. Je disais, pareil logique, il n'y a pas d'aventure, il n'y a pas d'histoire, il n'y a pas de mythe. Vous n'avez rien à raconter, ok ? Donc, il va falloir plonger au début dans quelque chose d'inconnu."
+ ],
+ [
+  493,
+  "C'est-à-dire que vous avez votre situation. J'insiste là-dessus parce que vous allez voir, ça va être fondateur pour la suite. Vous avez votre statu quo, ça c'est important, et vous allez devoir sortir du statu quo. Donc, pour pouvoir sortir du statu quo, il faut déjà réaliser que la situation actuelle n'est pas forcément tenable. Ça peut être un ralbol, ça peut être suite à un burnout."
+ ],
+ [
+  508,
+  "Moi, ça a été le cas. En l'occurrence, c'est là où je me suis rendu compte de, puis je me suis rendu compte que ça correspondait à d'autres étapes. Du modémité et il faut partir du statu quo et se poser la question de comment on va impulser le changement. Il y a un projet qui a eu lieu chez GovDeTuket, donc le l'entité qui gère notamment les sites web et les services digitaux, non numérique, on va arrêter digital, les services numériques anglais qui s'appelle le Nido30 qui a eu lieu en 2011 et donc là ils ont fait une espèce de grand cahier des doléances numérique et ils ont collecté En fait, un certain nombre d'informations."
+ ],
+ [
+  541,
+  "Donc, c'était une grande, grande, grande, grande, grande campagne, et c'est ça qui a donné lieu après à l'ensemble de la totalité des programmes pour les dix années suivantes du gouvernement. Donc, il faut bien un point de départ où on distingue un statu quo qui n'est pas confortable. Ça, ça va être important pour ensuite basculer dans le mouvement."
+ ],
+ [
+  558,
+  "Ok ? Et donc, ben, vous voyez, il y a l'appel de l'aventure. On dit, ben voilà, ça serait bien de commencer à bouger. Vous pouvez dire non. Et ça arrive. En fait, quand je me remémore certains, certains, certains films, certains voilà, vous avez une étape à un moment donné où l'héro il dit : \"Oh, je suis pas chaud quand même."
+ ],
+ [
+  580,
+  "C'est voilà, je pense un de mes films préférés, Pacific Rim. C'est à un moment donné, tu veux pas aller piloter des grands robots qui tapent ? Non, je préfère aller souder moi. Voilà, on a, on a cette étape à un moment donné où le héros ou l'héroïne constate et puis se dit : \"Ben non, en fait, je suis pas légitime à faire ce genre de mouvement."
+ ],
+ [
+  595,
+  "Je suis pas Voilà, c'est le syndrome de l'imposteur, bien évidemment. Je le cite régulièrement, et ça c'est OK. Après, il n'y a pas d'histoire forcément, et bien évidemment, dans le monomythe, il y a un mouvement. Mais ça c'est la case dans le livre dont vous êtes le héros. Vous dites, ben non, en fait, je reste dans mon truc, je reste à la page une, etc."
+ ],
+ [
+  611,
+  "Sauf que. Twist. Sauf que vous pouvez dire non. Le problème, c'est que dire non, ça a des conséquences. Année 2012, il y a une entreprise qui fait du trading, qui s'appelle Knight Capital aux États-Unis, Knight Capital America LLC, en fait, qui a eu un tout petit problème, à savoir que ils ont fait une mise en prod qui fait que récursivement les ordres de bourse passés en généraient d'autres."
+ ],
+ [
+  636,
+  "À partir de 212 ordres, ils ont généré plusieurs millions d'ordres. Forcément, c'est récursif. Et ils ont eu une perte totale de plus de 400 millions de dollars. Quand il y a eu un audit de la SEC et qu'ils ont regardé un petit peu ce qui s'est passé à l'intérieur de pourquoi on en arrive là quand même parce que ça fait quand même beaucoup de beaucoup de pognon un petit peu cette histoire, ils se sont rendu compte qu'à toutes les étapes où ils auraient pu faire quelque chose pour changer les choses, ils ont rien fait."
+ ],
+ [
+  660,
+  "Ils ont dit pas chaud. Ils se sont pas remis en question. Bon, ça a eu des conséquences délétères bien évidemment. Donc dire non, ok, mais des fois on n'a pas le choix. Et c'est souvent ce qui arrive en fait aux héros et aux héroïnes quand vous regardez les histoires."
+ ],
+ [
+  675,
+  "À un moment donné, ils sont muets, ils tombent dans le trou pour ce qui est d'Alice, etc. À un moment donné, ils n'ont pas le choix, il va falloir qu'ils y aillent. Et croyez pas que c'est simplement au niveau des organisations que ça arrive, ça. Des fois, ça se passe pas bien, du tout, du tout. Je ne sais pas si vous connaissez Bonjour la fuite."
+ ],
+ [
+  692,
+  "Ben, vous ne devriez pas connaître Bonjour la fuite. Le problème, c'est que vous connaissez parce qu'il y en a trop. On est d'accord. Et ça, c'est quelque chose. Cet article-là de Clubic, je l'avais commenté il n'y a pas longtemps. Et on commence à se rendre compte que dire non et refuser l'aventure, refuser le changement, ben en vrai, c'est pas tout à fait possible."
+ ],
+ [
+  711,
+  "Ça peut avoir des conséquences absolument dramatiques derrière. Donc ouais, on commence à se poser la question de la comptabilité et de la responsabilité. Et ça, pour moi, c'est quelque chose qui caractérise les humains versus les IA. Les IA sont responsables de rien. In fine, c'est nous qui sommes responsables de ce qu'on fait faire à nos machines."
+ ],
+ [
+  726,
+  "Ok. Ok. Donc, dire non, c'est chopatate, ok ? Ça peut être très chopatate. Le problème, c'est que, ben, dire non, plus vous êtes haut dans la chaîne alimentaire, plus c'est compliqué. Alors ça, c'est un adage d'Erasmus qui a donné le nom d'Erasmus, le 3197e, c'est ça, qui dit, je vais vous le traduire parce que je ne pense pas que vous soyez, voilà, fluide en latin."
+ ],
+ [
+  748,
+  "Ça dit, un poisson s'appourrit par la tête. Dans toutes les organisations, et on est particulièrement concerné en France, on aime bien les triangles en termes de pyramide, forcément. Si au niveau du management, on dit non, ça va avoir des conséquences bien plus importantes qu'en dessous."
+ ],
+ [
+  763,
+  "D'où l'importance, si vous êtes dans une quelconque position de management, de bien peser le pour et le contre d'une non. Le changement, c'est pas simple, c'est compliqué, comme on va le voir, mais il faut le faire. Alors, on commence. Le héros, il se dit, ok, bon, j'ai dit non, mais en fait, en vrai, en vrai, c'est oui, parce qu'il va bien falloir avancer, et il va falloir avancer."
+ ],
+ [
+  783,
+  "Donc là, on va avoir besoin d'une aide extérieure. C'est le mentor, c'est Morpheus, voilà, c'est le, c'est le lapin blanc d'une certaine manière. C'est vous avez, vous avez ces différents guides, un Obi-Wan Kenobi. Enfin, je peux faire la liste très très très longtemps. Dans toutes les histoires, ça pour le coup, c'est très très répandu. Vous allez avoir l'aide extérieure, le mentor qui va justement aider le héros ou l'héroïne à justement step up."
+ ],
+ [
+  802,
+  "Donc, trouver des mentors, c'est pas évident. J'entends, c'est pas forcément évident. Il faut ça arriver les identifier, on verra. Mais c'est extrêmement puissant. Est-ce que vous connaissez Todd ? Todd Park, connaissez pas Todd Park ? Ok. Todd Park, en fait, a travaillé pour le gouvernement américain."
+ ],
+ [
+  819,
+  "C'est un entrepreneur et il a travaillé pour le gouvernement américain du temps de Obama. Voilà, parce qu'il y a une période pré-Trump, il faut le savoir. Et durant cette période Obama, en fait, il a eu un mandat par l'administration Obama d'être le CTO de la Maison Blanche."
+ ],
+ [
+  834,
+  "Truc qui n'existait pas avant. Et en tant que CTO, bah, il a fait ce qu'il sait faire de mieux en tant qu'entrepreneur. Il a rué dans les brancards. Et donc, il s'est occupé du site healthcare.gov, qui était une catastrophe. Je veux dire, c'était très très compliqué."
+ ],
+ [
+  849,
+  "Voilà, oui, voilà, c'était très lent, c'était très compliqué. Il y avait beaucoup d'inertie. Lui, il avait l'avantage d'avoir le mandat de la Maison Blanche. Il avait le mandat d'avoir un sponsor, donc il avait son aide extérieure quasi divine, parce que pour le coup, la Maison Blanche, excusez du peu, et il a tranché dans l'art et il a implémenté ce qu'il avait à faire."
+ ],
+ [
+  865,
+  "Des fois, c'est nécessaire dans vos organisations d'avoir des gens comme ça. Ça peut être vous. Et si jamais vous voyez qu'il y a personne qui joue ce rôle-là, peut-être que ça devrait être vous. Il faut vous poser ce genre de questions, parce que sinon, encore une fois, on en reste au statu quo, qui est que ben ça bouge pas."
+ ],
+ [
+  880,
+  "Et si ça bouge pas, ça peut vite, vite, vite se barrer en saucisse. Et pour le coup, en fait, à chaque fois qu'on a des gens comme ça qui vont rouler dans les brancards, bien évidemment, ça va générer d'autres problèmes derrière. On en parlait d'ailleurs pendant la keynote. Il faut faire attention à bien mettre le curseur."
+ ],
+ [
+  895,
+  "On viendra sur ce sujet-là derrière. Ok. Donc voilà. On a un mentor, on est prêt, on est armé, quelqu'un qui connaît le truc, qui nous accompagne. On se lance dans l'aventure. Ok, on est encore dans la phase de départ. Donc pour ça, il faut sortir de chez soi. Parait logique. Sortir de la zone de confort."
+ ],
+ [
+  911,
+  "Je suis revenu en arrière. Oui, il faut sortir de chez soi. Il faut sortir de sa zone de confort. Il va falloir aller opérer le changement. C'est-à-dire, c'est implémenter une nouvelle lib, refaire une SIA, ce dont je parlais, remanier. Moi, je sais que j'avais fait un projet, notamment, il fallait harmoniser des business processes au Japon et en France pour pouvoir les harmoniser et ainsi économiser du pognon sur la supply chain, ce genre de choses."
+ ],
+ [
+  931,
+  "Ça peut être à différentes échelles. Je suis volontairement vague sur ces sujets-là, sachant que j'ai des anecdotes dans tous les cas. Et l'idée, c'est quand même de sortir de sa zone de confort. Et de dire ok, il va falloir opérer un changement, il va falloir avancer, il va falloir faire des trucs."
+ ],
+ [
+  947,
+  "Et ça c'est excitant en fait. Voilà, c'est on sort du truc, on quitte Tatouine, on quitte la tiens je vais prendre la Comté, l'ordre du ring, on quitte la Comté. Voilà, on est dans l'aventure, on commence, c'est tout joli, c'est tout machin, c'est tout neuf. Et ça va pas forcément bien bien bien se passer, ok ?"
+ ],
+ [
+  962,
+  "Normal. On vient de sortir de chez soi, on rentre dans le changement. Et le changement en fait commence par quelque chose qui pour le coup m'avait surpris quand je l'avais lu, mais ça fait parfaitement sens. C'est que l'étape d'après C'est le ventre de la baleine, personnifié notamment dans Pinocchio, si vous avez vu Pinocchio."
+ ],
+ [
+  978,
+  "Mais le ventre de la baleine, c'est le moment où il va falloir se transformer. C'est la séparation finale. Vous étiez avant, vous étiez avant le changement, vous étiez dans votre état où c'était oh voilà on se plaint, on va faire changer des trucs. Alors il faut lancer un projet. Oh là là, mais par quel bout on va prendre ce machin là ?"
+ ],
+ [
+  993,
+  "Le ventre de la baleine, c'est le moment où il faut opérer la transformation. C'est le moment où il va falloir rentrer dans vraiment les caractéristiques premières du monomite, à savoir nous changer nous. Et c'est ça que j'ai compris en lisant le monomite, c'est que le cheminement du héros est une transformation du héros. Et dans la conduite de changement, mine de rien, quand je réfléchis à tous les projets que j'ai pu mener, les changements que j'ai pu accompagner, mais en vrai, à chaque fois, c'est moi qui ai dû changer d'abord pour pouvoir être en capacité de changer les autres derrière."
+ ],
+ [
+  1021,
+  "Donc, dit autrement, quel que soit le sujet, vous allez devoir apprendre le kung fu. Vous allez devoir apprendre les compétences nécessaires, le contexte et de vous approprier les choses. C'est pas aussi rapide que pour Neo. Des fois, c'est beaucoup plus lent. Des fois, c'est beaucoup plus douloureux."
+ ],
+ [
+  1036,
+  "Et un des livres séminaux qui m'ont guidé en fait sur ce chemin-là, notamment sur la conduite de changement, c'est bien évidemment de Mitch Coleman-Month de Fred Brooks. Alors, si vous ne connaissez pas, je vous le recommande, quel que soit votre poste dans une entreprise de la tech. C'est notamment le mec qui a coined, comme on dit dans le jargon, cette fameuse expression que vous avez au moins entendue une fois : neuf femmes enceintes ne font pas un bébé en un mois."
+ ],
+ [
+  1059,
+  "Voilà. Et il en a d'autres. Qu'est-ce qu'il avait écrit aussi ? Ah oui, comment fait un projet pour être en retard, un jour à la fois ? Et la partie la plus difficile de construire un logiciel, c'est de définir ce qu'on veut construire."
+ ],
+ [
+  1076,
+  "Voilà. C'est un bouquin qui l'a sorti en 1975, si mes souvenirs sont exacts, et il a connu cinq éditions différentes. À chaque fois, tellement il a été vendu. Vraiment, ça devrait être un livre de chevet, un passage obligé. Et ça. C'est le moment où effectivement, moi, j'ai traversé un peu le ventre de la baleine et je me suis dit, ok, ah bien oui."
+ ],
+ [
+  1092,
+  "Avant de pouvoir faire ça correctement, parce que, ben, spoiler à l'heure, il n'y a pas de formation à la conduite de changement qui vous apprenne vraiment comment le faire dans un contexte particulier, dans un contexte culturel particulier, avec des gens particuliers. Non, ça n'existe pas. Parce que, comme dans toute histoire, il faut une initiation."
+ ],
+ [
+  1109,
+  "Le héros ou l'héroïne doit, doit changer avant de pouvoir changer le reste. Et ça, vous le voyez, Ulysse, par exemple, il doit taper un tas de trucs. Bien, schéma initiatif. Enfin, je parle même pas des. Voilà, l'archétype, c'est vraiment les shonen dans les mangas. C'est le moment où on va taper la route des épreuves."
+ ],
+ [
+  1125,
+  "Parce que vous allez galérer. Vous allez devoir découvrir les contextes. Vous allez devoir découvrir tous les bugs, les issues, les machins. Vous allez devoir découvrir que machin peut pas blérer truc parce que une fois, il lui a dit du mal de PHP. Bref, c'est ça. Vous allez devoir intégrer toutes les données du contexte, toutes les données du problème."
+ ],
+ [
+  1141,
+  "Et ça, c'est difficile parce que vous allez souvent faire des erreurs. Vous allez souvent échouer. Vous allez souvent vous casser la figure. Vous allez souvent galérer. Ok ? Vous allez galérer. Vous allez réitérer à chaque fois. Vous allez échouer et vous allez vous relever. Vous allez réitérer. Et pour ça, en fait, il faut pratiquer."
+ ],
+ [
+  1156,
+  "Et je me suis rendu compte au fur et à mesure, en des années, que c'est pas les projets qui devenaient de plus en plus faciles, ou du moins où j'étais le plus en plus à l'aise à les faire. Non, non. C'est tout simplement que, à force d'en faire, je me suis dit : Ah oui, mais en fait, c'est moi, en fait."
+ ],
+ [
+  1171,
+  "Ça y est, j'arrive à anticiper, j'arrive à sentir avec mon mes tripes quand il y a une personne qui va pas forcément aider le projet, ou au contraire quand il y a une personne qui peut aider le projet. Et ça, pour ça, bah, faut faire. Et il y a un problème en ce moment, c'est qu'on fait de moins en moins à cause des LLM."
+ ],
+ [
+  1189,
+  "Et je dis pas grâce aux LLM, parce que c'est un vrai problème. Dans la pyramide d'apprentissage que vous retrouverez un petit peu partout, vous verrez que en fait, pratiquer, c'est ce qui est soixante-quinze pour cent plus Potentiel, enfin, qui vous aide le plus à apprendre. Nous, on est en train, lentement mais sûrement, de simplement lire et de copier-coller."
+ ],
+ [
+  1210,
+  "Encore pire que Stack Overflow à l'époque. Mais à l'époque, Stack Overflow, on faisait au moins Ctrl+C, Ctrl+V. Là maintenant, on fait Y parce que Claude nous saoule à chaque fois à nous dire : Est-ce que je peux faire ça ? On a un problème. Et j'insiste sur une contraposée. On reparlera de ça du mentorat et d'enseigner, parce que comme on dit souvent, enseigner, c'est apprendre une deuxième fois."
+ ],
+ [
+  1230,
+  "Et on a un problème. Je vous alarme là-dessus, parce que ça, on le fait de moins en moins pratiquer. Et on est incité à le faire de moins en moins parce que t'inquiète frère, il y a la machine. Ouais, sauf que au fur et à mesure qu'on fait pas, moi je suis pas sûr qu'on sache encore faire derrière et qu'on sache encore guider la machine pour que on puisse arriver à faire ce que j'ai appelé, je ne sais pas si j'ai coined moi aussi un terme, ce que j'ai appelé moi l'iatrophie des compétences."
+ ],
+ [
+  1254,
+  "Donc on peut, on doit pratiquer. Il faut pratiquer, et donc pour pratiquer le mieux possible, l'idéal c'est de pouvoir le faire avec des gens compétents. Alors ça aussi, c'est Au sens large, bien évidemment, d'où les guillemets, la rencontre avec les dieux. Donc ça, pour le coup, dans la mythologie grecque, on s'en farcit beaucoup de la rencontre avec les dieux."
+ ],
+ [
+  1271,
+  "C'est leur passe-temps préféré, d'ailleurs, de venir nous embêter. Mais d'une manière générale, vous le voyez en fait dans toute la littérature, la pop culture, il y a le moment où voilà, vous êtes le petit scarabée, vous allez apprendre avec le maître de kung-fu pour essayer de maîtriser. Et ça, moi, je voudrais quand même rappeler que c'est super important la transmission, bien évidemment."
+ ],
+ [
+  1292,
+  "Ça, je pense qu'on est tout à fait d'accord. Et on a Différentes manières, c'est-à-dire que là, moi, je suis conférencier, j'arrive, je vais vous parler de tout ça. J'espère que je vous apprends des trucs, ou au moins que vous vous endormez pas. Et on a fait évoluer, et ça, c'est super cool, je trouve, et c'est profondément humain, d'avoir fait évoluer la manière dont on transmet des choses."
+ ],
+ [
+  1310,
+  "Typiquement, les influenceurs, j'y viendrai après, les influenceurs d'aujourd'hui en fait sont, justement, dans leur nom, des influenceurs. Ce sont des gens qui vont pouvoir vous apporter des choses. Et j'ai l'impression qu'on a tendance à brocarder un peu trop facilement la création de contenu d'une manière générale, parce que bah voilà, on attire les clics machin et les côtés putaclic."
+ ],
+ [
+  1328,
+  "Voilà, il y a l'engagement, il y a les plateformes qui vous encouragent à pondre du slop en plus, de manière de plus en plus. Moi, je pense qu'il faut réhabiliter ça. Je pense qu'il faut réhabiliter parce que la transmission infinie à travers les histoires, c'est ce qui va nous rester à la fin en tant qu'humain."
+ ],
+ [
+  1343,
+  "À la fin, peut-être, selon moi, on ne fera plus que se raconter des histoires. Et pour ça, il va falloir trouver des gens qui le font, qui racontent des histoires, mais qui le racontent plutôt bien et qui ont des choses à dire. Je vais vous le lire, je vais vous le lire rapidement, même si c'est petit, c'est pas forcément un problème."
+ ],
+ [
+  1360,
+  "Pour identifier les gens qui ont quelque chose à dire et donc pour distinguer le bruit du signal, eh bien, il faut, voilà, faut se poser deux trois questions. C'est là que l'esprit critique est super intéressant, pas qu'avec les LLM. Il faut identifier les gens, il faut aller, il faut aller les regarder. Donc, on a beaucoup parlé. Je ne sais pas si vous connaissez l'expression du buzz factor."
+ ],
+ [
+  1376,
+  "Identifier les gens. Qui augmentent le buzz factor et non pas qui le diminuent, c'est super important. C'est-à-dire des gens qui vont essayer d'être le moins indispensable possible. Des gens qui se disent ah non non, il faut que tout le monde, il faut arriver à faire monter le niveau, à automatiser les process, les docs, ce que vous voulez, etc."
+ ],
+ [
+  1391,
+  "De manière à ce que si je meurs demain, c'est pas grave. C'est grave pour ma famille, mais c'est pas grave pour les processus. C'est grave aussi pour moi, mais après moi je m'en fous. Donc des gens voilà. Un mot qui arrive de plus en plus et ça j'en suis très content, c'est le mot d'empathie."
+ ],
+ [
+  1406,
+  "Et ça, on le fait pas assez, parce que et moi, ça me gonfle. Si on doit nous retirer le code, la technique, etc., j'espère que ça nous laisse de la place pour justement mettre mettre l'empathie et de résoudre ce qu'on appelle des people problems et non pas des code problems."
+ ],
+ [
+  1421,
+  "Ok ? Et puis après, des trucs classiques, penser en système et pas en fonctionnalité. Un truc que j'aime beaucoup aussi, c'est de penser en outcome et pas en output. C'est-à-dire qu'on pense de la manière dont ça va être utilisé. Moi, j'aime souvent dire, on pense en prod. On pense de la manière dont ça va être utilisé le fameux ubiquity uranite possédez encore une fois la comptabilité vous êtes responsable des process aucune IA ne sera responsable d'aucun process aucune donc très bien ok on fait notre petit montage on apprend le kung fu etc on apprend on essaye on échoue on échoue on échoue on échoue puis on apprend puis on échoue puis on apprend puis on échoue puis à un moment donné on se fatigue et ça"
+ ],
+ [
+  1462,
+  "c'est une étape pour le coup Que je trouve pas assez représenté dans la pop culture et quand je l'ai lu, je me suis dit ah ouais ça c'est plutôt pas mal parce que ça par contre ça nous concerne, ça ça nous concerne violemment parce que c'est très très facile en fait de de céder au cynisme et la manière dont c'est représenté en fait dans les mythes d'une manière générale alors désolé le problème c'est que la plupart des sociétés sont patriarcales, misogynes etc."
+ ],
+ [
+  1484,
+  "c'est avec les tentatrices, les Circe, les Calypso etc. ça fait deux de l'Odyssée mais vous voyez l'idée quoi et mais on peut l'abstraire. Le concept derrière le cynisme, c'est un mécanisme d'autodéfense dans un écosystème toxique."
+ ],
+ [
+  1500,
+  "Et ça a été étudié. Ça, c'est un papier. Encore une fois, c'est un extrait d'un papier qui traite du cynisme généré par le management. Et en fait, le cynisme, c'est un mécanisme de défense et de survie comme un autre. L'humour aussi en est un, et ces mécanismes-là nous préserve."
+ ],
+ [
+  1516,
+  "Donc, c'est-à-dire que si vous commencez à avoir une position cynique par rapport à quelque chose, c'est le symptôme d'un mal, et il faut il faut sortir de là. J'insiste. Moi, avant de faire mon burn-out, j'étais très très cynique. J'essaye maintenant d'éviter de l'être parce que je le considère comme un signal de douleur plutôt que simplement comme une normalité."
+ ],
+ [
+  1535,
+  "Et ça, je trouve qu'on en parle pas assez. Parce que les cynismes viennent de quoi ? Forcément, à un moment donné, vous essayez, vous essayez de changer les choses. Vous allez, hop, vous allez pousser les trucs. Ah, et si on faisait ça ? Bah oui, mais non."
+ ],
+ [
+  1550,
+  "Ah bon ? Bah ok. Bon, et si on faisait ça ? Ah bah non. Ah ben il va falloir quand même changer les process là. Ah bah non, non, non, on a toujours fait comme ça, voilà. Donc c'est sûr que moi, ça m'est arrivé plusieurs fois de me dire, bon allez, j'y vais, je vais essayer de bouger les choses, je vais essayer de ruer un peu dans les brancards."
+ ],
+ [
+  1565,
+  "Mais bah non, en fait. Voilà. Si vous n'arrivez pas à embarquer les gens, ça se passe pas bien. C'est le moment en fait, c'est le point de bascule. Là où vous êtes là pour justement changer un statu quo qui est pas confortable pour essayer d'arriver à une situation meilleure, ben, vous échouez. Vous échouez souvent, vous échouez régulièrement."
+ ],
+ [
+  1584,
+  "J'ai envie de dire c'est ok, il faut pas que ce soit trop ok non plus, parce que si ça devient une nouvelle normale un nouveau statu quo, bien évidemment, vous avez la tentation du cynisme qui vous attend juste avant. C'est important d'identifier en fait les écosystèmes où ça n'est plus possible, des écosystèmes où c'est possible si."
+ ],
+ [
+  1600,
+  "Encore une fois, rencontre avec les dieux. Vous avez besoin en fait d'avoir vos sponsors, de trouver les relais, les mentors, ce que vous voulez, mettez le nom que vous voulez dessus, les personnes, comme j'aime à les appeler, qui en ont quelque chose à foutre, et les distinguer des gens qui en ont absolument rien à faire."
+ ],
+ [
+  1616,
+  "Ça c'est assez intéressant. C'est une initiative. C'est vrai que c'est un peu petit frère Je zoom. Je vais vous en parler. En fait, grosso modo, c'est le gouvernement anglais encore une fois qui ont fait l'équivalent de notre France Connect. Voilà, ils ont voulu unifier en fait les accès avec voilà un truc qui s'appelle Verify."
+ ],
+ [
+  1631,
+  "Et quand ils ont commencé à implémenter Verify, ben ils ont dû aller dans les différentes administrations pour leur dire, bah ça serait bien d'arrêter de faire des mots de passe, etc. Surtout que vous les envoyez en clair par mail et tout. On va essayer de voilà d'harmoniser tout ça, de faire de l'Oath, OIDC, etc. Avec Verify. Et ils se sont bien évidemment heurtés à une quantité phénoménale de raisons à la con pour que, ben non, en fait finalement on va pas changer les choses parce que ça veut dire qu'on va pas faire autre chose parce que tu comprends c'est compliqué."
+ ],
+ [
+  1655,
+  "Et puis est-ce que c'est bien secure ton truc ? C'était vachement mieux avec les mots de passe en clair, on pouvait les mettre dans un coin et puis voilà. Donc ouais, non, très très très compliqué. La gestion du conflit, c'est un sujet de conférence en soi, mais ça arrive à tous les niveaux d'organisation. L'important, encore une fois, c'est de voir est-ce que les conflits se multiplient et ça devient toxique, vous cédez au cynisme et il faut peut-être mieux abandonner et aller faire autre chose, ou alors est-ce que vous avez une porte de sortie ?"
+ ],
+ [
+  1679,
+  "Vous mettez à la place du héros, c'est ça, vous combattez le géant, vous en prenez deux trois dans la tronche, et puis un moment donné, ben voilà, on va vous aider, vous faites votre montage, vous revenez, vous avez votre bancai et vous pouvez vous amuser quoi. Ok ? Très bien. Et donc, à un moment donné, quand même, on a le droit de gagner, quand même."
+ ],
+ [
+  1695,
+  "C'est le cas du héros. Et là, on arrive à l'apothéose. Ah, c'est quand même la partie, la partie super excitante. C'est voilà, on a réussi, on a fait un changement, on a réussi à pousser quelque chose. Ça y est, mon poste n'est plus en Windows, il est en Linux. Yes. Voilà, j'ai le droit d'accéder à la prod avec. Il n'y a pas de souci."
+ ],
+ [
+  1710,
+  "J'ai fait mon truc, etc. Là, c'est le moment, c'est le moment où qu'on aime. C'est le moment dans tous les événements où on se dit, OK, là, c'est cool. Là, là, là, ça y est. Là, on est Capitaine America. On va pouvoir s'éclater. On va pouvoir faire les trucs. On a les compétences. On a identifié les gens. On connaît le contexte."
+ ],
+ [
+  1726,
+  "On peut y arriver. On arrive dans le truc. On fait la réunion. C'est tamponné. C'est vert. Tiens, c'est passé en prod mon truc. J'y crois pas. J'y crois pas. J'y croyais plus. Et c'est pourtant c'est passé. À force d'échouer, bien évidemment. Et plus vous échouez, plus la récompense est extraordinaire. N'importe qui qui a joué à Dark Souls comprendra ce que je veux dire."
+ ],
+ [
+  1743,
+  "Et donc vous obtenez, vous obtenez le super pouvoir. Là, bien évidemment, caractéristique des récits, des récits du monomythe, quel qu'il soit, notamment dans tout ce qui est pardon transition d'âge, parce que les mythes, bien évidemment, avant qu'on, avant qu'on ait en face de la pop culture, c'était des éléments qui étaient extrêmement importants dans toutes les cultures en termes de religions pour le passage de l'enfance à l'âge adulte, parfois en passant à travers l'adolescence, avec des rythmes plus ou moins problématiques, on dirait aujourd'hui, mais en tout cas des rites qui permettaient de transmettre un certain système de valeurs, ok ?"
+ ],
+ [
+  1776,
+  "Et ça, ça a lieu Tout dans le monde depuis que le monde est monde, enfin en tout cas depuis qu'on a suffisamment d'éléments pour récupérer ces infos-là. Et donc on a matérialisé ça de plein de manières différentes. Bien évidemment, le Graal, Indiana Jones, ce genre de truc."
+ ],
+ [
+  1791,
+  "C'est encore George Lucas, vous avez remarqué ? Voilà. Donc ça y est, l'Apôtreos, on a récupéré le pouvoir, on a fait le truc, on a plein de nouvelles connaissances, on a été transformé, on a causé avec les dieux, on s'est élevé et on est capable maintenant de faire ce qu'on voulait faire."
+ ],
+ [
+  1806,
+  "Ok, on a notre transformation, on a fait notre changement interne et maintenant. Ben maintenant faut rentrer. Faut rentrer. On est allé dans le jardin des Espérides, on a croqué les pommes, on a bu l'ambroisie, on a fait un tas de trucs. On est super balèze, on a appris des nouvelles choses."
+ ],
+ [
+  1821,
+  "Voilà, je connais Cubernétés. On est super balèze. Mais pas envie de rentrer. Je suis bien là. J'ai mon truc, j'ai ma compétence extraordinaire, j'ai appris un tas de trucs. Je sais faire maintenant. Je sais faire. Ouais."
+ ],
+ [
+  1836,
+  "Là, ça c'est le piège. C'est le piège ultime. C'est le moment où Anakin devient un Seigneur Sith. C'est le moment où on est tenté de garder le pouvoir pour soi. C'est le moment où on commence à devenir une personne pas tout à fait recommandable, qui va justement garder la connaissance, devenir absolument indispensable, donc avec un buzz factor de ou non, et qui va bloquer toutes les initiatives de changement des autres."
+ ],
+ [
+  1861,
+  "C'est là où ça commence à devenir compliqué. Et ça, c'est tentant parce que ça va être mon miaculpa. Moi, j'ai été cette personne-là quand j'avais encore un peu de cheveux comme ça. Ouais, le problème c'est que ça vient très insidieusement. Vous êtes là, vous êtes bien, vous êtes installé, vous avez votre bus factor, et ben ouais, vous commencez à être un élément de la matrice."
+ ],
+ [
+  1882,
+  "Vous commencez à devenir un agent qui va contre le changement parce que ah ouais, mais j'ai tellement galéré à faire ça. Vous allez pas tout péter derrière pour mettre votre nouveau truc un peu tout pourri là. C'est quoi ça ? C'est du rust ? C'est quoi ce truc ? On est bien en TypeScript non ? Pourquoi vous faites ?"
+ ],
+ [
+  1897,
+  "Bref. Donc voilà, ça c'est Le problème, c'est que je vois malheureusement trop de gens qui cèdent à ça et qui étaient des gens qui, peut-être, un moment donné, avaient quelque chose à faire et qui sont devenus des gens, ben non, qui sont devenus des agents du système parce qu'ils n'ont plus rien à cirer. Ils sont là uniquement pour cacher leurs salaires et c'est tout."
+ ],
+ [
+  1912,
+  "C'est dramatique. Et j'hésite pas à crever cette capsule-là parce que le problème, c'est que j'en vois trop depuis 25 ans. Donc, à un moment donné, il faut peut-être qu'on en parle. Et donc, comment on fait dans le monomite pour sortir de ça ? Eh ben, il y a l'envolée magique. Ah, faut un moment donné quelqu'un qui vous dise : non, tu sais."
+ ],
+ [
+  1929,
+  "Et maintenant, il va falloir que tu ailles dire aux autres une conscience. Il y a une personne que j'aime beaucoup qui s'appelle Charity Majors. Elle est CTO de mémoire de Honeycomb, donc une société qui vend des solutions d'observabilité. Et elle a un blog, si je vous connais, où je donne le lien."
+ ],
+ [
+  1945,
+  "Il n'y a pas de souci. En tout cas, vous la trouverez très facilement. Et donc, elle parle aussi de ces choses-là. Elle ne parle pas que des alors. L'avantage de Charity Majors, c'est que comme elle fait de la métrologie, elle cause que de prod. Donc, ça m'intéresse énormément parce que, pour le coup, on est très Outcomes orienté. Vous voyez, c'est ce genre de personne."
+ ],
+ [
+  1961,
+  "Et justement, en fait, elle, elle parle pas mal de conduite de changement et de transformation des entreprises, notamment pour tout ce qui est sujets qui sont un petit peu compliqués. Parce que elle, c'est la personne qui va aller dire au dev, ça serait bien d'en avoir quelque chose à foutre de comment ça se passe en prod. Et elle est souvent reçue avec des parpins, malheureusement."
+ ],
+ [
+  1980,
+  "Voilà. Et elle a un ensemble d'articles là-dessus. Je vous les recommande. Grosso modo, ce qu'elle dit, je vais vous paraphraser, c'est : il faut trouver des personnes comme Charity Medjans. Il faut trouver des gens qui, du coup, elle parle pas d'elle-même, du coup, elle parle de, elle parle des gens que elle a identifiés, mais qui sont justement capables d'aller influencer les autres et de pouvoir les sortir de leur zone et de leur dire : si, en vrai, t'as le droit d'à nouveau en avoir quelque chose à faire."
+ ],
+ [
+  2005,
+  "Moi, ça m'est arrivé deux trois fois d'être la Charity Medjans, justement en allant chercher des gens qui s'étaient totalement recroquevillés parce qu'ils avaient un peu trop échoué. Ils sont restés dans le cynisme, ou alors c'est des gens qui avaient réussi et puis qui se sont dit ah ouais mais bon c'est bon j'en ai suffisamment trimé là maintenant c'est bon je croise contrôle et puis et puis les foutez-moi la paix quoi non moi je suis allé les chercher ces gens et j'ai dit ouais mais moi j'ai besoin de toi parce que toi tu sais des choses et il va falloir que tu les tu les enseignes aux autres c'est-à-dire vous devenez un meta mentor vous devenez un mentor des gens qui devraient te mentor ça pour le coup c'est vachement cool parce qu'après bah après vous récoltez les dividendes tranquillement ceux qui font le taf mais Moi, je pense que c'est important qu'à nouveau on se repose la question de comment comment on en discute"
+ ],
+ [
+  2045,
+  "les uns avec les autres. Et donc, pour ça, il faut justement servir de conscience aux autres. Il y a une série que j'aime beaucoup. Pour le coup, je la regarde pas assez régulièrement. Il faudrait que je le fasse un peu plus. C'est The Good Place, qui a l'avantage en fait de traiter d'éthique et de philosophie dans un contexte de sitcom."
+ ],
+ [
+  2063,
+  "Ça, pour le coup, c'est quand même très casse-gueule à la base, mais il s'en sort très bien. Et Moi, je vais. C'est là où j'ai appris en fait de cette manière-là à comment être le poil à gratter en fait, d'aller d'étier les gens, justement les gens qui sont tombés dans le cynisme ou qui sont devenus des gatekeepers dans tous les sens."
+ ],
+ [
+  2078,
+  "Et dire ouais, mais tu veux pas en fait faire différemment ? Mais en fait, on fait tous les deux en fait parce que ça serait pas mal de faire avancer le Schmilblick. Ça, au niveau du monomythe, c'est extrêmement important parce que sinon, très facilement l'histoire s'arrête parce que bah vous avez un méchant. Donc non, pas ce qu'on veut. Donc forcément, dans les mythes, vous avez ce moment où un moment donné le bodhisattva arrive et va servir de conscience, va servir d'élan, et on a le droit de parler d'éthique, de conscience."
+ ],
+ [
+  2101,
+  "Je veux dire, c'est pas parce qu'on est dans la tech que bien sécularisé, etc. On a le droit de parler ces sujets-là. C'est pas un problème. Et de faire les choses bien, de les faire correctement et d'embarquer les gens avec nous, c'est important parce qu'à un moment donné, il va falloir rentrer à la maison, il va falloir rapporter tout ça, il va falloir être vers la fin de l'histoire."
+ ],
+ [
+  2119,
+  "transmettre les choses, récupérer des mentors, activer le changement qu'on a activé nous-mêmes, mais l'activer chez les autres, et passer un peu à l'épilogue, passer au post-game. Il y a un animé que j'aime beaucoup qui s'appelle Sausanofrien."
+ ],
+ [
+  2135,
+  "J'aime beaucoup cet animé parce qu'il traite notamment de qu'est-ce qui se passe quand on a terminé, qu'est-ce qui se passe quand on a fini l'histoire, qu'est-ce qui se passe après l'histoire. Parce qu'on parle beaucoup de préhistoire, on parle beaucoup d'histoire, et de plus en plus, on va parler de post-histoire, de ce qui va se passer. Et donc La manière dont vous allez adapter toutes vos connaissances et donc tout ce que vous avez appris, toutes les connaissances que vous avez appris dans le futur, dans les autres projets, parce qu'il va y avoir d'autres histoires et d'autres changements effectués, ça c'est c'est c'est c'est le skill le plus important."
+ ],
+ [
+  2162,
+  "Là aussi, c'est un meta skill qui va falloir développer. C'est-à-dire que tout ce que vous avez appris, tous les gens que vous avez vus, les contextes et le fait d'apprendre à apprendre et apprendre à échouer, il va falloir l'utiliser dans d'autres contextes derrière. Il va falloir l'adapter parce que vous allez avoir d'autres challenges, vous allez avoir d'autres gens, d'autres gens cyniques."
+ ],
+ [
+  2178,
+  "D'autres gens bornés. Et infini, une fois que vous avez fait cette évolution, une fois que vous avez opéré ce changement final, vous arrivez parce qu'il faut bien arriver à un état un peu ultime quand vous êtes revenu et que vous avez fait tout ça. Là, vous devenez maître ou maîtresse des deux mondes."
+ ],
+ [
+  2193,
+  "C'est-à-dire que vous avez à la fois vos compétences techniques solides, voilà tout ce que vous avez appris, le kung fu, ce que j'ai appelé comme ça, d'un côté, et vous avez appris à faire de la conduite du changement. Vous avez appris à apprendre, appris à échouer, appris à embarquer. Ça, c'est les compétences les plus importantes."
+ ],
+ [
+  2209,
+  "Mais dans le mot maître, il y a un truc qu'on aime pas trop. Il y a un côté un peu, moi je suis balèze quoi. Et il y a un mouvement que j'aime beaucoup qui permet de garder les deux jambes par terre. C'est l'Egoless Development. Ça, ça se développe beaucoup et j'en suis très content parce que ça traite là aussi des sujets d'empathie et de voilà de l'aspect un peu trop humain, le côté obscur des êtres humains qui génère souvent des métaloi."
+ ],
+ [
+  2233,
+  "L'Egoless Development, tout simplement, c'est encore une fois. C'est des choses qui vont vous paraître totalement évidentes. Être ouvert aux nouvelles idées, se concentrer sur la valeur produit, donc les outcoms, ce dont on parlait, accepter le feedback sans le prendre de manière personnelle."
+ ],
+ [
+  2248,
+  "Et j'ai une autre phrase pour ça. Et séparer son humanité de la qualité du code. Dit autrement, on est impitoyable avec le code, la technique, mais on est adorable avec les gens. Même les gens qui a priori sont un peu qui ont besoin d'amour, hein ?"
+ ],
+ [
+  2265,
+  "Voilà. Parce qu'infiné, infiné, ce qu'on veut, c'est ça. C'est on est parti d'un état, un statu quo qui était désagréable, voilà, bancal, douloureux. Et infiné, on a parcouru tout le monomite pour arriver à un nouvel état, a priori meilleur quand même."
+ ],
+ [
+  2281,
+  "Vous avez appris des choses, vous avez à nouveau les deux pieds sur terre. Vous êtes revenu du domaine des dieux et vous pouvez, vous pouvez maintenant entamer soit une conclusion, soit le début d'une nouvelle histoire, soit un Voilà, vous écrivez en fait le propre roman de ce que vous avez fait."
+ ],
+ [
+  2297,
+  "Et c'est important de prendre du recul par rapport à ce que vous avez fait et de réaliser les différentes étapes du monomyth. C'est en faisant un petit peu un travail sur moi des projets, des grands projets, des grandes transformations que j'ai pu faire dans les entreprises que je me suis dit ah oui, ça ça correspond à telle étape, ça ça correspond à telle étape, ça c'était et beaucoup de dark souls."
+ ],
+ [
+  2313,
+  "Et à la fin quand même, ça s'est bien passé ou ça s'est pas bien passé, mais dans tous les cas, on a appris quelque chose. Voilà, ça ça serait la fin de l'histoire. Mais pas forcément, parce que encore une fois, j'en suis à 25 ans, il me reste encore un certain nombre d'années avant d'arriver à la retraite, et je sais que je vais devoir faire d'autres changements dans d'autres contextes avec d'autres outils."
+ ],
+ [
+  2332,
+  "Voilà, moi j'ai connu les AS400, j'ai connu des trucs très compliqués, voilà, des écrans verts, etc. Aujourd'hui, je dois me battre avec Claude ou je sais plus quel Quine machin. Il y en a un qui sort tous les jours. On dirait des frameworks JavaScript. Honnêtement, voilà. Mais quand je prends du recul, en fait, je me dis un truc : les mythes sont universels."
+ ],
+ [
+  2349,
+  "C'est exactement ce que voulait dire Joseph Campbell. Et infiné La conduite de changement, nos transformations à nous. Ce qu'on va faire de plus en plus, c'est moins de technique, mais plus d'humain. Je m'appelle Stéphane Trebel, je suis aussi connu sous le nom du Permacoder."
+ ],
+ [
+  2364,
+  "J'ai un passé, un long passé justement dans la gestion de projets, dans la direction de projets. Puis à un moment donné, j'ai fait un gros burnout et j'ai pivoté vers le web. Puis depuis, je fais du Rust et ça se passe vachement bien. Mais on en parlera beaucoup plus demain, puisque j'ai un talk sur Rust demain."
+ ],
+ [
+  2379,
+  "Voilà, donc j'ai une chaîne YouTube, une chaîne Twitch, si ça vous intéresse. J'ai tous les liens à la fin, donc voilà. Je fais donc pas mal de rust en stream, mais surtout ce qui va nous intéresser aujourd'hui, et je passe un peu de temps dessus, c'est que j'ai un jour où je fais du commentaire d'article, et notamment j'essaie de trouver des articles qui ne font pas que parler d'IA, ce qui est une gageure de nos jours, et de parler justement pas que de craft, mais aussi de comment on implémente le craft et qu'on s'en sert pour faire des choses meilleures."
+ ],
+ [
+  2405,
+  "Et mon actualité, c'est que je suis en train de créer en fait mon cabinet d'architecture avec un avec un pote à moi, où justement on va faire de la conduite de changement un peu à l'ancienne en utilisant les processus industriels un peu à l'ancienne pour essayer de guider les entreprises qui ne sont pas dans la tech."
+ ],
+ [
+  2420,
+  "à y entrer parce que je pense que c'est ça infini ce qu'on est censé faire c'est un peu comme excusez-moi je vais faire une comparaison audacieuse un peu comme promettait on a le feu maintenant faut le donner aux autres et pas que le garder pour nous à gauche mon linktree avec tous mes liens à droite les feedbacks merci beaucoup pour votre attention si vous avez des questions ce sera avec plaisir Mais j'ai absolument besoin de boire."
+ ],
+ [
+  2454,
+  "Vas-y."
+ ],
+ [
+  2469,
+  "Excellente question que je vais répéter. Donc, comment on fait pour savoir si le changement qu'on veut opérer, c'est un changement qui va vraiment changer les choses, ou alors si c'est juste du changement pour faire du changement ? Très bien, merci beaucoup pour cette question. En fait, on ne sait pas vraiment. Au fur et à mesure, tu vas développer un instinct qui va dire, ok, ça, ça va dans le bon sens."
+ ],
+ [
+  2485,
+  "Et en fait, tu vas t'en rendre compte quand c'est toi qui va provoquer les changements. Et je pense qu'on débat pas assez, en fait. Souvent, c'est des choses qui sont très top down, en particulier en France. Il y a d'autres cultures où c'est différent. Il y a d'autres cultures où c'est encore pire, Japon. Mais c'est infini."
+ ],
+ [
+  2501,
+  "À un moment donné, il faut se poser ce genre de questions. Il faut travailler. Et en fait, c'est en faisant. Qu'on devient forgeron. Donc c'est en faisant les changements qu'on va dire ouais mais non en fait là on a juste remplacé un x par un x prime. On n'a pas remplacé un x par un grec qui améliore les choses. Mais ça c'est vraiment et c'est pour ça que j'en viens à ma pyramide de ça."
+ ],
+ [
+  2517,
+  "Faire c'est important et en parler c'est important mais faire en particulier c'est important. Tester c'est ce que je dis j'ai une autre confe là dessus notamment sur le full stack. Si vous faites du front faites du bac. Si vous faites du bac faites de l'infra. Si vous faites de l'infra faites du front. À un moment donné, aller voir ce que font les autres, qu'est-ce que ça veut dire, comment ça peut changer, comment vous vous pouvez être utile aux autres."
+ ],
+ [
+  2539,
+  "Voilà. Est-ce qu'il y a une autre question ? C'était pas aussi clair que ça. Après, si vous avez dormi, c'est bien. Non, on se repose aussi. On a le droit. On a le droit. Sinon, je suis dans les parages."
+ ],
+ [
+  2554,
+  "Hésitez pas. Ça me fera très plaisir."
+ ]
+]

@@ -1,0 +1,738 @@
+[
+ [
+  10,
+  "Je m'appelle Olivier. Je suis développeur backend chez OVH Cloud. Je suis CD dans tout ce qui est code et developer experience. Et pour la petite anecdote, j'ai fait mes études à Montpellier et j'ai fait ma licence pro juste à côté."
+ ],
+ [
+  25,
+  "Donc, c'est super plaisir d'être en plus à côté, à la maison. C'est chouette. Donc, j'ai créé une petite API. Elle s'appelle Gopher API. C'est une API écrite en Go qui permet de créer, modifier, supprimer. Et lifter les petits gofer que j'ai dessinés."
+ ],
+ [
+  43,
+  "Et pour la partager au monde entier, j'ai décidé de la packager dans une image Docker. Donc, je pars dans Docker, je pars d'une image Golang 1.25, je builde mon application et je pars de la dernière pile, donc là la 3.23, et je récupère le binaire de mon précédent stage."
+ ],
+ [
+  59,
+  "Ok. Ensuite, j'ai buildé et poussé mon application sur le Docker Hub et sur mon registre privé chez OVH. Mais maintenant, je me suis dit, ça serait cool de mettre en prod mon application. De la mettre dans un cluster Kubernetes."
+ ],
+ [
+  75,
+  "Mais comme on peut le voir sur ce schéma, ma super pipeline est trouée d'embûches et on peut se faire taquer à tout moment. Donc, il est temps de s'intéresser à la sécurité de la software supply chain pour pouvoir protéger le code, mais aussi comment il a été construit, livré et consommé."
+ ],
+ [
+  93,
+  "La Software Supply Chain Security, c'est dur à dire, mais j'ai essayé. C'est quoi ? C'est la différence entre produire une application et la livrer de manière sécurisée. Quand on construit une image Docker, une image OCI, on produit un artefact, mais c'est pas fini."
+ ],
+ [
+  110,
+  "Maintenant, il va falloir sécuriser son contenu, sa livraison et son usage. C'est tout le reste du travail qu'on va voir tout au long de ce talk. Afin de livrer Gofer API de manière sécurisée, on va suivre le petit Yoda Gofer qui va nous donner plusieurs commandements, plusieurs Recommandation qu'on va suivre tout au long de ce talk."
+ ],
+ [
+  130,
+  "Et comme on est à Montpellier, je me suis demandé qu'est-ce qu'on pouvait faire gagner. En fait, tout au long de ce talk, on va pouvoir gagner des points flammes. Pour la petite histoire, j'ai fait à Tours et à Toulouse, et en fait à chaque fois, je vous ai gagné des points rillettes, des points chocolatines."
+ ],
+ [
+  148,
+  "J'avais faim tout au long du talk. Là, normalement, avec les femmes en rose, je vais pas avoir faim, sinon ça serait bizarre. On va pas manger flammes, quand même. On l'aime bien. Allez, c'est parti. Commandement numéro un : le SBOM tu généreras. Un SBOM c'est quoi ?"
+ ],
+ [
+  163,
+  "C'est un inventaire de tous les composants et toutes les dépendances logicielles dans une image d'un conteneur. Ça sert à quoi ? Pourquoi on doit générer le fameux SBOM ? Tout simplement en un pourrait prendre la question : qu'est-ce que je livre vraiment dans mon application sans avoir à fouiller à la mano ?"
+ ],
+ [
+  182,
+  "Alors, si on a une application Go sans avoir à fouiller dans le Go mod, dans les fichiers, une application JavaScript sans avoir à fouiller dans les paquets JSON, les JSON lock et compagnie, pour du Python sans avoir à fouiller dans le répertoire texte. Ça aide aussi à aider les scanners de vulnérabilité."
+ ],
+ [
+  199,
+  "Sans sans le SBOM qu'on va scanner notre image, le scanner il va devoir fouiller dans toute l'appli. Donc ça prend un certain temps. Même si un truc c'est rapide, ça prend vraiment un certain temps. Avec le SBOM Le scanner, il va reader le VEX."
+ ],
+ [
+  214,
+  "Il a déjà l'inventaire. Ça va être beaucoup plus rapide. Ça aide les scanners. Et aussi, le petit VEX nous aide à avoir un inventaire des licences dépendantes utilisées. Ça, c'est très important pour pas avoir des licences par Microsoft qui n'est pas bonne dans son application."
+ ],
+ [
+  232,
+  "Hier, ça tombe bien, il y a eu apparemment un petit talk sur le CRA, sur le Cyber Insurance Act. Donc, si vous n'avez pas vu, je vous invite à voir le replay. Mais en gros, le VEX Avant, c'était un nice to have. Maintenant, c'est un must have. On doit générer le SBOM pour les applications."
+ ],
+ [
+  248,
+  "Il est obligatoire pour le CRA, pour le NS2 et le US Executable Order. Je vous laisse creuser sur le sujet, mais ça va venir très bientôt et c'est super important. Quels sont les formats du SBOM ? L'un d'eux, SPDXX, SPDXX."
+ ],
+ [
+  266,
+  "SPDXX a été créé en 2011 par la Linux Foundation, créé pour la gestion des licences. À l'origine, Et en fait, c'est un format qui est dit human, human readable. C'est un format qui est lisible pour les humains. Et il y a OASP en 2017 qui a créé un autre format, Cycnix."
+ ],
+ [
+  284,
+  "Lui, par contre, il a été créé pour qu'il soit plus efficient avec avec les outils. Donc souvent, on me demande, Aurélie, je veux générer un bombe, mais je génère en quoi, Spdx ou Cycnix ? À votre avis, quel format ?"
+ ],
+ [
+  300,
+  "Les deux mots capitaines, ouais, c'est ça, exactement. On peut générer avec les deux formats. Comme ça, avec SpeedyX, on communique avec les équipes, et comme ça, en SiliconX, bah les outils sont performants. Tout le monde, tout le monde est gagnant, tout le monde est content. Quels sont les outils justement ?"
+ ],
+ [
+  315,
+  "On peut le faire avec Trivy. Alors, je dis Trivy, mais je sais que c'est Trivy, mais comme je suis habituée depuis les Jeanjies, je le dis à ma manière. Donc avec Trivy, avec de Car Scout, on peut le faire aussi avec Sift, Segen et SBOM. Vous allez voir, il est très sympa."
+ ],
+ [
+  331,
+  "Et aussi, si vous voulez générer un SBOM directement quand vous buildez une image, vous pouvez le faire avec Docker buildx et aussi avec Quayman build. Il y a le petit paramètre qui va bien, comme ça vous générez l'image et le SBOM en même temps."
+ ],
+ [
+  349,
+  "Attention, parce que la sécurité de la software supply chain, c'est pas sec du tout. En fait, pour la même image, le contenu SBOM va dépendre de votre outil. Parce que chaque outil que vous utilisez va avoir ses propres techniques. Certains vont faire un scan de l'archive, d'autres vont parser le package manager, le pom.xml par exemple."
+ ],
+ [
+  368,
+  "D'autres vont inspecter le binaire. D'autres encore vont récupérer des informations pendant la CD. Donc, adaptez votre outil au contenu de votre image. C'est important. Et puis, c'est l'heure de la première démo. Est-ce que c'est assez gros ou non du tout ?"
+ ],
+ [
+  385,
+  "On zoome un peu ? Encore ? Là, c'est bon. Je ne verrai plus. Vous me dites quand même. En premier, on va générer notre petit SBOM. SBOM, SBOM, pareil. Donc, je fais une trivia. Je demande trivia, s'il te plaît."
+ ],
+ [
+  401,
+  "Est-ce que tu peux me générer mon mon SBOM ? Alors au format SPDX. Et comme vous voyez, je mets SPDX JSON. En fait, donc oui, il y a les formats et les sous-formats. On peut générer un SPDX en JSON, en XML et en protobuf. Là, choisi JSON."
+ ],
+ [
+  417,
+  "Et je dis, tu me génères le SBOM pour Mon image. Donc là, il a fait, c'est assez rapide, c'est généré, et on va afficher ce SBOM. Allez, soyons fous. Je suis gentil, je vais pas vous l'afficher en JSON parce que c'est c'est imitable, j'allais dire, c'est pas très lisible."
+ ],
+ [
+  435,
+  "Mais il y a un petit outil que j'aime bien, c'est SBOM. Avec SBOM, on va pouvoir afficher, comme vous voyiez, notre SBOM. Je vais remonter un petit peu. En fait, franchement, je trouve ça super sympa comme outil. Ça permet d'avoir la vision De mon album, mais d'une manière lisible."
+ ],
+ [
+  450,
+  "Je ne sais pas ce que vous en pensez. Jason, pas kif kif, c'est cool ou pas ? Franchement, ouais, on voit mieux. Là, c'est SFX, on est encore plus visible. J'ai quoi dedans ? C'est le album de mon image, vu que c'est ma petite appli Gofer API. J'ai les dépendances en Go, et comme il y a aussi l'image Alpine, j'ai le petit RPM de Alpine."
+ ],
+ [
+  470,
+  "C'est tout. C'est vraiment un inventaire. C'est pratique. Ensuite, du coup, une fois qu'on a un album, on peut se dire maintenant, je veux rechercher. S'il y a un composant vénérable dans mon app, avec le SBOM, ben on fait ça comment ? Un petit grep du coup."
+ ],
+ [
+  485,
+  "Je fais juste un grep du composant que je recherche s'il est dans mon SBOM ou pas. C'est aussi simple que ça. Une fois qu'on a notre SBOM, la bonne pratique, je vais le répéter tout le monde stock. La bonne pratique, c'est de le poucher dans le registre à côté de mon image."
+ ],
+ [
+  503,
+  "Pour cela, je peux faire un Horace attach. S'il te plaît, Horace, tu m'attaches. Mon SBOM à mon image, donc là le nom de ma registrie, le projet, mon image et le H pour bien identifier mon image."
+ ],
+ [
+  518,
+  "Et comme là je push mon SBOM dans un registre privé OVH qui est basé sur Arbor, je suis obligée là de donner des métadatas, des petits paramètres. Donc ça fait la commande, elle est un peu plus grande que moi. Moi c'est pas difficile, mais c'est pas grave, la commande est longue. Et du coup, ça me permet de attacher le SBOM à mon image."
+ ],
+ [
+  536,
+  "Comme ça, j'aurai tout dans mon registre. Dans ma dans ma ruehuisserie. Et maintenant, alors oui, j'aime bien faire les choses, mais j'aime bien regarder en vrai si c'est vrai ou pas. Regardons la ruehuisserie. On voit où je zoome aussi. Zoom zoom, encore zoom zoom ou pas ?"
+ ],
+ [
+  551,
+  "Merci. Nickel. Donc j'ai avant ce que j'ai fait, j'ai ma petite image de voir en live. Elle est là. C'est cool. On a généré le album, mais moi j'aime, j'adore la clé. J'en fais tous les jours et c'est live."
+ ],
+ [
+  566,
+  "Et ce que j'aime bien aussi, c'est de utiliser tous les pouvoirs de mes outils. Donc là, on a un bouton Embed. On va le générer en live. Donc s'il te plaît, je demande, génère-moi mon petit Embed. Normalement, pendant que je parle, il va le faire. On va générer, et là, il a fait."
+ ],
+ [
+  582,
+  "On va voir visuellement. Est-ce qu'il me met les mêmes infos que sur mon outil, en fait ? On va aller dans Embed. Donc en fait, c'est pareil. Là, de manière visuelle, il liste. Les packages, la version et aussi les licences quand il y a de l'information."
+ ],
+ [
+  598,
+  "Et comme on peut le voir, je ne sais pas si vous voyez bien, mais en bas il a fait avec Travis. Donc on utilise, j'utilise même le même outil, ça tombe bien, donc les infos seront les mêmes. Un petit tip côté côté pour pour Arbor, pour la registrie."
+ ],
+ [
+  613,
+  "Quand vous allez dans configuration, vous pouvez cocher la petite case qui est celle-là et du coup à chaque fois que vous pushez votre image, c'est Pas à vous de générer le S bomb, ça va le faire automatiquement. Mais ça, c'est cool. C'est un gain de temps et c'est rapide."
+ ],
+ [
+  629,
+  "Là, c'est un petit type, c'est sympa. Allez, on va revenir là. Hop, on a des mots. Et du coup, c'est rigolo. Et du coup, donc, si on écoute notre petit Yoda Gofer, quels sont ses conseils ?"
+ ],
+ [
+  647,
+  "Générer de manière automatique, si possible, l'USB et la tâche sous Numaj. Est-ce que c'est fait ? Alors, on gagne le petit point flammé. Ça y est, premier point flammé. On y est, on va y arriver. Donc c'est cool, on a gagné. Donc on peut écouter son deuxième commandement : les vulnérabilités, tu surveilleras."
+ ],
+ [
+  665,
+  "Ok, voyons voir. C'est quoi une vulnérabilité ? C'est quoi une CVE ? Bon là, il est marqué sur mon t-shirt. C'est quoi CVE ? CVE, c'est pour Common Vulnerabilities and Exposure. C'est un identifiant public et standardisé qui référence une vulnérabilité de sécurité connue."
+ ],
+ [
+  683,
+  "C'est une vuln. Il y a quoi dedans ? La nature de la faille, la version impactée, la sévérité, une description, la façon d'y remédier, de la fixer. Et pour faire court, c'est quoi une CVE ? C'est une faille connue, documentée, étrassable."
+ ],
+ [
+  701,
+  "Pourquoi on doit vérifier si nos images ont des vulnérabilités ? En gros, ça va garantir que les images, justement, n'ont pas de vulnérabilités connues, que les correctifs de sécurité sont bien intégrés avant de déployer en prod. Et que les images utilisées en prod respectent les politiques de sécurité de conformité."
+ ],
+ [
+  721,
+  "Quels sont les outils ? On retrouve Trivy. Trivy sert aussi à faire des scans d'images, de car scout également, et Greep. Et on va le faire en démo si les dieux du wifi le veulent bien. Donc on va scanner notre image. Donc comme d'hab, Trivy, est-ce que tu peux me scanner ma petite image ?"
+ ],
+ [
+  740,
+  "Et là, c'est le trigolo parce que en ce moment j'ai Des nouvelles vomités tous les jours, donc on va voir si ça n'a pas changé depuis 30 minutes. Donc là, oulala, c'est quoi tout ça ? Ouais, j'ai pas mal de vomités connues."
+ ],
+ [
+  755,
+  "Ouh, il y a un paquet. Vous allez voir, ça a changé, non, ça n'a pas changé. Donc en gros, j'ai, donc ça va, c'est pas si pire que ce que je pensais quand même. Mon image, sans avoir touché quoi que ce soit, j'ai pas de critiques. Ça c'est cool, mais j'en ai 10 en high et 8 en médium."
+ ],
+ [
+  772,
+  "C'est beaucoup, mais c'est pas si pire que ce que je pensais, vraiment. Et ce qui est cool, c'est que ça me donne une première vue d'ensemble, première piste pour voir quel CBO je vais fixer. J'ai pas de critique à faire, mais il va falloir fixer les high en premier, etc."
+ ],
+ [
+  789,
+  "Ok, on va voir côté registre. Est-ce que c'est pareil ? Donc je reviens sur ma registre. Allez, dans repo, je clique sur ma petite image. Je reviens ici. Je vais cliquer comme tout à l'heure. J'ai un bouton pour faire un scan. Bah, je l'utilise. On va voir si il va faire son petit scan également."
+ ],
+ [
+  807,
+  "Ok, c'est bon. J'en ai dix-huit également. Le résultat est le même parce qu'il utilise Trivy. Donc j'ai bien mes mediums et mes high. Et si je clique, est-ce que ça va être visuel ? Oui, j'ai ma petite liste en fait, ma petite liste de CVE. Alors moi, ce que j'aime bien faire, parce que là, ça fait peur."
+ ],
+ [
+  823,
+  "On a plein de vulnérabilités, on ne sait pas par où commencer. Ce que j'aime faire, c'est prendre la première. Elle va me dire quoi ? Allez, on clique sur la première. Elle me dit Vous voyez la description. Elle me dit, c'est quoi le droit d'elle ? En fait, mon scan de vulnérabilité m'a trouvé cette vulne, mais elle concerne quoi ?"
+ ],
+ [
+  844,
+  "Go 1.19.1. Et si vous avez vu tout à l'heure, mon application, elle est en Go 1.25. Moi, je sais que même si Tryvy m'a trouvé les images, celle-là, je pense pas qu'elle va être exploitable dans l'application. Déjà, c'est toujours important de voir la première."
+ ],
+ [
+  859,
+  "Bon, on a une piste, c'est chelou. Mais voilà, on regarde ça plus tard. Le petit tip, c'est du coup, comme d'hab, on va sur la configuration de mon petit projet, et en fait, on a des petites cases aussi."
+ ],
+ [
+  874,
+  "Je peux dire quoi ? Bah, la petite case. À chaque fois que je pousse une mage, on peut aussi générer un scan. On ne le fera pas à la mano. Ça évite. C'est bien sympa. Et aussi, il y a une petite case qui est un peu moins connue. Je peux dire quoi ? Je peux dire, par exemple."
+ ],
+ [
+  890,
+  "Je veux pas que sur mon registre, je fais attention, pas qu'il y ait des images qui ont des VMT qui sont critiques ou passées à un certain seuil. Donc ça aussi, on va pouvoir le faire sur le registre directement, sans le faire à la mano. Ok, ça peut être sympa comme tips."
+ ],
+ [
+  906,
+  "Et on l'a vu, je me suis dit allez pourquoi pas. On l'a vu avec Trivy, j'ai 18 VMT. On va tester avec Scout, Scout aussi. C'est deux outils, mais le résultat sera pareil, non ? Je crois que Il me cravate plus."
+ ],
+ [
+  921,
+  "En fait, on va faire le résultat et le résultat n'est pas le même. Donc deux outils, deux résultats différents. Donc faites super attention si vous utilisez un outil, utilisez dans toute votre pipeline après. Sinon vous allez voir des résultats différents. Vous utilisez le même outil partout parce que sinon bah ça ça peut faire des des dégâts."
+ ],
+ [
+  942,
+  "Faites attention. Utilisez le même outil partout, partout et partout. Hop, on revient là. Je vous ai parlé un peu de castout. En fait, j'aime bien utiliser aussi. Il y a quatre commandes qui sont bien sympas."
+ ],
+ [
+  958,
+  "On verra si Philippe, là, il écoute plus. On verra si Philippe est d'accord avec moi. Mais la première commande qui permet de faire une quick view, donc la vue des CVE, une autre vraiment sur l'affichage vraiment des CVE, une troisième, j'aime bien."
+ ],
+ [
+  973,
+  "On peut avoir des recommandations, savoir comment les fixer. Et la quatrième, que j'ai pas mal utilisée, c'est à chaque fois que je mets à jour mon Docker, par exemple. d'une Golang un 24 un 25 ou un 25 un 26 je pouvoir comparer et comme ça je vais voir est-ce que j'ai plus de vieux MT j'en ai moins avant de mettre en prod ça permet d'avoir une petite comparaison c'est un petit truc c'est sympa et si vous utilisez le Docker Hub il y a une petite case aussi qui il faut pas oublier de il faut pas oublier de cocher qui permet de activer Docker Scout pour avoir ces analyses Donc selon le registre, oubliez pas d'activer ça, c'est super sympa."
+ ],
+ [
+  1015,
+  "Et avec tout ça, donc le le gosseur il dit quoi ? Faut scanner automatiquement après chaque push et de manière périodique. Quand on fait ça, on a gagné quoi ? Le deuxième point flingue. On y arrive, ça y est. J'ai pas faim, ça va."
+ ],
+ [
+  1030,
+  "C'est bizarre, non ? Allez, justement, on a vu les vuln, mais le troisième commandement est très important. L'exploitabilité des vulnérabilités, tu surveilleras. Comme on l'a vu, même avec un scan d'image, il peut nous, il peut nous donner des faux positifs."
+ ],
+ [
+  1048,
+  "Là, on a vu 18, mais parmi 18, je pense qu'il y en a qui sont pas exploitables dans mon application. Donc là, ça sert à rien de les corriger, elles sont pas exploitables. Donc ça, on va le voir. Il faut vraiment, cette étape est importante. Et comment ? Bah, grâce à VEX."
+ ],
+ [
+  1063,
+  "VEX, franchement, j'en parle depuis. Plusieurs mois et quasi un an là, et en fait, bah tiens, je vais vous donner. Qui connaît VEX ? Deux, trois, trois, quatre, ouais. Et franchement, VEX, VEX, il faut le connaître."
+ ],
+ [
+  1080,
+  "VEX, il est pas connu. Je vais vous montrer le résultat, peut-être très sympa. VEX, c'est un format standard pour indiquer si une vulnérabilité est exploitable ou pas dans mon application. C'est encore un fichier, je vous l'accorde, mais c'est une liste de vulnérabilités. Avec un nom, un statut, un alias, une justification."
+ ],
+ [
+  1098,
+  "Est-ce que le code est présent ou pas, avec des informations. C'est un format. Pourquoi on doit mettre à disposition ces fichiers VEX ? Ben justement, ça va permettre de communiquer aux utilisateurs que oui, le scan a montré des vulnérabilités, mais qu'elles n'ont pas d'impact pour votre application."
+ ],
+ [
+  1116,
+  "Donc le VEX va éliminer les faux positifs et va permettre de prouver justement avec le CRA de prouver Il n'y a pas de souci, le scan il est en warning, mais il n'y a pas de problème, c'est pas exploitable. Comme d'hab, il y a des formats, il y a pas un format sinon c'est trop simple, il y en a plusieurs."
+ ],
+ [
+  1133,
+  "Siconix, c'est Fedex, ça nous rappelle un truc non ? En fait, ces formats c'est juste pour enrichir le SBOM. On va pas pouvoir mettre toutes les infos du VEX, juste un enrichissement. C'est SAFE, il est plus complet, mais il est super lourd et franchement il est difficile à être adopté."
+ ],
+ [
+  1149,
+  "VEX c'est mon chouchou. Les plus légers, flexibles, cloud et CI/CD pipelines natifs, et on va faire une demo avec. Normal. Quels sont les outils pour générer ? Il n'y a pas foule, il n'y en a pas beaucoup. Comme VEX, c'est pas encore très connu. J'ai trouvé que trois outils."
+ ],
+ [
+  1164,
+  "Quand j'ai commencé avec deux, là j'en ai vu trois. On peut du coup générer un VEX en ligne de commande avec juste, donc en gros, avec VEX. C'est juste, on va générer le VEX, mais c'est à nous de donner les informations. Je suis pas trop fan du coup."
+ ],
+ [
+  1180,
+  "On peut le faire, c'est une première étape, mais on va pouvoir, je pense qu'il y a des infos qu'on va pas avoir. Donc faire attention. Le deuxième, je vais vous le montrer en démo. Govenal check, peut-être c'est connu, pas trop trop, mais en gros, si vous avez une application en Go, il va vous générer automatiquement ces VEX."
+ ],
+ [
+  1200,
+  "Ça, franchement, c'est génial. On pose la question, j'en ai pas vu pour les autres langages pour le moment. Par contre, la bonne nouvelle. Si vous utilisez J-FROX X-ray, a priori, on peut maintenant générer un VEX. Donc, ça génère le SBOM ce que vous voulez et aussi le VEX."
+ ],
+ [
+  1216,
+  "C'est une troisième solution. Et comment une fois qu'on a le VEX, on en fait quoi ? On va pouvoir l'intégrer dans notre workflow avec Trivy Image et Grep. Un petit truc que j'aime bien dire parce que c'est super rare : Trivy et Grep se sont mis d'accord pour une fois."
+ ],
+ [
+  1233,
+  "Il y a deux outils qui utilisent le même paramètre : moins moins VEX. Parce que sinon, enfin, dans le monde de l'informatique même, dans la sécurité, franchement, à chaque outil, il y a le paramètre. Je vois les sourires, c'est bon. Chaque outil, les paramètres, ils changent. On en a marre, on ne sait pas quoi taper."
+ ],
+ [
+  1249,
+  "Là, pour une fois, Trivy est grave. C'est même, je suis contente. Franchement, je remercie. C'est cool. Et on va le voir en démo. Tout marche bien. Allez, à l'attaque. Donc, on va refaire notre petit scan image. Cette fois-ci, je veux que les eye et les cuticle."
+ ],
+ [
+  1265,
+  "C'est la même commande, mais juste avec le petit filtre sur ma sévérité. Normalement, on va voir les mêmes infos. Je remonte. On a, ouais, on a que dix eye. C'est déjà ça. Ok, j'ai mes ailes. C'est la même chose que tout à l'heure, moins moins."
+ ],
+ [
+  1281,
+  "Et je vais utiliser VEX pour qu'il me génère le fichier VEX. Donc, j'exécute la commande VEX, s'il te plaît, exécute-moi, crée-moi un fichier VEX au format VEX. Il lit tout mon application en Go."
+ ],
+ [
+  1296,
+  "Lui, il a toutes les infos. Il me génère mon fichier VEX. C'est déjà rapide, c'est déjà fait. Et je regarde, il y a quoi dedans ? Il y a quoi dans mon fichier ? Attention, hop. Alors, on voit bien. Alors, c'est un fichier, donc ok. C'est un fichier VEX, c'est le format VEX, ok."
+ ],
+ [
+  1313,
+  "Créé avec VEX, ok, ça me va. Auteur ou non auteur, bon, il me connaît pas, c'est pas grave. Il connaît pas tous les gens qui exécutent la commande. Les informations essentielles, c'est quoi ? C'est la liste de vulnérabilités. Donc là, j'en ai plusieurs. Il m'a déjà trouvé des vulnérabilités que selon lui, ce ne sont pas explotables."
+ ],
+ [
+  1332,
+  "Avec, ils ont un petit nom, une description. L'alias, le nom de la CVE, ils ont un statut. Pourquoi, selon lui, c'est pas exploitable parce que le code n'est pas présent. Et là, on voit un truc chelou dans le product ID, c'est notre product."
+ ],
+ [
+  1347,
+  "C'est normal parce que Govindachek ne sait pas si vous allez utiliser ce VEX ailleurs avec d'autres outils. Lui, par défaut, il dit l'ID je connais pas. Donc nous, comme on va vouloir l'utiliser avec Trivy, il va falloir qu'on fasse un fix sur ce fichier VEX."
+ ],
+ [
+  1365,
+  "Parce que Trivy a besoin de Pearl d'un package URL comme identifiant de produit. Donc, je me suis créé une petite commande jq. Je fais exprès sur une commande avec une ligne, sinon c'était pas trop visible. Donc, petite commande jq qui permet de modifier ce fichier VEX pour juste lui donner comme ID le chemin, le path, le package URL vers mon image, en fait, juste ça."
+ ],
+ [
+  1390,
+  "Je vais mon fixer sur mon VEX. Et maintenant, je vais faire quoi ? Je vais re-scanner mon image en filtrant sur ce fichier VEX. C'est la même commande, mais à la fin, je filtre sur mon fichier VEX, cas le petit fix."
+ ],
+ [
+  1406,
+  "Ça arrive, moins moins VEX. Et avec Show Suppress, en fait, je dis quoi ? Même si tu m'as fait un filtre, affiche-moi les, affiche-moi les vulnérabilités qui ne sont pas explotables. Et là, on a quoi ? Bingo. De dix, on passe à un."
+ ],
+ [
+  1421,
+  "Pour la petite histoire, il y a deux jours à peine, j'avais que trois high et du coup l'effet des mots, je passais à zéro. L'effet wahou était meilleur, mais là franchement, sur dix high, on en a que une qui est vraiment exploitable en fait. Donc quand on fait un scan, générer aussi un VEX parce que ça élimine des faux positifs."
+ ],
+ [
+  1439,
+  "Vos équipes VEX, elles en peuvent plus, elles sont fatiguées. Il faut les soulager avec le petit chiffre VEX. Franchement, enfin de dix à un, il y a pas photo. On a juste une à corriger, mais là on sait que Je mets à jour mon petit GoPoint Mode."
+ ],
+ [
+  1454,
+  "Je mets à jour la version de Google Cosign et c'est fixé en fait. Donc le VEX, j'adore. Je suis fan et j'en parle et il faut connaître de plus en plus. Donc au revoir les CBO qui n'ont aucun intérêt, qui ne sont pas explotables. Pour finir, comme d'hab, on a généré un fichier."
+ ],
+ [
+  1470,
+  "Donc après, ce qu'on fait, on va l'attacher à notre image. Avec aura s'attache. Même commande. Attache-moi le fichier. Dans ma registre, à côté du cou de mon image. Donc je fais pareil, ma petite commande avec les paramètres pour dire c'est un fichier VEX de type VEX."
+ ],
+ [
+  1490,
+  "Ok, c'est fait, ça génère, ça attache, ouais, ça attache surtout, c'est bon. Ok, un petit tip, une fois que vous avez attaché dans le registre, TryV peut automatiquement le découvrir. Pour ça il fait comment ? Bah comme d'hab on utilise la même commande, mais on fait juste moins VEX aussi."
+ ],
+ [
+  1510,
+  "Quand on tape ça, Trivy, comme il va voir que vous avez l'image et c'est attaché le VEX, il va pouler et du coup il va faire son filtre directement. Il n'y a pas de passe à mettre, juste ça, ça fonctionnera. Pratique. Ok, ok."
+ ],
+ [
+  1525,
+  "Donc du coup, j'ai pas mis exprès avant, mais comme d'hab, vu que avec le CRA on doit obligatoirement faire un scan d'une image, automatiquement prouver que notre image a ou pas des vulnérabilités sous 24 heures avec le VEX, ben on prouve aussi que ces vulnérés ne sont pas explotables."
+ ],
+ [
+  1548,
+  "Donc le VEX devient obligatoire. Avec les nouvelles réglementations, faut faire attention à ça. Faut regarder selon si open source ou pas. Donc les conseils, c'est quoi ? On génère le fichier, on l'a fait. On l'attache, on l'a fait. On lance le scan en filtrant sur le fichier pour éliminer les faux positifs et on corrige les vunes qui restent."
+ ],
+ [
+  1568,
+  "Et tout ça, troisième point flamme. Ça y est, ça y est. Allez, quatrième, ton image tu signeras les petites signatures. Pourquoi on doit signer une image ? Pour garantir que l'image n'est pas modifiée, qu'elle vient bien de CI/CD pipelines de CD, et pour se protéger contre les registres compromis et les images qui peuvent être compromises également, parce que sans signature, rien ne prouve que l'image déployée est celle que on a vraiment créée."
+ ],
+ [
+  1597,
+  "C'est hyper important. Quels outils ? Il y en a quelques uns. Le plus connu est Cosign. Il y a aussi Notation, et on peut signer une image aussi avec Podman. Mais en vérité, ça utilise Cocaine."
+ ],
+ [
+  1613,
+  "Tips avec cocaine parce que la CQ, ça évolue tous les jours. C'est pas c'est que je répète beaucoup. Et en fait, entre la création de ce talk et d'autres sujets que je fais sur ce même sujet vraiment, ce qui se passe, c'est qu'avec Cocaine V2, la signature était un tag."
+ ],
+ [
+  1632,
+  "Quand signé, c'était dans son registre, c'était un nouveau tag qui était sous la forme cha deux cent cinquante-six tiret le H son image .sig, mais problème du coup, on a une image avec le tag 1.01 et on signe, ça met un nouveau tag et on savait pas, tu peux signer trois quatre fois et tu savais pas vraiment si ton image 1.01 est signée."
+ ],
+ [
+  1652,
+  "Donc c'était un peu chelou. Donc du coup, il y a une mise à jour de OCI, la Distribution Spec 1.1 et en fait avec la nouvelle version de Cosign, maintenant chaque fois qu'on signe, c'est un referer, c'est un artefact Qui associé à l'image, comme ce qu'on a vu avant."
+ ],
+ [
+  1669,
+  "Donc ils utilisent enfin la même chose, ils réinventent pas la roue, et ça, ça marche bien. Petite chose, attention, j'ai Philippe en face de moi, c'est rigolo, il va me dire non, non, non. En fait, Darker Content Trust prend sa retraite, décédé."
+ ],
+ [
+  1685,
+  "Attends, je voulais le dire, décédé est décédé. Check. En fait, décédé va utiliser le TOF, et maintenant il recommande d'utiliser cosine notation. Il grigne pas, normalement c'est bon. Ça rigolo."
+ ],
+ [
+  1700,
+  "Allez, la petite démo. Attaque. Donc, on va signer notre image. Il est temps. Donc, c'est pour ça, en premier, on va générer une paire de clés, clé privée et clé publique. Donc, je fais cosign, générateur."
+ ],
+ [
+  1715,
+  "Ok, pourquoi pas. Comme on est en talk, attention, on n'est pas en prod, etc. Je vais pas montrer, je vais pas mettre de mot de passe. C'est mal, faut pas faire ça. Un peu, un peu, qu'on peut le faire. Dans la vraie vie, on le fait pas, c'est pour aller plus vite. Et en signe, c'est pas bien."
+ ],
+ [
+  1731,
+  "Et en signe, on prépare on va signer notre artefact. Pour cela, on fait cosign sign. Moi, y oui, je suis sûr, je veux, je veux bien signer. On fournit la clé et on veut signer quoi ? Notre image. Ok. Je lui demande."
+ ],
+ [
+  1746,
+  "Là, il fait des trucs. Password, bah, je l'ai pas. Désolé, j'ai pas de mot de passe. Donc là, il dit qu'il signe. Ok. On attend un petit peu, il génère sa signature, après il va la poucher sur le registre, ça prend un petit peu de temps."
+ ],
+ [
+  1761,
+  "Oh ! Alors c'est rigolo. Je pense qu'on a un petit problème de wifi, alors bah il fait des mots. Pas grave. Donc normalement il signe, mais là apparemment j'ai un connexion refuse. Donc soit le serveur de cosign est en rate, c'est la première fois que ça m'arrive, soit le wifi a des petits soucis, on n'a pas le droit."
+ ],
+ [
+  1778,
+  "Bah c'est pas grave, croyez-moi, normalement l'image est signée. Eh ben, justement, c'est rigolo. Comme on vérifie l'image, d'habitude, mais oui, oui, l'image est bien signée. Bah là, ça va pas être le cas. C'est rigolo."
+ ],
+ [
+  1793,
+  "Donc là, ça m'a, ça m'a envoyé bouler. Bah justement, on peut voir que, voilà, il dit non, il n'y a pas le cinture. On est fait des mois de temps mal au, mais c'est pas grave. Ouais, ouais, c'est ce que je me suis dit. Mais le temps est court, donc je vais courir après le tour là."
+ ],
+ [
+  1810,
+  "Juste, je sais pas où je suis. Je suis là. Ça a trigo. Ouais, j'ai pas envie. Mais sinon c'est pas grave. Je vous montrerai ça à la fin. Je ferai une signature à la fin comme ça. Donc, bah là c'est pas grave."
+ ],
+ [
+  1826,
+  "Du coup, ouais, bah les autres commandes pour ça. Mais en fait, on signe, on vérifie. Je vous le montrerai à la fin. C'est pas grave. Et après, justement avec Aura Discover, on a fait quelque chose. On a fait des signatures ou pas. On a fait un SBOM. Un VEX avec Auris Discover, on peut regarder quels sont les accessoires attachés à notre image."
+ ],
+ [
+  1846,
+  "Ça peut être sympa. On regarde, qu'est-ce qui se passe ? Eh ben, tout le long de cette œuvre, on a fait en fait des référeurs. C'est ce qu'on appelle des référeurs. On a généré donc notre image qui est là. Elle a plusieurs référeurs. Normalement, elle en a trois."
+ ],
+ [
+  1861,
+  "Donc là, elle a un VEX, un S-Bomb et la signature qui n'a pas marché. La première fois, c'est rigolo. On va aller sur l'enregistre. Donc, on revient sur le repo qui va bien. Là, normalement."
+ ],
+ [
+  1876,
+  "L'effet des mots, on aurait dû avoir dans la signature la petite coche verte en fait. Et sinon, comme on peut le voir, tout sur le suto qu'on a généré un SBOM, la signature qui est pas là, et là le VEX. Donc ça a bien fait son travail."
+ ],
+ [
+  1892,
+  "Je montre quand même le petit tips dans l'enregistre dans la configuration. Quand on clique sur cosine notation, ça veut dire j'autorise que les images qui sont signées. Ça, on peut le faire dans cet enregistre. C'est soit avec les deux, ou soit qu'un outil."
+ ],
+ [
+  1909,
+  "Et par contre, ça va m'embêter. Ça va m'embêter pour la suite. Alors, alors, alors, alors. Ouais, attends. Juste, je vais prendre deux minutes parce que mon effet des mots va vraiment tomber à l'eau."
+ ],
+ [
+  1924,
+  "Alors, ça. Je vais le faire en live. Alors, je vais me mettre dans mon petit répertoire qui va bien. Sur les mains. Ensuite, on relance la cosine."
+ ],
+ [
+  1942,
+  "Là, je pense c'est trop petit. Et on va voir cette fois-ci, ça marche ou pas. Il fait des mots, il fait des mots. Ça marche pas, c'est chelou. Ça m'est jamais arrivé. Alors, ouais, déjà ça prend du temps. Alors, je pense que ça vient du wifi."
+ ],
+ [
+  1958,
+  "J'ai l'impression vraiment que ça meifie, j'ai jamais eu avant. Donc pas grave, on peut pas avoir notre image avec. Le Wi-Fi de l'université. Non, non, ouais, c'est vraiment un problème de Ricord. Je pense peut-être que Ricord est Ricord le serveur de cosine."
+ ],
+ [
+  1976,
+  "Je pense, il fait des mots, il est dans les choux. Parce que là, j'ai un problème. Bon, c'est pas grave. On continue. Donc vu qu'on continue, je vais pas enchaîner toutes les démos quand même. Donc normalement, on a quoi ? Normalement, on a la signature."
+ ],
+ [
+  1991,
+  "Et ce qui est bien, c'est que Après qu'on ait signé son image, on peut signer tous les artefacts. Ça, on peut le faire avec cosignatest. Ça permet de garantir que nos artefacts qu'on a générés sont signés également. Les conseils, c'est quoi ?"
+ ],
+ [
+  2006,
+  "Signer après le build. Si ricord est par terre, on utilise un autre outil. Là, vous avez vu, j'ai juste généré une clé. C'est pas cool. Autant que je peux le faire, mais utiliser un CMS, c'est beaucoup mieux. Faites de la rotation de clés et Signer tous artefacts et attacher les votre image avec tout ça."
+ ],
+ [
+  2026,
+  "Là, du coup, je ne mérite pas mon pan flami, mais normalement, on l'a. C'est pas ma faute si il est corré par terre. C'est pas grave. Du coup, on avance. Les Attestations de provenance salsa sur généraux. Salsa, c'est quoi ?"
+ ],
+ [
+  2041,
+  "Supply chain level force artefacts. En gros, c'est un ensemble de recommandations pour la sécurité de la supply chain qui sont adoptables de manière Progressif. C'est encore un truc, je l'accorde. Il y a quatre niveaux de conformité."
+ ],
+ [
+  2056,
+  "Pour être conforme au niveau un, il faut générer des provenances. Et en fait, c'est quoi ? C'est un document qui contient des métadatas sur le où, quand et comment l'artefact a été construit."
+ ],
+ [
+  2071,
+  "Pourquoi on doit générer un énième fichier là ? Bah pour prouver que l'artefact vient bien du bon pipeline, que le pipeline s'est aidé à bien exécuter toutes les étapes. Et que l'artefact était construit, comment était construit, avec toutes les étapes."
+ ],
+ [
+  2087,
+  "Ça permet de protéger contre une image construite, par exemple depuis un fork chelou, un fork malveillant. C'est protéger contre un build relancé avec du code modifié, ou bien un artefact injecté dans le registre. Franchement, c'est encore un fichier qui est important à générer."
+ ],
+ [
+  2103,
+  "Et pour être conforme au niveau deux, c'est pas fini. Il va falloir que signer notre provenance. Et la mettre dans ce qu'on appelle une enveloppe in totum. Donc ça va garantir que Attestations de provenance elle est infalsifiable."
+ ],
+ [
+  2118,
+  "Avoir une Attestations c'est bien, mais comme toujours il faudra la signer. C'est beaucoup mieux. Il y a quelques outils. On peut le faire avec Docker Build Kit. Si vous avez des Git Bashions, vous pouvez le faire avec Attestations Build Provenance. Vous pouvez aussi, si vous utilisez Attestations, il y a une Attestations Chain pour cela."
+ ],
+ [
+  2136,
+  "Donc il y a pas mal d'outils qui permettent de générer la provenance. Et on va faire en démo. Attaque. Alors, j'ai déjà généré la provenance lors du build avec cette commande Docker Build X Build, et à la fin."
+ ],
+ [
+  2152,
+  "J'ai mis moins moins provenance mon max. Par défaut, c'est le mon min avec les informations minimales, mais moi, je me suis dit, j'aimerais avoir toutes les informations. Donc, on met le mon max. Ça prend un peu plus de temps, mais il y a toutes les infos. J'ai déjà fait. Et une fois généré, on va vouloir afficher cette provenance."
+ ],
+ [
+  2169,
+  "Mais comment on peut la récupérer ? Bah, en fait, on peut le faire avec Docker Scout. Docker Scout à test get. Je lui dis quoi ? Je veux récupérer de cette image VEX tag là. Ma provenance et tu me le mets dans un petit fichier et ça donne ça."
+ ],
+ [
+  2187,
+  "Encore du JSON, je vous l'accorde. Et en fait, c'est quoi ? Bah, c'est une provenance salsa relative à mon image. J'ai quelques infos. Ça a été fait avec le projet moby, donc Docker, buildkit. J'ai deux images de base, Alpine et Golang."
+ ],
+ [
+  2204,
+  "Ça a été invoqué à partir d'un Docker. Ok, donc j'ai quelques infos. J'ai un semblant de réponse. Ça a été fait avec Linux, ça venait sur le 4, OK. J'ai des builds définitions. Ce qui est important, là du coup, je passe pas, mais j'ai toutes les étapes de build."
+ ],
+ [
+  2222,
+  "Franchement, ça va être super important et intéressant d'avoir ce fichier. Vous permet d'avoir toutes les étapes de build. Moi, dans ce fichier, je l'utilise pour quoi faire ? J'aime bien quand j'ai une image et que j'ai ce fichier provenance et que j'ai pas que de cahffail, ben j'ai pouvoir Il y avoir accès avec cette petite commande jq extray-moi s'il te plaît le Docker de cette provenance."
+ ],
+ [
+  2248,
+  "Alors les petites commandes sont assez grandes, mais je demande extray-moi le Docker de cet fichier provenance et du coup ça donne ça. Nous extrayons le Docker. Ok, bon c'est pratique, sympa, douf. Donc à la fin on a quoi ?"
+ ],
+ [
+  2264,
+  "On génère la provenance depuis la même source qui build l'image, on signe et Après on va l'attacher. Ça c'est les recommandations. Quand on a ça, bah du coup on a gagné le point famille. Julian, ouais."
+ ],
+ [
+  2279,
+  "Allez, on avance, on avance. Un autre petit commandement. Automatiser tu devras. C'est cool. Je vous ai montré comment le faire avec des CLI, mais ce qui est encore mieux, c'est de créer une action GitHub. Ce que j'ai fait, je vous ai créé une action GitHub."
+ ],
+ [
+  2294,
+  "Vous vous aurez à la fin le lien. Vous aurez juste à copier-coller et à modifier quelques infos. L'action GitHub elle fait quoi ? Elle build, elle push l'image, elle assigne, elle génère ci-dessus, push la provenance, le webbom et le petit VEX."
+ ],
+ [
+  2309,
+  "Et du coup, qu'est-ce qu'on va faire ? Je vais vous la montrer. J'ai juste fait ça, mais en gros, le lien j'ai déjà à côté. Hop. Est-ce que je mets zoom zoom zoom zoom ?"
+ ],
+ [
+  2324,
+  "Ça trigo, on va dire. D'accord ? J'ai pu voir. Allez, c'est bon. Ça marche ? Donc en gros, la GitHub Actions fait quoi ? Ben en premier, je vais regarder, je fais ça chaque fois, mais en gros, je regarde est-ce que j'ai bien mes secrets GitHub avec les informations que je vais avoir besoin pour me connecter."
+ ],
+ [
+  2341,
+  "Ça c'est l'étape check credentials. Quand c'est fait, j'ai une petite étape qui permet de builder, de pusher mon mon image. Donc ça c'est tout le stage. En premier, je fais quoi ? Je vais installer des outils. On installe Cosign, Horas, Docker Buildx, etc."
+ ],
+ [
+  2359,
+  "Première étape de mon ensemble d'étapes, je vais me connecter au registre avec mes informations, le registre, l'username et le mot de passe. Quand c'est fait, je vais pouvoir builder pusher mon image dans ma registre."
+ ],
+ [
+  2376,
+  "Je lui fournis le Docker. Tant qu'à faire, je lui dis tu me builds de mon image pour amd64 et arm64. Et avec push through, ça va me pusher directement builder push sur mon registre. Ensuite, là, j'ai une petite étape sympa de signature."
+ ],
+ [
+  2393,
+  "Donc là, je vais pouvoir signer et vérifier ma petite image avec la GitHub IDC token. Donc là, je ne crée pas de petite clé. Je vais utiliser le OIDC de GitHub. Nickel."
+ ],
+ [
+  2408,
+  "Ensuite, mon étape pour attester, pour générer les provenances, pour générer mon SBOM. Donc là, au format PDX, tu me le sors dans ce fichier-là. L'étape pour tout ce qu'on a fait en ciel high, la joue moins tranquille de l'action."
+ ],
+ [
+  2423,
+  "L'étape pour signer moins SBOM. Ça aussi, ça existe. On génère le VEX avec Govi dan Czech. On fait le petit fixe. On va faire, je récupère le H. On fait le petit fixe du VEX et ensuite on le signe avec au signatiste."
+ ],
+ [
+  2440,
+  "Et à la fin, j'aime bien vérifier est-ce que mon signature elle est vérifiée avec deux petites images. Ok, d'accord. Ça c'est fait. Il me dit c'est fini. Donc du coup, très important aussi et maintenant encore plus quand vous faites des bites de bacthion, quand vous faites de la CI/CD pipelines."
+ ],
+ [
+  2461,
+  "Attention à ne pas mettre des droits trop élevés dans votre action GitHub ou dans vos actions GitLab, etc. Il faut mettre les droits minimum. On ne met pas de write, à tout va, du read, etc. Faire attention. Faire attention avec le secret management."
+ ],
+ [
+  2478,
+  "Il faut sauver ses secrets, faire de la rotation de clés. Et moi, au début, que j'ai fait mes premières GitHub actions, ce que je faisais, je ne faisais pas ça. Je ne mettais pas ce Ce truc chelou, je disais juste, je vais utiliser l'action de checkout version 360."
+ ],
+ [
+  2494,
+  "Mais en fait, je me suis renseigné et ce qu'on appelle les pin et pinances, c'est important. C'est on va directement dire je veux utiliser l'action de checkout VEX hash là. Ça évite que des tags soient compromis, évite d'utiliser comme avec Trivy, Cépha etc."
+ ],
+ [
+  2510,
+  "d'avoir des tags compromis. On utilise les pin et pinances. Avec tout ça, on a gagné notre petit point famille et il en reste que un. Donc, le dernier truc des politiques d'émission, tu définiras. C'est quoi ça ? Pourquoi on doit utiliser des politiques d'émission ?"
+ ],
+ [
+  2525,
+  "Ben en fait, ça va servir pour sécuriser et gouverner ce qui tourne dans le cluster. On peut aussi accepter uniquement que les tags Attestations, les imaginés, les images qui ont bien été high critical venant d'origines prouées, etc. Et oui, c'est encore une occasion pour moi deux fois en deux jours de mettre mon petite image du chouette qui prend sa douche, comme ça le cluster."
+ ],
+ [
+  2546,
+  "Le cluster est conforme. J'aime bien ça. Quels sont les outils ? En gros, il y en a deux : Kiwano ou Hopa et Gatekeeper. Avant Kiwano, j'ai utilisé beaucoup au PEA, au pas Gatekeeper."
+ ],
+ [
+  2563,
+  "Problème, on crée nos règles, nos politiques avec Rago. Rago, c'est un ancien langage de programmation. En gros, je crée ma règle en une heure et j'ai besoin de deux jours. Ça m'a créé des cheveux blancs. Oui, ça a créé des cheveux blancs."
+ ],
+ [
+  2579,
+  "Mais en gros, c'est franchement Rego et Opas, c'est pas easy. Et j'ai découvert Kierano. Kierano, c'est cool. C'est un moteur de politique clématif qui permet de définir ses politiques de manière déclarative dans une YAML. Donc comme tu fais un test, pas de nouveau langage à apprendre."
+ ],
+ [
+  2594,
+  "Et pour celles et ceux qui ont vu le talk d'hier, ça tombe bien. Ça permet de faire plusieurs règles, validate, mutate, generate, general, cleanup, et faire de la vérification d'image. Justement, c'est cette tâche d'aujourd'hui. Avec Kiverno, on peut vérifier les tags, les tagsgest, les métadatas, si notre image a des signatures, s'il y a bien un ISBN qui est généré, etc."
+ ],
+ [
+  2619,
+  "Et on va le voir en démo. Alors, on va créer notre image editing polyfill. Et là, ce qu'on va faire en fait, on va regarder notre politique. Donc, j'ai créé une vraie politique qui s'appelle qui est de type image matching policy."
+ ],
+ [
+  2635,
+  "Elle s'appelle check images, et en fait, cette politique, vous allez voir en démo, elle va être appelée quand je vais créer ou mettre à jour un pod ou un déploiement qui fait référence à l'image qui est dans mon registre, et en fait, je vais vérifier est-ce que la signature a été signée."
+ ],
+ [
+  2656,
+  "Avec mon action GitHub, avec l'OIDC de GitHub, si c'est le cas, mon pod y passe. Si c'est pas le cas, j'aurai un message qui est Failed Image Signature Verification. Ok, j'ai essayé de l'appliquer à mon cluster, si le Wi-Fi le veut bien."
+ ],
+ [
+  2673,
+  "Oui, c'était à la plage. Oui, c'est bon, c'est appliqué. Et maintenant, moi, j'aime bien faire un test. Vous avez vu le le type de policy, c'est Image Matching Policy, mais on Peut faire un couplet tel que Eve Paul, c'est son petit nom court, c'est plus facile à taper."
+ ],
+ [
+  2690,
+  "Donc, est-ce que ma politique a été créée ? Oui, a été créée il y a ces secondes, le temps que je parle, et elle est rédigée. Maintenant, je vais faire deux tests. Je vais vouloir déployer un pod sur mon cluster, et le petit pod, en fait, c'est un petit pod, il s'appelle Saint Guffeur, il fait référence à l'image qui que j'ai générée via ma GitLab Action."
+ ],
+ [
+  2714,
+  "Donc normalement, si il m'a signé, je vais appliquer ça sur mon cluster. C'était le cube, applique le moi. En fait, là, ce qui se passe, comme à Kierano, Kierano, il va regarder, est-ce que l'image, elle a été signée en cosine v3 ? Ou en cosigne V2. C'est pour ça que c'est plus long qu'avant."
+ ],
+ [
+  2729,
+  "Là, il m'a dit j'ai créé. Ah, donc mon pod est passé. Ok, cool. Je regarde et en fait j'ai bien mon pod qui tourne en ce moment sur mon petit cluster Kubernetes. Deuxième petit petit test. Je vais essayer d'appliquer un pod qui est d'une signature non signée."
+ ],
+ [
+  2748,
+  "Et du coup, on va voir qu'est-ce qui se passe. J'applique dans mon cluster, kubectl apply, et je regarde. Et j'ai pas le droit. Kiverno a interdit, grâce à la politique, il m'interdit la création de ce pod."
+ ],
+ [
+  2766,
+  "Cool, j'ai pas le droit. Et j'en regarde au cas où, parce qu'on ne sait jamais. J'ai bien que un pod qui tourne sur mon cluster. Donc Kiverno a bien fait son travail. Donc du coup, avec tout ça, grâce à Kiverno, on peut regarder s'il n'y a pas de tags test, les imaginer, le SBOM requi Et par exemple des images en provenance d'un registre authentifié."
+ ],
+ [
+  2788,
+  "Avec tout ça, on a gagné le dernier point famille. Quelques autres bonnes pratiques. À limite en temps, mais ça le fait. La bonne pratique, moi, que j'aime bien, c'est partir d'une DHI, partir d'une bonne image de base."
+ ],
+ [
+  2804,
+  "Les DHI, les Docker images. Ce qui est cool, c'est que ce sont des images avec une intacte de surface minimale. Elles ont déjà une bombe, un VEX, une provenance. Vous avez vu, moi, mon Docker, je parle de l'alpine, c'est une D/Hi. Il y a quelques mois, je parlais juste d'une Alpine de Docker Hub, il y avait plein de vignettes."
+ ],
+ [
+  2825,
+  "Du coup, mon effet des mots était moins fun. Je suis parti d'une D/Hi et maintenant l'image Alpine a zéro vue. Donc, c'est un conseil que je vous donne. Vous avez vu en live, vous partez d'une bonne image de base. Autre conseil, c'est assez nouveau."
+ ],
+ [
+  2841,
+  "J'ai vu il n'y a pas très longtemps cette année. Il y a Docker qui ont sorti ce qu'ils appellent les poétiques de build. Par exemple, vous allez créer un fichier en Rego. Ça par contre, c'est pas bien. Ils m'en refont faire du Rego. Vous voyez, pour faire une petite poétique en Rego, j'ai mis là."
+ ],
+ [
+  2857,
+  "Cette poétique, je dis quoi ? Je veux que mon image ait là, j'ai dit, ait là une provenance. Donc, quand je vais faire mon Docker build, si j'ai un, si j'ai un fichier Docker pour Rego, ça va exécuter. Et là, du coup, si j'ai Si mon image de base a pas une provenance, je peux pas pouvoir faire de carbid."
+ ],
+ [
+  2877,
+  "Ça c'est cool, on va pouvoir faire des règles de politique directement au de carbid. Top de pratique. Ah, un dernier truc, on va pouvoir avec Docker Hub ou Harbor etc. On va pouvoir définir des règles de tag immuable ou non immuable."
+ ],
+ [
+  2894,
+  "Par défaut, ce qui se passe c'est que quand du coup quand on push une image avec un tag 1.0.0, si on fait un fix, on va pouvoir repusher quoi ? Le même tag, deux trois fois. Mais du coup, c'est quoi la vérité ? Il peut y avoir des problèmes si votre si CD est corrompu, comme il arrive très très souvent maintenant."
+ ],
+ [
+  2913,
+  "Et ben, il y a un hacker, un pirate, quelqu'un qui peut taguer une nouvelle version de votre image avec une backdoor, etc., avec le même tag. Donc, je recommande de activer pour certains tags les les tags immutable en fait."
+ ],
+ [
+  2928,
+  "Donc, ça permet de dire que ce tag là On peut pas retaguer une deuxième fois. Ça c'est cool. Les rues privées, c'est la vie. J'aime bien. C'est pratique. Donc ça permet d'avoir un registre, comme vous l'avez vu, avec du AirBnB, des pleins de types de partout qui vont nous permettre de gagner du temps tous les jours."
+ ],
+ [
+  2949,
+  "Et par exemple du télécopie automatique, sympa. Un dernier petit point. Comme on l'a vu, on peut générer des SMS, mais après on n'en fait quoi de ces SMS ? Il y en a partout. Si vous avez un cluster Très bien, Hétesse. Vous pouvez faire tourner un SBOM Emperor."
+ ],
+ [
+  2965,
+  "Il va s'occuper de lui pour tous les pods, donc tous les images qui tournent sur votre cluster. Il va générer les SBOM. Et avec le combo Dependency Track, vous pouvez avoir un dashboard en temps réel des SBOM de tout ce qui tourne sur votre cluster."
+ ],
+ [
+  2982,
+  "Et vous allez voir plein d'infos, etc. Donc c'est ouais, c'est super pratique. En conclusion, j'espère que ce Plutôt que rythmé de slides illustrés et de démos sur un sujet qui est pas simple et qui est là qui évolue toutes les secondes, je vais dire tous les jours."
+ ],
+ [
+  2999,
+  "J'espère que ça vous a plu. Et merci. Les feedbacks fait la vie. J'aurais dit que comme hier. Donnez-le, Docker à mes petits copains et copines."
+ ],
+ [
+  3016,
+  "Et bah moi je vous en suis très reconnaissante. Feedback bienveillant, c'est hyper important. Et je sais pas si on a une deux questions une une minute hey je la rase une question oula il a fond il a pas besoin de micro VEX ouais très bonne question en fait bah en fait ouais pour pour la captation en fait il me demande si VEX Si c'est sec, c'est pas sec."
+ ],
+ [
+  3051,
+  "Si il peut pas avoir de faux positifs lui-même en fait. Sec, VEX c'est un format assez récent. Comme on l'a vu, c'est pas encore intégré, mais ça le devient. Là, là, justement, je suis avec les contributeurs. Je parle beaucoup avec eux et ça évolue beaucoup."
+ ],
+ [
+  3068,
+  "Ils savent pas encore s'il va y avoir un catalogue de VEX ou si à terme, comme du coup je recommande, ça va être dans les registres. Ça évolue beaucoup, mais Mais du coup, en fait, vu que alors là, si on utilise Govind Check, vu que lui, cet outil, il a accès à toute l'app, là les faux positifs, les faux négatifs, tu en auras pas."
+ ],
+ [
+  3089,
+  "Mais ça va dépendre de ton outil. Chaque outil, chaque outil, ce qu'il fait, il va scanner ton application. Donc, grâce aux dépendances, si on vient le GoMod, là, c'est pas compliqué à regarder. Si on vient ton code, est-ce que la dépendance qui a cette vulnérabilité, est-ce que vraiment le bout de code Qui a l'erreur, il est dedans."
+ ],
+ [
+  3109,
+  "Donc, franchement, normalement, il n'y a pas de positif négatif. Mais j'ai hâte qu'il y ait d'autres outils, outils Java, JavaScript, Python, etc. Pareil, qui soient aussi simples que cet outil et qui permettent de générer les VEX. Donc, JFree qui permet avec tous les langages."
+ ],
+ [
+  3125,
+  "Je suis joyeuse. Tryvi, alors Tryvi, à un moment, c'est rigolo. Tryvi en version exponentielle, il permettait. Et en quelques jours, il enlevait. Ça évolue tellement. Il a enlevé parce que selon ton langage, Trivy, c'est un langage, c'est un outil générique."
+ ],
+ [
+  3144,
+  "Donc je pense qu'ils se sont dit, on préfère que chaque langage ait son outil parce que chaque langage sait si le code est là ou pas. Donc je pense que c'est plus ça qui va qui va évoluer dans les semaines à venir. En fait, c'est plus beaucoup de petits outils internes au langage parce que c'est l'outil, il sait comment le code est fait."
+ ],
+ [
+  3165,
+  "En fait. J'espère que ça va évoluer. J'en parle depuis un an et demi. Ça évolue, mais j'espère que le VEX va être de plus en plus connu. Parce que un scan, c'est cool, mais nos équipes sont fatiguées. Et avec l'IA qui trouve des vulnérabilités, là, entre il y a deux jours, je suis passée de trois à dix high, pas contente."
+ ],
+ [
+  3185,
+  "Pour l'effet des mois, je suis pas contente, mais les équipes sont fatiguées. Si vous scannez, vous filtrerez avec le VEX. Sinon, vous avez des faux positifs et vaut mieux fixer. Que que les vulnérabilités qui sont explotables dans son implication."
+ ],
+ [
+  3200,
+  "Désolée, je vous ai parlé."
+ ]
+]

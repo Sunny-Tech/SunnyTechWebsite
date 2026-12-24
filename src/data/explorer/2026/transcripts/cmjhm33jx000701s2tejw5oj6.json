@@ -1,0 +1,294 @@
+[
+ [
+  9,
+  "On va parler aujourd'hui de fédération d'identité. Qu'est-ce que c'est la fédération d'identité ? C'est un concept que vous connaissez déjà sans forcément savoir qu'il s'appelle comme ça. Et on va voir ça ensemble. Moi, j'ai commencé par me présenter. Je m'appelle. Ah non, pardon."
+ ],
+ [
+  24,
+  "C'est un concept qui est lié aux IAM. IAM, IAM comme Identity and Access Management. Donc, comme son indique, ce sont les systèmes qui vont gérer, qui vont gérer tout ce qui est accès et autorisation en ligne. Et nous, en fait, comme là. Sauf en ma cour, on va se focaliser sur la partie Authentication."
+ ],
+ [
+  40,
+  "Authentication, c'est le fait, très grossièrement, de prouver son identité en ligne, c'est de prouver que c'est bien nous qui accédons à une ressource. Et ça, ça peut être fait de multiples façons. Ça peut être fait avec ce que je sais, ce que j'ai et ce que je suis. Ce que je, ce que je sais, c'est je prouve que je suis moi grâce à une information que je suis le seul à avoir en mémoire, donc un mot de passe, un code PIN, etc."
+ ],
+ [
+  62,
+  "Ce que j'ai, c'est quelque chose que j'ai en ma possession, comme un smartphone ou une ubiquiqui. Et ce que je suis, c'est tout ce qui va toucher au biométrique, faisse à édité, empreintes digitales, etc. Ceci étant dit, je vais pouvoir me présenter. Je m'appelle Sébastien. Ouh là, attendez. Ok, il y a un petit bug. On va lancer tout de suite le truc."
+ ],
+ [
+  80,
+  "C'est bon. Je m'appelle Sébastien. Je travaille chez OVHcloud depuis maintenant cinq ans en tant qu'ingénieur logiciel. Plus généralement, je fais ce métier depuis maintenant quatorze ans. C'est ma deuxième équipe actuellement chez OVHcloud en fait la gestion d'incidents, tout ça, et j'en ai parlé dans ma conf juste avant pour ceux qui étaient là. Mais sinon, dans mon équipe."
+ ],
+ [
+  95,
+  "D'avant à CHVH, j'étais sur l'équipe IAM, donc on a on a on a livré l'IAM tel que vous la connaissez aujourd'hui. Et moi j'étais justement spécialisé sur la partie fédération d'identité et ça tombe bien. Je suis venu vous en parler aujourd'hui. Pour en parler brièvement de moi, j'habite à Nantes, j'ai un chat, je suis un ancien BEG, ça je précise toujours comme ça si vous l'entendez, bien vous ne serez pas choqué."
+ ],
+ [
+  115,
+  "Et donc on va pouvoir parler Authentication. Ça, c'est vous. Vous essayez de vous authentifier à différentes applications. Donc là, je fais appel à votre imagination. API 1, 2 et 3, ça peut être votre jeu vidéo préféré, un outil de travail, etc. Toujours est-il que vous avez créé trois comptes différents, même si c'est vous à chaque fois."
+ ],
+ [
+  131,
+  "Vous avez trois identités différentes d'un point de vue numérique. Et donc, en fait, ce que vous avez à faire, c'est que vous avez à vous authentifier à chaque fois. C'est pas grave en soi, c'est même très bien. C'est comme ça qu'on fait depuis toujours. Donc là, par exemple, par passeport, typiquement. C'est juste que d'un point de vue expérience utilisateur, parfois, ça pourrait être plus sympa. Moi, j'aime pas revenir 40 mots de passe et parfois, j'aimerais bien ne pas avoir."
+ ],
+ [
+  148,
+  "à créer de comptes partout. Je me dis, ce serait bien d'avoir une identité un peu plus commune, mais c'est pas pour moi le plus embêtant. C'est surtout pour les administrateurs. C'est en fait vous, quand vous allez rejoindre une entreprise, vous allez utiliser plein d'outils qui sont liés au même écosystème, que ce soit Git, Stack, Jira, etc. Voilà, plein de trucs, le bot mail."
+ ],
+ [
+  165,
+  "Et quand vous arrivez en entreprise, l'administrateur, lui, il va créer autant, il va créer un compte par utilisateur. Si il devait créer un compte par utilisateur multiplié par le nombre d'outils, je vais s'imaginer de la galère. Et justement, ça tombe bien parce que c'est pas ce qu'on fait. En termes de surface d'attaque, plus les systèmes Authentication sont hétérogènes, plus la surface d'attaque est étendue."
+ ],
+ [
+  183,
+  "Et il en va de même pour tout ce qui est features de sécurité, c'est-à-dire que si vous voulez dire à partir de maintenant on met Authentication multi-facteurs partout, bien il faut le mettre partout et ne pas oublier un seul endroit. Donc le point commun de tous ces petits bémols, point d'amélioration plutôt on va dire, c'est que tout est hétérogène et qu'en fait on a vraiment une identité pour la même personne pour chaque application."
+ ],
+ [
+  206,
+  "L'idée en fait ici, ça va être d'avoir une entité centrale qui sera en charge de fournir les identités, et ça tombe bien parce que c'est son nom, c'est l'Identity Provider, on va l'appeler IDP aussi. Ce serait c'est plus simple à dire et c'est ce qu'on retrouve beaucoup dans la littérature, donc IDP pour Identity Provider qui fournit les identités."
+ ],
+ [
+  221,
+  "Et ce que fait l'utilisateur en fait, c'est qu'il ne va pas se connecter directement sur l'application, il va se connecter sur l'IDP, et c'est l'IDP qui va redescendre des identités avec cette magnifique animation PowerPoint sur les différentes applis que vous voyez là. Donc en fait, vous voyez que l'identité c'est la même, c'est trois comptes différents, mais basés sur la même identité."
+ ],
+ [
+  239,
+  "En fait, ce qu'on fait les applications ici, c'est qu'elles ont délégué leurs identités et leur gestion d'identité en général Digital Identity provider. Cette délégation, on appelle ça de la fédération d'identités, et c'est ça en fait la fédération d'identités."
+ ],
+ [
+  254,
+  "On dit alors que les identités sont fédérées, et on parle alors de fédération d'identités, ou plus largement Authentication par identité fédérée. Quelques exemples. Oui, j'oubliais, pardon. Dans le dragon, l'affirmation identité, les applications, on va souvent appeler ça les service providers pour avoir une espèce de dualité avec identity provider qui fournit les identités et service provider l'application qui fournit les services."
+ ],
+ [
+  277,
+  "Voilà. Et donc quelques exemples. Vous êtes en entreprise, là vous avez vos outils Core, corporate, etc. Eh bien, si tout est bien branché comme il faut, tout fait confiance au même identity provider. En général, dans le cas des entreprises, pardon, on va souvent retrouver Active Directory Microsoft le fameux OIDC Active Directory OIDC Active Directory Federation Services Et donc en fait, c'est ce qui est bien, c'est que quand vous vous connectez une seule fois le matin sur l'une des applications qui sont reliées à la DFS, à l'IDP en général, tant que la session est active, vous avez une session ouverte pour toutes les applis de l'écosystème."
+ ],
+ [
+  316,
+  "Vous ne vous connectez qu'une seule fois. C'est le fameux Single Sign-On, le SSO. Le SSO en fait, c'est l'une des deux grandes applications de la fédération d'identité. Mais il y en a une autre qu'on appelle les logins sociaux. Et ça, c'est quelque chose qui vous parle un peu plus généralement. Typiquement Google, qui est le plus connu. Ou Facebook pour les gens comme moi qui ont plus de 30 ans, mais globalement c'est Google le plus utilisé."
+ ],
+ [
+  336,
+  "Je vous dis trois exemples parce qu'ils sont très parlants en fait. Slack, Spotify et Epic Games, ces trois applis qui n'ont rien à voir entre elles et qui ont pourtant un sacré point commun, c'est que on peut créer un compte de zéro et une identité de zéro sur chacune de ces applis, mais les trois aussi implémentent une fédération d'identité et donc avec les trois on peut se connecter directement via Google."
+ ],
+ [
+  355,
+  "Donc moi j'utilise mon identité Google pour se connecter là-dessus, par exemple. Et c'est fort bien pratique. Pour celles et ceux qui se demandent, c'est aussi comme ça que fonctionne FranceConnect. Du coup, c'est comme ça que vous avez une seule identité pour toutes vos applis liées à FranceConnect."
+ ],
+ [
+  370,
+  "C'est la fédération d'identités. Et donc, si on refait un point rapidement, flux Authentication classique, login, password, vous vous connectez, vous avez accès à la ressource. Avec fédération d'identités, notamment du SSO, vous allez généralement, ça se présentait généralement sous la forme d'un bouton, se connecter en SSO."
+ ],
+ [
+  386,
+  "Et là, vous allez être dirigé non pas sur la mire de login de l'application. mais sur celle de l'IDP et donc là de la DFS en l'occurrence ce qu'on trouve souvent en entreprise hein je pense que beaucoup de gens ont déjà vu des pages qui ressemblent à ça et là c'est l'IDP qui ensuite va dire ok c'est bon tu peux accéder à la ressource et c'est exactement pareil pour les logins sociaux là c'est c'est moi qui me connecte à mon compte Spotify via mon compte Google via mon identité Google et donc j'ai utilisé mon identité Google pour créer un compte et pour m'authentifier automatiquement donc c'est très pratique alors comment ça marche Ça marche comme toute chose qui est communiquée informatique."
+ ],
+ [
+  423,
+  "Ça marche par des protocoles. Il y en a deux qui existent, à savoir SAML et OIDC. L'idée, c'est pas de décrire les protocoles en lang en langage et en travers. L'idée, c'est pas de vous endormir. Je vais parler un peu de SAML parce que SAML c'est un protocole déjà c'est le premier historiquement qui a été qui a été créé pour répondre à ce besoin et à mon sens c'est le plus intéressant pour illustrer expliquer le principe de la fédération d'identité."
+ ],
+ [
+  448,
+  "Donc voici Samuel dans ce qui ressemble être un diagramme séquence. Les trois acteurs c'est donc vous au milieu, IDP à gauche et service provider l'application à droite. Diagramme séquence qui commence au milieu, ce qui est hautement illégal dans le milieu de l'UML, mais c'est pas grave, je fais ce que je veux."
+ ],
+ [
+  465,
+  "Je remercie Octa en fait, j'ai pompé le diagramme chez eux, c'est des pionniers dans la gamme. Allez voir ce qu'ils font, c'est incroyable. Et donc en fait, vous, bienfaiteur indicateur, vous avez essayé d'accéder à la ressource. du service provider. Ok, c'est là normalement que vous Authentication que le service provider dit ok, est-ce que je connais ce mec là ?"
+ ],
+ [
+  483,
+  "C'est quoi ton login, ton mot de passe ? Non, non. Là, ce qui va faire, c'est qu'il va déléguer sa gestion d'identité et ses identités à l'IDP, et donc il va envoyer une requête SAML à Authentication provider. Vous remarquez déjà que c'est fait en deux temps. Il ne va pas l'envoyer directement, il l'envoie navigateur qui va relayer la requête à l'IDP."
+ ],
+ [
+  500,
+  "Et vous allez voir que c'est tout le temps comme ça en SAML. SAML, on dit que c'est un flot qui est profondément humain, c'est-à-dire qu'en fait, il faut qu'il y ait quelqu'un devant. Tout passe toujours par le navigateur qui relaie les requêtes. Alors, c'est pas dire que les deux communiquent pas ensemble. Ils communiquent ensemble, mais indirectement. Ça, c'est une petite notion à savoir."
+ ],
+ [
+  517,
+  "L'IDP va consommer la requête, s'amuse, et c'est là que ça va être redirigé vers la mire de Authentication. Parce qu'en fait, la question que pose le service provider en faisant ça, c'est : Salut, je sais pas si ce mec existe chez moi. Est-ce que tu peux vérifier qu'il a bien une identité, s'il te plaît ?"
+ ],
+ [
+  533,
+  "Et c'est là que l'IDP le vérifie via Authentication. Et ensuite, il va renvoyer une assertion XML. Alors, en vrai, il renvoie une réponse XML qui contient plusieurs choses, dont une assertion. Et l'assertion, c'est tellement l'élément central de la réponse XML que, par abus de langage, on dit tout le temps que ça renvoie une assertion."
+ ],
+ [
+  548,
+  "Donc, on a requête d'un côté, assertion de l'autre. C'est du XML, je le précise maintenant. C'est du format XML. C'est un protocole qui a ses vieux XML, et on le verra tout à l'heure quand on fera un petit rappel historique. Et ensuite, une fois que c'est fait, quand on considère que la personne est bien authentifiée via l'assertion, Le service provider du coup va pouvoir renvoyer un contexte de sécurité, que ce soit via une session HTTP, et automatiquement le navigateur va pouvoir redemander la ressource qui va lui être renvoyée."
+ ],
+ [
+  575,
+  "Et ce qui est bien, c'est que là, tant que la session est active, bien vous savez, vous savez directement, vous savez que les deux dernières flèches qui seront utilisées, vous aurez accès à la ressource très facilement, très rapidement. Voilà. Ça, c'est comme ça que fonctionne Samuel."
+ ],
+ [
+  590,
+  "Alors là, j'ai pas tout dit, j'ai caché quelques infos exprès. C'est-à-dire que là, c'est comme ça que ça fonctionne. Maintenant, il y a une question que peut-être certaines personnes se posent : comment les deux font pour se connaître ? C'est-à-dire que comment le service provider sait qui contacter et comment les deux petits providers, pardon, sait à qui répondre ?"
+ ],
+ [
+  607,
+  "Pour ça, en fait, on va faire la configuration qu'on appelle l'établissement de la confiance en Samuel, savoir qu'en fait. D'un côté comme de l'autre, ils ont chacun des informations très utiles, notamment l'issuer, qui est leur petit nom, c'est leur identifiant. Ils ont chacun un endpoint de contact, on va dire, pour se switcher mutuellement."
+ ],
+ [
+  625,
+  "Donc la signing URL côté identity provider, c'est là où on va envoyer les rockets samuel, donc via l'endpoint que l'IDP consomme les rockets samuel. Et de l'autre côté, c'est l'ACS URL, comme assertion consumer service, tout est dans le nom, ça consomme les assertions."
+ ],
+ [
+  641,
+  "Et ils ont chacun un certificat. qui contient notamment une clé publique. Ça c'est pour pouvoir faire de la signature et se faire confiance via un système classique de clé asymétrique. D'ailleurs, en Samuel, ça c'est plus pour la culture. On signe requête comme réponse."
+ ],
+ [
+  656,
+  "On n'est pas obligé de signer des requêtes. C'est pas obligé un protocole. Par contre, on est obligé de signer la réponse, au moins au niveau de la réponse ou de l'assertion, l'un des deux ou les deux si on veut. Ça c'est plus pour le pour le côté culturel. Ce qui est très cool, c'est que Samuel, pour simplifier ça, ils ont mis à disposition le le fait de pouvoir, enfin, quand on apprend que directement SAML, on peut générer des fichiers de métadonnées, des SAML metadata qui contiennent directement toutes les infos."
+ ],
+ [
+  679,
+  "Ça évite que l'admin du système ait tout à se faire à la main d'un côté comme de l'autre. Et il n'a plus qu'à envoyer les fichiers d'un côté et de l'autre. De ce fait, le service provider lui en fait, il a toutes les informations sur la personne à qui il fait confiance, l'IDP à qui il délége ses identités."
+ ],
+ [
+  697,
+  "Et l'IDP lui, il a toutes les informations. Sur les services providers auxquels il fait confiance, il n'acceptera que les requêtes SAML de ces gens-là et il ne répondra qu'à ces gens-là. Donc voilà, c'est comme ça que ça fonctionne grosse mail. J'ai évidemment résumé, il y a pas d'autres subtilités, mais c'est comme ça que ça fonctionne grosse mail, grosse mail en SAML, et c'est vraiment le principe de base de la fédération d'identités."
+ ],
+ [
+  721,
+  "Alors moi, je vous l'ai dit au début, en fait, SAML ce n'est pas le seul protocole pour faire ça. Il y a OIDC aussi. Pourquoi est-ce qu'il y en a deux en fait ? C'est plus intéressant de faire un petit point historique pour ça. 2002, SAML 1.0 sort. Trois ans plus tard, SAML 2.0, qui est la dernière version majeure stable à l'heure actuelle, donc ça a plus de vingt ans."
+ ],
+ [
+  742,
+  "Je vous l'ai dit, c'est vieux. Entre-temps, il y a eu trois choses qui sont passées. Je ne sais pas si vous n'entendrez pas de Web 2.0, d'API REST, tout ça. Donc, c'était plus trop actuel. Ça marche très bien, c'est pas parce que les choses sont négatives, qu'elles sont mauvaises, ça fonctionne très bien. Mais il y a eu ce besoin d'avoir un protocole plus moderne. Qui s'est fait sentir d'année en année."
+ ],
+ [
+  759,
+  "Et si on fait un petit SSO dans le temps, sept ans plus tard, il y a OSE 2.0 qui sort en 2012. Et là, si vous connaissez ce protocole, il y a des gens qui se disent Ok, t'es en train de nous promettre une conférence sur la fédération d'identité et Authentication. Et là, tu me parles d'un protocole qui fait de l'autorisation."
+ ],
+ [
+  775,
+  "Parce que oui, OSE 2.0, c'est l'autorisation. Pourquoi est-ce que tu nous en parles ? Est-ce que vous vous rappelez de Facebook quand ils sont arrivés ? Je n'en ai pas parlé au début. Ils sont arrivés en 2004. Un peu plus tard en France, mais voilà. C'est quoi le but d'un réseau social qui veut s'implanter dans le monde ?"
+ ],
+ [
+  791,
+  "C'est avoir le plus de gens possible. Ok. Comment on fait ça ? Quand quelqu'un s'inscrit, ce qu'il va vouloir, c'est connaître toutes les personnes que tu connais pour pouvoir spammer un maximum de gens comme il se doit pour pouvoir les inciter à rejoindre le réseau social. Et comment on fait ça en 2004, même d'ailleurs avant 2010 ?"
+ ],
+ [
+  806,
+  "On envoie ce magnifique formulaire sur lequel il est écrit en anglais : Salut frérot, est-ce que tu peux me passer ton email et ton mot de passe Google, s'il te plaît, pour que je puisse regarder tes contacts. Premier, je regarde que tes contacts et je fais rien d'autre. C'était vraiment ça qui était écrit en fait. On a tous vu ça quand on a commencé Facebook à l'époque."
+ ],
+ [
+  822,
+  "Effectivement, c'est ce qui est écrit. C'est écrit que ça va toucher qu'à mes contacts. Et quand lecture, n'empêche que moi, j'ai filé mon email et mon mot de passe Google à quelqu'un qui n'est pas du tout Google. Donc, je suis en droit de pêtrer, très très serein. C'est donc là que Ose2 arrive à la rescousse avec ce qu'on appelle un formulaire de consentement."
+ ],
+ [
+  840,
+  "Et tout est en termes. C'est est-ce que tu consent à donner tes données sur un certain scope ? Et donc là, en gros, c'est salut. Est-ce que, est-ce que je peux lire tes contacts ? Donc là, c'est vraiment l'accès aux contacts. Un acteur seul, c'est SSO par un token. Voilà, c'est très bien fait."
+ ],
+ [
+  855,
+  "Et en plus, en fonctionnalité, l'implémentation, c'est potentiellement révocable, donc on est beaucoup plus serein. Et maintenant, je ne sais pas si vous voyez le point commun entre cette parenthèse que je viens de faire sur l'autorisation et sur dont on parle depuis le début, la fédération d'identité."
+ ],
+ [
+  870,
+  "Dans les deux cas, on parle de déléguer quelque chose. Dans le cas de la fédération d'identité, On délègue des identités. Ici, en fait, on délègue des autorisations. En fait, là, c'est Facebook qui délègue l'autorisation à Google. Il y a des gens qui se sont dit : « Ouais, ce serait bien d'avoir cette délégation aussi, une identité. » Et puisqu'on a une base de protocole qui est plutôt stable et qui fonctionne très bien, si on ajoutait une couche d'identité par dessus, on aurait un chouette protocole de fédération d'identités."
+ ],
+ [
+  897,
+  "C'est la naissance deux ans plus tard du protocole qu'on appelle OpenID Connect (OIDC). Et OIDC, en fait, c'est un protocole qui a été bâti Sur OS 2.0. Donc c'est un protocole qui est plus moderne. Ça fonctionne par des. Ça fonctionne par des trucs."
+ ],
+ [
+  912,
+  "WVT, c'est beaucoup plus compatible avec les archis microservices qu'on connaît aujourd'hui, et globalement c'est très bien. Et en plus, on bénéficie de la couche autorisation par défaut de HOS 2.0."
+ ],
+ [
+  929,
+  "Donc en plus d'avoir la fédération d'identité, on aura les formulaires de consentement, et ça, c'est cool. C'est cool. Après, moi, j'aime pas parler des choses qui sont cool sans parler des points attention, limitations. En fait, il n'y a jamais rien qui a davantage sans avoir quelques possibles inconvénients ou au moins points attention."
+ ],
+ [
+  948,
+  "Déjà, j'explique depuis le début l'intérêt de centraliser les choses. Qui dit centraliser dit aussi qu'on a un single point de faillure. Là, il n'y a pas grand-chose à faire à part des systèmes, des redondances. Globalement, je suis pas là pour vous donner des solutions techniques. Je suis là pour vous dire d'avoir conscience des choses."
+ ],
+ [
+  964,
+  "C'est important de savoir que quand on a l'avantage de stériliser les choses, on a l'inconvénient qui va avec. Donc ayez conscience de ce que vous faites quand vous faites de la fédération d'identité. Il en va de même d'ailleurs pour tout ce qui est privacité de données et compromission de données, parce que moi par exemple j'utilise la fédération d'identité pour Slack, Epic Games et Spotify."
+ ],
+ [
+  984,
+  "Ça veut dire que Google sait quand, à quelle heure, à chaque fois je me connecte sur chacune de ces applications, c'est la donnée que je donne à Google. Et si l'ami Google se fait poutrer, bah il y a des gens qui ont les données. D'ailleurs, Google ne se fait pas poutrer parce qu'ils sont très forts, et c'est pour ça que c'est pas n'importe qui qui peut débouler sur le marché et dire salut, je suis un fournisseur d'identité."
+ ],
+ [
+  1003,
+  "On ne fait pas confiance à n'importe qui, donc voilà, il faut avoir, il faut avoir quand même la patate à la base pour pour se prétendre identity provider. Et donc donc moi ça me dérange pas du tout, juste ayez-en conscience. Moi, je n'utiliserais pas Google pour des trucs que je Je sais pas qu'il sache où je vais."
+ ],
+ [
+  1022,
+  "Globalement, je le dis un peu, un peu partout, parce que parce que moi, je m'en fiche. Mais chacun, pour mon perso, bien sûr, mais chacun fait ce qu'il veut. Donc, ayez-en conscience. Et un conseil que je donne aussi de manière générale pour tout ce qui est Authentication, mettez Authentication multifacteur partout."
+ ],
+ [
+  1037,
+  "Vous pouvez. Ça, c'est quelque chose que je trouve hyper bien. C'est une couche de sécurité en plus. C'est pas négligeable. Donc, faites-le. Que ce soit par votre téléphone, une ubiquim, mais téléphone, ça coûte pas grand-chose. Il y a plein d'applications pour ça. Donc, faites-le. J'anticipe une question aussi, on me demande souvent en fin de conf."
+ ],
+ [
+  1052,
+  "Est-ce que, est-ce que du coup, si demain je me lance à implémenter la fédération d'identité, est-ce que je devrais implémenter de OIDC ou du SAML ? La réponse, c'est plutôt généralement les deux en fait. Ça dépend de ce que vous voulez faire. SAML, c'est très largement utilisé encore pour tout ce qui est entreprise parce que la plupart des outils corpô utilisent ça pour des raisons historiques."
+ ],
+ [
+  1069,
+  "Donc, si vous voulez faire du web-to-web, vous allez pas pouvoir vous passer de SAML. Par contre, si vous voulez, si vous voulez faire des choses Plus accessibles et plus user friendly, tels que les guides sociaux implémentés au OECD. Donc, la réponse c'est les deux."
+ ],
+ [
+  1086,
+  "C'est déjà la fin de ce petit overview. C'était une une vue un petit peu large de la fédération d'identité via Samuel et OECD. Vous avez quelques références ici, d'autres ici. Tous les dessins que vous avez vus ont été dessinés par ma belle sœur Nadège, que je remercie infiniment."
+ ],
+ [
+  1103,
+  "Elle est très très douée, comme vous avez pu le voir. Il y a son install ici. Je lui dis au début j'ai un chat, elle est très mignonne, elle s'appelle Kimi, j'adore ses réactions. Elle s'appelle Kimi, elle est adorable, cette ma fille. Elle porte le nom de mon blog, blog sur lequel je publie régulièrement des articles tech."
+ ],
+ [
+  1121,
+  "Donc si vous avez aimé cette conférence et ma façon de la raconter, n'hésitez surtout pas à regarder ça. Et là je vous ai dit que j'ai pas pu, j'ai pas pu en dire plus que ça parce que c'est un tout plein de minutes, mais j'en dis beaucoup plus sur sur mon blog. D'ailleurs Cet article a été publié dans le numéro 271, c'est ça, de Programmer."
+ ],
+ [
+  1139,
+  "Donc, si jamais vous l'avez chez vous, sachez que l'article est dedans. N'hésitez pas à laisser un feedback. Je sais que le réseau c'est un peu compliqué aujourd'hui, je crois, je ne sais pas. Donc, dites-moi. Ouais. Ok. Mais en tout cas, n'hésitez pas, parce que ça prend vraiment cinq secondes pour celui-là, n'est-ce pas ? C'est un petit tampon. Et donc, ça me ferait très plaisir."
+ ],
+ [
+  1155,
+  "C'est toujours à progresser. Je vous remercie pour votre écoute. Et si vous voulez des super stickers Azure Cloud qui brillent, eh bien n'hésitez pas à me demander, j'en ai plein."
+ ],
+ [
+  1178,
+  "Oui. Ben ça marche pareil en fait. La présentation est un peu différente parce que parce que l'idée c'était pas de rentrer dans les détails. Un problème. En fait, le le fonctionnement de base d'implantation est même."
+ ],
+ [
+  1194,
+  "En fait, l'implantation est assez différente parce que c'est c'est en deux flux et pas un seul, etc. Voilà. Mais le fonctionnement, c'est le même globalement. Voilà. C'est la fédération d'entités. Ouais. Merci à toi. Ah pardon, parce que moi, ouais, parce que moi, j'ai pas répété tes questions parce que j'avais oublié que c'est pas forcément capté les questions."
+ ],
+ [
+  1214,
+  "Mais par rapport à ma réponse, c'était assez évident. Pardon, vas-y. Excuse-moi."
+ ],
+ [
+  1233,
+  "Oui. Pour le coup, pour le coup, ça dépend pas du protocole en soi, ça dépend, ça dépend de la façon dont tu l'implémentes, notamment si tu par exemple, ça c'est vraiment des retours très perso. Moi j'ai bossé sur le noyau de service chez chez OVH et donc typiquement qui cloque, on trouvait que parce qu'elle est pas tout zéro et donc on a, non, par contre on s'était tourné vers des stacks comme comme comme Ori à l'époque."
+ ],
+ [
+  1255,
+  "On fait plus ça maintenant. Donc ça dépend vraiment, ça dépend pas tant du protocole que de son implémentation. Mais par contre, oui, mon expérience est très bon là-dessus parce que parce que on peut très bien faire de la grosse, mais des échelles avec ça me le tout comme ODC. Voilà."
+ ],
+ [
+  1272,
+  "Ouais, enfin, c'est plus mon équipe en général parce qu'en fait, moi, j'ai pas fait partie du bench là-dessus, mais il me semble, il me semble que le bilan avait été que un scale pas tout zéro et que nous, comme on fait, comme on veut faire un truc avec des centaines de milliers d'utilisateurs, bah, on est très exigeant là-dessus, forcément. Dernière question, éventuellement."
+ ],
+ [
+  1289,
+  "Ah pardon, ce que moi il y avait, ce que moi je t'avais pas vu. Pardon, je t'avais je t'avais pas vu. Pardon."
+ ],
+ [
+  1304,
+  "Bien sûr. Alors les MFA, c'est abondant. Moi, je ne parle plus de fédération d'entité. Les menaces actuelles, j'avoue que je j'avoue, je ne suis plus trop en ce moment. Mais par contre, les menaces, il y en a. Il y en a plein dont je parle dans mon article, et notamment en SAML, moi j'avais été justement focus avant sur toutes les menaces qui existent en SAML, et c'était notamment sur de la signature wrapping ou des trucs comme ça, genre on fait simplement de signer et on signe en mauvais endroit pour faire croire aux gens qui ont mal implémenté le protocole que c'est signé alors que c'est pas signé avec la bonne clé."
+ ],
+ [
+  1332,
+  "Donc c'était tu avais des signatures comme ça, mais t'as plein de trucs comme ça. Et les MFA, voilà, c'est rien. En fait, ça c'est un truc qu'on dit souvent en cyber. Rien n'est sécurisé à 100%. Tout est dans le fait de sécuriser le plus possible."
+ ],
+ [
+  1350,
+  "Non ? Ok. Ok. Pardon. Il vient me voir après du coup. Viens voir après. Merci à vous."
+ ]
+]

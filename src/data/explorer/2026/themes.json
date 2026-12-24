@@ -1,0 +1,239 @@
+[
+ {
+  "id": "agents-ia-et-automatisation",
+  "description": "Modèles open source, agents spécialisés et automatisations pour utiliser l’IA sans dépendre du cloud.",
+  "name": "Agents IA et automatisation",
+  "talkIds": [
+   "cmiovsu5h009w01nv45gsliza",
+   "cmipsbgoj00ew01nv7nul4jd5",
+   "cml6rxqnp01w001k20692odic",
+   "cmll5c4r302ld01k2rxpk6wm7",
+   "cmlp8zp5b009t01phq0lcw309",
+   "cmlxvh00v007v01ql4munz1zd",
+   "cmm6v8ge600jv01nslizx2fl8"
+  ]
+ },
+ {
+  "id": "architecture-front-end",
+  "description": "Clean Architecture et local-first pour structurer le front-end, synchroniser les données et résoudre les conflits.",
+  "name": "Architecture front-end",
+  "talkIds": [
+   "cmimz7cx8003901mkd0x90om9",
+   "cmlgj2kfq01ib01k2019lf1r2"
+  ]
+ },
+ {
+  "id": "bases-de-donnees-et-scalabilite",
+  "description": "Elasticsearch analytique et migration PostgreSQL vers UUIDv7 pour optimiser les requêtes et absorber la croissance des volumes.",
+  "name": "Bases de données et scalabilité",
+  "talkIds": [
+   "cmlny3nfu004201phavbdpf6p",
+   "cmm5dlpm400f601nsu23fjay9"
+  ]
+ },
+ {
+  "id": "bien-etre-et-travail-des-developpeurs",
+  "description": "Santé, charge cognitive, concentration et outils du quotidien pour préserver l’énergie et la productivité des équipes.",
+  "name": "Bien-être et travail des développeurs",
+  "talkIds": [
+   "cmin4rs57004k01mka6nd81od",
+   "cmlqcyygt00db01phe2n43mjk",
+   "cmls99djr00ro01phktfk1h5v",
+   "cmm4pkmk4006k01nsnwb3n0qw",
+   "cmm51jkj200bj01nsu79xylr5"
+  ]
+ },
+ {
+  "id": "collaboration-et-conduite-du-changement",
+  "description": "Mentorat, pairing, Event Storming et communauté pour conduire le changement et faire grandir les projets.",
+  "name": "Collaboration et conduite du changement",
+  "talkIds": [
+   "cmin5bcu5005n01mkl9wr9kfy",
+   "cmioc3hlw002m01nvamgtjgfg",
+   "cmir8plbi00x701nvg9k33gpy",
+   "cmj5px50c001p01plhkg761sy"
+  ]
+ },
+ {
+  "id": "conteneurs-et-infrastructure-as-code",
+  "description": "Terraform/Terragrunt, dev containers, BuildKit et Quadlets pour industrialiser les environnements, même sans orchestration lourde.",
+  "name": "Conteneurs et infrastructure as code",
+  "talkIds": [
+   "cmixbuy8b003401phuwsp3hs8",
+   "cmj2xm7f3009z01ph0yzzfvkf",
+   "cmjh0mtt4000801pjlerhqeox",
+   "cmlus50p7013501phtwd9kc1t",
+   "cmlusbmxi013e01phhk51nhtx",
+   "cmm7mohrq00kn01nst3spll52"
+  ]
+ },
+ {
+  "id": "design-et-creation-numerique",
+  "description": "Art génératif, science de la couleur, personnalité de produit et génération procédurale pour créer des expériences visuelles.",
+  "name": "Design et création numérique",
+  "talkIds": [
+   "cmit33u8u005y01o0517cdazm",
+   "cmjyn5ez5002001mpcfpdzs7b",
+   "cmk2qe92t00az01p2zp75uq0t",
+   "cmk46lhnr000101rsrgt3nr7n"
+  ]
+ },
+ {
+  "id": "diagnostic-systeme-et-telemetrie",
+  "description": "Du bug réseau dans le kernel Linux à la télémétrie GPS d’une moto, deux enquêtes pour comprendre et sécuriser des systèmes.",
+  "name": "Diagnostic système et télémétrie",
+  "talkIds": [
+   "cmiotkyo4008801nv38wtmm3l",
+   "cmjhm04pt000101s24al5scsx",
+   "cmlvfjhjp01bn01ph4vr04mjr",
+   "cmm0sh8ai00cd01qlh1qk75pv"
+  ]
+ },
+ {
+  "id": "ecosysteme-javascript",
+  "description": "CJS/ESM, validation runtime avec Zod et API WebMCP pour comprendre les briques des applications web.",
+  "name": "Écosystème JavaScript",
+  "talkIds": [
+   "cmkl8du86006601s4jdje86gm",
+   "cmlxt0vcc007001qlkkhehb6u",
+   "cmm6v8ge600jv01nslizx2fl8"
+  ]
+ },
+ {
+  "id": "graphisme-et-calcul-visuel",
+  "description": "Rendu, mémoire et GPU : de la machine virtuelle Another World à WebGPU.",
+  "name": "Graphisme et calcul visuel",
+  "talkIds": [
+   "cminbmru5009901mke67omrrd",
+   "cmjyku9is001x01mpol10q4m3"
+  ]
+ },
+ {
+  "id": "identites-et-authentification",
+  "description": "Fédération IAM, SSO, OAuth/OIDC et passkeys pour gérer les identités sans sacrifier la sécurité.",
+  "name": "Identités et authentification",
+  "talkIds": [
+   "cmjhm33jx000701s2tejw5oj6",
+   "cmm53jvdy00de01nsd11lqmpe"
+  ]
+ },
+ {
+  "id": "kubernetes-et-orchestration",
+  "description": "Politiques Kyverno, Gateway API, runtimes de conteneurs et déploiement de clusters à grande échelle.",
+  "name": "Kubernetes et orchestration",
+  "talkIds": [
+   "cmin74jkf007501mk9x9w2uso",
+   "cmip4uc5n00d701nvwwscnpcj",
+   "cmixbuy8b003401phuwsp3hs8",
+   "cmixbwn66003701phpqr4ryv2",
+   "cmll529nb02ks01k23dulonos",
+   "cmlus50p7013501phtwd9kc1t"
+  ]
+ },
+ {
+  "id": "platform-engineering",
+  "description": "Golden paths, portails internes, Backstage et sécurité pour rendre les plateformes de développement plus productives.",
+  "name": "Platform Engineering",
+  "talkIds": [
+   "cmjh5fojk000l01pjcgcw2bie",
+   "cmlj9ghac021a01k2qrndvv1d",
+   "cmlusbmxi013e01phhk51nhtx"
+  ]
+ },
+ {
+  "id": "production-et-fiabilite",
+  "description": "Diagnostic d’incidents, observabilité et chaos engineering pour préparer les pannes avant qu’elles ne surviennent.",
+  "name": "Production et fiabilité",
+  "talkIds": [
+   "cmjhm04pt000101s24al5scsx",
+   "cmll5c4r302ld01k2rxpk6wm7",
+   "cmlusbmxi013e01phhk51nhtx",
+   "cmlz7d4l800l201qlp8o6je3o",
+   "cmm0sh8ai00cd01qlh1qk75pv"
+  ]
+ },
+ {
+  "id": "qualite-logicielle-et-tests",
+  "description": "TODO, legacy, simulation et conception humaine versus IA pour améliorer le code sans accumuler la dette.",
+  "name": "Qualité logicielle et tests",
+  "talkIds": [
+   "cmimz7cx8003901mkd0x90om9",
+   "cmin5ajej005j01mk7p0badxf",
+   "cmioc3hlw002m01nvamgtjgfg",
+   "cmipsbgoj00ew01nv7nul4jd5",
+   "cmk76gfbt000l01qq6o85qb9v",
+   "cmlp8zp5b009t01phq0lcw309",
+   "cmlqcyygt00db01phe2n43mjk",
+   "cmlsazazi00se01phcbulpvro",
+   "cmlz7d4l800l201qlp8o6je3o",
+   "cmm51jkj200bj01nsu79xylr5",
+   "cmm8cd9pb00s501ns7qrz1wo7"
+  ]
+ },
+ {
+  "id": "risques-de-l-ia",
+  "description": "Mythes sur l’AGI, failles des LLM et empreinte carbone pour comprendre les risques sociétaux, techniques et environnementaux de l’IA.",
+  "name": "Risques de l’IA",
+  "talkIds": [
+   "4kMwfR25gPg4Y90MnQaO",
+   "cmiovsu5h009w01nv45gsliza",
+   "cmk5o9vr6000b01lst5gmgarq",
+   "cmkmr80ry00cw01s4fgut0bbi",
+   "cmll5c4r302ld01k2rxpk6wm7",
+   "cmlxvh00v007v01ql4munz1zd"
+  ]
+ },
+ {
+  "id": "rust-et-langages-systeme",
+  "description": "Rust pour les applications métier et les TUI, puis Zig pour explorer la mémoire, les erreurs et la métaprogrammation.",
+  "name": "Rust et langages système",
+  "talkIds": [
+   "cmin5ajej005j01mk7p0badxf",
+   "cmixntmut003w01phuwja26p6",
+   "cmk197erm004801p2lwjv4ewi"
+  ]
+ },
+ {
+  "id": "reseaux-et-internet-du-futur",
+  "description": "DTN, Bundle Protocol et RINA pour dépasser les limites de TCP/IP et imaginer d’autres architectures réseau.",
+  "name": "Réseaux et Internet du futur",
+  "talkIds": [
+   "cmm66htjr00ge01ns6ypdxyiu",
+   "cmm6pd5bz00im01nsh5aql1er"
+  ]
+ },
+ {
+  "id": "supply-chain-et-conformite-logicielle",
+  "description": "SBOM, signatures, provenance et Cyber Resilience Act pour sécuriser les images et préparer la conformité.",
+  "name": "Supply chain et conformité logicielle",
+  "talkIds": [
+   "cmin74jkf007501mk9x9w2uso",
+   "cmll529nb02ks01k23dulonos",
+   "cmlus50p7013501phtwd9kc1t",
+   "cmm0f43w6010f01ql7fzyfeyf"
+  ]
+ },
+ {
+  "id": "vibe-coding-et-tdd",
+  "description": "Revue de merge requests, vibe coding et tests avec agents IA pour aller plus vite sans perdre la qualité.",
+  "name": "Vibe coding et TDD",
+  "talkIds": [
+   "cmioc3hlw002m01nvamgtjgfg",
+   "cmipsbgoj00ew01nv7nul4jd5",
+   "cmlp8zp5b009t01phq0lcw309",
+   "cmlxvh00v007v01ql4munz1zd",
+   "cmm51jkj200bj01nsu79xylr5",
+   "cmm8cd9pb00s501ns7qrz1wo7"
+  ]
+ },
+ {
+  "id": "web-responsable-et-accessible",
+  "description": "Animations sobres, protection des enfants et accessibilité RGAA/WCAG pour un numérique plus sain et inclusif.",
+  "name": "Web responsable et accessible",
+  "talkIds": [
+   "cmincdr5j009g01mkfmqglm9k",
+   "cmjd2irox00b701oako9p7ya8",
+   "cmk2cg9eq008001p22q8ida53"
+  ]
+ }
+]

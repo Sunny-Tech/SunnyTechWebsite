@@ -1,0 +1,258 @@
+[
+ [
+  10,
+  "Bonjour à tous, bienvenue pour cette session de vingt minutes qui va parler de Platform Engineering. Donc le thème c'est comment la productivité des développeurs va être boostée grâce au Platform Engineering. Déjà qui a participé aux sessions Platform Engineering qui a eu aujourd'hui et hier."
+ ],
+ [
+  27,
+  "Ok et qui ne connaît pas encore le Platform Engineering. Super, vous allez apprendre des choses, j'espère. Donc ça va être assez rapide, donc il y aura une partie théorique et surtout une partie démo. Donc, je vais me présenter avant de démarrer. Je m'appelle Guillaume Test environments."
+ ],
+ [
+  43,
+  "Je travaille chez Red Hat depuis huit ans en tant qu'avant-vente. Donc, mon rôle là-bas, c'est d'accompagner les entreprises à adopter l'open source à l'échelle et également fluidifier l'expérience développeur avec ces nouveaux outils. Aujourd'hui, c'est un jour un peu particulier pour moi pour deux raisons. La première, c'est qu'il y a dix ans, tout pile, je faisais ma soutenance de stage de fin d'études à Polytech Montpellier dans la filière informatique et gestion."
+ ],
+ [
+  65,
+  "Et également, c'est mon anniversaire, comme le rappelait. Cyrille, qui est également un collègue de travail. Donc aujourd'hui, je suis un vieux diplômé, on va dire, mais je continue toujours d'apprendre des choses parce qu'en dix ans, on a quand même le temps de découvrir de nouvelles méthodologies."
+ ],
+ [
+  82,
+  "Et donc aujourd'hui, je vais vous parler de Platform Engineering, mais je préfère avoir une analogie pour mieux comprendre qu'est-ce qui motive aujourd'hui des équipes à mettre en place un certain nombre de méthodes pour accueillir des nouveaux arrivants. Donc imaginez que vous êtes commis, vous êtes recruté dans une brigade."
+ ],
+ [
+  97,
+  "Au jardin des Sens, donc un célèbre restaurant à Montpellier, et votre mission, c'est de faire les entrées froides. Vous vous rendez compte que vous avez une brigade qui a l'air plutôt agréable, mais vous n'avez pas plus de réponses sur où sont vos ustensiles, vos ingrédients, les recettes. Bon, vous dites, ça va forcément un peu se décanter."
+ ],
+ [
+  114,
+  "Résultat des courses, à une minute du coup de feu, c'est la panique. Vous ne savez toujours pas où sont les assiettes pour dresser les entrées. Vous vous êtes blessé. Vous avez emprunté les outils de vos collègues. Ils n'ont pas pu travailler comme il fallait. Le service, ça renonce un peu au rock'n'roll. Résultat des courses, 14h30, vous faites débarquer par Philippe et Cheb est parce que aucune entrée n'a été acceptée par les clients."
+ ],
+ [
+  136,
+  "Vous n'avez pas su bien collaborer avec la brigade et un point important, c'est que votre savoir-faire, la raison pour laquelle vous avez été embauché finalement, n'a pas du tout brillé. Donc la question, c'est comment éviter un cauchemar en cuisine avec vos équipes de développement."
+ ],
+ [
+  151,
+  "Dans le monde de la cuisine, on l'aurait pu imaginer un départ différent. L'idée serait été en fait de démarrer la journée avec un plan de travail dans lequel on aurait retrouvé l'ensemble des outils pour travailler, Test environments les ustensiles, les ingrédients, les recettes, les rôles des personnes qui vont pouvoir m'accompagner, et ensuite pouvoir justement mettre en place mon savoir-faire, la raison pour laquelle j'ai été recruté."
+ ],
+ [
+  173,
+  "Dans ces conditions-là, on va pouvoir progresser et évoluer dans l'entreprise, dans le projet, pour pouvoir justement gagner en expérience, devenir un mentor, etc. Dans le monde du développement informatique. C'est les mêmes contraintes, avec évidemment des analogies beaucoup plus proches de nous."
+ ],
+ [
+  190,
+  "La première, c'est évidemment l'accueil d'un développeur. Généralement, quand on arrive dans une entreprise, on nous fait miroiter qu'on a les dernières technologies, les dernières licences, beaucoup de crédit, plein de tokens pour consommer l'IA. Et quand on demande les accès, là, généralement, c'est soit faut ouvrir des tickets, soit faut aller fouiller dans la documentation qui existe plus ou qui n'est plus du tout maintenue."
+ ],
+ [
+  209,
+  "Donc là, déjà, le temps de démarrage, hop, il en prend un coup. Ensuite, il y a un deuxième point, c'est que parmi Toutes les techno qui vous sont proposées, il y en a que vous maîtrisez, d'autres vous avez quelques notions, mais vous vous demandez est-ce qu'on peut pas arriver avec votre propre bagage technique ?"
+ ],
+ [
+  224,
+  "Et donc là, faire potentiellement du shadowing, ce qui est pas forcément la meilleure des choses quand on démarre. Donc, se pose la question de quel outil je peux utiliser de manière confiante, en ayant potentiellement l'approbation de mes collègues, mais surtout les compétences à disposition autour de moi."
+ ],
+ [
+  239,
+  "Donc, gravité des courses, le travail en équipe en tant que développeur. Il va être impacté parce que on va passer moins de temps à pouvoir innover dans la mesure où on va chercher plus à essayer de corriger la dette technique que l'on a. Les nouvelles fonctionnalités que les qui bêtaient avant attendent, pardon, elles vont potentiellement être ralenties parce que derrière leurs attentes il y a potentiellement des nouvelles technologies à intégrer et là qui dit nouvelle technologie dit process, etc."
+ ],
+ [
+  265,
+  "Donc à la fin, la qualité du code va baisser et potentiellement les développeurs vont aller voir ailleurs pour avoir des entreprises qui vont potentiellement mieux les valoriser d'entrée de jeu. Donc tout ce travail d'accueil du développeur et aussi de le de le faire rêver finalement, ça va être quelque chose que le Platform Engineering va viser à faire."
+ ],
+ [
+  282,
+  "Alors derrière ce mot-là, en fait, c'est avant tout une méthodologie qui vise à donner des méthodes de conception et de construction des chaînes d'applications logicielles pour couvrir l'ensemble du cycle de vie. Donc l'idée derrière, c'est de se dire que les équipes ops Vont travailler qu'une plateforme qui va être commune pour les devs et les équipes de sécurité."
+ ],
+ [
+  301,
+  "Ces équipes-là, elles vont mettre de manière standard la manière dont on va venir consommer de la ressource pour qu'un développeur ait un environnement de développement éphémère ou alors ait accès à des ressources sans se préoccuper de comment on y accède également les équipes sécurité elles vont mettre en place les gardes fous pour que le développeur puisse travailler avec les bons artefacts les bonnes sources de vérité sans être en permanence perturbé dans son travail pour justement continuer de développer plus rapidement sans veiller à satisfaire les besoins qu'ils sont pas forcément les plus, on va dire pertinents quand on développe la sécurité, ça fait pas avancer forcément les fonctionnalités."
+ ],
+ [
+  339,
+  "Donc bien entendu, le Platform Engineering, on n'a pas attendu qu'il y ait un certain nombre d'acteurs qu'il faut en faire. Toutes les entreprises aujourd'hui vont le réaliser d'une certaine manière qui est plutôt soit artisanale, Test environments qu'ils ont fait des choix d'outils qu'ils maîtrisent, mais généralement on se retrouve avec des outils plutôt hétérogènes et des équipes finalement arrivent au même résultat avec des outils qui auraient pu être mutualisés."
+ ],
+ [
+  359,
+  "Donc l'idée derrière, c'est de créer en fait une espèce d'un centre de compétences pour que chacun ait le bon interlocuteur ou du moins les bonnes ressources pour pouvoir démarrer ses projets de manière confiante. Donc la Platform Engineering derrière va nous permettre de créer une plateforme qu'on appelle un portail de développement interne (IDP) également."
+ ],
+ [
+  378,
+  "Et ce portail là, c'est un produit qui va être en permanence évolué. Test environments que les clients de la plateforme vont être les développeurs, les data scientists, bref les personnes qui créent du code, qui créent de la valeur. Et derrière, on a les fournisseurs qui vont être les plateformes ingénieures qui vont faire le lien entre les équipes ops pour être sûr que les pratiques que eux ils demandent, elles soient bien implémentées, équipes sécurité pareil, et que le dev à la fin, lui, on lui donne un plan de travail pour démarrer et qu'après, au fur et à mesure que le projet démarre, lui soit en mesure aussi de le faire évoluer."
+ ],
+ [
+  411,
+  "Parce que les problèmes qu'il va rencontrer en démarrant avec tel type de runtime, ils vont potentiellement être débroussaie au fur et à mesure que les versions vont évoluer et lui va mettre son expérience à profit en changeant potentiellement la manière dont on va démarrer ce projet-là pour que son collègue gagne du temps la prochaine fois."
+ ],
+ [
+  429,
+  "Tout ça étant dit, on va passer maintenant à un cas un peu plus pratique, c'est que donc on parle donc d'outils de développement dont bien entendu il y en a existants et pour s'intégrer avec, on va justement déjà travailler avec cette fameuse plateforme de développement. La plateforme de développement interne aujourd'hui, il y a différents projets."
+ ],
+ [
+  447,
+  "qui ont un certain niveau de maturité, notamment le projet Backstage.io, qui est un projet communautaire qui a été créé par Spotify, donné à la communauté open source, et aujourd'hui Red Hat productise ce projet pour que les entreprises puissent l'utiliser de manière confiante, avec un cycle de vie et une véritable stabilité."
+ ],
+ [
+  463,
+  "Donc là, l'exemple qu'on va avoir ensemble, c'est je vais démarrer mon ma première journée chez Sonytek par exemple, et ma mission, ça va être d'explorer des développements en conteneur. sur du corpus. Corpus, c'est un Framework que Java qui est adapté pour être exécuté dans des conteneurs."
+ ],
+ [
+  482,
+  "En revanche, moi, je suis juste développeur Java, j'ai pas beaucoup de connaissances dans le monde du conteneur, mais on me dit, t'inquiète pas, on fait du Platform Engineering chez Sunitec, donc on va juste me donner un accès à cette fameuse plateforme. Donc la plateforme, elle va arriver au milieu de l'ensemble des outils qui gravitent dans l'entreprise Sunitec, et moi, je vais vous montrer comment est-ce que je vais naviguer autour de cela pour justement arriver à cet objectif de pouvoir proposer une petite application qui soit déployée de manière contenarisée sur une plateforme qui va pouvoir être accessible par l'ensemble de mes collègues."
+ ],
+ [
+  517,
+  "Alors pour se faire, on a ici le portail de développement interne. Donc là en fait je me retrouve avec mon catalogue de templates. Donc mes templates c'est finalement toutes les standards que Sonytek propose pour démarrer un projet. Donc là on va généralement retrouver des templates par type de runtime."
+ ],
+ [
+  534,
+  "Mais on peut très bien imaginer que derrière ces templates, en fait, on est aussi des choses beaucoup plus élargies, avec, par exemple, des bases de données, un ensemble de Framework déjà sur étagère, pour justement qu'en quelques clics, tout soit provisionné. Donc là, en l'occurrence, on m'a parlé de Quarkus, et je vois que dans le premier catalogue, ça tombe bien, il y a marqué Quarkus."
+ ],
+ [
+  554,
+  "Bon, ici, là, je démarre naïvement en tant que développeur Java, et là, je suis un peu plus rassuré dans ce formulaire. Je vois qu'il y a finalement une première nomenclature pour démarrer un projet Java. Donc là, moi, je vais juste rentrer des informations vraiment basiques qui, à mon avis, vont me permettre de pouvoir générer le squelette pour avoir une base de code qui me servira de base pour la suite."
+ ],
+ [
+  577,
+  "Donc ce squelette, je ne sais pas du tout quelle tête il va avoir, mais en tout cas, on me demande de rentrer ces informations-là. Ensuite, deuxième point, là, on me dit une information sur des registries images. Donc je sais que moi, les conteneurs, c'est avant tout des images. Des artefacts statiques qui vont être stockés quelque part."
+ ],
+ [
+  593,
+  "Et là, on me dit bon, il y a une technologie qui est présente. Bon, a priori, il n'y en a pas trente-six dans l'entreprise, donc bon, je garde celle-ci. Et là, à la fin, ouf, je retrouve un petit GitLab. Ça, je connais. En revanche, chez Sonytek, je ne sais pas s'ils ont un GitLab d'entreprise ou le GitLab hosté à gitlab.com."
+ ],
+ [
+  610,
+  "Dans le doute, je laisse ce champ en l'état. Là, je vois qu'il y a une partie un peu sécurité pour venir signer mes artefacts, etc. là je ferai une démarche plutôt de d'exploration donc je vais pas chercher la partie sécurité et à la fin On va résumer tout ce que j'ai rempli dans le formulaire, et c'est là où la magie du Platform Engineering va intervenir, Test environments que l'ensemble des informations que j'ai rempli dans mon template, qu'est-ce qu'elles vont donner, elles vont en fait actionner un ensemble d'actions qui vont venir créer, configurer tous les outils que j'avais mentionnés en amont pour pouvoir démarrer ce projet-là."
+ ],
+ [
+  645,
+  "Et donc là, ce qui est génial, c'est que moi en tant que développeur, tout ce travail-là, j'aurais dû le faire en amont avec l'aide de tickets, des bonnes personnes disponibles, etc. Et là, finalement, en quelques clics. Je vais me retrouver sur mon environnement de développement."
+ ],
+ [
+  660,
+  "Voici le portail dans lequel je vais faire mon projet Quarkus. Ce portail-là, il a été conçu de manière à avoir un accès visuel à l'ensemble des outils pour ne pas aller à l'intérieur de chacun des outils. L'idée, c'est de garder une fenêtre ouverte. Donc là, moi, je sais que j'ai démarré mon template avec un certain nombre d'informations pour avoir mon code."
+ ],
+ [
+  680,
+  "Donc là, je vois qu'il y a marqué Code Source. Bon, on va explorer ça. Là, ça tombe bien. Je me rends compte que effectivement, j'ai un répertoire GitLab qui a été créé avec mon fameux squelette. Et bonne nouvelle, il y a déjà un readme. Donc dedans, j'ai un certain nombre d'instructions pour potentiellement pouvoir faire mon premier build."
+ ],
+ [
+  695,
+  "Parce que le plateforme ingénieur derrière a déjà mis en œuvre un certain nombre de commandes pour pouvoir démarrer le projet, sans forcément que j'ai de connaissances. Donc là, ce que je vais faire quand même, c'est que je vais pas développer dans GitLab, mais évidemment, on m'a dit que c'était un runtime Java."
+ ],
+ [
+  710,
+  "Donc là, va se poser la question de comment est-ce que je vais pouvoir faire mes tests, développer avec du Java. Donc là, je vois qu'il y a marqué VS Code. Bon, je me dis ah ça je connais. Et derrière VS Code, en fait, là, autant que autre que la plateforme développement interne, on a un outil qui s'appelle OpenShift Dev Spaces, qui est en fait un IDE au cloud."
+ ],
+ [
+  728,
+  "L'idée, c'est que votre IDE, il est consommé au travers d'un navigateur web, donc vous n'avez rien à installer sur votre laptop. Donc ça parait en train de démarrage, vous gagnez un temps fou. Et le deuxième point, c'est que toute la puissance de calcul de votre IDE, elle est déportée côté serveur. Donc vous allez pouvoir à terme pouvoir jongler entre différents projets sans polluer les ressources de votre laptop, mais aussi en pouvant cohabiter avec différents types de versions de runtime lors de vos projets."
+ ],
+ [
+  753,
+  "Là, l'erreur que j'ai, elle est normale parce que justement, l'idée au cloud, on peut avoir plusieurs workspaces, donc plusieurs environnements exécutés en même temps. Bon, il y a un moment aussi, il faut limiter un peu parce qu'en tant que développeur, je ne vais pas m'amuser à travailler sur trois projets en simultané. Donc là, je vais reprendre un environnement dans lequel j'avais déjà démarré mon travail."
+ ],
+ [
+  771,
+  "Et donc, un point important, c'est que L'environnement, comme je disais, on m'a dit, tu vas faire du Java, mais qui dit Java dit choisir la bonne, le bon Open JDK pour pouvoir exécuter mon code. Et là, en fait, pareil, dans cette logique d'avoir l'environnement défini à ce code grâce au Platform Engineering, on a derrière des concepts dans ce projet des species qui nous permettent de définir la configuration de mon répertoire, de mon environnement, avec des ressources clés."
+ ],
+ [
+  798,
+  "Donc là, typiquement, je vois ici que j'ai des images de conteneurs. qui vont me permettre d'embarquer tout l'outillage pour développer. On a déjà des ports, des routes qui sont ouvertes pour pouvoir faire mes tests à l'intérieur de mon laptop, mais également je retrouve mes fameuses commandes qui vont m'aider à venir packager et tester."
+ ],
+ [
+  814,
+  "Tout ça, c'est juste le click start. Donc après, rien ne m'empêche de venir l'étoffer pour demain que le template que j'ai passé à mes collègues, il soit peut-être un peu plus riche et proche des connaissances qu'on a sur le sujet. Donc là, ce que je vais illustrer, c'est que En tant que dev, bon, je vais faire juste un petit commit pour me dire ok, je valide que j'ai bien les intégrations qui se sont réalisées en termes de connexion GitHub et mon IDE."
+ ],
+ [
+  841,
+  "Donc là, ça tombe bien, je remarque qu'il y a eu un changement. Ok, j'ai mis un petit commentaire. Et donc là, en principe, on va pouvoir venir synchroniser mon changement. Donc là, ce qui va se passer, classique, bon ça c'était pas prévu, mais c'est pas grave."
+ ],
+ [
+  858,
+  "C'est juste que là, on a le commit qui a réalisé. Donc là, mon projet GitLab, il a été mis à jour. Mais moi, on m'a dit, Guillaume, on aimerait que ton projet, il donne lieu à une appli contenarisée sur une plateforme de conteneurs. Je ne sais pas du tout comment construire un conteneur avec une appli Java. Donc là, je me dis peut-être que le plateforme ingénieur, il a bien travaillé et il m'a un peu mâché le travail."
+ ],
+ [
+  876,
+  "Et là, qu'est-ce que je vois sur mon portail de développement ? Je vois un onglet CI. Et là, en fait, derrière, qu'est-ce qu'il a ? On va retrouver des Pipelines qui ont déjà été créés. qui sont sur étagère et qui vont être déclenchés selon certains types de d'événements. Donc là, en l'occurrence, j'ai un Pipelines qui déclencheait lorsqu'il y a un commit qui est fait."
+ ],
+ [
+  895,
+  "Ce Pipelines, moi, je ne sais pas du tout comment il fonctionne, mais je sais juste que là, j'ai une information comme quoi il a bien été exécuté et j'ai un certain nombre de de d'informations qui vont être à disposition. Petite parenthèse sur les Pipelines."
+ ],
+ [
+  910,
+  "Là, à l'heure actuelle, le Pipelines, il a été conçu pour être exécuté sur une plateforme Au conteneur OpenShift, mais on peut très bien imaginer que le Pipelines aurait été défini de manière comme un GitLab CI, GitHub, etc., et développeur Hub aurait réalisé la même action."
+ ],
+ [
+  926,
+  "La différence derrière, c'est que quand on va déployer le Pipelines, on va chercher évidemment à garder la main sur son exécution, donc connaître l'état. Là aujourd'hui, j'ai utilisé volontairement des Pipelines OpenShift parce que j'ai un plugin, une interface qui me permet de voir comment il a été exécuté."
+ ],
+ [
+  944,
+  "donc ça en fait ça va me permettre justement de m'assurer que tout va bien et aussi des informations supplémentaires comme par exemple Les paramètres qui ont été utilisés, mais aussi, je vois que là j'ai des informations sur la vulnérabilité, donc le nombre de failles qui ont été trouvées à l'instant du build, et ça c'est des choses utiles pour les équipes de sécurité parce qu'on peut venir vérifier ainsi mon travail au fur et à mesure que ce code, cette application, elle va venir circuler, être promue entre mes différents environnements."
+ ],
+ [
+  973,
+  "Donc là, ce qui est intéressant, c'est que ce plugin me permet de voir, en l'occurrence là, la vue du Pipelines. Tout l'intérêt de la plateforme de développement interne, c'est d'avoir ces fameux plugins pour pouvoir interagir avec des outils existants. Donc évidemment des outils open source et Red Hat, dans son travail, a créé ce qu'on appelle les plugins dynamiques."
+ ],
+ [
+  995,
+  "Historiquement, Backstage.io avait créé des plugins statiques, Test environments que dès qu'on voulait rajouter de nouveaux plugins, il fallait tout reconstruire. Donc ça veut dire arrêter le service, on met les développeurs au chômage et on redémarre. Red Hat, ses clients, évidemment, ne peuvent pas se permettre d'avoir des interruptions. Pour juste mettre à jour la plateforme et rajouter des plugins."
+ ],
+ [
+  1012,
+  "Donc nous avons développé des plugins qui permettent d'être consommés à chaud. Et Red Hat a reversé ces nouveaux mécanismes de plugins dynamiques et aujourd'hui Backstage.io a implémenté ça et on est capable aujourd'hui de pouvoir utiliser des plugins dynamiques pour l'ensemble du portefeuille de plugins que Backstage.io et la communauté proposent."
+ ],
+ [
+  1031,
+  "Bien sûr cette notion de portabilité qui est vraiment importante quand on travaille dans le open source et donc Red Hat le fait en continu. Pour l'entreprise, les entreprises, nos clients, et également évidemment les communautés. À la fin, qu'est-ce qui se passe ?"
+ ],
+ [
+  1047,
+  "Notre Pipelines a été exécuté. On a eu une image qui a été créée dans une registrie, et le résultat, c'est que j'ai aussi une vue qui s'appelle Topology. Donc là, elle va volontairement représenter les applications qui sont exécutées sur ma plateforme de conteneurs, avec Tout ce qu'il me faut pour accéder à mon application."
+ ],
+ [
+  1069,
+  "Donc là, en l'occurrence, on est dans le monde de la conténisation. Donc là, on a un certain nombre d'infos qui vont me permettre de pouvoir comprendre qu'est-ce qui a à l'intérieur de mon conteneur. Donc je peux retrouver des informations sur le terminal, l'état du réseau, etc. Mais surtout, moi en tant que dev, je veux surtout pouvoir consulter le résultat de mon exécution."
+ ],
+ [
+  1087,
+  "Donc là, en l'occurrence, j'ai un accès à mon appli qui a été consulté à l'intérieur de mon Pipelines. Et ce travail-là, je vais pouvoir venir le partager à une autre personne parce que la plateforme sur laquelle j'ai déployé mon appli, elle est partagée potentiellement avec l'équipe."
+ ],
+ [
+  1103,
+  "Moi en tant que développeur, je ne sais pas du tout comment fonctionne OpenShift ni les conteneurs. Nous m'a donné les outils pour arriver à ce résultat-là. Donc résultat des courses, moi en tant que dev, en allez en dix minutes max, j'ai réussi à atteindre, à appréhender, on va dire, une nouvelle technologie, la contenaïlisation, avoir les bons outils pour pouvoir faire du Quarkus."
+ ],
+ [
+  1124,
+  "Maintenant, je me sens un peu plus à l'aise à l'idée de travailler avec ces technologies-là, mais surtout, je sais que j'ai travaillé selon les règles qui m'ont été, on va dire, proposées pour pas dire dictées par l'équipe de Platform Engineering, parce que j'ai eu tous mes outils configurés correctement."
+ ],
+ [
+  1144,
+  "Donc, pour résumer, hop, ce qu'on a eu comme travail réalisé par le Platform Engineering, c'est que tous ces outils existants, ils ont été Consommés par ces fameux plugins communautaires qu'on peut retrouver en ligne, et il y a des actions sur chacun des plugins qui nous permettent finalement d'interagir avec les API."
+ ],
+ [
+  1161,
+  "Il n'y a pas de magie derrière, évidemment. Et donc moi, en tant que dev, demain, je peux aussi avoir accès au catalogue de plugins et venir compléter le travail du Platform Engineering pour justement avoir plus de capacités, plus d'outils prêts à l'emploi sur cette plateforme de développement interne."
+ ],
+ [
+  1177,
+  "En conclusion, le Platform Engineering, ça vous permet de pouvoir simplifier l'accueil d'un développeur sur un projet, mais aussi le débarquement entre guillemets d'un développeur, parce que toutes les ressources qu'il auraient qu'auront été créées, en fait, elles sont avant tout représentées dans des répertoires Git, donc derrière la partie versionning, etc."
+ ],
+ [
+  1196,
+  "va nous permettre de pouvoir mieux suivre qui rentre et qui sort. L'ensemble des mécanismes qui nous ont permis de configurer ces outils-là, tout ça a été fait selon la méthodologie Git, qui vise à représenter l'état des applications. Dans des répertoires Git et derrière, on a des mécanismes qui observent et qui mettent à jour ces composants."
+ ],
+ [
+  1215,
+  "Et à la fin, on a introduit la sécurité sur toutes les étapes du build grâce à ces fameux Pipelines qui m'ont été donnés par les équipes. Et ça nous permet finalement de faire ce qu'on appelle du shift left sécurité. L'idée, c'est de pouvoir anticiper les phases de sécurité le plus tôt possible pour itérer sur le code et éviter d'arriver aux portes de la production et nous dire : « Ah non, désolé, ça passe pas, il y a trop de failles ou je ne sais quoi. » Donc voilà."
+ ],
+ [
+  1239,
+  "J'espère vous avoir donné quelques billes pour pouvoir explorer le Platform Engineering pour aller plus loin. Si j'ai encore peut-être, enfin bon. le autoporteur, il y a les liens vers les différents blogs et les conférences qu'on va également donner dans des événements où il y aura des ateliers où on pourra pratiquer."
+ ],
+ [
+  1258,
+  "Voilà, merci d'avoir écouté."
+ ]
+]

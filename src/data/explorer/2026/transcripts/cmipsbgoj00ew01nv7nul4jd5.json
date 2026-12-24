@@ -1,0 +1,262 @@
+[
+ [
+  10,
+  "Bonjour à toutes et à tous. Merci beaucoup de nous avoir rejoints pour cette présentation, code présentation sur comment merger plus intelligemment et pas très difficilement, comme peut-être on le fait aujourd'hui."
+ ],
+ [
+  26,
+  "Maintenant avec l'IA, on a de plus en plus de code qui est produit, qui est poussé peut-être très rapidement en production. Et ça serait bien quand même qu'on ait un outil, non, pour faire ça smarter, better, faster, non ? Alors aujourd'hui, on va peut-être parler d'un outil qui va vous aider à réviser vos Merge Request un peu plus intelligemment."
+ ],
+ [
+  50,
+  "Donc, on va regarder ensemble qu'est-ce qu'on peut faire, et aussi quand les développeurs ils font un tour de rôle, un petit peu le rôle de réviseur pour leur simplifier la vie. Je m'appelle Carmen Pissurus, je travaille à la Poste dans les équipes de cybersécurité."
+ ],
+ [
+  67,
+  "Et je fais le lien avec les équipes de développement. Je fais de la CI/CD, du cloud, etc. Moi, du coup, c'est Michel Angerass. Du coup, je fais Tech Lead Backend. Du coup, je relie beaucoup, beaucoup de Merge Request d'où l'outil."
+ ],
+ [
+  82,
+  "Du coup, aujourd'hui, on va vous présenter en fait PR Agent. Donc, il y a la partie open source de Kudo AI, qui est une plateforme qui va nous permettre en fait d'analyser toutes les Merge Request. Michel, Mike, Tech Lead."
+ ],
+ [
+  97,
+  "J'ai eu une EMR. Ça fait trois semaines qu'on l'attend, mon code. La maman, ça devait me prendre trois jours, mais bon, j'ai mis du temps. J'étais un peu en retard. J'ai utilisé l'IA. Est-ce que tu peux regarder rapidement parce que le PO demain, Daily va me demander où j'en suis."
+ ],
+ [
+  114,
+  "Et bon, j'ai mis un peu de temps, mais bon. Continues. J'étais en retard. Tu peux regarder, s'il te plaît. Là, je suis en conférence, en fait. Ouais, au CI/CD. Du coup, on voit ça après. Personne dans ta salle, tu peux bien voir. Un petit peu, on voit ça après. C'était des postiers."
+ ],
+ [
+  130,
+  "Ils ont déjà vu cette. Ok, bah tu me diras. On voit ça après, ouais. Du coup, PR Agent. Du coup, il y a des commandes clés, donc qui est le describe, le Code review et le improve. Donc, on va pouvoir le détailler après. Du coup, PR Agent, il est compatible avec GitLab, GitHub, Bitbucket."
+ ],
+ [
+  147,
+  "On peut aussi l'utiliser avec des webhooks ou même en ciaille. C'est vraiment très intéressant. Donc cet outil va permettre de générer des feedbacks instantanés et surtout homogènes à tous vos développeurs. Et du coup, ça va permettre aussi la réduction du temps Code review, surtout pour les tech leads."
+ ],
+ [
+  165,
+  "Il y a une large compatibilité avec des différents modèles comme ChatGPT, Claude, Lite LLM, etc., etc. Mike. Bon, va la regarder cette erreur. Sinon, on va passer. En fait, j'ai tout mis dans la MR."
+ ],
+ [
+  181,
+  "Comme ça, tu vois, j'en ai pas fait plusieurs en fonction des évolutions que je faisais ou des bugs. J'ai tout mélangé. Tu comprends ? Comme ça, c'est plus facile parce que t'en auras qu'une. Et je t'ai pas dit attends, je t'ai pas dit. Il y a une map ce soir. En fait, avant l'apéro à 17 heures, si tu peux le faire, parce que en fait, il faut qu'on map aujourd'hui parce que demain c'est vendredi, on peut pas mapper le mise en prod en vendredi."
+ ],
+ [
+  201,
+  "Pas le vendredi. C'est notre dernière chance, mais tu comprends, j'étais en retard de trois semaines. Il faut. On va la regarder alors. Du coup, on arrive sur la petite. Merge Request 195 change commence à regarder enfin c'est impossible à relire on peut pas merger ça tout de suite dans l'overview on arrive il y a juste le le nom de la Merge Request il y a aucune aucune description on ne sait pas où on en est on ne sait même pas ce qu'on va merger on va merger ça rapidement et demain on prod on va être réveillé on va merger ça rapidement t'as oublié que je travaille à la CQ Donc non, on ne va pas merger ça tout de suite, ou alors on va trouver un outil qui va nous permettre d'éviter ces problèmes-là."
+ ],
+ [
+  240,
+  "On ne va pas merger ça. Une des conditions qu'on a eue pour utiliser l'IA à La Poste, ça a été de garder la Merge Request et surtout d'avoir des Pipeline sécurisés, donc contrôler le code par des mécanismes d'automatismes, par des scans de sécurité, de scans de code, que ce soit sonar et bien sûr des Merge Request faites par des humains, des développeurs, qui qui peuvent voir des choses que nous on n'a pas vues quand on a développé et parfois l'IA ça nous rajoute des couches et des couches de code et on voit pas des choses qu'on peut simplifier Alors, pourquoi PR Agent ?"
+ ],
+ [
+  275,
+  "Il faut garder la maîtrise du code. C'est quelque chose qui est aussi dans la charte d'utilisation de l'IA à La Poste, et on sait bien qu'on est débordé, n'est-ce pas, Mickaël ? Tu es un peu sous l'eau. Un peu sous l'eau. Voilà. Donc, pourquoi ? Parce qu'on a de plus en plus de nouveaux arrivants qui ne connaissent pas forcément les règles du bon développement ou du développement à La Poste, qui est un peu spécifique, et on voudrait un Code review standardisé entre les équipes, que ce soit un peu le même type de best practice."
+ ],
+ [
+  301,
+  "Qu'on a à travers les équipes et ça peut être assez disparate. Il faut garder la relecture, relecture humaine, mais assistée par l'IA. Donc on va voir ce qu'on peut faire avec Per Agenda pour gagner du temps et enrichir les MR avec plus de contexte."
+ ],
+ [
+  321,
+  "On va voir ensemble parce que parfois quand on développe trop vite, on oublie souvent la documentation. Ok, donc petit disclaimer. Donc la prochaine slide compare des risques de perte partielle ou totale de votre vue. Ni le CI/CD ni les speakers seront tenus responsables."
+ ],
+ [
+  337,
+  "Ceci n'est pas un conseil en développement. Donc on va vous montrer quelques exemples de code qu'on a pu voir malheureusement en Merge Request. Ça peut piquer les yeux. Donc comme d'habitude, la fameuse première."
+ ],
+ [
+  352,
+  "Première ligne de code où on fait un findall en base, puis après on traite ça directement dans le Java avec un filtre. Bon, de toute façon ça marche bien, un limite et tout ça, on s'embête pas avec les requêtes compliquées en SQL. Bon, bah l'un des modables. Log erreur, erreur."
+ ],
+ [
+  367,
+  "Bah super. Qui, quoi, comment ? Bon bah aucune idée, impossible à relire. Bon, pareil après des classes utiles qui sont pas statiques, donc on a besoin des instances de partout, des gestion des gestion d'exceptions qui est un petit peu bancale, on va dire."
+ ],
+ [
+  382,
+  "On casse d'exceptions puis on fait rien derrière. De toute façon, c'est catché, c'est bon. Et on a mis celui-là qui est très intéressant qu'on a vu récemment. C'est appeler directement le GC à la main, donc garbage collector dans Java. Et du coup, heureusement que Sonar quand même nous a un peu aidés les Tech Leads."
+ ],
+ [
+  397,
+  "Donc il nous met des petites lignes assez sympathiques pour nous dire : touche pas au GC. Tu sais pas faire, touche pas au GC. Donc surtout pas être plus intelligent que la JVM. La JVM va gérer ses objets tout seul, ne touchez pas à ça. Je vous parlais tout à l'heure de documentation."
+ ],
+ [
+  415,
+  "Per Agenda a plusieurs commandes, dispose de plusieurs commandes que le Teclid ou celui qui est en train de regarder la Merge Request pour GitLab ou la pull Merge Request pour GitHub. Et ici, on va voir une d'entre elles."
+ ],
+ [
+  430,
+  "Une commande, c'est la commande describe qui permet de prendre une émerve classique où les gens, bah, ils prennent pas le temps de décrire ce qu'ils ont fait dans la Merge Request. Comme j'ai fait moi tout à l'heure, j'ai tout mis dans une seule. Là, quand on lance la commande describe sur une Merge Request, en fait, ça va rajouter des informations parce qu'il va lire le code et il va dire un petit peu qu'est-ce qui se passe dans ce code."
+ ],
+ [
+  454,
+  "Donc, il va mettre un titre qu'on va pouvoir comprendre de la MR. Il va rajouter un peu de documentation qui est super utile quand il y aura des incidents en prod et on ne saura pas de quelle push ça vient. Et au moins celui qui traite l'incident y verra rapidement qu'est-ce qui a été poucher et il pourra lire, ça sera humainement compréhensible ce qui a été poucher."
+ ],
+ [
+  475,
+  "Donc il y a une petite description avec un end point qui a été rajouté, etc. Et comment il a été rajouté. Et aussi même une diagramme qui permettra de voir un petit peu l'enchaînement des événements de la MR. Ensuite, on a le slash Code review, donc qui va nous donner certaines informations."
+ ],
+ [
+  491,
+  "Par exemple, s'il y a des tests unitaires qui concernent cette cette Merge Request. Bon ben dans le cas là il y en a pas c'est pas bon ensuite il vérifie aussi des problèmes de sécurité donc là dans le cas il y en a pas donc c'est plutôt cool ensuite il y a des il donne des informations s'il reste des toutous dans le code qui peut être intéressant pour aller les corriger tout de suite avant d'aller plus loin dans les Merge Request et ensuite il y a des petits recommandations sur des points d'attention donc par exemple des nuls pointeurs donc là on peut voir qu'il y a un nul pointeur qui peut traîner problème de performance bon on a remis le GC forcément Et des logs qui sont pas logs erreur, qui sont pas complets."
+ ],
+ [
+  526,
+  "Donc là, l'avantage, c'est avant que le tech lead il arrive, déjà il y a cette partie Code review qui a été faite. Du coup, le développeur il va pouvoir corriger ça avant que le tech lead passe. Et ensuite, il y a le slash improve. Donc lui, va directement générer du Code review pouvez valider directement et qui va corriger du coup les points d'attention qu'on a vu avant."
+ ],
+ [
+  543,
+  "Donc là, on peut retrouver le nul pointeur qui était avant. Du coup, il l'a corrigé en mettant un nul et vérifie si les nuls, ensuite si les blanches. Et on a le log erreur qui a été supprimé, heureusement, et qu'on a mis du coup un paramètre est obligatoire, donc qui est un peu plus complet. Et surtout, il a viré ce système GC et tout ça."
+ ],
+ [
+  559,
+  "Donc ça, après, c'est le développeur lui-même qui va pouvoir vérifier tous ces exemples de code et choisir celui qui est intéressant à faire ou pas, avant du coup que le test lead arrive. Donc déjà, il y a une première passe qui a été faite. Ensuite, comment on met ça à la poste ?"
+ ],
+ [
+  575,
+  "Donc, du coup, on a Fabrice qui nous a fait un petit component guide lab CI/CD qu'on va pouvoir généraliser à tous nos projets à la poste. Donc là, on peut voir en haut, donc dans le default, il y a l'image directement qu'on utilise de PR Agent. Donc là, on est en 0.35, je crois qu'il y a deux-trois jours, ils ont mis la 0.38."
+ ],
+ [
+  592,
+  "Donc c'est quand même un dépôt qui a essaye, qui a souvent des commits, il y a souvent des versions qui arrivent, et il est encore en activité. Ensuite, on a donc on charge un fichier, donc les PRJNT.env, donc qui va être nos variables, on va dire un peu globales à toute la poste."
+ ],
+ [
+  608,
+  "Et ensuite, donc on voit les trois appels describe, Code review et improve. Et du coup, à droite, on vous a mis donc un autre exemple de de fichier standard, en fait, qu'on va fournir à tous les projets. Donc déjà, on a la configuration du modèle. Donc chez nous, on a pris du 5.2, du GPT 5.2 sur Azure pour des problèmes de gestion de données, pour éviter que les données partent un peu n'importe où."
+ ],
+ [
+  630,
+  "problème de sécurité, on va dire. Et ensuite, donc, vous avez tout plein d'options qui fournies dans PR Agent, comme les extra-instructions. En fait, c'est des pré-prompts que vous pouvez venir rajouter directement, enrichir les différents outils. Donc là, on peut voir dans le description, dans le extra-instruction, on lui a dit que le nom de la Merge Request à contenir le nom de la branche rie, Git, etc."
+ ],
+ [
+  650,
+  "Donc là, vous pouvez venir vraiment enrichir tout ce que vous voulez. Et voilà. Mais c'est super tout ça. C'est pas mal. Du coup, ça donne vraiment un dashboard au Tech Lead. Il pourra vraiment contrôler et mieux voir. Et si jamais il est vraiment pressé par une map, il pourra rapidement voir ce qui ne va pas et corriger."
+ ],
+ [
+  673,
+  "Donc, on a fait un composant qui est préconfiguré par Techno. Donc, on va voir juste après comment vous pouvez encore l'améliorer en fonction de vos Technos, de vos langages de programmation. On a fait des règles généralisées et spécifiques par projet. Et on a rajouté des instructions."
+ ],
+ [
+  688,
+  "On va vous montrer juste après pour rajouter les règles de dev, mais aussi de sécurité sur les fautes de madlog, sur les exceptions mal gérées, sur la détection des patterns. Donc c'est quelque chose que vous pouvez customiser et ça vous donne vraiment un joli dashboard."
+ ],
+ [
+  705,
+  "Ça passe les scans de sécurité. Moi, je suis contente. Alors pour les règles dont je vous parlais tout à l'heure, vous pouvez lui rajouter des prompts, donc vous pouvez vous aider de l'IA pour construire le prompt qui, les instructions qui qui sont propres pour vous à votre entreprise."
+ ],
+ [
+  725,
+  "Nous ici c'est juste un exemple. Donc pour les bonnes pratiques Java, vérifiez la bonne gestion des exceptions, c'est important surtout quand on a un incident. Vérifiez les logs, les problèmes de performance. Ça c'est très important. Les risques de sécurité, on peut aller plus en détail."
+ ],
+ [
+  741,
+  "Là, on a mis juste un exemple, les injections SQL, etc. Ça n'empêche pas qu'on passe des contrôles de sécurité en statique, comme Semgrep. Les bonnes pratiques Angular et TypeScript, par exemple. Respecter le guide de style Angular, éviter la logique dans les templates, vérifier l'accessibilité."
+ ],
+ [
+  761,
+  "Ça c'est aussi un point. Que vous pouvez rajouter et ça vous permet d'avoir le joli dashboard avec les règles si elles sont respectées ou pas. Du coup, en conclusion, en fait nous à la Poste, on a un problème, c'est qu'en fait on a 2000 utilisateurs sur notre GitLab et on a 12 000 projets sur GitLab."
+ ],
+ [
+  779,
+  "Donc si et environ 2000 Merge Request par mois. Donc ce qui commence à faire beaucoup de Merge Request et surtout le prix en fait. C'est sur ça le problème aujourd'hui, c'est que les tokens coûtent cher. Donc en fait, on a fait quelques simulations avec Claude Code. Si Code review directement le code. Le problème, c'est que ça commence à devenir très cher, surtout pour 12 000 projets."
+ ],
+ [
+  797,
+  "Du coup, on est parti sur la solution donc de Peer Agent, donc ils coûtent quand même vachement moins cher, et surtout, on peut changer de, on peut facilement changer le modèle et prendre des modèles vraiment tout petits, juste pour faire des petites Code review. Ensuite, c'est facile à automatiser et surtout à généraliser pour toute votre entreprise."
+ ],
+ [
+  814,
+  "Les messages sont directement dans GitLab et GitHub, donc ça fait vraiment une Code review. On n'a pas besoin d'encore changer d'outils ou d'autres choses comme ça. Et du coup, pour nous, les prochaines étapes, donc c'est améliorer les règles de dev et de sécurité pour pouvoir ensuite le diffuser à vraiment tous nos projets."
+ ],
+ [
+  829,
+  "Pour le moment, on est en poc. Et ensuite, c'est tester sur des modèles self-hosted, donc directement chez nous, sur notre propre infra, pour être serein avec nos données, avec des petits modèles comme Kimi ou GLM ou des choses comme ça. Donc, c'est de faire des tests avec plusieurs modèles."
+ ],
+ [
+  847,
+  "Merci beaucoup pour votre attention. On a mis un petit QR code pour le feedback. Ça nous aiderait beaucoup à s'améliorer, surtout Michel, pour sa première présentation."
+ ],
+ [
+  867,
+  "Et on peut prendre des questions ? Ouais. On a le temps. Et on a mis nos deux QR codes sur LinkedIn. Si vous voulez échanger avec nous sur LinkedIn, n'hésitez pas. J'ai fait un peu de pub. Ah ouais. Allez-y."
+ ],
+ [
+  882,
+  "Ah oui, il faut répéter la question. Ah oui. Donc suivant les lancements, la question est comment tu paramètres per agent pour pour que tu mettes le bon le bon volume de données c'est ça pour que la parce que la la comment la réponse elle change c'est ça"
+ ],
+ [
+  925,
+  "en fonction du nombre de lignes ouais alors donc en fait il y a différents outils donc il y avait le slash Code review et tout ça donc nous sur slash Code review effectivement c'était pas tout le temps le même message d'erreur enfin le même message de relecture mais il était toujours à peu près au même endroit après c'est vrai que vous avez des configurations niveau des chunks et tout ça pour pouvoir un peu revenir peut-être sur la ouais Ouais sur la config mais je suis pas sûr que je l'ai mis celui-ci."
+ ],
+ [
+  952,
+  "Si il y a les perches ici. Nous on est resté pour le moment sur le chunk par défaut et et en fait en fait comment dire la Pipeline de Merge Request en fait on la fait passer à chaque commit. Donc en fait au final si la première fois il est pas passé, ben vu qu'il le développeur va recomiter et refixer des choses, potentiellement il y a encore d'autres résultats qui vont passer."
+ ],
+ [
+  970,
+  "Mais effectivement c'est des c'est sur c'est vraiment sur ces deux paramètres qu'il va falloir commencer à jouer pour vraiment avoir le nombre de propositions qu'on veut. Et la taille des chunks, effectivement, ouais. Mais vu que nous, elle passe, on va dire trop souvent, on va dire."
+ ],
+ [
+  985,
+  "Du coup, on ramasse à chaque fois tout ce qu'il faut, quoi. Non, il y a des moments où elle se dit c'est à peu près bon. Après, lui, il prouve, lui, il va, il va continuer en proposer, mais après, on n'est pas obligé de les accepter, justement. Mais ouais, c'est. Merci."
+ ],
+ [
+  1001,
+  "Il y avait une autre question par là-bas, non ? Non."
+ ],
+ [
+  1030,
+  "La question est qu'est-ce qu'il en est suite à ce cet outil de la responsabilité du développeur. Est-ce que ça lui enlève cette responsabilité du code qu'il a généré et Comité Aviglier."
+ ],
+ [
+  1045,
+  "En fait, avant cette responsabilité, elle était plutôt, on va dire, côté Tech Lead, qu'il fallait vraiment qu'il retrouve l'erreur. En fait, dans des fois dans une Merge Request où il y a 180 changes, l'erreur elle peut passer, on va dire. Là, l'avantage c'est que avec cet outil, le développeur dès qu'il va faire sa Merge Request, elle va être bloquée direct et ce sera tout de suite à lui à corriger."
+ ],
+ [
+  1065,
+  "Donc je pense du coup, ça plus revenu côté développeur, voilà. Du point de vue cyber, pour compléter, c'est la responsabilité du dev. Ouais, voilà. C'est on est, enfin, le développeur est responsable du code. Même si ça a été généré, copié d'internet, généré par l'IA, comme avant, c'est-à-dire qu'on copiait de Stack Overflow, on passait les Pipeline."
+ ],
+ [
+  1087,
+  "Mais avant, ça pouvait passer sous le tapis, mais maintenant, c'est mort. Oui, bon, ça peut toujours passer, mais il faut mettre tous les outils en place pour avoir au moins 90 % des choses qui sont rattrapées. Merci. On a des audits, des pen tests, des choses après aussi. Oui, voilà. Que le Pipeline."
+ ],
+ [
+  1104,
+  "Oui. Donc, on avait dit dans la présentation qu'on allait utiliser un modèle Salesforce. Aujourd'hui, on utilise quelle IA ?"
+ ],
+ [
+  1119,
+  "Alors aujourd'hui, on est sur Azure, sur Azure Fonderie. On a créé des modèles. Donc là, on a pris le GPT 5.2 parce que du coup, il est en France, uniquement en France. Il n'est pas sur des serveurs américains. Donc, nos données, on va dire, elles restent en France. Elles sont pas utilisées pour entraîner les modèles."
+ ],
+ [
+  1134,
+  "Question sécurité, on va voir. Et du coup, j'ai vu aussi que le Kimi maintenant, il était dans le même état sur Azure Fondsry, donc on va, je vais peut-être essayer le Kimi là prochainement. Et après, en fait, on a notre équipe d'infra qui est en train de monter des GPU chez nous. Donc le but, c'est d'essayer de voir avec d'autres modèles, peut-être un peu plus puissants, peut-être un peu moins puissants, voir un peu la quel modèle choisir, parce qu'après, il y a toujours une question de coût."
+ ],
+ [
+  1157,
+  "Si on relit des marchés coûte toute la journée, le coût et les tokens commencent à coûter cher. Mais voilà, pour le moment, on essayer Azure. Mais on attend les GPU pour pour passer chez nous. Non, la CQ n'a pas d'argent."
+ ],
+ [
+  1172,
+  "Non. Oui."
+ ],
+ [
+  1187,
+  "Donc la question est comment vous améliorez la qualité des revues ? Ouais, pour évaluer la qualité des revues de code. Aujourd'hui, c'est un peu qu'on est sur deux lignes de projets qui l'utilisent. On est sur quatre, cinq projets qui l'utilisent, donc on n'a pas encore retour, on va dire complet."
+ ],
+ [
+  1204,
+  "Après, nous, on a deux projets qui pilote, on va dire, et qui, avec des tech leads qui justement qui nous ont aidés à monter en fait ce projet-là. Donc du coup, c'est eux qui relisent rapidement en fait le code et en plus qui viennent essayer de de compléter les Code review."
+ ],
+ [
+  1219,
+  "Et si jamais il manque des choses, le but c'est de venir rajouter justement dans ce fichier de règles. C'est ça pour venir alimenter ce fichier de règles. Ce fichier de règles, il est par projet, mais aussi on en a fait un global pour toute la poste et par techno. Donc si voilà."
+ ],
+ [
+  1237,
+  "Non, mais l'expertise est très importante. Il faut garder le lead en bonne santé. C'est les seuls qui peuvent rajouter les règles après. Merci beaucoup pour votre attention."
+ ]
+]

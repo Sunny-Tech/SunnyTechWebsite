@@ -29,3 +29,8 @@ pnpm-debug.log*
 # vscode
 .history/
 .claude/launch.json
+# explorer pipeline downloads
+.explorer-cache/
+
+# Firebase CLI cache
+.firebase/

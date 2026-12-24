@@ -1,0 +1,250 @@
+[
+ [
+  11,
+  "Bonjour à tous. Merci à vous d'être venus. Moi, je m'appelle Yann Prono, je suis lead développeur à la Maif et c'est mon premier Sony Tech et je suis très heureux d'être là. Et aujourd'hui, je vais vous parler de Ratatui, une librairie pour développer des terminal user interface en Rust."
+ ],
+ [
+  28,
+  "À main levée, est-ce qu'il y en a qui connaissent ce subreddit qui s'appelle etrondoom ? Ok. Pour ceux qui savent pas, Itrans Doom, le but c'est de prouver qu'on peut jouer au jeu Doom sur un peu près n'importe quel appareil qui a un minimum d'affichage et de patate."
+ ],
+ [
+  44,
+  "Et c'est là qu'on voit toute l'intelligence de l'humain. Là, par exemple, il y a un gars qui s'est dit, je vais installer le jeu Doom sur un robot de soudure industriel. J'espère que le robot fonctionne toujours. Et je pense que le summum c'est ce test-là, où en fait on joue au jeu Doom sur un écran de test de grossesse."
+ ],
+ [
+  62,
+  "Ce que Ce que je trouve intéressant avec cet exemple-là, c'est que, enfin, quand on regarde l'écran d'un test de grossesse, c'est que des points blancs et des points noirs, mais on arrive quand même à distinguer les trois dimensions du jeu, les mouvements de caméra et aussi la main du joueur au premier plan."
+ ],
+ [
+  78,
+  "Et moi, ce que je me dis, c'est que, nous, quand on crée une interface entre l'homme et la machine, au final, des points blancs et des points noirs, ça fait largement le café. Si j'en reviens un peu à ce qu'on fait nous au quotidien, c'est-à-dire créer du logiciel, et lorsqu'on est amené à créer du coup des interfaces entre l'homme et la machine, aujourd'hui on a plusieurs approches."
+ ],
+ [
+  100,
+  "La première approche, c'est de créer une CLI, donc on est en mode on tape du texte, on a du texte en retour, et on a ce va-et-vient entre l'homme et le terminal. On peut faire du développement web, donc ça c'est ce qu'on je pense on connaît le plus ici. Donc on va créer des pages HTML avec du CSS, du JavaScript."
+ ],
+ [
+  118,
+  "On peut faire des pages qui ont qui ont de la gueule, donc ça c'est cool. On peut être un peu plus old school, donc on peut faire des applications lourdes avec des frameworks comme JavaFX ou Qt5, ce genre de choses. Ça fonctionne très bien et ça nous permet aussi de faire des applications qui sont belles à regarder."
+ ],
+ [
+  136,
+  "Il y a le mobile qui est arrivé plus tard dans les années 2000, où là ça nous a ajouté des contraintes, notamment sur la taille de l'écran et Le fait que voilà, on a on a des devices qui sont portables mais qui n'ont pas forcément beaucoup de patates. Et aujourd'hui, on a l'approche un peu hybride où on mélange un peu tout, on fait du web, on fout ça dans du Electron ou du Torii et on a une application desktop avec tous les avantages du développement web."
+ ],
+ [
+  162,
+  "Le truc qu'on oublie un peu, c'est que il y a fort longtemps, on pouvait aussi faire des interfaces dans le terminal directement. C'est ça qu'on va voir aujourd'hui. Donc c'est ça qu'on appelle en fait des terminal user interface que je Je vais appeler maintenant TUI. En fait, c'est des applications qui utilisent le terminal comme moteur de rendu et comme canvas pour dessiner des choses."
+ ],
+ [
+  183,
+  "Donc, on va pouvoir dessiner des bordures, du texte, potentiellement des icônes. On va le voir par la suite. Et si vous avez déjà fait de l'ASCII art, c'est-à-dire dessiner des choses avec des caractères, au final, l'ASCII art, c'est un peu le Hello World de la terminal user interface."
+ ],
+ [
+  200,
+  "Et moi, la première fois que j'ai rencontré une terminal user interface, c'est quand j'avais trois ans et que j'essayais de compiler mon kernel Linux. Si vous le savez, normalement, le kernel Linux, il faut le configurer avant de le compiler. Et il y a une commande qui existe qui s'appelle make and config et qui vous affiche, ce que vous voyez aujourd'hui, c'est-à-dire un bloc avec une bordure, il y a un titre, il y a une liste d'éléments, il y a un élément en surbrillance, il y a une boîte de dialogue, et c'est une terminal user interface et ça fonctionne très bien."
+ ],
+ [
+  227,
+  "C'est très efficace. Si vous Htop, vous utilisez probablement des choses comme B top, H top, etc. Pareil, on est sur de la terminal user interface. Là, typiquement, on a un tableau avec la liste des processus qui tournent sur votre machine. Et je pense que vous êtes tous passés par là aussi avec l'IA."
+ ],
+ [
+  246,
+  "Aujourd'hui, on a des outils comme Claude Code ou Open Code qui ont mis un peu une pièce dans la machine sur tout ce qui est terminal user interface parce que c'est hyper facile à démarrer. On démarre notre terminal, on lance Claude Code et on a quelque chose qui fonctionne rapidement."
+ ],
+ [
+  262,
+  "Et on en arrive du coup à Ratatui. Ratatui c'est une librairie qui va vous permettre du coup de construire ces fameuses terminal user interface. C'est une librairie qui est écrite en Rust, donc qui vient avec de facto des avantages et des inconvénients forcément, mais pour le coup là ça apporte pas mal d'avantages et c'est ce qu'on va voir aujourd'hui."
+ ],
+ [
+  284,
+  "Donc la première chose à connaître avec Ratatui c'est que ça vient avec un ensemble de widgets. Le widget c'est vraiment le composant de base graphique que vous allez utiliser pour afficher des choses dans le terminal. Typiquement, on a le widget bloc qui va vous permettre d'afficher un rectangle."
+ ],
+ [
+  300,
+  "Tangle avec une bordure et potentiellement un titre. On a la table pour les tableaux, la liste, le paragraphe et des widgets un peu plus exotiques, type le canvas, le sparkline, etc. Ce qui est bien avec les widgets, c'est qu'on peut les composer pour en faire des widgets un peu plus évolués."
+ ],
+ [
+  317,
+  "Et bien sûr, vous pouvez créer vos propres widgets. Ça revient tout simplement à implémenter un trait en Rust ou une interface. La deuxième chose à connaître sur Ratatui, c'est son système de layout dynamique."
+ ],
+ [
+  332,
+  "Moi, c'est le truc que je préfère, mais vous allez comprendre pourquoi. Ça, ça va vous permettre d'organiser et de hiérarchiser vos composantes dans votre dans l'espace disponible d'affichage dans votre terminal. Comment ça fonctionne ? Bah, ça fonctionne de cette manière-là."
+ ],
+ [
+  347,
+  "Tout d'abord, on va donner une direction à notre à notre layout. Donc ici, moi, je vais m'intéresser à la direction verticale. Et ensuite, on va appliquer des contraintes. Donc ici, moi, je vais dire Je veux deux zones, une qui prend 50% de la hauteur et l'autre les 50% restants."
+ ],
+ [
+  363,
+  "Et ça, ça vous donne quoi ? Ça va donner un layout de cette manière. Et du coup, dans chaque zone de votre layout, vous allez pouvoir afficher du texte ou un graphe, ce que vous voulez en soi. Et ce qui est cool avec le système de layout dynamique, c'est que vous pouvez du coup faire des layouts dans des layouts et donc avoir des layouts qui ont un peu plus de gueule que juste deux zones dans votre terminal."
+ ],
+ [
+  386,
+  "Et ce qui est vraiment cool aussi avec le système de layout, c'est que donc là on exprime des contraintes. Donc on peut exprimer des contraintes en termes de ratios, en termes de pourcentage, en termes de valeurs fixes. Et moi ça me rappelle beaucoup un peu l'écosystème web avec le CSS quand on fait quand on définit la taille des éléments ou qu'on fait du display grid."
+ ],
+ [
+  407,
+  "On retrouve un peu le même vocabulaire en fait. Et donc si vous avez déjà fait du web, vous n'allez pas être perdu à devoir créer des layouts dans Ratatui. La dernière chose qu'il faut savoir sur Ratatui, c'est l'immédiate mode rendering."
+ ],
+ [
+  423,
+  "Ça, ça veut dire quoi ? Ça veut dire qu'en fait, à chaque boucle de rendu dans votre dans votre application, on va rendre l'entièreté de l'iframe, c'est-à-dire du point le plus haut dans votre terminal au point le plus bas à droite dans le terminal. Donc ça, ça a l'avantage que, eh ben, c'est très simple."
+ ],
+ [
+  438,
+  "Enfin, je veux dire, à chaque fois, on rend l'entièreté du terminal. Par contre, le désavantage, c'est qu'il va falloir faire un peu de management sur, notamment la gestion des événements. On va le voir plus tard. Et aussi le fait que, bah, il y a un petit coup en perf parce que du coup, on va pas seulement rendre une partie de votre terminal, on rend tout à chaque fois."
+ ],
+ [
+  458,
+  "Et bah, c'est tout ce qu'il y a à savoir en fait sur Ratatui. Je vous remercie. Non, je déconne. Donc là, moi, ce que je vous propose, c'est de développer une terminal user interface. J'ai mis à disposition du coup une application où vous pouvez m'envoyer un petit message sympa. Donc, je ne sais pas s'il y a du réseau ici, mais voilà."
+ ],
+ [
+  475,
+  "Donc, l'application est déjà en ligne, et l'idée c'est que je vous montre comment on peut développer du coup la partie cliente qui va afficher du coup les messages que vous m'avez envoyés. Donc, la première étape, je l'ai déjà, je l'ai déjà mis en place."
+ ],
+ [
+  490,
+  "Ça va être de générer le projet. Donc, il y a une ligne de commande que vous pouvez utiliser. Et aujourd'hui la TUI elle ressemble à ça. Je suis un peu brouillon. Donc juste j'affiche salut Sonytek et dans le code à quoi ça ressemble."
+ ],
+ [
+  507,
+  "Bah ça ressemble à ça. Donc moi j'ai défini un component qui s'appelle chat. Il y a deux méthodes qui va nous intéresser aujourd'hui. La première c'est la méthode update. La méthode update elle va permettre de mettre à jour le state interne de notre de notre composant. Donc là c'est mon composant chat."
+ ],
+ [
+  524,
+  "Et la deuxième méthode qui nous intéresse, c'est la méthode Draw. C'est celle qui va du coup dessiner des choses dans le terminal. Et du coup, on retrouve bien ici notre salut Sonitec deux mille vingt-six. Bon, je ne sais pas ce que vous en pensez, mais c'est pas hyper beau là pour l'instant. Donc, ce que je vous propose, c'est d'avoir un visuel qui est un peu plus cool."
+ ],
+ [
+  540,
+  "Donc, la première chose qu'on va faire, c'est définir un bloc. Donc, un bloc, ça se définit de cette manière-là. On fait bloc défaut. On y ajoute un titre. On va définir du padding. Donc, encore une fois, on retrouve tout le vocabulaire qu'on connaît dans l'écosystème web. Et on va lui ajouter une bordure."
+ ],
+ [
+  557,
+  "Et du coup, mon paragraphe, je vais l'inclure dans mon bloc. Donc, si je recompile, on retrouve bien du coup notre bloc avec le texte à l'intérieur. Ce qui est intéressant de noter ici, c'est que de facto, si vous utilisez bien le système de layout, votre TUI elle est responsive."
+ ],
+ [
+  579,
+  "Donc là, vous n'avez pas besoin de vous embêter avec des media queries ou ce genre de choses. C'est responsive. Donc ça c'est plutôt cool. Ok, la deuxième chose qu'on va faire. Donc moi je veux afficher les messages que vous m'avez envoyés. Moi ce que je vais faire, je vais partir sur une table."
+ ],
+ [
+  595,
+  "Donc ça va être un tableau avec deux colonnes où va y avoir votre nom et le message que vous m'avez envoyé. Et ce que je vais faire, c'est que le header de mon tableau, je vais mettre les valeurs en gras."
+ ],
+ [
+  610,
+  "Donc ça c'est un deuxième truc qui est assez intéressant dans Ratatui, c'est que si vous voulez faire du style, c'est hyper simple, vous faites point et vous voyez ce qui s'affiche. Donc vous pouvez faire point italique, point bold, de point un fort grain, de la couleur que vous souhaitez. Donc c'est hyper intuitif et ça marche bien."
+ ],
+ [
+  627,
+  "Et ce que je vais faire, c'est que je vais enlever mon paragraphe parce que j'en ai plus besoin. Et on va compiler. Et là, du coup, on a notre tableau. Bon, là, il est vide, bien sûr. Donc, la prochaine étape, ça va être, du coup, d'alimenter notre tableau avec un ensemble de lignes."
+ ],
+ [
+  644,
+  "Donc, ce que je vais faire, c'est que je vais définir, du coup, un tableau de lignes. Je vais, du coup, alimenter mes lignes. Et là, j'ai une petite pirouette technique. C'est pas hyper important pour la démo."
+ ],
+ [
+  662,
+  "Et du coup, donc là, je parcours l'ensemble de mes messages, je crée une ligne pour chaque message, et là, je vais l'ajouter du coup à mon tableau. Et la dernière chose que je dois faire, c'est que dans mon composant chat, ben, il y a un moment, il faut que je stocke les messages quoi que j'en reçois."
+ ],
+ [
+  677,
+  "Donc, je vais définir un nouvel attribut sur ma struct chat. Et là, du coup, si je relance, petite erreur de compile, j'ai oublié d'importer line 78. suite qu'est-ce qui me veut problème d'apport ok donc là c'est toujours pareil on a notre tableau mais on a toujours pas d'éléments donc la dernière le dernier mécanisme qu'il faut faire c'est que j'aille taper sur mon API que je récupère les messages et que je les mette à disposition de mon composant ce qu'il faut savoir dans mon composant c'est qu'il y a un bus de messages internes à base de Channel Tokyo pour ceux qui connaissent et donc l'idée bah ça va être"
+ ],
+ [
+  720,
+  "de pousser les messages que vous m'avez envoyés dans ce channel, de les récupérer dans mon component et de les afficher. Pour faire cela, du coup, on va s'intéresser à la méthode update. Dans la méthode update, on a déjà des types de messages prédéfinis. Donc, l'idée, c'est d'ajouter un nouveau type de message qu'on va appeler messages, tout simplement."
+ ],
+ [
+  739,
+  "Voilà. Et en fait, je vais m'abonner à ce nouveau type de message et je vais tout simplement mettre à jour l'état de mon composant. De cette manière. Et la dernière étape qui reste à faire, c'est d'aller fetcher du coup la donnée."
+ ],
+ [
+  757,
+  "Donc là, je vais me rendre dans une autre partie de l'application qui est disponible dans le template de base du projet. Je vais faire ma requête à mon API. Bon là, je vous passe les détails, c'est pas hyper important. Et enfin, pour les besoins de la démo, moi je vais dire OK à chaque tick de rendering."
+ ],
+ [
+  777,
+  "Je vais aller chercher du coup les derniers messages que vous avez postés. Donc pour se faire, je vais chercher les messages et je vais les publier du coup dans mon bus de messages Tokyo simplement. Et si j'ai pas fait de boulette, il y en a une là."
+ ],
+ [
+  796,
+  "Normalement, on devrait voir vos messages. Voilà. Merci pour vos messages. Je les regarderai après la présentation."
+ ],
+ [
+  812,
+  "Alors pourquoi moi je vous parle de pourquoi je vous parle de Ratatui ? Parce qu'en fait il y a un peu plus d'un an maintenant, à la Maif, on a open-sourcé un outil qui s'appelle Yosefu. Yosefu c'est une TUI du coup écrite avec Ratatui qui vous permet du coup de voir en temps réel les messages que vous publiez dans Kafka, d'aller chercher des messages dans Kafka."
+ ],
+ [
+  830,
+  "Il y a un petit langage de query qui est disponible. Il y a aussi du Wasm si vous voulez étendre le moteur de recherche. Enfin bref, si vous utilisez Apache Kafka et que vous n'êtes pas satisfait des outils à disposition pour chercher des messages dans Kafka, vous pouvez tenter Yosefu."
+ ],
+ [
+  845,
+  "Et ça, c'est un outil qui rejoint une collection d'autres outils open source qu'on met à disposition à la Maif. Il y a notamment AutoRoche qui permet de faire de l'API Gateway, API Management. On a Izanami pour faire du feature flag et Todd pour faire de l'event sourcing. N'hésitez pas à aller visiter la page Maif en question."
+ ],
+ [
+  864,
+  "Et pour ceux qui sont pas hyper convaincus que développer des terminal d'interface c'est intéressant parce que c'est pas très beau c'est pas très esthétique récemment on a quand même plein de nouveautés dans nos machines qui nous permettent de rendre les terminal d'interface un peu plus belles je pense notamment aux émojis donc qui peuvent apporter certes c'est beau mais ça peut apporter aussi du sens à votre TUI par exemple je pense à l'aspect recherche mais on peut utiliser une loupe mais il y a aussi tout l'aspect des tables de caractères Unicode Je ne sais pas si vous avez déjà mis le nez dans les tables de caractères Unicode, mais il y a plein de caractères assez loufoques."
+ ],
+ [
+  899,
+  "Typiquement, il y a une tortue. Je ne sais pas pourquoi il y a une tortue, mais si vous avez besoin d'une tortue dans votre TUI, vous faites un copier-coller du caractère et vous le mettez et vous l'avez à disposition. Et si vous n'êtes toujours pas convaincu que c'est intéressant de faire de la TUI, il faut savoir que il y a plein de projets qui gravitent autour de Ratatui."
+ ],
+ [
+  917,
+  "Il y a notamment ce projet qui s'appelle Tachyon Fix, où le but c'est d'ajouter tout ce qui est animation et transitions dans le terminal. Donc encore une fois, on se rapproche de plus en plus de ce qu'on retrouve dans l'écosystème web. Et vous voyez que là, typiquement, ça c'est une application de démo, mais quand on regarde le truc, ça a quand même de la gueule, quoi."
+ ],
+ [
+  936,
+  "Je trouve ça, moi, je trouve ça agréablement visuellement agréable. Donc, pour conclure, c'est quoi les avantages et les inconvénients de Ratatui et de manière plus générale, les TUI ?"
+ ],
+ [
+  952,
+  "Moi, ce que j'aime bien avec les TUI, c'est qu'on est sûr de la navigation efficace. La philosophie d'une TU, c'est on utilise uniquement notre clavier, on démarre notre terminal, on lance la commande et on fait tout au clavier et ça nous rend vachement efficace au jour le jour."
+ ],
+ [
+  967,
+  "Il faut savoir que dans Ratatui, il y a quand même le support de la souris, donc c'est possible de faire des choses avec la souris, mais voilà, le but premier, c'est d'être efficace et d'avoir le résultat le plus rapidement possible dans votre terminal. Le Ratatui, c'est assez performant."
+ ],
+ [
+  982,
+  "Moi, pour l'avoir testé avec Yosefou et Afficher un nombre de messages Kafka assez important le plus rapidement possible, je peux vous dire que ça tabasse pas mal. Vous pouvez largement faire du 60 FPS si vous voulez jouer dans votre terminal, c'est possible. Mais voilà, la librairie est hyper bien optimisée et vous pouvez faire des trucs qui tabassent pas mal."
+ ],
+ [
+  1004,
+  "Chose intéressante avec les TUI, c'est que vous pouvez les utiliser à travers SSH. Si vous êtes un Htop, c'est que vous n'avez pas un environnement de desktop à distance et que vous avez besoin d'avoir un peu un aspect graphique. Parce que vous travaillez sur des choses un peu compliquées. Typiquement, la TUI c'est quelque chose que vous pouvez mettre en place pour éviter de faire uniquement de la CLI."
+ ],
+ [
+  1024,
+  "Et enfin, la communauté autour de Ratatui, elle est vraiment hyper active. Il y a plein de petits projets qui se développent autour. Typiquement, il y a le principal mainteneur de la librairie qui travaille sur la TUI, mais pour de l'embedded. Donc, vous pouvez faire ça sur le SP32 avec des écrans, etc."
+ ],
+ [
+  1042,
+  "C'est possible. Il y a des trucs aussi à base de la TUI, mais dans le navigateur avec du Wazam. Enfin bref, il y a beaucoup de gens qui contribuent et la librairie aujourd'hui assez mature pour être utilisée pour de la prod. Au niveau des inconvénients, la TUI ça peut être un peu intimidant, surtout ceux qui sont encore restés bloqués avec Vim."
+ ],
+ [
+  1063,
+  "Donc n'hésitez pas à bien travailler l'expérience utilisateur de votre TUI, notamment en affichant les shortcuts, etc. Ça va aider du coup à populariser votre outil et faire en sorte que tout le monde utilise votre TUI. Bien sûr, vous avez un affichage assez limité du coup dans le terminal."
+ ],
+ [
+  1080,
+  "Vous n'allez pas pouvoir afficher, vous n'allez pas pouvoir regarder un film en 4K, qu'on soit bien d'accord. Donc ça, c'est des choses qu'il faut prendre en compte parce que ça, ça va impacter la manière dont vous allez designer votre votre interface utilisateur. Windows est un peu à la traîne. Quelle surprise !"
+ ],
+ [
+  1096,
+  "Moi, ce que j'ai remarqué, c'est que en fait. Lorsqu'on lance une TUI dans un terminal Windows, on sent qu'il y a de la latence, on sent que c'est lent et on a l'impression de devoir pousser un éléphant. Enfin, c'est assez désagréable. Donc, bon, c'est à prendre en compte."
+ ],
+ [
+  1111,
+  "Tant pis pour les gens qui aiment bien Windows. Il y a une chose importante à prendre en compte aussi si vous êtes amené à développer une TUI, c'est les key modifiers. Donc, c'est les fameux contrôle L ou super quelque chose. Si vous voulez pas trop vous cogner la tête contre le mur, faites en sorte d'utiliser typiquement juste de contrôle plus une lettre parce que vous allez avoir des surprises avec les claviers macOS, les claviers Linux, les claviers Windows."
+ ],
+ [
+  1135,
+  "Donc Ctrl c'est le truc le plus simple. Et enfin, Ratatui c'est une librairie, ce n'est pas un framework, donc il y a un tout petit peu de boilerplate à mettre en place. Heureusement, il y a des générateurs de projets pour bootstrapper quelque chose rapidement et que vous puissiez commencer à développer."
+ ],
+ [
+  1154,
+  "Je vous remercie pour votre attention. Si vous avez du feedback, n'hésitez pas à en laisser. Et je suis disponible après si vous avez des questions. Je vous remercie."
+ ]
+]

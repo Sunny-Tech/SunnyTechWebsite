@@ -1,0 +1,582 @@
+[
+ [
+  14,
+  "Eh bien, bonjour à toutes et à tous. Et on va pouvoir commencer ce talk. Et pour commencer ce talk, vous êtes venu voir le magicien Zod. Donc on va on va commencer par vous raconter une histoire. Vous a-t-on déjà parlé du merveilleux royaume de TypeScript, un monde enchanté où les types règnent maîtres ?"
+ ],
+ [
+  32,
+  "Mais cette magie a une limite fatale. À la frontière du build, elle disparaît. C'est là que commence notre histoire. Du coup, le premier acte, le Royaume enchanté de TypeScript. Un royaume où régnait l'ordre et la sérénité."
+ ],
+ [
+  49,
+  "Les développeurs et développeuses y vivaient heureux, protégés par une magie ancienne. Cette magie s'appelait TypeScript. Elle veillait sur eux, les avertissant du danger avant même qu'il n'arrive. Tout semblait parfait. TypeScript, on l'aime, tout va bien."
+ ],
+ [
+  64,
+  "Donc, j'imagine que si vous êtes dans cette salle, vous connaissez tous, toutes et tous plus ou moins TypeScript, et on est un peu tous et toutes d'accord. C'est un outil qu'on adore utiliser au quotidien. Nous, avec Mickael, on est tous les deux Dev Front et c'est un outil qu'on peut plus vraiment se passer. Mais du coup, la question qu'on se pose, c'est pourquoi est-ce qu'on aime TypeScript ?"
+ ],
+ [
+  82,
+  "Donc, on va repartir un peu de la base. Et du coup, la base de TypeScript, c'est les erreurs avant l'exécution. Ici, j'ai une petite fonction qui prend une chaîne de caractères en paramètre. Donc, on peut voir que le nom est bien une chaîne de caractères. Si plus bas j'essaye de lui donner un nombre, j'ai une erreur facile, basique."
+ ],
+ [
+  99,
+  "Donc, ça nous sert à éviter les erreurs. détecter les bugs le plus rapidement possible et faire du refactoring fiable parce que si vous avez du refacto à faire vous allez avoir les erreurs qui apparaissent très vite on a une feedback loop qui peut difficilement être plus être plus rapide puisque très souvent c'est intégré directement dans l'IDE pas uniquement à la phase de build on a aussi des fonctionnalités un peu plus avancées donc comme on peut voir par exemple dans ces exemples là on a de l'inférence intelligente ici on a notre objet enfin notre objet user auquel on n'a pas donné de type Mais qui prend le type de la valeur qu'on lui donne."
+ ],
+ [
+  131,
+  "Donc, on a bien un nom qui est une chaîne de caractères et l'âge qui est un nombre. Ensuite, on a des génériques. Donc, ici, on a un partiel Olympique. Il y en a plein d'autres, mais ça permet de, à partir de certains types, de pouvoir créer d'autres types. Ici, on n'a que le nom et il est partiel."
+ ],
+ [
+  147,
+  "On a des unions et des intersections qui nous permettent d'avoir des types un peu plus précis. Ici, le type statut n'est pas juste une chaîne de caractères. C'est une parmi trois chaînes de caractères précises. Et on a aussi du type narrowing. Donc ça, c'est juste que dans cette fonction-là, on a la valeur qui est soit une chaîne de caractères, soit un nombre."
+ ],
+ [
+  164,
+  "On a une petite condition qui checke le type, et du coup, TypeScript est capable de comprendre et de savoir tout seul que, au sein de la condition, la valeur est une string, et en dehors de la condition, la valeur est un number, puisque c'est ce que la condition teste. Donc ça, c'est vraiment pratique."
+ ],
+ [
+  181,
+  "Et du coup, acte deux, la frontière du build. Un jour. Une terrible tornade s'abatit sur le royaume. La tornade du Build. Elle nous emporta au-delà des frontières connues, dans un monde où les types n'existaient plus. Le runtime."
+ ],
+ [
+  197,
+  "Et c'est là que tout a changé. Donc juste avant ça, vous aviez un projet qui était totalement basique, on va dire. Vous aviez plein de fichiers TypeScript, des parches, des types, des interfaces. Et une fois que votre projet se retrouve en prod, vous vous en doutez, vous n'avez plus de TypeScript, vous n'avez que des fichiers JavaScript."
+ ],
+ [
+  216,
+  "Le code aussi a changé, vous vous en doutez. Je ne sais pas si vous avez regardé le code qui était qui était généré une fois une fois que la transpilation était passée, mais en fait, vous passez d'un état où vous avez des interfaces, des types, etc., à du simple JavaScript et l'interface a disparu."
+ ],
+ [
+  236,
+  "Et en soi, il n'y a aucun problème avec ça. C'est tout à fait normal. Le concept avec ça, c'est que votre navigateur comprend trois choses. Il y en a plein qui en ont parlé dans leur présentation depuis le début de Sonitec."
+ ],
+ [
+  252,
+  "Un navigateur, ça comprend de l'HTML, du CSS et du JavaScript. Vous vous en doutez, il y a un petit problème quand vous écrivez du TypeScript. C'est que du coup, il faut trouver un moyen de le transformer en JavaScript, et c'est là que viennent les outils de transpilation qui vont vous permettre, donc comme SWC, esbuild, etc."
+ ],
+ [
+  270,
+  "pleins qui sont intégrés aussi souvent après dans vos bonnes leurs qui vont vous permettre d'avoir des fichiers en JavaScript et donc à ce moment là vous n'avez absolument plus de TypeScript donc ils ont disparu. Etant que nous restons dans ce monde là tout va bien."
+ ],
+ [
+  287,
+  "Le problème commence quand des données. Etant que nous restons dans ce monde là tout va bien. Le problème commence quand des données arrivent de l'extérieur. Et en effet, c'est à partir de là où on va commencer à rencontrer des problèmes. C'est à partir du moment où on arrive au runtime, on va commencer à avoir des données qui viennent de l'extérieur."
+ ],
+ [
+  307,
+  "On va avoir des réponses d'API, on va avoir des personnes qui remplissent des formulaires, vous allez utiliser différentes variables d'environnement qui viennent de différents endroits, ou même des JSON externes, ou n'importe quel type de fichier. Et le problème avec ça, c'est qu'on se rend très vite compte que dès que La donnée, elle n'est pas créée par TypeScript."
+ ],
+ [
+  329,
+  "Eh ben, en fait, la donnée n'est plus digne de confiance. On peut prendre là un petit exemple assez assez rapide avec la partie la partie réponse API. Donc là, on a un bout de un bout de code qui est assez simple. Vous avez une interface pour pour vos users avec un ID, un name et un string, toutes les trois des strings."
+ ],
+ [
+  349,
+  "Et ensuite, on récupère des data en fetchant une API. Et si on regarde bien TypeScript nous dit ici que notre user.name va être une string, que après on va pouvoir faire tout upper case dessus et en soi aucune erreur de TypeScript, tout va bien avec ça."
+ ],
+ [
+  366,
+  "Si maintenant on fetch cette superbe API qui nous a été mis à disposition par le backend, on se rend compte qu'il y a un problème. Pourtant TypeScript n'avait absolument rien dit. Donc là c'est un problème, on va dire assez assez simple. C'est que au moment où on fait un touper case, on essaye de faire un touper case sur quelque chose qui n'est pas une string."
+ ],
+ [
+  384,
+  "En effet, la paye nous a renvoyé nul, et du coup, ben au runtime, ça, ça va péter. Même sans parler de ça, ensuite on erre une deuxième erreur, c'est que la réponse de nous abeille nous renvoie un mail alors que nous, dans notre interface, on s'attend à en avoir un email. Ça fait une deuxième erreur, alors que pourtant, TypeScript n'avait rien dit."
+ ],
+ [
+  403,
+  "On a la même chose sur le piège des formulaires. Donc là, on a un simple formulaire. Tout ce qu'il y a de plus de plus classique, un champ email, un champ age. Et dans notre code, on s'attend à pouvoir afficher l'age de l'année suivante."
+ ],
+ [
+  419,
+  "On a bien évidemment typé nos nos data ici en faisant un age avec ce ce type là qui vient qui vient de cette interface. Donc dans un moment, tout devrait bien se passer. TypeScript ne crie toujours pas. Et pourtant, une fois que l'on valide ce formulaire, et ben on obtient une erreur."
+ ],
+ [
+  437,
+  "Parce que le type de ce champ input qui est renvoyé par le champ HTML est une string et du coup, eh ben, on a une magnifique concaténation et la personne se retrouve avec 251 ans. C'est beaucoup. Encore une fois, TypeScript n'avait absolument rien dit et le plus gros problème de ça, en fait, il vient de la promesse que nous nous avons fait en TypeScript."
+ ],
+ [
+  459,
+  "Quand on a inféré manuellement le type en lui disant que l'objet data qu'il allait récupérer, il allait correspondre exactement à ce type-là, sans forcément prévoir que ça soit ce que les personnes ont rempli dans le formulaire, ce qu'elles ont pu modifier directement dans la console, etc."
+ ],
+ [
+  477,
+  "En plus de ça, là on a vu pour la partie formulaire, on a vu pour la partie requête, mais on va avoir la même chose avec les données qui sont des fichiers qui sont uploadés, des variables d'environnement. des données qui sont stockées dans le local storage, dans votre index DB n'importe où, ou même dans les paramètres de l'URL que l'utilisateur va pouvoir saisir."
+ ],
+ [
+  499,
+  "Donc en fait, ce qu'on remarque, c'est comme ce que je disais tout à l'heure, c'est qu'en fait on fait une, on se fait une promesse avec TypeScript au moment où lui TypeScript vérifie, on va dire les types que vous avez que vous avez indiqué, il vous promet qu'au moment du build normalement il n'y aura Aucune erreur et vous, pareil, quand vous faites de l'inférence manuelle, eh bien vous essayez de lui promettre que vos données vont avoir exactement ce format-là."
+ ],
+ [
+  524,
+  "Mais le problème, c'est qu'à l'exécution, vous ne pouvez absolument pas le garantir. C'est quelque chose qui vient de l'extérieur et c'est souvent là où vous pouvez avoir des crashs. Maintenant qu'on a ciblé le problème, je vous propose que l'on avance un tout petit peu plus et qu'on fasse une petite quête pour résoudre ce problème."
+ ],
+ [
+  544,
+  "Les données du runtime sont imprévisibles. Nous réalisons que nous avons besoin d'aide. On nous parle d'une route de briques jaunes. Elles mènent vers un magicien capable de protéger le runtime. Mais avant, nous croiserons des imposteurs. La quête commence."
+ ],
+ [
+  560,
+  "Sur la route de briques jaunes, tous les magiciens ne sont pas ce qu'ils prétendent être. En effet, vous vous dites peut-être, mais dans les exemples que Mikael nous a montrés, le HTML, ça valide plus ou moins déjà, notamment le formulaire. Et si vous me dites ça, vous avez totalement raison."
+ ],
+ [
+  576,
+  "On a plein de choses qui existent en HTML, donc de la validation en format email, on vous a mis la petite regex qui est utilisée par HTML, c'est rigolo. Le fait d'avoir des champs required, le fait d'avoir un min, un max, enfin il y a beaucoup, beaucoup de choses qui existent, notamment autour des formulaires pour faire de la validation native dans HTML."
+ ],
+ [
+  592,
+  "Et ce que nous, on va vous dire, c'est pas du tout de pas les utiliser. Au contraire, c'est des outils qui sont super, mais ça ne suffit pas. Même avec ça, on ne sait pas vraiment ce qu'on va recevoir, parce qu'en fait, de la même manière que on vous répète depuis l'école qu'une validation côté client, il faut qu'elle soit aussi doublée par une validation côté serveur."
+ ],
+ [
+  610,
+  "Le côté client, on ne peut pas le contrôler. Si l'utilisateur a envie d'enlever le requièrent dans un champ dans l'HTML, il peut le faire. Et du coup, c'est une règle d'or : ne jamais faire confiance au navigateur. Donc, tous ces outils-là sont très bons, mais ils ne sont pas suffisants."
+ ],
+ [
+  625,
+  "Ensuite, on peut se penser, on a vu beaucoup de choses, nous on voit souvent ce genre de choses, les if magiques. Donc ici, par exemple, on peut prendre l'exemple du formulaire de tout à l'heure. Si on avait un if qui vérifiait le type de l'âge et puis qui notamment aurait même pu le changer de type si jamais c'était pas le cas, bah dans ce cas-là, ça aurait résolu le problème."
+ ],
+ [
+  648,
+  "Mais si on commence à faire ça, en fait, on a plein de choses qu'on va devoir checker à la main. On vous a mis quelques exemples ici, mais il y en a des plus ou moins compliqués, des regex, des fichiers, des dates. Enfin bon, très vite ça devient une usine à gaz et un grand plat de spaghetti. Et en fait, bah, on a l'impression de maîtriser ce qu'on fait, mais très vite ça devient juste de la dette technique."
+ ],
+ [
+  667,
+  "Et du coup, on entend beaucoup d'arguments comme ça. Donc bah, c'est typé. Bah du coup, comme on vous a montré, oui, le type c'est très bien. Il faut pas le, faut pas le l'enlever, mais c'est que au build time. Donc une fois que vous avez passé le build time, c'est plus vraiment un argument."
+ ],
+ [
+  682,
+  "Et en plus, si vous codez en JS, bon bah même au big time, il y a pas de, il y a pas ce genre d'argument. C'est validé en HTML, oui, mais il ne faut pas faire confiance. On a mis des ifs, on a un validateur maison. C'est ce que je vous disais juste avant. En fait, tout ça, ça rassure la personne qui le développe, donc le développeur ou la développeuse qui va faire cette feature."
+ ],
+ [
+  702,
+  "Mais la petite phrase qu'on a mise, c'est de la dette technique déguisée en magie. En fait, c'est des choses où très souvent Ça va être une personne qui va avoir la connaissance. On va, ça va très vite devenir des énormes fichiers qui vont checker toutes les infos d'un formulaire. Et en fait, bah, au bout de deux trois ans, c'est des choses qui vont qui vont être refaites tous les deux ans parce que plus personne ne les comprend."
+ ],
+ [
+  724,
+  "Et c'est vraiment, c'est c'est vraiment de la dette technique quasiment au moment où ça arrive. Et du coup, bah, on a commencé à voir un peu les imposteurs. On sait qu'est-ce qu'on sait ce qu'il faut éviter. Et du coup, on essaye de s'approcher de plus en plus de ce qui nous semble être potentiellement une bonne solution."
+ ],
+ [
+  740,
+  "On va essayer d'aller rencontrer le magicien Zod. Après un long voyage sur la route de briques jaunes, nous arrivons devant les portes de la cité d'Émeraude. Derrière ces portes, un magicien nous attend. On dit qu'il peut unifier deux mondes, celui du Build et celui du One Time."
+ ],
+ [
+  755,
+  "Son nom ? Zod. Et donc là, on commence à trouver dans notre dans notre histoire ce qui va peut-être nous sauver et nous protéger nos types pour un time. Et c'est là où on tombe sur Zod."
+ ],
+ [
+  771,
+  "Donc Zod, qu'est-ce que c'est ? C'est un outil qui va vous permettre de faire de la validation par schéma. C'est un outil qui est TypeScript first et qui va vous faire de l'inférence de type statique. C'est un projet qui est de plus en plus connu. Vous pouvez l'utiliser aussi bien dans vos projets en TypeScript qu'en JavaScript."
+ ],
+ [
+  787,
+  "Et en plus de ça, Petit truc en plus, ça fonctionne avec zéro dépendance. Que demander de mieux ? Ce qui est ultra important dans ce qu'on a mis là, c'est la partie des schémas parce qu'en fait, c'est là-dessus que absolument tout est basé. Si on prend un exemple assez simple pour voir comment est-ce que ça résout le problème, on a notre application."
+ ],
+ [
+  806,
+  "Comme on disait tout à l'heure, on a les données qui viennent de l'extérieur, donc soit d'une API, soit un formulaire qui est rempli par un utilisateur, soit des données qui viennent d'un fichier, etc. Bien évidemment, tout ça, ça passe forcément par notre code. Avant tout ça, on avait nos types qui permettaient de vérifier, de vérifier la structure de ces données."
+ ],
+ [
+  826,
+  "Mais une fois qu'on est passé par l'étape de build, on n'a plus accès à ça, donc on n'a plus cette sécurité-là. Et c'est là que intervient la partie de Zod qu'on va pouvoir rajouter dans notre code. On va pouvoir, au lieu d'utiliser des types, utiliser des schémas pour nos données."
+ ],
+ [
+  842,
+  "Et si on prend un rapide exemple, c'est vraiment tout simple. Les données viennent d'un formulaire. Les données ne respectent pas le schéma, ça casse. Les données viennent d'une API, ça respecte le schéma, ça passe. Donc ça, c'est ce qu'il y a de plus simple. Vous pouvez vous dire, du coup, à quoi ça ressemble réellement dans notre code ?"
+ ],
+ [
+  858,
+  "Vous allez voir que ça va vous rappeler quand même ce que vous avez l'habitude d'utiliser en TypeScript. Nous, ce qu'on aimerait pouvoir valider, c'est exactement le type qu'on avait indiqué avant qu'on avant qu'on build notre application. Donc là, vous avez un exemple avec le type le type User."
+ ],
+ [
+  874,
+  "Et un schéma ZOD, ben c'est rien de bien compliqué. Vous allez du coup utiliser Z qui vient de ZOD, et ensuite vous allez pouvoir créer votre schéma. Votre schéma, c'est tout simplement un objet à l'intérieur duquel vous allez pouvoir indiquer les différents Type de vos éléments."
+ ],
+ [
+  895,
+  "Donc là, on retrouve exactement les mêmes que ce qu'on avait dans le type, et vous allez retrouver certaines primitives comme des strings, des numbers, des booléens, qui sont des choses que vous retrouvez aussi en TypeScript. Et ce qu'on a avec ça, c'est vraiment qu'on se retrouve comme ce qu'on pouvait avoir avant de build."
+ ],
+ [
+  913,
+  "On a vraiment un schéma qui, en gros, représente la description du format attendu pour nos données. Et vous pouvez voir certains petits petits ajouts qui qui vous rajoutent encore un petit peu de dx parce que en plus de ces simples possibilités là, vous en avez plein d'autres."
+ ],
+ [
+  932,
+  "Donc vous avez toutes les primitives que vous connaissez déjà et vous avez aussi plein d'utilitaires qui sont là pour pouvoir on va dire typer vos données. Donc pour mettre que c'est un email, que ça peut être négatif, un min, un max, etc. Vous allez retrouver vraiment beaucoup de choses."
+ ],
+ [
+  950,
+  "Et avec tout ça, on va encore pouvoir aller plus loin. On sait qu'avec TypeScript, on a une super DX, on peut faire plein de choses, et on a envie de pouvoir garder ça encore, encore plus loin. Vous allez pouvoir imbriquer des schémas les uns dans les autres."
+ ],
+ [
+  965,
+  "Donc là, on voit ça avec avec Contact, qui est un array d'un autre schéma qui est juste au-dessus. Donc c'est quelque chose que vous pouvez aussi faire avec du TypeScript. Et ensuite, vous pouvez étendre un schéma. Donc pareil. Vous avez le petit mot extend qui vous permet d'étendre un schéma qui est juste au-dessus."
+ ],
+ [
+  986,
+  "Une fois que vous avez votre schéma, comment est-ce que on vérifie que les données que l'on reçoit de notre API, de notre fichier ou de notre formulaire respectent le bon schéma de données ? Eh bien, en fait, vous avez accès à deux méthodes. Vous avez un point parse."
+ ],
+ [
+  1002,
+  "Donc, le point parse, ça va sauver une erreur. Quand le type des données n'est pas respecté par rapport au schéma que vous avez spécifié. Et ensuite, vous avez un safe parse qui, en gros, permet d'avoir une gestion un peu plus fine de vos gestion de succès, d'erreurs, etc."
+ ],
+ [
+  1019,
+  "Et du coup, qui ne seront pas d'erreurs directement quand le schéma n'est pas respecté. Donc, on est vraiment sur quelque chose de très simple, et vous pouvez donc au runtime vérifier si vos données correspondent au bon schéma. Là, on a un petit exemple."
+ ],
+ [
+  1034,
+  "C'est un playground que vous pouvez retrouver directement sur sur le site de Zod. Nous, on l'a un petit peu modifié uniquement pour la démo, mais en gros, ça vous permet de pouvoir tester vos schémas avec différents jeux de données. Et là, vous avez un exemple très simple, et ça vous permet de voir que deux schémas que nous on a envoyés de manière invalide retournent des erreurs, comme quoi certains types ne correspondent pas, certaines qui ne correspondent pas avec ce qui était dans le schéma."
+ ],
+ [
+  1060,
+  "Et par contre, si le schéma est valide, on renvoie directement l'objet comme ce que vous pourriez récupérer d'un formulaire ou de votre appel. Maintenant qu'on a vu tout ça, je vous propose que l'on rentre un petit peu plus dans l'action et qu'on regarde un peu comment est-ce que fonctionne cette magie sur des cas un petit peu plus concrets."
+ ],
+ [
+  1081,
+  "Le magicien a révélé ses secrets, mais connaître un sort ne suffit pas. Il faut l'appliquer dans le monde réel. Nous allons affronter les épreuves du quotidien. Que la magie opère. Ok, parfait. Comme l'a dit cette merveilleuse voix, je ne sais pas qui c'est, mais il a vraiment une super voix."
+ ],
+ [
+  1099,
+  "On va pouvoir s'attaquer à des choses un peu plus réelles, et on va commencer par prendre le cas d'un formulaire. Donc, bon, ça c'est un formulaire vraiment très basique. Je pense que vous en avez toutes et tous vu. Si je le soumets sans rien, je vois qu'il a de la validation HTML déjà. Donc là, je peux mettre quelque chose."
+ ],
+ [
+  1116,
+  "J'ai de la validation sur le mot de passe. Si je commence à le remplir, il faut qu'il fasse douze caractères. J'ai vraiment une tout ce que je peux faire de mieux en termes de validation HTML et si je le remplis par défaut et que je le soumets tout va bien bon ben ça déjà c'est top mais comme on l'a dit on peut pas faire confiance à uniquement à HTML donc on va aussi faire on va faire du Zod par dessus donc j'ai rebranché mon formulaire pour qu'il utilise ce schéma si je le valide directement on voit que ça fonctionne pour la raison très simple c'est que pour l'instant mon schéma il dit juste qu'il attend Trois strings et bah mon formulaire il lui renvoie trois strings parce que c'est des strings vides les inputs en"
+ ],
+ [
+  1156,
+  "HTML renvoient des strings vides par défaut mais du coup ça reste des strings donc la première chose que je vais vouloir faire c'est que mon login ce soit un mail donc j'ai juste à dire que mon login c'est un zed email j'enregistre et là si je resoumets j'ai une une erreur je peux même m'amuser à faire un message un peu plus précis ou juste juste en français email incorrect par exemple je sauvegarde je valide Le message d'erreur marche très bien."
+ ],
+ [
+  1183,
+  "Et si jamais je mets quelque chose et que je valide. Tout va bien. Ok, donc là déjà on a notre première étape. Ce qu'on va vouloir, c'est remettre la limite de caractères, donc que mes mon mot de passe et ma confirmation fassent douze caractères chacun."
+ ],
+ [
+  1202,
+  "J'ai oublié de sauvegarder. Hop, hop. Là j'ai bien du coup mes messages d'erreur de partout. Bon, je peux aussi avoir un message d'erreur custom, mais voilà. Pour l'instant, on a aussi des messages d'erreur par défaut. Si je le remplis, évidemment, tout se passe bien."
+ ],
+ [
+  1217,
+  "Mais dans ce genre de formulaires, souvent on a le confirme passoire, donc on veut que les deux valeurs soient les mêmes. Donc là, par exemple, si j'enlève ça, ça passe, parce qu'on a deux strings qui sont toutes les deux minimum de douze caractères. Donc Zod y voit pas le problème."
+ ],
+ [
+  1233,
+  "Et c'est là que rentre en jeu un petit utilitaire de Zod qui est très pratique, qui s'appelle le refine, qui est quelque chose qui se met après un schéma et qui est un utilitaire dans lequel vous allez pouvoir faire de la validation un peu plus poussée, notamment entre les différents Champ de votre de votre schéma donc de votre objet ou même si jamais vous avez besoin de faire de la validation avec des éléments externes comme des retours à payer ou ce genre de choses forcément ça ralentira la validation mais vous pouvez le faire ici et ce que prend ce refine c'est une petite fonction callback avec les data donc les les valeurs qu'on a reçues dans le formulaire après la validation moi ce que je veux c'est que mon password soit égal à mon password confirmation donc là j'ai la"
+ ],
+ [
+  1274,
+  "condition de validation et dans le deuxième paramètre il va prendre tout ce qu'il y a à trait au message d'erreur donc le message ça va être pas bon mot de passe on va dire mettez des messages d'erreur un peu plus explicite dans la vraie vie mais pour la démo on va faire ça comme ça et on lui donne un chemin pour le dire pour dire après à la librairie de formulaires où c'est qu'on veut mettre cette erreur ici on va vouloir la mettre sur le champ de password confirmation hop j'enregistre ça et si j'autofile et que j'enlève ça je valide j'ai bien mon super message d'erreur"
+ ],
+ [
+  1316,
+  "qui qui apparaît sur le bon champ donc là c'est génial on a un formulaire qui va encore un peu plus loin que ce qu'on avait juste avec de l'HTML natif et au final on n'a pas énormément de code pour ça et en plus de tout ça on a un écosystème qui est hyper adapté donc plein de librairies de formulaires."
+ ],
+ [
+  1332,
+  "Je vous en ai mis quelques-unes ici, mais il y en a plein d'autres. Et en fait, elles ont toutes des moyens quasiment natifs d'intégrer Zod. Moi, j'utilise React-Form, par exemple. Il y a vraiment un Zod Resolver. Vous le mettez dedans, ça fonctionne tout seul et ça dirige tout seul les erreurs au bon endroit. Donc, c'est vraiment hyper pratique pour utiliser des formulaires."
+ ],
+ [
+  1352,
+  "Et maintenant, on va regarder avec un système de requête. Donc, je travaille dans une superbe entreprise avec des collègues côté back-end qui sont super bons et j'ai une API pour faire de la gestion de livres. L'API fonctionnait à merveille jusqu'à maintenant et aujourd'hui je me dis je vais retester une méthode POST pour envoyer un livre et je me rends compte qu'il y a une erreur et qu'on me dit que le champ pour indiquer si le livre a été lu ou pas est invalide."
+ ],
+ [
+  1382,
+  "Donc en effet jusqu'à maintenant ce champ n'existait pas. Je vais voir mes collègues back-end comme d'habitude c'est de leur faute. Et je me rends compte qu'ils ont modifié le schéma de données que prenait que prenait l'API. Et en effet, il y a bien ce champ ici pour savoir si le livre a été lu ou pas."
+ ],
+ [
+  1399,
+  "Alors eux, ils en ont peut-être besoin de leur côté. Moi, pour le moment, j'en ai pas vraiment besoin, et je vais chercher un moyen de pouvoir contourner un petit peu ça et de pouvoir éviter de leur envoyer. Donc, première chose qu'on pourrait faire, c'est de passer un optional, et du coup, ça indique que en soi, je peux faire une requête post."
+ ],
+ [
+  1417,
+  "Sans mettre ce champ là et que je n'ai aucun problème, très bien. Problème, les collègues du backend arrivent, ils disent dans la base de données, on aimerait bien quand même une petite valeur, même si tu veux pas la mettre. On sans doute quand on ajoute un livre, on l'a sûrement pas encore lu, donc on a la possibilité de mettre une valeur par défaut directement dans dans les dans les données que l'on reçoit et du coup, même si je ne le passe pas dans ma méthode post, tout le monde, enfin même si on l'enlève là, tout le monde sera sera sera content."
+ ],
+ [
+  1446,
+  "On n'aura absolument pas de problème. Maintenant, on va passer sur autre chose, sur une partie d'un patch. Donc là, c'est exactement ce qu'ils ont fait pour le patch. Donc ils ont toujours le même schéma pour les livres et pour le moment, ils ont fait quelque chose d'assez simple."
+ ],
+ [
+  1462,
+  "Ils utilisent le même schéma autant pour la méthode post que pour la méthode patch. Problème, c'est que moi, quand je fais un patch, généralement, je ne veux pas redonner tout l'objet parce que là, le problème, c'est quand je veux mettre que j'ai lu un livre. Et ben le schéma il me dit, ben en fait tu dois me donner un objet qui remplit ce schéma là, et je vais pas repasser toutes les datas."
+ ],
+ [
+  1484,
+  "Donc là, comme tout à l'heure, on pourrait faire plein de choses différentes. Il y a quelque chose que vous pouvez faire qui existe aussi en TypeScript. Vous pouvez utiliser un pick qui vous permet, du coup, de dire, ben ok, quand je fais un patch, je veux passer uniquement cette valeur là dans mon objet. Donc là, donc là, pas de problème, ça fonctionne."
+ ],
+ [
+  1502,
+  "Problème, vous vous en doutez, on ne va pas faire un patchbook schema pour chaque valeur. Donc, on aurait envie de pouvoir faire des patches avec, on va dire, un schéma partiel, une ou plusieurs propriétés de ce schéma-là. Pareil, vous avez quelque chose qui existe avec ça et qui vous permet de envoyer partiellement des datas."
+ ],
+ [
+  1521,
+  "Problème qu'on peut avoir avec ça, c'est que maintenant, à l'intérieur de mon patch, On va dire que j'ai envie de sortir un petit peu des rails du schéma. J'ai envie d'enlever la thumbnail qui était associée au livre. Donc, pareil, je ne suis pas bloqué normalement par le patch, mais je me retrouve toujours avec un petit problème."
+ ],
+ [
+  1541,
+  "C'est que le type, on va dire que j'ai dans mon schéma, pour lui, il s'attend à avoir une URL. Là, je lui passe quelque chose qui n'est pas une URL, donc le schéma me retourne une erreur. À partir de là, on va pouvoir modifier Le schéma du patch en faisant un extend, c'est ce qu'on a vu tout à l'heure, et en indiquant un nouveau type pour la thumbnail, en indiquant que maintenant la thumbnail sera optionnelle."
+ ],
+ [
+  1567,
+  "Donc tout ça, en fait, c'est majoritairement pour vous pour vous montrer que on peut manipuler les schémas de la même façon que vous avez l'habitude de le faire avec vos types TypeScript. Sauf que tout ça, on le rappelle, c'est au runtime et du coup ça vous permettra de vérifier les données qui viennent de l'extérieur."
+ ],
+ [
+  1586,
+  "Tout ça, ça permet aussi de faire quelque chose de super. C'est que on n'est pas là pour remplacer du TypeScript. Les types, enfin les schémas que vous faites avec Zod, vous n'avez pas envie de perdre la DX que vous aviez avec TypeScript. Vous faites un over sur un objet, ça vous indique son type, etc."
+ ],
+ [
+  1604,
+  "Vous allez avoir envie de le garder. Mais d'un autre côté, vous n'avez pas envie d'écrire et les schémas pour le runtime et aussi écrire un type. Pour avoir la dx et tout ce qu'on avait avant avec TypeScript au build time. Et en fait, ça c'est totalement possible parce que là, si vous regardez le body que l'on récupère, on récupère bien un body avec le bon type, donc qui est le type qui correspond à ce qu'il y a."
+ ],
+ [
+  1629,
+  "Et tout ça, c'est fait avec un utilitaire de Zod qui vous permet de faire de l'inférence de type directement depuis un schéma. Donc, vous pouvez écrire vos schémas et les utiliser pour avoir des types. Dans votre IDE et au moment où vous faites votre dev."
+ ],
+ [
+  1645,
+  "Ça, on va dire que ça permet d'avoir un schéma qui devient votre unique source de vérité et ça vous permet d'être protégé et au runtime quand vous avez déjà build votre application et au build time quand vous avez encore la puissance de TypeScript. Ce qui est aussi super avec ça, c'est que vous pouvez partager les mêmes schémas entre votre backend et votre front-end et du coup, vous évitez Ce qu'on a vu tout à l'heure, où le backend, le backend peut casser quelque chose de son côté, et vous, vous ne le voyez absolument pas."
+ ],
+ [
+  1675,
+  "Vous avez la possibilité de partager ces schémas. Pareil, l'écosystème autour de ça, il y en a absolument de partout. On va dire sur toutes les technos backends qui existent, vous avez sûrement un adaptateur qui existe pour pouvoir utiliser du Zod, donc soit pour Express, TRPC."
+ ],
+ [
+  1697,
+  "NSJS vraiment vous en avez de partout donc c'est quelque chose qui est super bien intégré peu importe votre stack. Et on va prendre un dernier petit exemple c'est les query params donc les paramètres dans l'URL. Ici on peut voir qu'on est sur la page de lecture des livres donc voilà on est sur la page des livres et on veut la quatrième page avec que les livres qui ont une release date à une date précise."
+ ],
+ [
+  1721,
+  "Donc ça c'est bien, ça marche bien pour l'instant. J'ai pas de problème. J'ai bien mes mes champs qui sont récupérés dans le dans le JS parce que mon schéma c'est bah deux strings. Donc faut savoir que les query params c'est un peu comme les inputs en HTML. Le navigateur il est pas là pour se dire ah page quatre ça doit être un nombre, la date ça doit être une date."
+ ],
+ [
+  1741,
+  "Non, lui il vous renvoie des strings parce que bah dans votre URL c'est des strings. Donc ça On pourrait se dire que ça suffit, mais moi, dans mon code, j'ai pas envie de travailler avec des strings. J'ai envie de travailler avec un objet date et avec des numbers. Donc, bah, le premier réflexe que je vais avoir envie de faire, c'est dire bah ma page c'est un z number et ma release date c'est un z date."
+ ],
+ [
+  1762,
+  "Si j'enregistre ça, j'ai des erreurs parce que bah comme je viens de vous le dire, il y a personne qui fait de la magie derrière vous pour dire bah pour faire du cast de valeur. Donc là, l'erreur qu'on a, c'est pour la page, il attend un nombre parce que c'est ce que je viens de lui dire. Et il reçoit une string et pareil pour la date."
+ ],
+ [
+  1779,
+  "Mais là, c'est là que Zod, pardon, a un petit utilitaire qui se rapproche un peu d'un truc magique qui fait tout pour vous. C'est que ici, vous pouvez rajouter un coerce dans les deux cas. Et si je enregistre ça. Non seulement j'ai plus d'erreurs, mais vous avez vu que la valeur a un peu changé, donc le 4 est bien un nombre, on n'a plus de doubles quotes, et ça c'est bien devenu une date."
+ ],
+ [
+  1801,
+  "Là c'est l'affichage pour pouvoir vous le montrer, mais on n'a pas le même affichage du tout. Là on est passé sur un timestamp, donc on a bien eu une conversion en date. Et ça en fait c'est des petits raccourcis vers les constructeurs JS natifs. Donc il y en a cinq de disponibles avec Zod : le coerce vers une string qui fait string value, le number, le bigint, la date qui fait new Date et le boolean."
+ ],
+ [
+  1822,
+  "Donc ça c'est pratique si vous avez des valeurs un peu simples à à à coerce donc à transformer avant le validation, bah ça marche quand même hyper bien et pour les query params c'est assez pratique. Je change de je change de de query de filtre."
+ ],
+ [
+  1837,
+  "Je veux maintenant voir les les les livres avec des différents genres. Donc ici les romans, la poésie et les essais. Donc j'ai mon schéma Zod qui correspond à ça. Mon mes genres c'est un tableau d'un autre schéma. Autre schéma qui est qui dit juste que ça doit être un de ces trois termes."
+ ],
+ [
+  1855,
+  "Enfin, un tableau de chaque élément doit être un de ces trois termes. Et là, j'ai une erreur. Comme tout à l'heure, le navigateur encore moins ici, il est pas capable de dire bah là c'est un tableau. Il voit juste une string. Et ici, malheureusement, on n'a pas de petit de petit heuré entre parenthèses magique qui nous transformerait ça tout seul."
+ ],
+ [
+  1874,
+  "Et du coup, on va devoir utiliser un autre utilitaire de Zod qui permet d'avoir un peu plus de contrôle. C'est le pré-process. J'allais l'écrire, donc z point pré-process. Et cette fonction-là, elle prend deux paramètres. Le premier paramètre qu'elle prend, c'est une une une fonction de callback qui nous renvoie du coup les données qu'il reçoit et qui du coup est la fonction de transformation."
+ ],
+ [
+  1898,
+  "Donc ici, bah, je vais faire un data point split à partir de la virgule. C'est ça qu'on veut dans dans ce cas-là. Up et le deuxième paramètre, c'est le schéma zod qui va faire la validation après la transformation. Donc là, si j'enregistre ça, j'ai bien mon truc qui passe."
+ ],
+ [
+  1915,
+  "Donc voilà, la validation a fonctionné et j'ai bien ma transformation où on est, c'est devenu un tableau, un tableau JavaScript. Donc là, tout va bien. Et pour vous prouver que la validation elle fonctionne, si j'enlève poésie et que je mets horreur, là ça marche plus parce que dans la validation on veut vraiment un de ces trois termes."
+ ],
+ [
+  1934,
+  "Donc ça ne marche pas. Si j'enlève horreur et que j'en reste que deux, j'en ai bien que deux, tout marche, il y a rien de fake. Ça marche nickel. Et du coup, pour faire un petit récap, pour la transformation et le préprocessing, on a plusieurs solutions. On a le coerce, donc que je vous ai montré au début, le préprocess si vous avez besoin d'un peu plus de fonctionnalité, et vous avez aussi une troisième fonction qui s'appelle le transform, qui va ressembler au préprocess mais qui ne va pas s'exécuter au même moment."
+ ],
+ [
+  1961,
+  "Mais du coup, si on voit ici, on a un transform qui met en fait un point par sur ces valeurs, on a bien toutes les valeurs qui sont transformées. Vous me direz peut-être que quelle est la différence entre le transform et le préproces ? C'est une différence de moment où se passe la transformation."
+ ],
+ [
+  1976,
+  "Pour le préproces et le coerce, c'est avant la validation. Il faut penser le coerce un peu comme un raccourci du préproces, un peu déjà fait pour simplifier la syntaxe. Et le transform, c'est après. Donc ça peut vous servir, par exemple, si vous validez un formulaire et que vous voulez transformer la donnée avant de l'envoyer au bac, votre mapper il peut être intégré au schéma Zod."
+ ],
+ [
+  1997,
+  "Du coup, vous me direz, l'inférence, si on fait de la transformation, l'inférence, ça devient un peu bizarre. Donc là, j'ai mon schéma avec mes trois transformations, avec mes trois mes trois fonctions utilitaires, et en fait, bah, c'est pas tant un problème parce que j'ai un z input, un z input et un z output, et c'est deux fonctions qui vont nous donner les types que l'on attend d'un input et d'un output."
+ ],
+ [
+  2019,
+  "Donc si je vais sur l'input, j'ai bien ma page et ma release date qui sont unknown parce que bah, le coerce En fait, il peut prendre un peu ce qu'il veut en entrée. Donc, le schéma, il n'est pas capable de dire ce sera forcément une string en entrée. Et le genre, c'est bien une string parce qu'on a dit que c'était une string qui allait être transformée par la suite."
+ ],
+ [
+  2034,
+  "Donc, on voit bien ici la différence entre les deux. Et pour la put, on a bien page release date qui ont été transformées par le coerce et le genre qui a aussi été transformé. Donc là, dans ce cas-là, on a eu toutes les transformations. Vous allez peut-être me dire quelle est la différence entre le z output, le z input et le z infer."
+ ],
+ [
+  2053,
+  "Ça, c'est quelque chose qu'on vous conseille si vous si vous voulez utiliser Zod. Le Zinfer, c'est exactement la même chose que le Zoutput. C'est c'est ces deux fonctions qui font exactement la même chose parce que le Zinfer est arrivé plus tôt dans le développement de la librairie. Et nous, on vous conseille vraiment d'utiliser uniquement le Zoutput parce qu'il est plus clair quand on voit un Zoutput, on sait que c'est vraiment le format de sortie du schéma."
+ ],
+ [
+  2074,
+  "Alors, il y a beaucoup de il y a beaucoup de schémas pour le pour lesquels bah que soit le schéma d'entrée ou de sortie, c'est les mêmes, mais c'est quand même plus pratique d'avoir une seule une seule app à payer pour ça c'est notamment très pratique pour les formulaires où vous allez avoir en entrée beaucoup de strings puisque l'HTML natif renvoie beaucoup de strings mais en sortie vous allez avoir envie d'avoir des nombres des dates et ce genre de choses On a plein d'autres outils dans Zod, on peut pas tout vous présenter maintenant."
+ ],
+ [
+  2100,
+  "J'adorerais, mais ça veut dire qu'on est encore là dimanche soir tous ensemble. Et malheureusement, on a tous et toutes des trains à prendre. Mais l'idée de TypeScript de Zod, c'est vraiment de se rapprocher le plus possible de tout ce que peut faire TypeScript, mais au runtime. Donc vraiment, si vous voulez regarder la doc, elle est gigantesque."
+ ],
+ [
+  2118,
+  "En plus, surtout sur les anciennes versions, elle était vraiment sur une seule page et du coup, ça faisait un gros gros scroll. Ça donne vraiment une impression de De taille, mais voilà, c'est très pratique. Et je vais vous parler une dernière fois de l'écosystème, parce que donc les intégrations qu'on s'en a parlé, mais aussi plein d'autres choses qui sont un peu plus différentes et un peu plus précises."
+ ],
+ [
+  2139,
+  "Par exemple, il y a beaucoup de librairies qui permettent de générer certaines choses à partir de chez MaZod. On peut penser à deux exemples : générer des requêtes GraphQL ou des specs OpenAPI. Là où je travaille donc à Collectos, Zod OpenAPI, on l'utilise au quotidien et ça fonctionne hyper bien."
+ ],
+ [
+  2154,
+  "Et on a aussi l'inverse, on peut générer des schémas ZOD à partir d'autres choses. Donc on peut générer des schémas ZOD à partir de Open API. Donc ça c'est rigolo, on peut faire des boucles si on a envie. Et pareil à partir de schémas Prisma. Donc ça c'est vraiment pratique. Et il y en a évidemment plein d'autres, mais je vous en ai mis que quelques exemples ici."
+ ],
+ [
+  2173,
+  "Donc là on a vu que on a beaucoup de magie, on a beaucoup de choses qui marchent super bien, on est tout content. Mais évidemment malheureusement Ça arrive forcément avec son lot de son lot de surprises et notamment dans notre histoire, la sorcière de l'Ouest."
+ ],
+ [
+  2190,
+  "Mais toute magie a un prix. La sorcière de l'Ouest rôde. Elle murmure des vérités dérangeantes. Ce magicien n'est pas parfait. Il a des faiblesses. Elle n'a pas tort. Et en effet, tout ça, en fait, on se rend très vite compte que ce n'est pas de la magie."
+ ],
+ [
+  2207,
+  "Vous en doutez, ça a forcément ben un petit coup en performance parce que bah du coup vous ne pouvez pas parsemer des données sans que sans que ça ait un un petit coup. Vous avez aussi une question de bundle size, donc minifier ces dix-sept KB côté côté côté Zod, et ensuite bah vous avez aussi une complexité de DX."
+ ],
+ [
+  2230,
+  "C'est quelque chose que les gens n'ont peut-être pas l'habitude de voir. Vous allez peut-être du coup arriver dans, enfin les nouveaux vont peut-être arriver dans un projet où ils vont être, ils vont être un petit peu mixés entre des types en TypeScript, aussi certains schémas Zod, etc. Donc ça a quand même un petit coup et un outil de plus à maîtriser."
+ ],
+ [
+  2251,
+  "L'élément qui est ultra important et qu'on aimerait vraiment appuyer aujourd'hui, c'est que Zod, il n'est absolument pas là pour remplacer ce que vous avez souvent en TypeScript. Quand vous utilisez du TypeScript, pardon, vous faites de la validation statique."
+ ],
+ [
+  2269,
+  "Donc, certes, ça s'efface une fois que vous avez passé la phase de compilation, mais c'est quelque chose qui est là pour protéger votre code interne. Tous les types qui viennent de l'intérieur de votre application, vous pouvez totalement utiliser TypeScript. Vous n'avez pas besoin d'utiliser des schemas Zod."
+ ],
+ [
+  2284,
+  "Et Zod, vous allez utiliser ça pour faire, on va dire, de la validation dynamique ou runtime pour les données qui viennent de l'extérieur. Les deux sont complémentaires, ils ne sont pas là pour remplacer l'autre. Ne partez pas sur un système où vous remplacez tous vos types TypeScript par du Zod."
+ ],
+ [
+  2303,
+  "Je vous assure que ça va très mal se passer. Et la preuve, c'est que du coup, l'outil, vous pouvez même l'utiliser directement avec du JavaScript. Donc, on est vraiment là pour faire de la validation de données qui viennent de l'extérieur. Vous avez plein d'alternatives à Zod."
+ ],
+ [
+  2318,
+  "Vous avez même Zod qui a fait sa propre alternative. Qui est Zone Midi. Oui, c'est bizarre, mais voilà. Zone Midi, comment ça marche ? Ils ont ils ont fait une version de Zod qui a un système de tri shaking un petit peu différent. Vous n'avez pas la même DX à l'utilisation et du coup, vous obtenez une version de Zod plus petite qu'ils conseillent d'utiliser si vraiment vous êtes vous avez des des grosses des gros."
+ ],
+ [
+  2342,
+  "Enfin, vous êtes très strict en performance, pardon. Et ensuite, bah, des alternatives. Vous en avez plein. On va pas on va pas toutes les citer. Et elles viennent toutes un peu avec leurs petites améliorations. Certains vont privilégier une meilleure intégration dans l'IDE."
+ ],
+ [
+  2357,
+  "D'autres vont se dire ok, ben on va faire un truc le plus léger possible pour notre bundle. Certaines vont ajouter des features en plus. Il y en a même qui vont qui vont changer totalement la manière dont c'est réécrit une fois votre code JavaScript. Par exemple, je crois que Typia, une fois que vous bundlez votre application, en fait, si vous regardez votre code JavaScript En fait, vous allez retrouver les if dont on vous parlait tout à l'heure où il vériflait les type of et les différentes champs de valeurs."
+ ],
+ [
+  2384,
+  "C'est comme ça que Typia Typia fonctionne. Donc, en soi, ils ont ils ont souvent des fonctionnements assez différents, mais en tout cas, ils ont Un seul et même objectif, qui est de valider vos données au runtime."
+ ],
+ [
+  2399,
+  "Ils ont tellement le même objectif que ils se sont mis il y a quelque temps plusieurs ensemble pour donner naissance à un standard. Donc, vous pouvez retrouver sur standardschema.dev et le but de ça, c'est que tous les outils puissent interagir avec avec les utilisateurs de la même façon pour de la validation de données."
+ ],
+ [
+  2421,
+  "Donc c'est plutôt bien, ça vous permet de faire des changements, des changements d'outils assez rapidement. Si on doit passer un petit moment pour faire un récap de quand est-ce qu'il faut et ne faut pas utiliser Zod, on va commencer par parler de vous avez des données auxquelles vous ne faites pas du tout confiance."
+ ],
+ [
+  2440,
+  "Donc vous consommez une API externe qui n'est même pas maintenue par votre équipe ni par votre entreprise. Dans ce cas-là, vous n'avez pas trop de questions à vous poser. Vous pouvez utiliser Zod. Si vous utilisez des données auxquelles vous faites confiance mais dont vous ne contrôlez pas ce qui se passe à l'intérieur, donc par exemple ça peut être une équipe back-end de votre entreprise, mais du coup vous n'avez pas directement la main dessus pour voir les schémas, etc."
+ ],
+ [
+  2465,
+  "Continuez à valider avec Zod. Si vous utilisez des données internes et contrôlées, donc par exemple vous êtes full-stack, vous gérez aussi bien votre back-end que votre front-end. Vous n'avez pas forcément besoin de Zod avec vos API."
+ ],
+ [
+  2481,
+  "TypeScript devrait suffire. Et ensuite, si vous avez des boucles ultra critiques en performance, et ben n'utilisez pas Zod parce que comme on a dit, ça aura un coup en performance pour le parsing et en plus de ça, de la taille de bundle, etc."
+ ],
+ [
+  2498,
+  "On a fait un assez gros tour de tout ce qu'on pouvait vous montrer avec Zod. Le but de ce taul que était vraiment de vous montrer comment est-ce qu'on pouvait assembler les deux, que l'un n'était pas là pour remplacer l'autre, et je crois qu'on obtient une bonne fin d'histoire."
+ ],
+ [
+  2515,
+  "Au final, nous réalisons quelque chose d'important. Le royaume de TypeScript était déjà magique, mais sa magie a des limites. Elles s'arrêtaient aux frontières du build. Zod et les autres ne sont pas des remplaçants. Ce sont des outils magiques qui protègent le runtime et relient les deux mondes."
+ ],
+ [
+  2532,
+  "Du coup, pour aller plus loin, on vous a mis quelques références. Donc, c'est des outils qu'on a utilisés, qui font des documents qu'on a utilisés pour créer ce talk. Si on devait en mettre deux en avant, ce serait le Playground 2.0 qui est très pratique quand vous voulez essayer."
+ ],
+ [
+  2547,
+  "C'est ce qu'on vous a montré au milieu de la conférence pour essayer de voir comment ça marche, pour comprendre comment ça marche, c'est vraiment bien. Et le deuxième lien, c'est Matt Pokok. Bon, là, on vous alliait Total TypeScript, qui est une de ses formations, mais il a aussi une formation Précise sur Zod, qui est complètement gratuite."
+ ],
+ [
+  2562,
+  "Et pour ceux qui ne le connaissent pas, c'est un excellent formateur. C'est tout en anglais, mais c'est vraiment du très bon contenu. On va se présenter rapidement. Donc moi, je suis Luca Audard. Je suis Dev Frontend chez Collecto, une startup parisienne. Si jamais on recrute, même même à distance, donc si jamais ça vous intéresse, je ne vais pas vous embêter avec ça, mais venez me voir à la fin du talk."
+ ],
+ [
+  2583,
+  "Et du coup, j'étais avec Michael Alves, développeur Frontend chez Zenika et Bedrock. Si jamais ça vous intéresse d'avoir nos contacts, on a les deux QR codes ici. Mais le plus important des trois, c'est celui qui est au milieu."
+ ],
+ [
+  2598,
+  "Si tout le monde vous a signé avec ça tout au long de la conférence, mais c'est l'open feedback, c'est très très important pour nous. Ça nous permet de savoir qu'est-ce qui a marché, qu'est-ce qui n'a pas marché, comment faire évoluer la Conve. Donc, si jamais vous avez cinq minutes pour vous en occuper, que ce soit maintenant ou après, à tête reposée ce week-end, il n'y a pas de souci, mais Là maintenant, c'est le moment où tout le monde sort son téléphone de base."
+ ],
+ [
+  2620,
+  "Et du coup, bah merci beaucoup et je crois qu'on a un peu de temps pour des questions. Une question tout là-haut, vas-y, je répéterai."
+ ],
+ [
+  2665,
+  "Oui, du coup la question c'était notamment pour l'exemple de la requête. Si jamais on a des bons développeurs back qui font notamment des specs OpenAPI, est-ce qu'on a vraiment besoin d'avoir un chez Masoud pour valider ? En vrai, non. C'était aussi pour l'exemple pour montrer que vous pouvez valider ce genre de choses comme ça."
+ ],
+ [
+  2681,
+  "Le mix des deux peut marcher. C'est ce que je disais. Du coup, à Collecton, on utilise Zod to Open API. Donc, côté back, il y a beaucoup de schémas Zod pour faire de la validation quand on en a besoin, et les types du Open API est généré à partir des schémas Zod. Donc, en fait, on a même un espèce de mix des deux."
+ ],
+ [
+  2696,
+  "Et du coup, s'ils rajoutent une donnée qui n'existait pas comme ça a été fait là, pour le coup, ça pète au build et ça leur dit de faire attention pour le front. Donc, donc, dans un cas un peu plus cadré, je pense que c'est pas un cas qui arrive souvent, mais pour l'exemple c'était un peu clair et en vrai c'est c'est quand même quelque chose qui pourrait arriver."
+ ],
+ [
+  2747,
+  "Ouais. Ouais, c'est dans les outils de génération. Donc la question, enfin le commentaire, c'était de que je ne sais pas quel est ton prénom, comme ça, je dis."
+ ],
+ [
+  2764,
+  "Adèle. Nathel. Nathel. Donc la question, c'était du coup que lui, il utilise Zod notamment beaucoup avec en partenariat avec TenStack et avec la génération de clients. C'est hyper facile pour l'intégration. Oui. C'est une très bonne remarque, c'est un très bon feedback, et c'est un peu dans ce qu'on vous a présenté quelques outils qui permettent de faire de la génération."
+ ],
+ [
+  2783,
+  "Mais oui, en vrai, vous pouvez générer. Il y a énormément de librairies, soit pour générer du Zod, soit pour générer à partir de Zod, et vous pouvez aller très loin dans la génération d'outillage pour intégrer des librairies. Ouais, je pense qu'il y a plein de cas d'usage possibles. Le seul truc qu'on répète et dans lequel il ne faut pas tomber, c'est du coup de commencer à vouloir remplacer des choses qui marcheraient très très bien avec du TypeScript."
+ ],
+ [
+  2806,
+  "à vouloir à vouloir en mettre en mettre de partout mais vraiment vous pouvez regarder même toutes les tous les autres tous les autres libs qui existent vous verrez qu'elles donnent toutes plein de cas d'usage super intéressants exactement là-dessus si je peux donner une expérience personnelle à Collecto désolé j'en parle beaucoup mais on a beaucoup utilisé Zod donc on a on a essuyé des plâtres on n'était parti sur un peu pas remplacer TypeScript par Zod mais tous nos types venaient de chez MZod Et bah ça marchait hyper bien au début parce qu'on avait une seule source de vérité pour absolument tout, tout était type safe de bout en bout."
+ ],
+ [
+  2841,
+  "Donc au début on vivait une lune de miel, c'était génial, il n'y avait jamais une erreur en prod. Mais très vite quand on est passé de 10 à 100, de 100, bah en fait le coût d'inference des types TypeScript rendait le développement et la dev expérience juste impraticable."
+ ],
+ [
+  2856,
+  "Enfin on pouvait devoir attendre 10 secondes pour que TypeScript tourne dans notre IDE. Autant vous dire que c'était un enfer. Donc voilà, c'est c'est aussi ça qu'on veut dire dans ne faites pas du Zod pour faire du Zod et de partout ça amène pas que du bon et il faut vraiment l'utiliser avec parcimonie. Même si depuis la version 4 c'est quand même beaucoup plus léger, mais ça veut pas dire qu'il faut faire ça."
+ ],
+ [
+  2875,
+  "Oui et puis c'est comme tout, même quand vous utilisez un outil comme ça, c'est bien de pouvoir un peu monitorer son usage et de voir en fait à partir de quand ben vous êtes en train de trop l'utiliser ou pour pouvoir ben regarder un peu dans le code là où vous l'utilisez mal. Pour du coup, bah, pas tomber dans le cas où vous en apercevez trop tard et vous êtes devant un bon petit mur de refacto."
+ ],
+ [
+  2899,
+  "Pas d'autres questions. Eh ben, merci beaucoup. Merci beaucoup."
+ ]
+]
