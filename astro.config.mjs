@@ -7,7 +7,7 @@ const siteFilesOptions = await buildSiteFilesOptions()
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://sunny-tech.io',
+    site: 'https://2026.sunny-tech.io',
     base: '/',
 
     redirects: {
